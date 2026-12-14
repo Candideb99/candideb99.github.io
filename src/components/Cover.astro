@@ -22,15 +22,15 @@ import type { Article } from "@lib/articles";
 import { articleHref } from "@lib/articles";
 import { kickerOf } from "@lib/topics";
 import { kindLabel, sectionHref } from "@lib/sections";
-import { analysisLabel } from "@lib/analysis";
 import { dek as dekOf, timeAgo } from "@lib/format";
 import { headline, isolateNumbers } from "@lib/bidi";
 import Photo from "./Photo.astro";
 import StoryCard from "./StoryCard.astro";
+import Reading from "./CoverReading.astro";
 
 interface Props {
   stories: Article[];
-  /** The paper's readings for the column beside the stage: one of each kind, analysis first. */
+  /** The paper's readings for the column beside the stage: one of each kind, the featured one first (index.astro). */
   readings?: Article[];
   /** Ids of the stories allowed to show their picture here (the first appearance of each picture). */
   photoIds: Set<string>;
@@ -93,23 +93,20 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
 
   {readings.length > 0 && (
     <aside class="cover__beside" aria-labelledby="readings-head">
-      <h2 id="readings-head" class="module__head">قراءات خازندار</h2>
-      <div class="cover__readings">
-        {readings.map((a) => {
-          const analysis = a.data.kind === "analysis" || a.data.kind === "weekly";
-          // «في العمق» keeps the longer dek and its date like the analysis, without taking the lead's size.
-          const dated = analysis || a.data.kind === "feature";
-          const dek = dekOf(a.data.subtitle, a.data.lede);
-          return (
-            <article class={`cover__reading${analysis ? " cover__reading--lead" : ""}`} data-section={a.data.section}>
-              <span class="kicker">{analysisLabel(a, all) ?? kindLabel(a.data.kind, a.data.section)}</span>
-              <h3 class="cover__reading-title"><a href={articleHref(a)} set:html={headline(a.data.title)} /></h3>
-              {dek && <p class="cover__reading-dek" set:html={isolateNumbers(dek)} />}
-              {dated && <p class="meta"><time datetime={a.data.publishedAt} data-relative>{timeAgo(a.data.publishedAt)}</time></p>}
-            </article>
-          );
-        })}
+      {/* The featured reading (index.astro chooses it) and the others: two parts, so that on a phone the first follows the
+          cover's five stories and the others come after the sections, each part where it is printed (2026-12-14). */}
+      <div class="cover__reading-first">
+        <h2 id="readings-head" class="module__head">قراءات خازندار</h2>
+        <Reading article={readings[0]} lead all={all} />
       </div>
+      {readings.length > 1 && (
+        <div class="cover__reading-rest">
+          <h2 class="module__head cover__rest-head">المزيد من قراءات خازندار</h2>
+          <div class="cover__readings">
+            {readings.slice(1).map((a) => <Reading article={a} all={all} />)}
+          </div>
+        </div>
+      )}
     </aside>
   )}
 </section>
@@ -331,18 +328,24 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
   .cover__tab:hover .cover__tab-title { color: var(--green); }
   .cover__tab:focus-visible { outline-offset: -2px; }
 
-  /* The paper's readings beside the stage: one of each kind, the analysis a step larger, each
-     with its dek so the column reads as three different things, not a list. */
+  /* The paper's readings beside the stage: one of each kind, the featured one first and a step larger with its dek, the
+     others under it as their kind and headline (CoverReading.astro). With a dek each, the column ran 654px at 1366px and
+     the stage stretched to it, so the five numbered headlines stood at 808-921px, under a laptop's first screen
+     (2026-12-14). Each kind still tells the three apart. */
   .cover__beside { display: grid; align-content: start; border-inline-start: 1px solid var(--rule); padding-inline-start: var(--col-gap); }
+  .cover__rest-head { display: none; }
   .cover__readings { display: grid; align-content: start; }
-  .cover__reading { padding-block: 0.65rem; border-top: 1px solid var(--rule); }
-  .cover__reading:first-child { border-top: 0; padding-top: 0; }
-  .cover__reading-title { font-family: var(--font-title); font-weight: 700; font-size: var(--t-list); line-height: 1.45; }
-  .cover__reading--lead .cover__reading-title { font-size: var(--t-head); line-height: 1.38; }
-  .cover__reading-title a { text-decoration: none; }
-  .cover__reading-title a:hover { color: var(--green); }
-  .cover__reading-dek { font-family: var(--font-body); font-size: var(--n-text); line-height: 1.65; color: var(--ink-2); margin-top: 0.25rem; }
-  .cover__reading .meta { margin-top: 0.15rem; font-size: var(--fs-xs); }
+  .cover__beside :global(.cover__reading) { padding-block: 0.65rem; border-top: 1px solid var(--rule); }
+  .cover__reading-first :global(.cover__reading) { border-top: 0; padding-top: 0; }
+  .cover__beside :global(.cover__reading-title) { font-family: var(--font-title); font-weight: 700; font-size: var(--t-list); line-height: 1.45; }
+  .cover__beside :global(.cover__reading--lead .cover__reading-title) { font-size: var(--t-head); line-height: 1.38; }
+  .cover__beside :global(.cover__reading-title a) { text-decoration: none; }
+  .cover__beside :global(.cover__reading-title a:hover) { color: var(--green); }
+  .cover__beside :global(.cover__reading-dek) { font-family: var(--font-body); font-size: var(--n-text); line-height: 1.65; color: var(--ink-2); margin-top: 0.25rem; }
+  .cover__beside :global(.cover__reading .meta) { margin-top: 0.15rem; font-size: var(--fs-xs); }
+  @media (min-width: 1200px) {
+    .cover__readings :global(:is(.cover__reading-dek, .meta)) { display: none; }
+  }
 
   /* Below 1200px the beside column would be too narrow to sit level with the stage, so the cover
      runs in one column and the readings become a ruled band of three under it. */
@@ -350,12 +353,14 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
     .cover { grid-template-columns: 1fr; row-gap: 1.25rem; }
     .cover__stage { padding-inline-end: 0; }
     .cover__tab { padding-inline: 0.6rem; }
-    .cover__beside { border-inline-start: 0; padding-inline-start: 0; padding-top: 0.25rem; }
-    .cover__readings { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
-    .cover__reading { padding: 0 var(--col-gap); border-top: 0; }
-    .cover__reading:first-child { padding-inline-start: 0; }
-    .cover__reading:last-child { padding-inline-end: 0; }
-    .cover__reading + .cover__reading { border-inline-start: 1px solid var(--rule); }
+    /* The two parts give up their boxes, so the three readings stand in one band under the heading. */
+    .cover__beside { grid-template-columns: repeat(3, minmax(0, 1fr)); border-inline-start: 0; padding-inline-start: 0; padding-top: 0.25rem; }
+    .cover__reading-first, .cover__reading-rest, .cover__readings { display: contents; }
+    .cover__reading-first > .module__head { grid-column: 1 / -1; }
+    .cover__beside :global(.cover__reading) { padding: 0 var(--col-gap); border-top: 0; }
+    .cover__reading-first :global(.cover__reading) { padding-inline-start: 0; }
+    .cover__readings :global(.cover__reading) { border-inline-start: 1px solid var(--rule); }
+    .cover__readings :global(.cover__reading:last-child) { padding-inline-end: 0; }
   }
   @media (max-width: 719px) {
     /* One story in a column, photograph first, then its kicker, headline, dek and meta. */
@@ -368,10 +373,16 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
     .cover__more { display: grid; margin-top: 1rem; border-top: 1px solid var(--ink); }
     .cover__more > :global(.card) { padding-block: 0.75rem; border-top: 1px solid var(--rule); }
     .cover__more > :global(.card:first-child) { border-top: 0; }
-    .cover__readings { grid-template-columns: 1fr; }
-    .cover__reading { padding: 0.65rem 0; }
-    .cover__reading + .cover__reading { border-inline-start: 0; border-top: 1px solid var(--rule); }
-    .cover__reading:first-child { padding-top: 0; }
+    /* Two parts in the page's one list (index.astro orders them): the featured reading after the cover's five stories,
+       ruled off from the secondaries under it, and the others, under a heading of their own, after the sections. */
+    .cover__beside { display: contents; }
+    .cover__reading-first, .cover__reading-rest { display: block; }
+    .cover__reading-first { padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule); }
+    .cover__rest-head { display: block; }
+    .cover__readings { display: grid; grid-template-columns: 1fr; }
+    .cover__beside :global(.cover__reading) { padding: 0.65rem 0; border-inline-start: 0; }
+    .cover__readings :global(.cover__reading + .cover__reading) { border-top: 1px solid var(--rule); }
+    .cover__readings :global(.cover__reading:first-child) { padding-top: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     .cover--js .cover__slide:not([hidden]) { animation: none; }

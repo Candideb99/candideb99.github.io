@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isFigure } from "../pipeline/lib/keyfacts.mjs";
-import { agendaFaults, articleFootFaults, bareFigures, boardFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, pageHeadFaults, photoCredit, photoSourceFaults, readingFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
+import { agendaFaults, articleFootFaults, bareFigures, boardFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, openingFaults, pageHeadFaults, photoCredit, photoSourceFaults, readingFaults, readingsFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
 
 const DIST = path.resolve(process.argv[2] ?? "dist");
 if (!existsSync(DIST)) {
@@ -86,6 +86,10 @@ for (const page of pages) {
   // A hub piece's cited stories printed again, its list naming the site on every line, its note naming the wrong kind
   // (articleFootFaults(), 2026-11-20).
   for (const what of articleFootFaults(html)) fault(page, what);
+  // A story's opening paragraph printed twice, or after its photograph (openingFaults(), 2026-12-14).
+  for (const what of openingFaults(html)) fault(page, what);
+  // The front's featured reading missing or doubled, a reading printed twice (readingsFaults(), 2026-12-14).
+  for (const what of readingsFaults(html)) fault(page, what);
   // A lead without a photograph beside photographed stories, a bare «تحليل» label, an archive month left open
   // (topicPageFaults(), 2026-11-20).
   for (const what of topicPageFaults(html)) fault(page, what);

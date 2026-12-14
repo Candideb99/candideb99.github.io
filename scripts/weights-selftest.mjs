@@ -83,8 +83,10 @@ const site = source("src/lib/articles.ts");
 const placed = (title) => { const set = new Set(countriesNamed(title)); if (/منطقة اليورو|الاتحاد الأوروبي/.test(title)) set.add("euro-area"); return set; };
 const apart = (x, y) => { const a = placed(x), b = placed(y); return Boolean(a.size && b.size && ![...a].some((p) => b.has(p))); };
 check("Saudi Arabia's and the euro area's growth are two events to the front; two headlines on one country are not parted",
-  [apart("انكماش الاقتصاد السعودي يتباطأ إلى 3.8% في الربع الثالث", "اقتصاد منطقة اليورو ينمو 0.4% في الربع الثالث رغم انكماش فرنسا"), apart("انكماش الاقتصاد السعودي يتباطأ إلى 3.8% في الربع الثالث", "الاقتصاد السعودي ينكمش 3.8% في الربع الثالث"), /if \(here\.size && there\.size && !\[\.\.\.here\]\.some\(\(p\) => there\.has\(p\)\)\) return false;/.test(site)],
+  [apart("انكماش الاقتصاد السعودي يتباطأ إلى 3.8% في الربع الثالث", "اقتصاد منطقة اليورو ينمو 0.4% في الربع الثالث رغم انكماش فرنسا"), apart("انكماش الاقتصاد السعودي يتباطأ إلى 3.8% في الربع الثالث", "الاقتصاد السعودي ينكمش 3.8% في الربع الثالث"), /if \(here\.size && there\.size && !\[\.\.\.here\]\.some\(\(p\) => there\.has\(p\)\)\) return false;/.test(source("src/lib/related.mjs")) && /return sameEventOf\(a, b\);/.test(site)],
   [true, false, true]);
+// Since 2026-12-14 the rule lives in src/lib/related.mjs, which «اقرأ أيضاً» reads too; articles.ts's sameEvent()
+// hands every pair to it, so both lines are held.
 check("the front's lead is of the last day when it has a developed story, in the site and in the control room's mirror",
   [/const today = news\.filter\(\(a\) => hoursOld\(a, now\) < 24\);\s*const scored = \(today\.length \? today : news\)\.map/.test(site), /const fresh = pool\.filter\(\(a\) => hours\(a\) < 24\);/.test(source("scripts/control-room.mjs"))], [true, true]);
 
