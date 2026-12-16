@@ -20,7 +20,7 @@ import type { Article } from "@lib/articles";
 import { articleHref } from "@lib/articles";
 import { kindLabel } from "@lib/sections";
 import { headline, isolateNumbers } from "@lib/bidi";
-import { timeAgo } from "@lib/format";
+import { stamp } from "@lib/format";
 
 interface Card {
   article: Article;
@@ -50,7 +50,7 @@ const { cards } = Astro.props;
         </dl>
         <p class="meta figcard__meta">
           <span>{kindLabel(article.data.kind, article.data.section)}</span>
-          <time datetime={article.data.publishedAt} data-relative>{timeAgo(article.data.publishedAt)}</time>
+          <time datetime={article.data.publishedAt} data-relative>{stamp(article.data.publishedAt)}</time>
         </p>
       </li>
     ))}

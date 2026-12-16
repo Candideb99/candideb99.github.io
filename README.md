@@ -184,4 +184,4 @@ Node 22 or newer. The credentials for your active provider (such as `GEMINI_API_
 
 ## Editorial policy in one paragraph
 
-No story without a source; original Arabic, attributed, with numbers exactly as sourced; every number checked against the sources by code, every claim checked by a critic pass, and every story read again against its sources a day after publication; paywalls and robots.txt respected; photos only under open licences with credit; corrections by deleting or replacing the file. See `/methodology` on the site.
+No story without a source; original Arabic, attributed, with numbers exactly as sourced; every number checked against the sources by code, every claim checked by a critic pass, every news story, analysis and paper reading read sentence by sentence against its sources before it goes out, and again after it when it needed a repair (one in three of the rest); paywalls and robots.txt respected; photos only under open licences with credit; corrections by deleting or replacing the file. See `/methodology` on the site.

@@ -10,7 +10,7 @@ import { getArticles, pickLead, chartOfTheDay, hoursOld, onTheSameTopic, repeate
 import { newsSections, getSection, sectionHref, moreLabel } from "@lib/sections";
 import { articleHref } from "@lib/articles";
 import { headline } from "@lib/bidi";
-import { timeAgo } from "@lib/format";
+import { stamp } from "@lib/format";
 import { isMarketQuote } from "@lib/markets";
 import site from "@data/site.json";
 
@@ -277,7 +277,7 @@ const jsonLd = {
             {d.story && (
               <p class="desk__story">
                 <a href={articleHref(d.story)} set:html={headline(d.story.data.title)} />
-                <time class="ui" datetime={d.story.data.publishedAt} data-relative>{timeAgo(d.story.data.publishedAt)}</time>
+                <time class="ui" datetime={d.story.data.publishedAt} data-relative>{stamp(d.story.data.publishedAt)}</time>
               </p>
             )}
           </div>

@@ -136,14 +136,6 @@ export function dayLabel(date: string, from = todayIso()): string {
   return date.slice(0, 4) === from.slice(0, 4) ? base : `${base} ${d.getUTCFullYear()}`;
 }
 
-/** "اليوم", "غداً", or the day label. */
-export function relativeDay(date: string, from = todayIso()): string {
-  const diff = Math.round((Date.parse(date) - Date.parse(from)) / 86400000);
-  if (diff === 0) return "اليوم";
-  if (diff === 1) return "غداً";
-  return dayLabel(date, from);
-}
-
 /** The local time in the site's zone for an event that carries a UTC time, e.g. "21:00". */
 export function localTime(e: CalendarEvent): string | null {
   const m = e.time?.match(/^(\d{2}):(\d{2}) UTC$/);

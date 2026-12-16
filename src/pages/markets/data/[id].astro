@@ -12,7 +12,7 @@ import MarketBoard from "@components/MarketBoard.astro";
 import StoryCard from "@components/StoryCard.astro";
 import { board, GROUP_NAMES, formatPrice, formatChange, formatPct, formatMove, direction, DIRECTION_LABEL, whenLabel, SOURCE_NAMES, type Quote } from "@lib/markets";
 import { getArticles } from "@lib/articles";
-import { formatShortDate, timeAgo } from "@lib/format";
+import { formatShortDate, stamp } from "@lib/format";
 import { headlineNames, namesInHeadline } from "@lib/instrument-news.mjs";
 import site from "@data/site.json";
 
@@ -68,7 +68,7 @@ const description = `${q.name}${q.note ? ` (${q.note})` : ""}: السعر وال
       </p>
       <p class="inst__when ui">
         {q.stale ? "آخر سعر وصل إلى اللوحة: " : q.endOfDay ? "" : "السعر في "}{whenLabel(q)}{q.endOfDay ? "" : ` ${site.timeZoneLabel}`}، والتغير عن إغلاق الجلسة السابقة.
-        {board.updatedAt && <span> حُدّثت اللوحة <time datetime={board.updatedAt} data-relative>{timeAgo(board.updatedAt)}</time>.</span>}
+        {board.updatedAt && <span> حُدّثت اللوحة <time datetime={board.updatedAt} data-relative>{stamp(board.updatedAt, { hour: true })}</time>.</span>}
       </p>
     </header>
 

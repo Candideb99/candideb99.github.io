@@ -363,6 +363,23 @@ export function agendaFaults(html) {
 }
 
 /**
+ * What a built page says of time (2026-12-16): only what stays true however old it grows. A time reads as its date and
+ * an agenda's day by its name, which the page's clock turns into «منذ ساعتين» and «غداً» (Base.astro); a module is never
+ * headed «الآن»; a price the last refresh did not reach prints its own day. With scripts off, the build of 24 November
+ * said «آخر تحديث الآن» over its prices and «غداً» of two releases three weeks gone.
+ */
+const BY_THE_CLOCK = /^\s*(?:الآن|منذ|قبل|اليوم|غداً|أمس)/;
+export function clockFaults(html) {
+  const out = [];
+  const said = [...html.matchAll(/<(time|span)\b([^>]*)>([^<]*)<\/\1>/g)].filter((m) => /\sdata-relative\b|\sdata-agenda-day=|class="[^"]*\bday__near\b/.test(m[2]) && BY_THE_CLOCK.test(m[3]));
+  if (said.length) out.push(`${said.length} time(s) written by the build's clock, e.g. «${said[0][3].trim()}»: the built page prints the date`);
+  for (const m of html.matchAll(/class="module__head"[^>]*>((?:<a\b[^>]*>)?[^<]*\sالآن)\s*</g)) out.push(`a module headed «${m[1].replace(/<[^>]+>/g, "")}» in a page that will be read later`);
+  const undated = [...html.matchAll(/<(tr|a)\b[^>]*class="[^"]*\b(?:is|q-)-stale\b[^"]*"[^>]*>[\s\S]*?<\/\1>/g)].filter((m) => !/<time\b/.test(m[0]));
+  if (undated.length) out.push(`${undated.length} price(s) the last refresh did not reach, without their day`);
+  return out;
+}
+
+/**
  * The markets board (2026-11-20, the owner: "check the markets board page design and organization too"): an instrument
  * printed twice on the board (its six headline cards repeated six rows of its tables, the two Arab indices twice in a row
  * on a phone), and an instrument page's closes whose oldest row has no move though the record holds the session before.

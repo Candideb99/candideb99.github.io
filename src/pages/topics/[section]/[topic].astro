@@ -20,8 +20,8 @@ import { getArticles, firstPictures, articleHref } from "@lib/articles";
 import { getSection, sectionHref, newsSections, kindLabel } from "@lib/sections";
 import { analysisLabel, readingHref } from "@lib/analysis";
 import { menuTopics, topicsOf, topicArticles, topicHref, type Topic } from "@lib/topics";
-import { quotes, TOPIC_QUOTE_IDS } from "@lib/markets";
-import { formatShortDate, formatMonth } from "@lib/format";
+import { board, quotes, TOPIC_QUOTE_IDS } from "@lib/markets";
+import { formatShortDate, formatMonth, stamp } from "@lib/format";
 import { headline } from "@lib/bidi";
 
 export async function getStaticPaths() {
@@ -96,11 +96,12 @@ const pics = firstPictures(n > 0 ? [lead, ...beside, ...recent] : fallback);
           </div>
           {prices.length > 0 && (
             <aside class="topic-top__beside topic-prices" aria-labelledby="topic-prices-head">
-              <h2 id="topic-prices-head" class="module__head">الأسعار الآن</h2>
+              <h2 id="topic-prices-head" class="module__head">الأسعار</h2>
               <div class="topic-prices__list">
                 {prices.map((q) => <QuoteCard quote={q} />)}
               </div>
-              <a class="topic-prices__more ui" href="/markets/data/">لوحة الأسواق كاملة</a>
+              {/* «الأسعار الآن» headed them until 2026-12-16, over the prices of the last build however old; the foot says when, as the market box's does. */}
+              <p class="topic-prices__more ui"><a href="/markets/data/">لوحة الأسواق كاملة</a>{board.updatedAt && <span> · حُدّثت <time datetime={board.updatedAt} data-relative>{stamp(board.updatedAt)}</time></span>}</p>
             </aside>
           )}
           {beside.length > 0 && (
@@ -162,8 +163,10 @@ const pics = firstPictures(n > 0 ? [lead, ...beside, ...recent] : fallback);
   .topic-prices__list { display: grid; }
   .topic-prices__list > :global(.quote) { padding-block: 0.7rem; border-top: 1px solid var(--rule); }
   .topic-prices__list > :global(.quote:first-child) { border-top: 0; padding-top: 0.2rem; }
-  .topic-prices__more { margin-top: 0.4rem; justify-self: start; font-weight: 700; font-size: var(--fs-xs); color: var(--ink-2); text-decoration: none; padding-block: 0.35rem; }
-  .topic-prices__more:hover { color: var(--green); text-decoration: underline; }
+  .topic-prices__more { margin-top: 0.4rem; font-size: var(--fs-xs); line-height: 1.55; color: var(--ink-3); }
+  .topic-prices__more a { font-weight: 700; color: var(--ink-2); text-decoration: none; padding-block: 0.35rem; }
+  .topic-prices__more a:hover { color: var(--green); text-decoration: underline; }
+  .topic-prices__more time { color: inherit; }
   .topic-recent { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--ink); padding-top: 1.25rem; }
   /* The archive: month heads over ruled columns of headlines with their dates, three to a row. */
   .topic-archive { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }

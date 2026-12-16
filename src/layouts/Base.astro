@@ -142,8 +142,8 @@ const ogImage = new URL(image ?? "/og-default.png", site.url).toString();
     </main>
     <Footer />
     <script is:inline>
-      // Relative times and the masthead date are rendered at build time; keep them honest between
-      // builds, in the paper's own zone (the masthead carries it), not the reader's.
+      // The page is built with dates, true however old it grows; here they become «منذ ساعتين» and «غداً», and the
+      // masthead's date today's, in the site's own zone (the masthead carries it), not the reader's.
       (function () {
         var MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
         var DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
@@ -167,15 +167,15 @@ const ogImage = new URL(image ?? "/og-default.png", site.url).toString();
           var d = Math.floor(h / 24);
           if (d === 1) return "منذ يوم";
           if (d === 2) return "منذ يومين";
-          if (d <= 10) return "منذ " + d + " أيام";
-          var p = partsIn(new Date(iso));
-          return Number(p.day) + " " + MONTHS[Number(p.month) - 1] + " " + p.year;
+          return d <= 10 ? "منذ " + d + " أيام" : null;
         }
         function tick() {
           var nodes = document.querySelectorAll("time[data-relative][datetime]");
           for (var i = 0; i < nodes.length; i++) {
-            var label = ago(nodes[i].getAttribute("datetime"));
-            if (label && nodes[i].textContent !== label) nodes[i].textContent = label;
+            // The page is built with the date (stamp() in lib/format.ts), which comes back once «منذ» says too little.
+            if (!nodes[i].dated) nodes[i].dated = nodes[i].textContent;
+            var label = ago(nodes[i].getAttribute("datetime")) || nodes[i].dated;
+            if (nodes[i].textContent !== label) nodes[i].textContent = label;
           }
         }
         function masthead() {
@@ -199,27 +199,29 @@ const ogImage = new URL(image ?? "/og-default.png", site.url).toString();
             }
           }
         }
-        // The agenda's days likewise (Agenda.astro, relativeDay() in lib/calendar.ts): «اليوم», «غداً» or the day's name,
-        // and an event whose day has passed leaves the list.
+        // The agenda's days likewise (Agenda.astro): «اليوم», «غداً» or the day's name. An event whose day has passed
+        // leaves the list and the next of those printed behind it comes out; with none left the module goes.
         function agenda() {
           var days = document.querySelectorAll("[data-agenda-day]");
           if (!days.length) return;
           var map = partsIn(new Date());
           var todayIso = map.year + "-" + pad(Number(map.month)) + "-" + pad(Number(map.day));
+          var list = days[0].closest("[data-agenda-show]");
+          var room = Number(list && list.getAttribute("data-agenda-show")) || days.length;
           for (var i = 0; i < days.length; i++) {
             var date = days[i].getAttribute("data-agenda-day");
             var diff = Math.round((Date.parse(date) - Date.parse(todayIso)) / 86400000);
             if (!isFinite(diff)) continue;
             var item = days[i].closest(".agenda__item");
-            // The row's own `display: grid` outranks the hidden attribute, so it is put away by its style.
-            if (diff < 0) {
-              if (item) item.style.display = "none";
-              continue;
-            }
+            if (item) item.hidden = diff < 0 || room === 0;
+            if (diff < 0 || room === 0) continue;
+            room--;
             var d = new Date(date + "T12:00:00Z");
             var label = diff === 0 ? "اليوم" : diff === 1 ? "غداً" : DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + (date.slice(0, 4) === todayIso.slice(0, 4) ? "" : " " + d.getUTCFullYear());
             if (days[i].textContent !== label) days[i].textContent = label;
           }
+          var box = list && list.closest(".agenda");
+          if (box) box.hidden = !list.querySelector(".agenda__item:not([hidden])");
         }
         tick();
         masthead();

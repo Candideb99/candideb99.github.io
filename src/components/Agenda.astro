@@ -4,40 +4,44 @@
  * face beside the event in Naskh. The front's module shows the next few and links to the
  * calendar page, where the times and institutions are printed in full.
  */
-import { upcoming, relativeDay, localTime, calendar } from "@lib/calendar";
-import { timeAgo } from "@lib/format";
+import { upcoming, dayLabel, localTime, calendar } from "@lib/calendar";
+import { stamp } from "@lib/format";
 import site from "@data/site.json";
 
 interface Props {
   limit?: number;
 }
 const { limit = 5 } = Astro.props;
-const events = upcoming(limit);
+// The dates after the first `limit` are printed put away, and the page brings one out as each day passes (Base.astro): with
+// none behind them, a site three weeks without a build showed the head and foot of an empty list (2026-12-16).
+const events = upcoming(limit * 3);
 ---
 
 {events.length > 0 && (
   <section class="module agenda" aria-labelledby="agenda-head">
     <h2 id="agenda-head" class="module__head"><a href="/calendar/">الأجندة الاقتصادية</a></h2>
-    <ul class="agenda__list">
-      {events.map((e) => {
+    <ul class="agenda__list" data-agenda-show={limit}>
+      {events.map((e, i) => {
         const at = localTime(e);
         return (
-          <li class="agenda__item" title={`${e.org}${at ? ` · ${at} ${site.timeZoneLabel}` : ""}${e.note ? ` · ${e.note}` : ""}`}>
-            {/* The day is written at build time and turned with the clock in the page (Base.astro): between midnight and
-                the next build it had called yesterday's decision «اليوم» and today's «غداً» (2026-11-09). */}
-            <span class="agenda__day ui" data-agenda-day={e.date}>{relativeDay(e.date)}</span>
+          <li class="agenda__item" hidden={i >= limit} title={`${e.org}${at ? ` · ${at} ${site.timeZoneLabel}` : ""}${e.note ? ` · ${e.note}` : ""}`}>
+            {/* The day by its name; «اليوم» and «غداً» are said by the page, with the reader's clock (Base.astro). Between
+                midnight and the next build it had called yesterday's decision «اليوم» (2026-11-09), and with scripts off
+                «غداً» stood for three weeks over the same two releases (2026-12-16). */}
+            <span class="agenda__day ui" data-agenda-day={e.date}>{dayLabel(e.date)}</span>
             <a class="agenda__title" href="/calendar/">{e.short ?? e.title}</a>
           </li>
         );
       })}
     </ul>
-    <p class="agenda__foot ui"><a href="/calendar/">الأجندة كاملة</a>{calendar.updatedAt && <span> · من جداول المؤسسات نفسها، حُدّثت <time datetime={calendar.updatedAt} data-relative>{timeAgo(calendar.updatedAt)}</time></span>}</p>
+    <p class="agenda__foot ui"><a href="/calendar/">الأجندة كاملة</a>{calendar.updatedAt && <span> · من جداول المؤسسات نفسها، حُدّثت <time datetime={calendar.updatedAt} data-relative>{stamp(calendar.updatedAt)}</time></span>}</p>
   </section>
 )}
 
 <style>
   .agenda__list { display: grid; container-type: inline-size; }
   .agenda__item { position: relative; display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); column-gap: 0.6rem; align-items: baseline; padding-block: 0.42rem; border-top: 1px solid var(--rule); }
+  .agenda__item[hidden] { display: none; }
   .agenda__item:first-child { border-top: 0; padding-top: 0; }
   /* In a narrow column the day stands over its event: beside it, the front's side column at 1024px (about 215px) left
      the event 90px and «الناتج المحلي الأمريكي للربع الثالث» ran four lines (2026-11-22). After the rule above, which it overrides. */

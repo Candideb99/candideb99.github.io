@@ -5,7 +5,7 @@
  * prices beside its lead (topics/[section]/[topic].astro); the data page's headline row of them went on
  * 2026-11-20, each card repeating a row of its tables.
  */
-import { formatPrice, formatMove, direction, DIRECTION_LABEL, sparkline, whenLabel, quoteHref, type Quote } from "@lib/markets";
+import { formatPrice, formatMove, direction, DIRECTION_LABEL, sparkline, staleLabel, whenLabel, quoteHref, type Quote } from "@lib/markets";
 
 interface Props {
   quote: Quote;
@@ -30,6 +30,7 @@ const stroke = dir === "up" ? "var(--up)" : dir === "down" ? "var(--down)" : "va
       <span class="quote__move quote__move--na ui">—</span>
     )}
   </span>
+  {q.stale && <time class="quote__when ui" datetime={q.time}>{staleLabel(q)}</time>}
   {spark && (
     <svg class="quote__spark" viewBox="0 0 96 28" width="96" height="28" aria-label="مسار الإغلاق اليومي في الشهر الأخير" role="img">
       <polyline points={spark.points} fill="none" stroke={stroke} stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
@@ -38,10 +39,11 @@ const stroke = dir === "up" ? "var(--up)" : dir === "down" ? "var(--down)" : "va
 </a>
 
 <style>
-  .quote { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "note" "row" "spark"; align-items: end; text-decoration: none; color: var(--ink); min-width: 0; }
+  .quote { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "note" "row" "when" "spark"; align-items: end; text-decoration: none; color: var(--ink); min-width: 0; }
   .quote__name { grid-area: name; font-family: var(--font-body); font-weight: 700; font-size: var(--n-text); line-height: 1.4; }
   .quote:hover .quote__name { color: var(--green); }
   .quote__note { grid-area: note; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.35; }
+  .quote__when { grid-area: when; font-size: var(--fs-xs); color: var(--ink-3); line-height: 1.35; }
   /* In a phone's narrow card the move goes under the level as a whole, never split from its mark. */
   .quote__row { grid-area: row; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; margin-top: 0.15rem; }
   .quote__price { font-size: 1.25rem; font-weight: 700; line-height: 1.2; direction: ltr; unicode-bidi: isolate; }

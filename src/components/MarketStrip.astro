@@ -23,9 +23,9 @@
  * Every item links to its instrument's own page. The label keeps saying how old the prices are: the line moves, the
  * prices are the last refresh's.
  */
-import { board, quotes, STRIP_IDS, STRIP_GROUPS, GROUP_NAMES, formatPrice, formatMove, direction, whenLabel, DIRECTION_LABEL, stripShowsLevel, quoteHref } from "@lib/markets";
+import { board, quotes, STRIP_IDS, STRIP_GROUPS, GROUP_NAMES, formatPrice, formatMove, direction, staleLabel, whenLabel, DIRECTION_LABEL, stripShowsLevel, quoteHref } from "@lib/markets";
 import site from "@data/site.json";
-import { timeAgo } from "@lib/format";
+import { stamp } from "@lib/format";
 import Marquee from "./Marquee.astro";
 interface Props {
   /** Instruments the page prints itself (a subject's own prices, the full board): one price line per page. */
@@ -52,7 +52,7 @@ const opens = (i: number) => moving && (i === 0 || items[i - 1].group !== items[
           did not say the two were taken hours apart (the critique of 2026-11-09). It did so on a phone only, with «حُدّث منذ …»
           at the strip's end elsewhere, until 2026-11-15: once the two exchange rates printed their level that end took the
           room of the eighth item (the pound's rate ran 51px past the list's edge at 1366px and wider). */}
-      <a class="markets__label" href="/markets/data/">الأسواق{board.updatedAt && <span class="markets__label-time"> <time datetime={board.updatedAt} data-relative>{timeAgo(board.updatedAt)}</time></span>}</a>
+      <a class="markets__label" href="/markets/data/">الأسواق{board.updatedAt && <span class="markets__label-time"> <time datetime={board.updatedAt} data-relative>{stamp(board.updatedAt)}</time></span>}</a>
       <div class="markets__viewport" data-ticker-viewport={moving ? "" : undefined}>
         <ul class="markets__list" data-ticker-list={moving ? "" : undefined}>
           {printings.map((copy) => items.map((q, i) => {
@@ -62,6 +62,7 @@ const opens = (i: number) => moving && (i === 0 || items[i - 1].group !== items[
                 {opens(i) && <span class="markets__group">{GROUP_NAMES[q.group]}</span>}
                 <a class={q.stale ? "q q--stale" : "q"} href={quoteHref(q)} tabindex={copy ? -1 : undefined} title={`${q.name}${q.note ? ` (${q.note})` : ""}: ${formatPrice(q)}، التغير عن إغلاق الجلسة السابقة، ${whenLabel(q)} ${site.timeZoneLabel}`}>
                   <span class="q__name">{q.short}</span>
+                  {q.stale && <time class="q__when" datetime={q.time}>{staleLabel(q)}</time>}
                   {(moving || stripShowsLevel(q) || dir === "none") && <bdi class="q__price">{formatPrice(q)}</bdi>}
                   {dir !== "none" && (
                     <span class="visually-hidden">{DIRECTION_LABEL[dir]}</span>
@@ -119,6 +120,7 @@ const opens = (i: number) => moving && (i === 0 || items[i - 1].group !== items[
   .q__move--flat { color: var(--ink-3); }
   /* A quote the last refresh did not reach is faded here too, as on the board (its note says so): the strip had printed
      a days-old move in the day's colours. */
+  .q__when { font-size: var(--fs-xs); color: var(--ink-3); }
   .q--stale .q__move, .q--stale .q__price { color: var(--ink-3); }
   .markets__label-time { display: block; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
   .markets__label-time time { color: inherit; }

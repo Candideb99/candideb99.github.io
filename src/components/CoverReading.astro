@@ -10,7 +10,7 @@ import type { Article } from "@lib/articles";
 import { articleHref } from "@lib/articles";
 import { kindLabel } from "@lib/sections";
 import { analysisLabel } from "@lib/analysis";
-import { dek as dekOf, timeAgo } from "@lib/format";
+import { dek as dekOf, stamp } from "@lib/format";
 import { headline, isolateNumbers } from "@lib/bidi";
 
 interface Props {
@@ -29,5 +29,5 @@ const dek = dekOf(a.data.subtitle, a.data.lede);
   <span class="kicker">{analysisLabel(a, all) ?? kindLabel(a.data.kind, a.data.section)}</span>
   <h3 class="cover__reading-title"><a href={articleHref(a)} set:html={headline(a.data.title)} /></h3>
   {dek && <p class="cover__reading-dek" set:html={isolateNumbers(dek)} />}
-  {dated && <p class="meta"><time datetime={a.data.publishedAt} data-relative>{timeAgo(a.data.publishedAt)}</time></p>}
+  {dated && <p class="meta"><time datetime={a.data.publishedAt} data-relative>{stamp(a.data.publishedAt)}</time></p>}
 </article>

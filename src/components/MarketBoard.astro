@@ -4,8 +4,8 @@
  * and the move on the day. The `box` beside the cover lists five instruments and links to the
  * data page; the data page prints one `group` per market group.
  */
-import { board, quotes, BOX_IDS, formatPrice, formatMove, direction, DIRECTION_LABEL, sparkline, whenLabel, quoteHref, type Quote } from "@lib/markets";
-import { timeAgo } from "@lib/format";
+import { board, quotes, BOX_IDS, formatPrice, formatMove, direction, DIRECTION_LABEL, sparkline, staleLabel, whenLabel, quoteHref, type Quote } from "@lib/markets";
+import { stamp } from "@lib/format";
 
 interface Props {
   variant?: "box" | "group";
@@ -38,6 +38,7 @@ const tip = (q: Quote) => `${q.name}${q.note ? ` (${q.note})` : ""}${q.unit && q
               <th scope="row" class="board__name">
                 <a class="board__label" href={quoteHref(q)}>{q.name}</a>
                 {variant === "group" && (q.note || (q.unit && q.unit !== "%")) && <span class="board__note ui">{[q.note, q.unit && q.unit !== "%" ? q.unit : null].filter(Boolean).join(" · ")}</span>}
+                {q.stale && <time class="board__note ui" datetime={q.time}>{staleLabel(q)}</time>}
               </th>
               {variant === "group" && (() => {
                 const spark = sparkline(q, SPARK.w, SPARK.h);
@@ -65,7 +66,7 @@ const tip = (q: Quote) => `${q.name}${q.note ? ` (${q.note})` : ""}${q.unit && q
       </tbody>
     </table>
     {variant === "box" && (
-      <p class="board__foot ui"><a href="/markets/data/">لوحة الأسواق كاملة</a>{board.updatedAt && <span> · حُدّثت <time datetime={board.updatedAt} data-relative>{timeAgo(board.updatedAt)}</time></span>}</p>
+      <p class="board__foot ui"><a href="/markets/data/">لوحة الأسواق كاملة</a>{board.updatedAt && <span> · حُدّثت <time datetime={board.updatedAt} data-relative>{stamp(board.updatedAt)}</time></span>}</p>
     )}
   </section>
 )}

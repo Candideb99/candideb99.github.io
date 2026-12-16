@@ -15,7 +15,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isFigure } from "../pipeline/lib/keyfacts.mjs";
-import { agendaFaults, articleFootFaults, bareFigures, boardFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, openingFaults, pageHeadFaults, photoCredit, photoSourceFaults, readAlsoFaults, readingFaults, readingsFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
+import { agendaFaults, articleFootFaults, bareFigures, boardFaults, clockFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, openingFaults, pageHeadFaults, photoCredit, photoSourceFaults, readAlsoFaults, readingFaults, readingsFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
 
 const DIST = path.resolve(process.argv[2] ?? "dist");
 if (!existsSync(DIST)) {
@@ -107,6 +107,8 @@ for (const page of pages) {
   for (const what of figureModuleFaults(html)) fault(page, what);
   // An agenda note said again under a later event (agendaFaults(), 2026-11-20).
   for (const what of agendaFaults(html)) fault(page, what);
+  // «منذ ساعة», «غداً» or a module's «الآن» written into the built page, a price left behind without its day (clockFaults(), 2026-12-16).
+  for (const what of clockFaults(html)) fault(page, what);
   // An instrument printed twice on the board, an instrument's oldest close without its move (boardFaults(), 2026-11-20).
   for (const what of boardFaults(html)) fault(page, what);
   const credit = photoCredit(html);

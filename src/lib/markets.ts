@@ -164,6 +164,15 @@ export function formatChange(q: Quote): string {
 
 export const DIRECTION_LABEL: Record<Direction, string> = { up: "ارتفاع", down: "انخفاض", flat: "دون تغيير", none: "" };
 
+/**
+ * The day a price is of, printed beside it when the last refresh did not reach it (2026-12-16). The board says «آخر
+ * تحديث» once for all its rows, and a row left behind said so by a paler colour and a tooltip: with 37 of 38 feeds
+ * down, the board read as refreshed a minute ago over the prices of another day.
+ */
+export function staleLabel(q: Quote): string {
+  return q.stale ? `سعر ${formatShortDate(q.time)}` : "";
+}
+
 /** "11 سبتمبر 14:05": the quote's own time in the site's zone. Never "today": the page may be read days after it was built. */
 export function whenLabel(q: Quote): string {
   if (q.endOfDay) return `إغلاق ${formatShortDate(q.time)}`;

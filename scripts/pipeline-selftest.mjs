@@ -2552,6 +2552,19 @@ if (spawnSync("git", ["--version"]).status === 0) {
   {
     const methodology = readFileSync(path.join("src", "pages", "methodology.astro"), "utf8");
     check("the methodology page sends readers to the contact form, not to an address no page prints", [/البريد المذكور/.test(methodology), /href="\/contact\/"/.test(methodology)], [false, true]);
+    // What it says of the figures and of the second reading is what the code does (2026-12-16): it had promised figures
+    // «دون تقريب» over a house rule that rounds large counts, and a second reading of every story, where a story read
+    // clean before publication has one chance in three.
+    const { NEWS_FLOOR, SHORT_WORDS } = await import("../pipeline/lib/editorial.mjs");
+    const { ungroundedNumbers } = await import("../pipeline/lib/util.mjs");
+    const recheck = readFileSync(path.join("pipeline", "recheck.mjs"), "utf8");
+    check("the methodology page says the figures and the second reading as the code has them", [
+      /دون تقريب|يتحقق من أن كل رقم|يُقرأ كل خبر وتحليل من جديد/.test(methodology),
+      ungroundedNumbers("نحو 456 ألف مستثمر", ["455,758 investors"]).length === 0 && /455,758 مستثمراً «نحو 456 ألف مستثمر»/.test(methodology),
+      /% 3 === 0/.test(recheck) && /ثلث ما نُشر بلا ملاحظات/.test(methodology),
+      methodology.includes(`لا يقل عن ${NEWS_FLOOR} كلمة`) && methodology.includes(`بين ${SHORT_WORDS.minWords} و250 كلمة`),
+      /\(افتراض\)/.test(readFileSync(path.join("src", "components", "WorkedExample.astro"), "utf8")) && /«\(افتراض\)»/.test(methodology),
+    ], [false, true, true, true, true]);
   }
   // Where the photographs come from (2026-11-20): a caption names its library or its source; the about and methodology
   // pages must name every library the credits use, and the handouts when any run.
@@ -2603,6 +2616,16 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const meta = (t) => `<p class="event__meta ui">${t}</p>`;
     const pce = "مكتب التحليل الاقتصادي الأمريكي، مقياس التضخم الذي يعتمده الاحتياطي الفيدرالي";
     check("the site check finds an agenda note said twice and passes a release's name printed twice", [agendaFaults(meta(pce) + meta(pce)).length, agendaFaults(meta(pce) + meta("مكتب التحليل الاقتصادي الأمريكي")).length], [1, 0]);
+  }
+  // What a built page says of time (2026-12-16): the date, never the build's clock; a price left behind prints its day.
+  {
+    const { clockFaults } = await import("./site-furniture.mjs");
+    const built = (board, day, near, head, price) =>
+      `<p>آخر تحديث <time datetime="2026-11-24T06:37:41Z" data-relative>${board}</time></p><span class="agenda__day ui" data-agenda-day="2026-11-25">${day}</span><span class="day__near">${near}</span><h2 id="p" class="module__head">${head}</h2><table><tr class="is-stale"><th>برنت${price}</th></tr></table><a class="q q--stale" href="/x/">برنت${price}</a>`;
+    check("the site check finds what the build's clock wrote, a module headed «الآن» and an undated old price", clockFaults(built("الآن", "غداً", "اليوم", "الأسعار الآن", "")).length, 3);
+    check("and passes dates, day names and a dated old price", clockFaults(built("24 نوفمبر 2026، 08:37", "الأربعاء 25 نوفمبر", "", "الأسعار", `<time datetime="x">سعر 21 نوفمبر</time>`)), []);
+    const { stamp } = await import(new URL("../src/lib/format.ts", import.meta.url).href);
+    check("a time is written as its date, with the hour where asked", [stamp("2026-11-24T06:37:41Z"), stamp("2026-11-24T06:37:41Z", { hour: true }), stamp("")], ["24 نوفمبر 2026", "24 نوفمبر 2026، 08:37", ""]);
   }
   // The latest page (2026-11-20): under a day's head a line prints its hour, never the date again or an age.
   {

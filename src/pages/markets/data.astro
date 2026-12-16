@@ -10,7 +10,7 @@ import MarketBoard from "@components/MarketBoard.astro";
 import StoryCard from "@components/StoryCard.astro";
 import { board, grouped } from "@lib/markets";
 import { getArticlesBySection } from "@lib/articles";
-import { formatDate, formatTime, timeAgo } from "@lib/format";
+import { formatDate, formatTime, stamp } from "@lib/format";
 
 // The groups run down newspaper columns in this order (2026-10-19): the Arab markets over the commodities their readers
 // watch (oil, gold), then the bonds, the currencies and the world's indices. Bitcoin, its own group since 2026-11-15.
@@ -27,7 +27,7 @@ const updated = board.updatedAt ? `${formatDate(board.updatedAt)}، ${formatTime
   <section class="wrap block" id="board">
     <header class="page-head">
       <h1 class="page-title">لوحة الأسواق</h1>
-      <p class="page-intro">المؤشرات والعملات والسلع والسندات التي يتابعها خازندار. الأسعار مؤجّلة وللاطلاع لا للتداول{board.updatedAt && <span>؛ آخر تحديث <time datetime={board.updatedAt} data-relative title={updated}>{timeAgo(board.updatedAt)}</time></span>}.</p>
+      <p class="page-intro">المؤشرات والعملات والسلع والسندات التي يتابعها خازندار. الأسعار مؤجّلة وللاطلاع لا للتداول{board.updatedAt && <span>؛ آخر تحديث <time datetime={board.updatedAt} data-relative title={updated}>{stamp(board.updatedAt, { hour: true })}</time></span>}.</p>
     </header>
 
     <div class="groups">

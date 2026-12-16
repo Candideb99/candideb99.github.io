@@ -22,7 +22,7 @@ import { DESKS, desksOf } from "@lib/regions";
 import { canonicalTag } from "@lib/tag-map.mjs";
 import { FILE_MIN } from "@lib/files";
 import { filesIndex } from "@lib/files-index.mjs";
-import { formatShortDate, timeAgo } from "@lib/format";
+import { formatShortDate, stamp } from "@lib/format";
 import { headline } from "@lib/bidi";
 
 const articles = await getArticles();
@@ -62,7 +62,7 @@ const href = (tag: string) => `/tags/${encodeURIComponent(tag)}/`;
           <article class="files-index__item">
             <h2 class="files-index__name"><a href={href(t.tag)}>{t.tag}</a></h2>
             <p class="files-index__count ui">
-              آخر تحديث <time datetime={t.latest.data.publishedAt} data-relative>{timeAgo(t.latest.data.publishedAt)}</time>
+              آخر تحديث <time datetime={t.latest.data.publishedAt} data-relative>{stamp(t.latest.data.publishedAt)}</time>
             </p>
             {t.story && (
               <p class="files-index__latest">

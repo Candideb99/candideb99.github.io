@@ -1,4 +1,4 @@
-import site from "@data/site.json";
+import site from "../data/site.json" with { type: "json" };
 
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 const DAYS = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
@@ -70,21 +70,16 @@ export function formatTime(iso: string | Date): string {
   return `${String(p.hour).padStart(2, "0")}:${String(p.minute).padStart(2, "0")}`;
 }
 
-/** Relative Arabic time: "قبل 3 ساعات". Falls back to a date beyond 2 days. */
-export function timeAgo(iso: string | Date, now = new Date()): string {
-  const d = new Date(iso);
-  const diff = (now.getTime() - d.getTime()) / 1000;
-  if (!Number.isFinite(diff)) return "";
-  if (diff < 60) return "الآن";
-  const minutes = Math.floor(diff / 60);
-  if (minutes < 60) return minutes === 1 ? "منذ دقيقة" : minutes === 2 ? "منذ دقيقتين" : minutes <= 10 ? `منذ ${minutes} دقائق` : `منذ ${minutes} دقيقة`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return hours === 1 ? "منذ ساعة" : hours === 2 ? "منذ ساعتين" : hours <= 10 ? `منذ ${hours} ساعات` : `منذ ${hours} ساعة`;
-  const days = Math.floor(hours / 24);
-  if (days === 1) return "منذ يوم";
-  if (days === 2) return "منذ يومين";
-  if (days <= 10) return `منذ ${days} أيام`;
-  return formatDate(d, { weekday: false });
+/**
+ * What a time that reads «منذ ساعتين» says in the built page: its date, which stays true however old the page grows.
+ * The page turns it into the relative time with the reader's clock (ago() in Base.astro), so the two words meet only
+ * where a clock runs. Written relative at build time until 2026-12-16: with scripts off, the site of 24 November
+ * still said «آخر تحديث الآن» over its prices three weeks later. `hour` adds the hour, where a page states when its
+ * prices or its dates were read.
+ */
+export function stamp(iso: string | Date, { hour = false } = {}): string {
+  const date = formatDate(iso, { weekday: false });
+  return hour && date ? `${date}، ${formatTime(iso)}` : date;
 }
 
 /** A number of pieces the way Arabic counts them: «مادة واحدة», «مادتان», «5 مواد», «12 مادة». */

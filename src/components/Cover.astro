@@ -22,7 +22,7 @@ import type { Article } from "@lib/articles";
 import { articleHref } from "@lib/articles";
 import { kickerOf } from "@lib/topics";
 import { kindLabel, sectionHref } from "@lib/sections";
-import { dek as dekOf, timeAgo } from "@lib/format";
+import { dek as dekOf, stamp } from "@lib/format";
 import { headline, isolateNumbers } from "@lib/bidi";
 import Photo from "./Photo.astro";
 import StoryCard from "./StoryCard.astro";
@@ -59,7 +59,7 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
             {summary && <p class="cover__dek" set:html={isolateNumbers(summary)} />}
             <p class="meta cover__meta">
               <a href={sectionHref(d.section)}>{kindLabel(d.kind, d.section)}</a>
-              <time datetime={d.publishedAt} data-relative>{timeAgo(d.publishedAt)}</time>
+              <time datetime={d.publishedAt} data-relative>{stamp(d.publishedAt)}</time>
             </p>
           </div>
           {withPhoto && (

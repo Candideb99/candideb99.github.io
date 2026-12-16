@@ -15,8 +15,8 @@
  */
 import Base from "@layouts/Base.astro";
 import Sources from "@components/Sources.astro";
-import { byMonth, localTime, notYetIn, relativeDay, sourceNotes, calendar } from "@lib/calendar";
-import { formatDate, formatTime, timeAgo } from "@lib/format";
+import { byMonth, localTime, notYetIn, sourceNotes, calendar } from "@lib/calendar";
+import { formatDate, formatTime, stamp } from "@lib/format";
 import { safeHref } from "@lib/safe-url.mjs";
 import site from "@data/site.json";
 
@@ -34,18 +34,13 @@ const said = new Set<string>();
 const once = (note?: string) => (note && !said.has(note) ? (said.add(note), note) : "");
 /** «and» before the last of several names. */
 const joined = (names: string[]) => (names.length > 1 ? `${names.slice(0, -1).join("، ")} و${names.at(-1)}` : names[0] ?? "");
-/** «اليوم» or «غداً» beside a day, written at build time and turned with the clock in the page. */
-const near = (date: string) => {
-  const label = relativeDay(date);
-  return label === "اليوم" || label === "غداً" ? label : "";
-};
 ---
 
 <Base title="الأجندة الاقتصادية" description="مواعيد قرارات الفائدة والبيانات الاقتصادية الكبرى في الأشهر المقبلة، من جداول المؤسسات نفسها." path="/calendar/">
   <section class="wrap block">
     <header class="page-head">
       <h1 class="page-title">الأجندة الاقتصادية</h1>
-      <p class="page-intro">قرارات الفائدة والبيانات الاقتصادية الكبرى المنتظرة{lastMonth && <span> حتى نهاية {lastMonth}</span>}، بمواعيدها كما تعلنها المؤسسات نفسها{calendar.updatedAt && <span>، حُدّثت <time datetime={calendar.updatedAt} data-relative title={updated}>{timeAgo(calendar.updatedAt)}</time></span>}. الأوقات {site.timeZoneLabel}.</p>
+      <p class="page-intro">قرارات الفائدة والبيانات الاقتصادية الكبرى المنتظرة{lastMonth && <span> حتى نهاية {lastMonth}</span>}، بمواعيدها كما تعلنها المؤسسات نفسها{calendar.updatedAt && <span>، حُدّثت <time datetime={calendar.updatedAt} data-relative title={updated}>{stamp(calendar.updatedAt, { hour: true })}</time></span>}. الأوقات {site.timeZoneLabel}.</p>
     </header>
 
     {months.length === 0 ? (
@@ -60,7 +55,8 @@ const near = (date: string) => {
                 <li class="day" data-agenda-date={d.date}>
                   <h3 class="day__date ui">
                     <time datetime={d.date}>{d.label}</time>
-                    <span class="day__near">{near(d.date)}</span>
+                    {/* «اليوم» or «غداً», said by the page's clock below. */}
+                    <span class="day__near"></span>
                   </h3>
                   <ul class="day__events">
                     {d.events.map((e) => {
