@@ -67,6 +67,10 @@ const path = articleHref(article);
 // column; a story too short for the line opens the list with that first one (placeReadAlso(), lib/read-also.mjs, since
 // 2026-12-16: hidden in the page for a script to move, it was shown to nobody on 75 short stories).
 const { inText: alsoRead, beside: sideRelated, pieces: bodyPieces } = placeReadAlso(more, lessonPieces ?? (article.rendered?.html ? [{ html: article.rendered.html }] : null));
+// The line in the text names a piece of ours by its kind («شرح مبسّط», an analysis desk), as the rail's cards do: since
+// 2026-12-14 its first story is most often the explainer written about this one, and a question for a headline read as
+// a news story's without it.
+const alsoKind = alsoRead && alsoRead.data.kind !== "news" ? (analysisLabel(alsoRead, all) ?? kindLabel(alsoRead.data.kind, alsoRead.data.section)) : undefined;
 // The paper does not end at the sources: the newest of the same section close the page, none of them already on it
 // (related, or in the «آخر الأخبار» strip above). The side column's «الأحدث» (the five newest stories) went on 2026-10-19
 // at the owner's choice: 17 of its 20 headlines on the pages checked were already in the strip at the top of the page.
@@ -152,9 +156,12 @@ const jsonLd = [articleLd, breadcrumbLd];
       {d.subtitle && <p class="article__dek" data-pagefind-weight="4" data-pagefind-meta="summary" set:html={isolateNumbers(d.subtitle)} />}
       {ideaLine && <p class="article__idea ui" set:html={`<span class="article__idea-label">${ideaLabel}:</span> ${isolateNumbers(ideaLine)}`} />}
       {/* Two lines on purpose: where the story sits and who wrote it, then when. The hour and the reading time are
-          each kept whole, so a phone never leaves «بتوقيت القاهرة» or «دقيقتا قراءة» alone on a line (2026-09-24). */}
+          each kept whole, so a phone never leaves «بتوقيت القاهرة» or «دقيقتا قراءة» alone on a line (2026-09-24).
+          The share row and the text size close the block: under the two lines on a wider screen, and on a phone the text
+          size stands beside the first line and the date under both (2026-12-14), where it had taken a row of its own
+          between the photograph and the first sentence. */}
       <div class="article__meta" data-pagefind-ignore>
-        <p class="meta">
+        <p class="meta article__where">
           <span class="crumbs">
             <a href={sectionHref(d.section)} data-pagefind-meta={`sectionName:${sec.name}`}>{kindHead ? sec.name : sectionLabel}</a>
             {subInTrail && <span class="crumbs__sep" aria-hidden="true">›</span>}
@@ -168,12 +175,19 @@ const jsonLd = [articleLd, breadcrumbLd];
           <span class="article__whole">{formatTime(d.publishedAt)} {site.timeZoneLabel}</span>
           <span class="article__whole">{readingLabel(d.readingMinutes)}</span>
         </p>
-      </div>
-      <div class="article__tools" data-pagefind-ignore>
-        <Share url={new URL(path, site.url).toString()} title={d.title} />
-        <TextSize />
+        <div class="article__tools">
+          <Share url={new URL(path, site.url).toString()} title={d.title} />
+          <TextSize />
+        </div>
       </div>
     </header>
+
+    {/* The story's first paragraph comes before its photograph in the page, so wherever the story runs in one column (a
+        phone, a tablet held upright) the reader reaches the reporting on the first screen: the headline, the dek, the
+        meta lines and a photograph at the column's width had put it below the first screen on 7 of 9 photographed
+        stories on a 390 by 844 phone, the gas story's at 947px (2026-12-14). A wide screen still sets it under the
+        photograph, beside the rail (the grid below). It is printed once, so the search reads it once. */}
+    {d.lede && <p class="article__lede" set:html={isolateNumbers(d.lede)} />}
 
     {/* The photograph and its caption stay out of the search text: a stock refinery's «(صورة تعبيرية)» made a story
         match «نفط» for its picture (2026-10-19). */}
@@ -193,7 +207,6 @@ const jsonLd = [articleLd, breadcrumbLd];
 
     <div class="article__layout">
       <div class="article__main">
-        {d.lede && <p class="article__lede" set:html={isolateNumbers(d.lede)} />}
         <KeyFacts facts={d.keyFacts} placement="inline" terms={lesson} />
         {/* A chart's title elsewhere on the site links here (`#story-chart`): the reader who clicked a chart lands on
             the chart, not on a headline and a photograph that do not name it (the owner, 2026-09-28). */}
@@ -208,6 +221,7 @@ const jsonLd = [articleLd, breadcrumbLd];
                 <Fragment set:html={piece.html} />
                 <aside class="also" data-pagefind-ignore aria-labelledby="also-head">
                   <span id="also-head" class="also__head ui">اقرأ أيضاً</span>
+                  {alsoKind && <span class="also__kind ui">{alsoKind}</span>}
                   <a class="also__link" href={articleHref(alsoRead)} set:html={headline(alsoRead.data.title)} />
                 </aside>
                 <Fragment set:html={piece.after} />
@@ -322,6 +336,7 @@ const jsonLd = [articleLd, breadcrumbLd];
   /* اقرأ أيضاً inside the text, after the third paragraph, as the desks place it: a ruled line, not a box. */
   .also { max-width: var(--measure); margin: 1.25rem 0 1.5rem; padding: 0.55rem 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.75rem; }
   .also__head { font-weight: 700; font-size: var(--fs-xs); color: var(--green); white-space: nowrap; }
+  .also__kind { font-size: var(--fs-xs); color: var(--ink-3); white-space: nowrap; }
   .also__link { font-family: var(--font-title); font-weight: 700; font-size: var(--t-list); line-height: 1.45; color: var(--ink); text-decoration: none; }
   .also__link:hover { color: var(--green); }
   .article__title {
@@ -343,8 +358,9 @@ const jsonLd = [articleLd, breadcrumbLd];
   .article__idea { margin-top: 0.45rem; font-size: var(--fs-sm); color: var(--ink-2); }
   .article__idea :global(.article__idea-label) { font-weight: 700; color: var(--green); }
   .article__meta { margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); display: grid; gap: 0.2rem; }
-  /* The share row at the start and the reader's text size at the end, on one line where they fit. */
-  .article__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; }
+  /* The share row at the start and the reader's text size at the end, on one line where they fit, under the two meta
+     lines (the block's gap is between those two only). */
+  .article__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 1.5rem; margin-top: -0.2rem; }
   .article__share-foot { display: none; }
   .article__whole { white-space: nowrap; }
   .article__byline { font-weight: 700; color: var(--ink-2); }
@@ -361,19 +377,37 @@ const jsonLd = [articleLd, breadcrumbLd];
     display: grid;
     grid-template-columns: minmax(0, 1fr) 17rem;
     column-gap: 0;
-    padding-top: clamp(1.5rem, 3vw, 2.25rem);
   }
   .article__main { max-width: none; padding-inline-end: clamp(1.5rem, 3vw, 2.75rem); }
   .article__main > :global(.prose) { max-width: var(--measure); }
+  /* The room above the body: an empty block whose bottom margin meets the first part's own top margin, so the larger of
+     the two is the gap (a chart keeps its 1.5rem, the text gets this), as when the lede stood inside this column and
+     its margin met the next part's. After a photograph or the head, the room the column had as its top padding; straight
+     after the lede, the lede's own margin. */
+  .article__main::before { content: ""; display: block; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+  .article__lede + .article__layout .article__main::before { margin-bottom: 1.25rem; }
   .article__lede {
     font-family: var(--font-body);
     font-weight: 700;
     font-size: var(--reader-size, var(--n-body));
     line-height: 1.85;
-    margin-bottom: 1.25rem;
+    margin-top: 1.1rem;
     max-width: var(--measure);
     text-align: justify;
     text-align-last: start;
+  }
+  /* On a wide screen the story keeps its broadsheet order: the photograph across the page, then the lede in the text
+     column with the rail beside it from the lede down. The story's parts are the grid's own items (the layout gives up
+     its box), so the lede, printed before the photograph, still stands under it and level with the rail's top. */
+  @media (min-width: 1024px) {
+    .article { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; grid-template-rows: auto auto auto 1fr; align-items: start; }
+    .article__head { grid-column: 1 / -1; grid-row: 1; }
+    .article__figure { grid-column: 1 / -1; grid-row: 2; }
+    .article__lede { grid-column: 1; grid-row: 3; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+    .article__layout { display: contents; }
+    .article__main { grid-column: 1; grid-row: 4; }
+    .article__main::before { margin-bottom: 1.25rem; }
+    .article__side { grid-column: 2; grid-row: 3 / 5; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
   }
   /* A rule-bottomed block like the figures, not a box: the site draws rules, never frames. It sits
      under the lede and the figures, set at the text's own size (it was a step smaller than the text). */
@@ -412,15 +446,14 @@ const jsonLd = [articleLd, breadcrumbLd];
     .article__side { border-inline-start: 0; padding-inline-start: 0; margin-top: 2rem; }
   }
   @media (max-width: 719px) {
-    /* On a phone the photograph follows the meta lines and the share row and the text size come under it: above it they
-       pushed the photograph to 600px of an 844px screen (the critique of 2026-11-09). The head gives up its box so its
-       parts and the figure can be ordered together; reading order is unchanged. */
-    .article { display: flex; flex-direction: column; padding-top: clamp(1.5rem, 3.5vw, 2.5rem); }
-    .article__head { display: contents; }
-    .article__head--kind > .article__kind { margin-top: 0; padding-top: 0.75rem; border-top: 3px solid var(--ink); }
-    .article__tools { order: 1; }
-    .article__layout { order: 2; }
-    /* The share row at the story's foot, the text size alone under the photograph. */
+    /* On a phone the share row stands at the story's foot (2026-11-22) and the text size beside the section and byline,
+       the date under both (2026-12-14): until then the text size took a row of its own under the photograph, between it
+       and the first sentence. Where the section's name is long the control drops under it rather than over it. */
+    .article__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 0.75rem; }
+    .article__where { flex: 0 1 auto; min-width: 0; }
+    .article__tools { order: 1; flex: 0 0 auto; margin-top: 0; }
+    .article__tools :global(.textsize) { margin-top: 0; }
+    .article__when { order: 2; flex: 1 0 100%; }
     .article__tools :global(.share) { display: none; }
     .article__share-foot { display: block; max-width: var(--measure); margin-top: 0.7rem; }
     .article__figure :global(.article__photo) { aspect-ratio: 3 / 2 !important; }

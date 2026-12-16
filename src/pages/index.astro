@@ -49,11 +49,17 @@ const freshFeature = articles.find((a) => a.data.kind === "feature" && Date.now(
 // The week's idea («الفكر الاقتصادي», 2026-11-20) takes the explainer's place for its first two days, as «في العمق» takes the
 // paper's: the explainer comes daily, the idea once a week.
 const freshIdea = articles.find((a) => a.data.kind === "idea" && Date.now() - Date.parse(a.data.publishedAt) < 2 * 864e5);
-const readings = [
+const kinds = [
   ...articles.filter((a) => a.data.kind === "weekly" || a.data.kind === "analysis").slice(0, 1),
   ...(freshIdea ? [freshIdea] : articles.filter((a) => a.data.kind === "explainer").slice(0, 1)),
   ...(freshFeature ? [freshFeature] : articles.filter((a) => a.data.kind === "paper").slice(0, 1)),
 ];
+// One of them is the featured reading (2026-12-14): the day's explainer, written about a story of the last day or two
+// and answering the question it leaves (the week's idea in its two days), else the analysis. It opens the column beside
+// the cover with its dek, the others under it as a kind and a headline; on a phone it follows the cover's five stories,
+// where the column had stood after every section block, 5,100px down the page. One choice, printed once.
+const featuredReading = kinds.find((a) => a.data.kind === "explainer" || a.data.kind === "idea") ?? kinds[0];
+const readings = featuredReading ? [featuredReading, ...kinds.filter((a) => a !== featuredReading)] : [];
 place(readings);
 const secondary = byImportance(unplaced(news).filter((a) => a.data.format !== "short").slice(0, 8)).slice(0, 2);
 place(secondary);
@@ -315,16 +321,19 @@ const jsonLd = {
   @media (max-width: 719px) {
     .frontpage { display: flex; flex-direction: column; }
     .first, .first > :global(.cover), .first > :global(.front), .first :global(.front__mid) { display: contents; }
-    .first :global(:is(.cover__stage, .front__secondary, .front__top, .cover__beside, .front__side)) { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; margin-top: 1.5rem; }
+    .first :global(:is(.cover__stage, .front__secondary, .front__top, .cover__reading-first, .cover__reading-rest, .front__side)) { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; margin-top: 1.5rem; }
     .first :global(.cover__stage) { order: 1; margin-top: 1.1rem; padding-bottom: 1.25rem; border-bottom: 3px solid var(--ink); }
-    .first :global(.front__secondary) { order: 2; }
-    .first :global(.front__top) { order: 3; }
-    .frontpage > :global(.figcards) { order: 4; }
-    .frontpage > .row { order: 5; }
-    .first :global(.cover__beside) { order: 6; padding-top: 0; margin-top: clamp(2.25rem, 4.5vw, 3.75rem); }
-    .first :global(.front__side) { order: 7; }
-    .frontpage > .desks { order: 8; }
-    .frontpage > .hub { order: 9; }
+    /* The featured reading under the cover's five stories, the column's other readings after the sections (2026-12-14;
+       Cover.astro sets out the two parts). */
+    .first :global(.cover__reading-first) { order: 2; }
+    .first :global(.front__secondary) { order: 3; }
+    .first :global(.front__top) { order: 4; }
+    .frontpage > :global(.figcards) { order: 5; }
+    .frontpage > .row { order: 6; }
+    .first :global(.cover__reading-rest) { order: 7; margin-top: clamp(2.25rem, 4.5vw, 3.75rem); }
+    .first :global(.front__side) { order: 8; }
+    .frontpage > .desks { order: 9; }
+    .frontpage > .hub { order: 10; }
   }
 
   /* One story leads each block, two or three briefs sit beside it (every block since 2026-11-10). */

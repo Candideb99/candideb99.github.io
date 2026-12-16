@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 import { PLACE_TAGS } from "./regions";
 import { canonicalTag, isFileTag, subjectOfTag } from "./topics";
 import { firstOfEachPhoto, photoFree } from "../../pipeline/lib/photo-key.mjs";
-import { countriesNamed } from "../../pipeline/lib/regions.mjs";
+import { relatedStories, sameEvent as sameEventOf } from "./related.mjs";
 
 export type Article = CollectionEntry<"articles">;
 
@@ -62,17 +62,19 @@ export function pickLead(articles: Article[], now = Date.now()): Article | undef
 }
 
 /**
- * «اقرأ أيضاً» under a story: stories on its running topic of the last two months (`onTheSameTopic`), or none. Until
- * 2026-10-19 (the owner's check of the article pages) it scored the same section and any shared tag, a country
- * included, and always filled four places: Qatar's defence plant was followed by the Bank of Cairo's IPO and the World
- * Bank's Gulf forecast by Syria's reconstruction fund. A page with nothing related prints no «اقرأ أيضاً».
+ * «اقرأ أيضاً» under a story: what a reader asks next (`relatedStories()`, src/lib/related.mjs, since 2026-12-14): the
+ * explainer of the event, its later developments, an analysis of it, its background, and only failing those a story
+ * joined by a name; none rather than a weak link. Until 2026-10-19 it scored the same section and any shared tag and
+ * always filled four places; from then until 2026-12-14 it took the running topic of `onTheSameTopic()`, where 1,090 of
+ * 2,011 links rested on one shared tag (a theme told of another country, a merger tag joining Dubai Islamic Bank to
+ * Tesla) and the explainer written about a story was missing beside it.
  * Never a story the piece cites as its source (2026-11-20, the owner: "check the article pages design and organization
  * too"): an analysis or an explainer is written from stories of ours, listed at its foot under «مواد ذات صلة في
  * خازندار», and the same running topic put them in «اقرأ أيضاً» again, on 53 of the 86 such pieces.
  */
 export function related(article: Article, all: Article[], count = 4): Article[] {
   const exclude = new Set(citedStories(article, all).map((a) => a.id));
-  return onTheSameTopic(article, all, { n: count, days: 60, exclude });
+  return relatedStories(article, all, { n: count, exclude }) as Article[];
 }
 
 /** The stories of ours a piece cites as its sources (an analysis, an explainer, the week's review; never a news story,
@@ -112,52 +114,13 @@ export function firstPictures(order: (Article | undefined)[]): Set<string> {
   return firstOfEachPhoto(order.flatMap((a) => (a ? [{ id: a.id, url: a.data.image?.url }] : [])));
 }
 
-/** The countries a headline names, with the euro area, which is no country and names an economy as one does. */
-function placesNamed(title: string): Set<string> {
-  const places = new Set<string>(countriesNamed(title));
-  if (/منطقة اليورو|الاتحاد الأوروبي/.test(title)) places.add("euro-area");
-  return places;
-}
-
-// Words a headline shares with any other and that say nothing about the event.
-const STOP_WORDS = new Set(["علي", "بعد", "قبل", "حول", "دون", "منذ", "بين", "عبر", "خلال", "وسط", "امام", "عند", "حتي", "التي", "الذي", "هذا", "هذه", "اول", "اكثر", "اقل", "مع"]);
-
-/** The content words of a headline, normalised so spelling variants of one word meet. */
-function headlineWords(title: string): Set<string> {
-  const text = title
-    .replace(/[ً-ٰٟـ]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .replace(/ترامب/g, "ترمب")
-    .replace(/اميرك/g, "امريك");
-  const words = text.split(/[^\p{L}\p{N}]+/u).map((w) => {
-    let word = w.replace(/^(وال|بال|فال|كال|لل|ال)/, "");
-    // A clinging و or ل and a nisba ending: «وتعيين» meets «تعيين», «الإيرانية» meets «الإيراني».
-    if (word.length > 4) word = word.replace(/^[ول]/, "");
-    return word.replace(/يه$/, "ي");
-  });
-  return new Set(words.filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
-}
-
 /**
- * Two stories on one event: headlines published within two days of each other that share at least
- * four content words, and at least 60% of the shorter one's. The newsroom should never file an event
- * twice; when it does, the front page prints it once.
+ * Two stories on one event (headlines within two days sharing four content words, 60% of the shorter's): the front
+ * prints such an event once. It lives in related.mjs since 2026-12-14, which «اقرأ أيضاً» reads too, so the self-test
+ * can read it.
  */
 export function sameEvent(a: Article, b: Article): boolean {
-  if (Math.abs(Date.parse(a.data.publishedAt) - Date.parse(b.data.publishedAt)) > 48 * 36e5) return false;
-  // Two headlines that each name a country, and none in common, are two events, as the newsroom's own rule has it
-  // (pipeline/lib/events.mjs, 2026-10-29): Saudi Arabia's 3.8% contraction and the euro area's 0.4% growth, both «في
-  // الربع الثالث», read as one, and the front left the second out (2026-11-23).
-  const here = placesNamed(a.data.title);
-  const there = placesNamed(b.data.title);
-  if (here.size && there.size && ![...here].some((p) => there.has(p))) return false;
-  const x = headlineWords(a.data.title);
-  const y = headlineWords(b.data.title);
-  let shared = 0;
-  for (const w of x) if (y.has(w)) shared++;
-  return shared >= 4 && shared / Math.min(x.size, y.size) >= 0.6;
+  return sameEventOf(a, b);
 }
 
 /**

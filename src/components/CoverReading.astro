@@ -1,0 +1,33 @@
+---
+/**
+ * One of «قراءات خازندار» beside the cover (Cover.astro): its kind, its headline, its dek. The featured reading (`lead`)
+ * takes the larger headline. Beside the stage on a wide screen the others print their kind and headline only, so the
+ * column ends level with the stage and the five numbered headlines stay on a laptop's first screen (2026-12-14); on a
+ * tablet's band and on a phone each keeps its dek. Their date is kept where it was: an analysis, the week's review and
+ * «في العمق» carry one.
+ */
+import type { Article } from "@lib/articles";
+import { articleHref } from "@lib/articles";
+import { kindLabel } from "@lib/sections";
+import { analysisLabel } from "@lib/analysis";
+import { dek as dekOf, timeAgo } from "@lib/format";
+import { headline, isolateNumbers } from "@lib/bidi";
+
+interface Props {
+  article: Article;
+  /** The featured reading. */
+  lead?: boolean;
+  /** Every article, for an analysis's desk. */
+  all?: Article[];
+}
+const { article: a, lead = false, all = [] } = Astro.props;
+const dated = ["analysis", "weekly", "feature"].includes(a.data.kind);
+const dek = dekOf(a.data.subtitle, a.data.lede);
+---
+
+<article class={`cover__reading${lead ? " cover__reading--lead" : ""}`} data-section={a.data.section}>
+  <span class="kicker">{analysisLabel(a, all) ?? kindLabel(a.data.kind, a.data.section)}</span>
+  <h3 class="cover__reading-title"><a href={articleHref(a)} set:html={headline(a.data.title)} /></h3>
+  {dek && <p class="cover__reading-dek" set:html={isolateNumbers(dek)} />}
+  {dated && <p class="meta"><time datetime={a.data.publishedAt} data-relative>{timeAgo(a.data.publishedAt)}</time></p>}
+</article>

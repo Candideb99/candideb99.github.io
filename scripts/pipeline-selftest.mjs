@@ -2304,6 +2304,44 @@ if (spawnSync("git", ["--version"]).status === 0) {
       ["/topics/energy/oil/", "/topics/companies/aviation/", "سوق العمل", undefined, undefined, true],
     );
   }
+  // «اقرأ أيضاً» (2026-12-14): what a reader asks next. The explainer written about a story leads under it (it cites the
+  // story; nothing read that link backwards), a company's running story follows, a shared theme tag or an indicator of
+  // another country joins nothing (Dubai Islamic Bank's merger talks had led to Tesla's, China's PMI to Japan's), the
+  // same event filed twice is printed once, a piece's own sources are never printed, and a page with no evidence gets none.
+  {
+    const { relatedStories } = await import(new URL("../src/lib/related.mjs", import.meta.url).href);
+    const piece = (id, kind, section, date, title, tags, cites = []) => ({ id, data: { slug: id, kind, section, title, tags, publishedAt: `2026-${date}:00Z`, sources: [...cites.map((c) => ({ name: "خازندار", url: `/articles/${c}/` })), { name: "رويترز", url: "https://example.com/" }] } });
+    const all = [
+      piece("gas-news", "news", "energy", "11-23T10:00", "الغاز الأوروبي يقفز نحو 9% مع توقعات بامتداد موجة البرد حتى أوائل ديسمبر", ["الغاز الطبيعي", "أوروبا"]),
+      piece("gas-why", "explainer", "explainers", "11-23T18:00", "لماذا قفز سعر الغاز في أوروبا نحو 9% بسبب برد لم يأتِ بعد؟", ["الغاز الطبيعي"], ["gas-news"]),
+      piece("brent-iran", "news", "energy", "11-04T09:00", "برنت يهبط دون 95 دولاراً وسط رهانات على تفاوض واشنطن مع طهران", ["النفط", "إيران", "أسواق الطاقة"]),
+      piece("dib-merger", "news", "companies", "11-20T08:00", "سهم دبي الإسلامي يقفز بعد إعلان محادثات اندماج مع مصرف محلي", ["بنك دبي الإسلامي", "الاندماج والاستحواذ", "الإمارات"]),
+      piece("tesla-merger", "news", "companies", "11-18T08:00", "تسلا وسبيس إكس تبحثان الاندماج في صفقة بتريليونات الدولارات", ["تسلا", "سبيس إكس", "الاندماج والاستحواذ", "الولايات المتحدة"]),
+      piece("pmi-china", "news", "economy", "11-20T03:00", "مؤشر مديري المشتريات الصيني يتراجع إلى 49.2 في نوفمبر", ["مؤشر مديري المشتريات", "الصين"]),
+      piece("pmi-japan", "news", "economy", "11-21T03:00", "مؤشر مديري المشتريات الياباني يرتفع إلى 50.1 في نوفمبر", ["مؤشر مديري المشتريات", "اليابان"]),
+      piece("pmi-india", "news", "economy", "11-21T07:00", "مؤشر مديري المشتريات الهندي يتراجع إلى 56.4 في نوفمبر", ["مؤشر مديري المشتريات", "الهند"]),
+      piece("nvda-probe", "news", "technology", "11-09T15:00", "سهم إنفيديا يهبط 14% بعد تقارير عن تحقيق محاسبي", ["إنفيديا", "أشباه الموصلات", "الولايات المتحدة"]),
+      piece("nvda-why", "explainer", "explainers", "11-10T09:00", "لم تخسر إنفيديا زبوناً، فلماذا هوى سهمها 14% لمجرد تقارير عن تحقيق؟", ["أشباه الموصلات"], ["nvda-probe"]),
+      piece("nvda-huang", "news", "technology", "11-23T08:00", "إنفيديا تعيد مؤسسها جنسن هوانغ رئيساً تنفيذياً بعد 11 يوماً من استقالته", ["إنفيديا", "جنسن هوانغ", "أشباه الموصلات"]),
+      piece("nvda-huang-again", "news", "markets", "11-23T12:00", "إنفيديا تعيد جنسن هوانغ رئيساً تنفيذياً بعد 11 يوماً من استقالته", ["جنسن هوانغ", "أشباه الموصلات"]),
+      piece("nvda-analysis", "analysis", "analysis", "11-24T06:00", "ماذا تكشف عودة هوانغ عن حوكمة إنفيديا؟", ["إنفيديا", "أشباه الموصلات"], ["nvda-huang", "nvda-probe"]),
+      piece("saudi-fuel", "news", "energy", "11-30T08:00", "السعودية ترفع أسعار البنزين لشهر ديسمبر", ["أسعار الوقود", "السعودية"]),
+      piece("saudi-pif", "news", "companies", "11-29T08:00", "صندوق الاستثمارات العامة السعودي يطلق شركة للسياحة البحرية", ["صندوق الاستثمارات العامة", "السعودية"]),
+    ].sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+    // As the article page calls it (related() in src/lib/articles.ts): a piece's own sources of ours left out.
+    const next = (id) => {
+      const a = all.find((x) => x.id === id);
+      const cited = new Set(a.data.sources.filter((s) => s.url.startsWith("/")).map((s) => s.url.split("/")[2]));
+      return relatedStories(a, all, { n: 4, exclude: cited }).map((x) => x.id);
+    };
+    check(
+      "«اقرأ أيضاً»: the story's explainer first, then its sequel, then the analysis; a piece's sources and an event filed twice are never printed; a theme tag, an indicator of another country or a country alone joins nothing",
+      ["gas-news", "nvda-probe", "nvda-huang", "nvda-analysis", "dib-merger", "tesla-merger", "pmi-china", "pmi-japan", "saudi-fuel", "saudi-pif"].map((id) => `${id}: ${next(id).join(" ")}`),
+      ["gas-news: gas-why", "nvda-probe: nvda-why nvda-huang nvda-analysis", "nvda-huang: nvda-why nvda-analysis nvda-probe", "nvda-analysis: nvda-why", "dib-merger: ", "tesla-merger: ", "pmi-china: ", "pmi-japan: ", "saudi-fuel: ", "saudi-pif: "],
+    );
+    const articlesTs = readFileSync("src/lib/articles.ts", "utf8");
+    check("the article page's related() passes the piece's cited stories as never to print", /exclude = new Set\(citedStories\(article, all\)/.test(articlesTs) && /relatedStories\(article, all, \{ n: count, exclude \}\)/.test(articlesTs), true);
+  }
   // The front's region block (2026-11-19): five desks, Egypt apart from the Maghreb, and one running story shown once
   // (the Revolutionary Guard at Hormuz had stood under الخليج and again under المشرق وإيران وتركيا).
   {
@@ -2455,6 +2493,30 @@ if (spawnSync("git", ["--version"]).status === 0) {
     check("the site check finds the hidden line of the old page, on a short story and a long one", [readAlsoFaults(page({ n: 3, at: "out", style: hidden })).length, readAlsoFaults(page({ n: 6, at: "out", style: hidden })).length], [2, 2]);
     check("…and the line inside a short story, over no story, and a recommended story printed again beside the text, under it or in the strip", [readAlsoFaults(page({ n: 3 })).length, readAlsoFaults(page({ slug: "" })).length, readAlsoFaults(page({ side: ["a", "b"] })).length, readAlsoFaults(page({ more: ["b"] })).length, readAlsoFaults(page({ strip: ["a"] })).length], [1, 1, 1, 1, 1]);
     check("…and passes the line in a long story, the list alone on a short one, and a page with nothing related", [readAlsoFaults(page({ style: ".also[data-astro-cid-x]{display:flex}" })).length, readAlsoFaults(page({ n: 3, at: "none", side: ["a", "b"] })).length, readAlsoFaults(page({ at: "none", side: [], more: ["c", "d"], strip: ["e"] })).length], [0, 0, 0]);
+  }
+  // A story's opening and the front's readings (2026-12-14): the opening paragraph once and over the photograph (the old
+  // page printed it in the text under the photograph, 950px down a phone); one featured reading beside the cover, and no
+  // reading printed twice in the page's modules (the section bar's panels list the newest readings on every page).
+  {
+    const { openingFaults, readingsFaults } = await import("./site-furniture.mjs");
+    const head = `<header class="article__head"><h1>x</h1></header>`;
+    const lede = `<p class="article__lede" data-astro-cid-a>الافتتاح</p>`;
+    const figure = `<figure class="article__figure" data-pagefind-ignore><img></figure>`;
+    check("the site check finds an opening paragraph under the photograph or printed twice, and passes it once over the photograph", [
+      openingFaults(head + figure + `<div class="article__main">` + lede + `</div>`),
+      openingFaults(head + lede + figure + lede),
+      openingFaults(head + lede + figure),
+      openingFaults(head + `<p>قصة قصيرة بلا افتتاح</p>`),
+    ], [["the opening paragraph printed after the photograph"], ["the opening paragraph printed 2 times"], [], []]);
+    const reading = (href) => `<article class="cover__reading"><span class="kicker">شرح مبسّط</span><h3 class="cover__reading-title"><a href="${href}">x</a></h3></article>`;
+    const nav = `<nav><a href="/articles/b/" data-astro-cid-n>x</a></nav>`;
+    const front = (body, extra = "") => `${nav}<main><aside class="cover__beside" aria-labelledby="readings-head">${body}</aside>${extra}</main>`;
+    const now = front(`<div class="cover__reading-first"><h2 id="readings-head">قراءات خازندار</h2>${reading("/articles/a/")}</div><div class="cover__reading-rest"><div class="cover__readings">${reading("/articles/b/")}</div></div>`);
+    check("the site check finds no featured reading or a reading printed twice on the front, and passes one of each once (a panel's link aside)", [
+      readingsFaults(front(`<h2 id="readings-head">قراءات خازندار</h2><div class="cover__readings">${reading("/articles/a/")}${reading("/articles/b/")}</div>`)),
+      readingsFaults(now.replace("</main>", `<a href="/articles/a/">again</a></main>`)),
+      readingsFaults(now),
+    ], [["0 featured readings beside the cover"], ["a reading beside the cover printed again on the page: /articles/a/"], []]);
   }
   // The privacy page (2026-11-20): the host is Cloudflare Pages (GitHub Pages the mirror), the reader's two stored choices
   // are said, and no library is named that no story uses.

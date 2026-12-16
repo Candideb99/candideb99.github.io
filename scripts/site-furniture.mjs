@@ -196,6 +196,46 @@ export function readAlsoFaults(html) {
 }
 
 /**
+ * A story's opening on a phone (2026-12-14): the opening paragraph stands under the head and over the photograph, where
+ * a phone reader meets it on the first screen (a photographed story's first sentence had stood about 950px down a
+ * 390px phone, under the photograph and its caption). It is printed once: the page orders it by layout, never by a
+ * second copy that a script or a width shows (the search index and a screen reader would read it twice).
+ */
+export function openingFaults(html) {
+  const ledes = html.match(/<p class="article__lede"/g)?.length ?? 0;
+  if (!ledes) return [];
+  const out = [];
+  if (ledes > 1) out.push(`the opening paragraph printed ${ledes} times`);
+  const lede = html.indexOf('<p class="article__lede"');
+  const figure = html.indexOf('<figure class="article__figure"');
+  if (figure >= 0 && figure < lede) out.push("the opening paragraph printed after the photograph");
+  return out;
+}
+
+/**
+ * «قراءات خازندار» on the front (2026-12-14): one featured reading opens the column, the rest under it, each printed once.
+ * On a phone the featured one follows the cover's five stories and the rest come after the sections (index.astro orders
+ * the two parts), so a reading printed outside them, or a second featured one, would show a reader one twice or none.
+ */
+export function readingsFaults(html) {
+  const beside = html.match(/<aside class="cover__beside"[\s\S]*?<\/aside>/)?.[0];
+  if (!beside) return [];
+  const out = [];
+  const first = beside.match(/<div class="cover__reading-first"[\s\S]*?<\/article>\s*<\/div>/)?.[0] ?? "";
+  const featured = first.match(/<article class="cover__reading/g)?.length ?? 0;
+  if (featured !== 1) out.push(`${featured} featured readings beside the cover`);
+  const hrefs = [...beside.matchAll(/<h3 class="cover__reading-title"[^>]*><a href="([^"]+)"/g)].map((m) => m[1]);
+  // The page's own modules, not the section bar's panels, which list the newest readings on every page.
+  const main = html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html;
+  const all = [...main.matchAll(/<a[^>]* href="(\/articles\/[^"]+)"/g)].map((m) => m[1]);
+  for (const h of new Set(hrefs)) {
+    const n = all.filter((x) => x === h).length;
+    if (n > 1) out.push(`a reading beside the cover printed again on the page: ${h}`);
+  }
+  return out;
+}
+
+/**
  * A subject's page and the labels on any page (2026-11-20, the owner: "check the topic pages design and organization
  * too"): a lead without a photograph while one of the next three stories carries one (9 of 24 subject pages; a section
  * page has led on a photographed story since 2026-11-10), an analysis labelled with the bare «تحليل» where its desk is
