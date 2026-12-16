@@ -3048,6 +3048,15 @@ if (spawnSync("git", ["--version"]).status === 0) {
   check("a query that names a subject and a term offers both, and a subject alone no term", [both, pageLine.hidden, termLine.hidden], [[false, "/topics/markets/bonds/", false, "في دليل المفاهيم:", "عائد السند", "/explainers/terms/#bond-yield"], false, true]);
 }
 
+// The names a reader types that no tag of ours uses (topics.json `search`, 2026-12-16): each one subject's, and no story's filing.
+{
+  const topics = JSON.parse(readFileSync(new URL("../src/data/topics.json", import.meta.url), "utf8"));
+  const { normalizeArabic, subjectOfTag } = await import("../src/lib/tag-map.mjs");
+  const names = Object.values(topics).flat().flatMap((t) => (t.search ?? []).map((name) => [normalizeArabic(name), t.id]));
+  const tagged = new Set(Object.values(topics).flat().flatMap((t) => [t.name, t.short, ...(t.tags ?? [])].filter(Boolean).map(normalizeArabic)));
+  check("a search name leads to one subject, repeats none of ours and files no story", [names.length > 0, names.length === new Set(names.map(([key]) => key)).size, names.filter(([key]) => tagged.has(key)), names.filter(([key]) => subjectOfTag(key)), Object.fromEntries(names)[normalizeArabic("تكلفة المعيشة")]], [true, true, [], [], "inflation"]);
+}
+
 // «دليل المفاهيم» (src/lib/concepts.ts, 2026-12-16): each term with a lesson's own definition, never one that is about
 // something else or about one week, and nothing without a lesson.
 {

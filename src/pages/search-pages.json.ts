@@ -34,6 +34,8 @@ export async function GET(_context: APIContext) {
   // A file has a page from two stories (lib/files.ts).
   for (const [tag, items] of files) if (isFileTag(tag) && items.length >= FILE_MIN) name(tag, "f", tag, "");
   for (const [alias, to] of Object.entries(tagAliases as Record<string, string>)) if ((files.get(to)?.length ?? 0) >= FILE_MIN && isFileTag(to)) name(alias, "f", to, "");
+  // What a reader calls a subject that no tag of ours does («تكلفة المعيشة»، «المصارف»), after every name of our own.
+  for (const [section, list] of Object.entries(TOPICS)) for (const t of list) for (const key of t.search ?? []) name(key, "m", t.name, topicHref(section, t.id));
   const pages = [...named.entries()].map(([key, [kind, label, href]]) => (href ? [key, kind, label, href] : [key, kind, label]));
   // A term of «دليل المفاهيم» beside whatever page has its name (2026-12-16): «عوائد السندات» is the bonds' page, where the
   // stories are, and the guide's entry, which says what a yield is.

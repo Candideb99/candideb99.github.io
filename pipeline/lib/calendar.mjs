@@ -12,11 +12,13 @@
  *     personal income and outlays, which carries the PCE price index (BEA)
  *   - euro area: the flash estimates of inflation and of GDP (Eurostat)
  *   - China: the monthly activity data, with GDP in the quarter's first month, and CPI (NBS)
+ *   - and, since 2026-12-16, the Arab economies whose own schedule the reader can read: Tunisia's CPI (INS)
  *
  * Not read, each tried that day with the newsroom's own reader, which never takes a browser's name: the Central
  * Bank of Egypt («Request Rejected», a firewall), OPEC (Cloudflare refuses every page), and Saudi Arabia's GASTAT,
- * whose statistical calendar is drawn by script from a service the page does not name. No date is ever entered
- * from memory or by hand.
+ * whose statistical calendar is drawn by script from a service the page does not name. Egypt's bank and Saudi Arabia's
+ * authority were asked again on 2026-12-16: the same refusal, and no page of dates (its robots.txt closes `/api/`).
+ * No date is ever entered from memory or by hand.
  *
  * Every date is the institution's own; a reader that cannot place a date drops the event rather than guess, and a
  * layout it does not recognise yields nothing, so the stored events stay.
@@ -363,6 +365,48 @@ export function parseEurostat(json, source = EUROSTAT) {
   return events;
 }
 
+/** The months as Tunisia's institute prints them in Arabic (جانفي، فيفري، جويلية), by name with the hamzas levelled. */
+const MONTHS_TN = ["جانفي", "فيفري", "مارس", "افريل", "ماي", "جوان", "جويلية", "اوت", "سبتمبر", "اكتوبر", "نوفمبر", "ديسمبر"];
+const levelled = (s) => String(s).replace(/[أإآ]/g, "ا").replace(/\s+/g, " ").trim();
+const isDay = (date) => !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+
+/**
+ * Tunisia's Institut National de la Statistique prints one table: an indicator a row, its last update, then a column for
+ * each coming month («January-27»), and in a cell the period in brackets over the day it is released: «(ديسمبر-2026)
+ * 2027/01/05». One row is taken, the household consumer price index, and only a day with its period beside it: the
+ * last update has none, so it is never an event. The table says the same thing twice, and the two must agree: a day is
+ * kept when it exists, stands in its own month's column (a day and a month changed places do not) and comes one to three
+ * months after its period. A period with two different days is left out, since the page does not say which one holds.
+ * No hour is printed, so none is given.
+ */
+export function parseIns(html, source = INS) {
+  const rows = [...String(html).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((r) => [...r[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map((c) => text(c[1])));
+  const columns = (rows.find((cells) => cells.filter((c) => /^[A-Z][a-z]+-\d{2}$/.test(c)).length > 1) ?? []).map((c) => {
+    const m = c.match(/^([A-Z][a-z]+)-(\d{2})$/);
+    return m && monthIndex(m[1]) >= 0 ? `20${m[2]}-${String(monthIndex(m[1]) + 1).padStart(2, "0")}` : null;
+  });
+  const days = new Map();
+  for (const cells of rows) {
+    if (levelled(cells[0] ?? "") !== "مؤشر الاسعار عند الاستهلاك العائلي") continue;
+    cells.forEach((cell, at) => {
+      for (const m of cell.matchAll(/\(([^()\d\s-]+)\s*-\s*(\d{4})\)\s*(\d{4})\/(\d{2})\/(\d{2})(?!\d)/g)) {
+        const ref = MONTHS_TN.indexOf(levelled(m[1]));
+        const date = `${m[3]}-${m[4]}-${m[5]}`;
+        const after = Number(m[3]) * 12 + Number(m[4]) - (Number(m[2]) * 12 + ref + 1);
+        if (ref < 0 || !isDay(date) || columns[at] !== date.slice(0, 7) || after < 1 || after > 3) continue;
+        const period = `${m[2]}-${ref}`;
+        days.set(period, (days.get(period) ?? new Set()).add(date));
+      }
+    });
+  }
+  return [...days]
+    .filter(([, dates]) => dates.size === 1)
+    .map(([period, [date]]) => {
+      const ref = MONTHS_AR[Number(period.split("-")[1])];
+      return release(source, date, { title: `التضخم في تونس عن ${ref}`, short: `التضخم في تونس عن ${ref}` });
+    });
+}
+
 /**
  * China's National Bureau of Statistics prints one table a year: a row per release, a cell per month («15/Tue», or
  * «……» for a month without one), and under it a row of hours. Two rows are taken: «National Economic Performance»,
@@ -549,9 +593,20 @@ const NBS = {
   },
 };
 
-export const SOURCES = [FED, FED_MINUTES, ECB, BOE, BOJ, CBRT, BLS_CPI, BLS_JOBS, BEA, EUROSTAT, NBS];
+/** The Arabic edition of the page: the one a reader of the site can check, and its days run year first, never day or month. */
+const INS = {
+  id: "ins-tn",
+  org: "المعهد الوطني للإحصاء في تونس",
+  what: "رزنامة النشر: مؤشر الأسعار عند الاستهلاك العائلي",
+  url: "https://ins.tn/ar/calendar",
+  zone: "Africa/Tunis",
+  read: async (fetchPage) => parseIns(await fetchPage(INS.url)),
+};
 
-const valid = (list) => list.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && !Number.isNaN(Date.parse(e.date)));
+export const SOURCES = [FED, FED_MINUTES, ECB, BOE, BOJ, CBRT, BLS_CPI, BLS_JOBS, BEA, EUROSTAT, NBS, INS];
+
+// A day that exists: «2026-02-31» parses, as 3 March, and would have been printed as it stood (2026-12-16).
+const valid = (list) => list.filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date) && isDay(e.date));
 
 /** One source's events, from its own page or, for BLS, from FRED when the page refuses: { events, via }. */
 export async function readSource(source, fetchPage = get, log = () => {}) {

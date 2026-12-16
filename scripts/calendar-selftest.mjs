@@ -5,7 +5,7 @@
  * that day: a vote on paper was stored as a rate decision, and a day's events ran in the order of the sources.
  */
 import assert from "node:assert/strict";
-import { SOURCES, buildCalendar, monthIndex, nbsCalendars, parseBea, parseBoe, parseBoj, parseCbrt, parseEcb, parseEurostat, parseFed, parseFedMinutes, parseFred, parseNbs, readSource, utcTime } from "../pipeline/lib/calendar.mjs";
+import { SOURCES, buildCalendar, monthIndex, nbsCalendars, parseBea, parseBoe, parseBoj, parseCbrt, parseEcb, parseEurostat, parseFed, parseFedMinutes, parseFred, parseIns, parseNbs, readSource, utcTime } from "../pipeline/lib/calendar.mjs";
 
 const dates = (events) => events.map((e) => e.date);
 const source = (id) => SOURCES.find((s) => s.id === id);
@@ -136,4 +136,37 @@ assert.equal(monthIndex(""), -1, "an empty name is no month (it had read as Janu
 assert.equal(monthIndex("Sept."), 8);
 assert.equal(utcTime("2026-12-09", "14:00", "America/New_York"), "19:00 UTC");
 
-console.log("The calendar: eleven readers on the institutions' markup, order by hour, pruning, stored fallbacks and source records pass.");
+// 13. Tunisia (INS), captured on 2026-12-16: the consumer price row alone, and in it only a day with its period.
+const insCell = (...pairs) => `<td>\n\t ${pairs.map(([ref, day]) => `<p>(${ref})</p> <p>${day}</p>`).join("\n\t\t")} \n\t</td>`;
+const insRow = (label, last, cells) => `<tr class="node">\n <th class="head1"><a href='taxonomy/term/88'> ${label} </a></th>\n <th class="head2"> <p>${last}</p></th>\n ${cells.join("\n")}</tr>`;
+const insPage = (...rows) => `<table><thead><tr><th>أهم المؤشرات</th><th>آخر تحديث</th><th>December-26</th><th>January-27</th><th>February-27</th><th>March-27</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+const CPI_TN = "مؤشر الأسعار عند الإستهلاك العائلي";
+const insCells = [insCell(["نوفمبر-2026", "2026/12/05"]), insCell(["ديسمبر-2026", "2027/01/05"]), insCell(["جانفي-2027", "2027/02/05"]), insCell(["فيفري-2027", "2027/03/05"])];
+const read = (...cells) => parseIns(insPage(insRow(CPI_TN, "2026/10/05", cells))).map((e) => `${e.date} ${e.title}`);
+const other = insRow("مؤشر أسعار البيع عند الإنتاج الصناعي", "2026/08/20", [insCell(["نوفمبر-2026", "2026/12/30"]), insCell(["ديسمبر-2026", "2027/01/29"])]);
+const ins = parseIns(insPage(other, insRow(CPI_TN, "2026/10/05", insCells)));
+assert.deepEqual(ins.map((e) => `${e.date} ${e.title}`), ["2026-12-05 التضخم في تونس عن نوفمبر", "2027-01-05 التضخم في تونس عن ديسمبر", "2027-02-05 التضخم في تونس عن يناير", "2027-03-05 التضخم في تونس عن فبراير"], "the release day and not the period, December's index in January of the next year, the last update and the other rows left out");
+assert.ok(ins.every((e) => !("time" in e)), "the page prints no hour, so the event has none");
+assert.deepEqual([ins[0].org, ins[0].kind, ins[0].url], ["المعهد الوطني للإحصاء في تونس", "data", "https://ins.tn/ar/calendar"]);
+const none = "<td></td>";
+assert.deepEqual(read(none, insCell(["ديسمبر-2026", "2027/05/01"])), [], "a day and a month changed places: May stands in January's column");
+assert.deepEqual(read(none, insCell(["ديسمبر-2026", "05/01/2027"])), [], "the other edition's order is not guessed at");
+assert.deepEqual(read(none, none, insCell(["جانفي-2027", "2027/02/31"])), [], "no 31 February");
+assert.deepEqual(read(none, insCell(["جانفي-2027", "2027/01/05"])), [], "no month is released before it ends");
+assert.deepEqual(read(none, "<td><p>2027/01/05</p></td>", "<td><p>(جانفي-2027)</p></td>", "<td><p>(فيفري)</p><p>2027/03/05</p></td>", "<td><p>(فيفري-2027</p><p>2027/03/0"), [], "a day without its period, a period without its day, a period without its year, a cell cut short");
+assert.deepEqual(read(insCells[0], insCells[1]).concat(parseIns(insPage(insRow(CPI_TN, "--", insCells), insRow(CPI_TN, "--", insCells))).map((e) => e.date)), ["2026-12-05 التضخم في تونس عن نوفمبر", "2027-01-05 التضخم في تونس عن ديسمبر", "2026-12-05", "2027-01-05", "2027-02-05", "2027-03-05"], "a row printed twice is one row");
+assert.deepEqual(read(insCells[0], insCells[1], insCell(["ديسمبر-2026", "2027/02/02"])), ["2026-12-05 التضخم في تونس عن نوفمبر"], "a period with two days is left out: the page does not say which one holds");
+assert.deepEqual(parseIns("<table><tr><td>مؤشر الأسعار عند الإستهلاك العائلي</td></tr>"), [], "a table without its months");
+// Rescheduled: the new day replaces the old one, never joins it. And a page that fails keeps the stored days, dated.
+const tn = [source("ins-tn")];
+const insAt = Date.parse("2026-12-16T12:00:00Z");
+const firstRead = buildCalendar({ events: [] }, new Map([["ins-tn", { events: ins }]]), insAt, tn);
+assert.deepEqual(dates(firstRead.events), ["2027-01-05", "2027-02-05", "2027-03-05"], "a day gone by leaves the agenda: it does not say the index came out");
+const moved = buildCalendar(firstRead, new Map([["ins-tn", await readSource(tn[0], async () => insPage(insRow(CPI_TN, "2026/10/05", [none, insCell(["ديسمبر-2026", "2027/01/08"]), insCells[2]])))]]), insAt + 86400000, tn);
+assert.deepEqual(dates(moved.events), ["2027-01-08", "2027-02-05"]);
+for (const page of [async () => { throw new Error("HTTP 503"); }, async () => "<html>صيانة</html>"]) await assert.rejects(readSource(tn[0], page));
+const kept = buildCalendar(firstRead, new Map(), insAt + 3 * 86400000, tn);
+assert.deepEqual([dates(kept.events), kept.sources[0].readAt], [dates(firstRead.events), new Date(insAt).toISOString()], "a failed reading keeps the stored days and the day they were read");
+await assert.rejects(readSource({ ...tn[0], read: async () => [{ date: "2026-02-31", title: "x" }] }), /no events parsed/, "a day that does not exist is dropped whichever reader gave it (it read as 3 March)");
+
+console.log("The calendar: twelve readers on the institutions' markup, order by hour, pruning, stored fallbacks and source records pass.");

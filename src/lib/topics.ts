@@ -45,6 +45,8 @@ export interface Topic {
   /** The writers' tags that are this same subject: their stories from every section are listed on this page, and
    *  their tag pages lead here (one page per subject, below). */
   tags?: string[];
+  /** Other names a reader types for this subject, read by the search page alone (2026-12-16): no story is filed by them. */
+  search?: string[];
   match: string[];
   titleMatch?: string[];
   exclude?: string[];
