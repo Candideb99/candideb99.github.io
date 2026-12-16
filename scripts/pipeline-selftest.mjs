@@ -3849,6 +3849,13 @@ process.stdin.on("end", () => {
   let asks = null;
   await writePaperReading({ paper: { title_en: "t", institutionEn: "NBER", why_it_matters_ar: "", reading_angle_ar: "" }, text: "x", notes: { finding: "ن", peerReviewed: null, facts: [], authors: four.slice(0, 2).map((en) => ({ en, ar: "اسم", institutionEn: "", institutionAr: "" })) }, log: () => {}, chatWith: async (call) => { asks = `${call.system}\n${call.user}`; throw new Error("seen"); } }).catch(() => {});
   check("the writer is told one thing about credit: the finding in the lede, every author right after it", [asks.includes("WHO FOUND IT. The lede is the finding"), /nam(?:e|ing) every author[^.]{0,80}in the lede|lede": "[^"]*naming every author/i.test(asks)], [true, false]);
+  check("a reading's author is named in a sentence that tells something, without the institution the lede gave; its figures are chosen", [/An institution the lede has given is not given again/.test(asks), /never in a line of credit on its own/.test(asks), /THE FIGURES ARE CHOSEN/.test(asks)], [true, true, true]);
+  // The gas reading of 2026-12-16: the paper's tables read out row by row. The check had read news alone since November.
+  const tableRow = "وبلغ محصول الزيتون 41 ألف طن في الشمال و28 ألفاً في الوسط و17 ألفاً في الجنوب، مقابل 39 و31 و12 ألفاً في الموسم السابق.";
+  const plainRow = "ويسقي المزارع حقله بعد الغروب حين يبرد الهواء ويبطؤ التبخر، فيصل إلى الجذور ثلثا الماء الذي كان يضيع نهاراً في الحقول المكشوفة.";
+  const readsOut = (body, kind) => structural(styleIssues({ title: "دراسة: الري الليلي يوفر ثلث المياه", subtitle: "", lede: "يوفر الري الليلي ثلث المياه، بحسب باحثَين في جامعة زراعية.", body: body.join("\n\n"), whyItMatters: "", keyFacts: [] }, { kind }).warnings).filter((w) => w.includes("صفوف جدول")).length;
+  check("a reading that reads its paper's table out goes back, as a news story does; one row among prose passes", [readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "paper"), readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "news"), readsOut([plainRow, tableRow, plainRow, plainRow, plainRow], "paper")], [1, 1, 0]);
+  check("the critic of a reading asks for what its writer is told: figures chosen, the earlier series not read out", /paper: \{[\s\S]*Are its figures chosen\? Paragraphs that read out the paper's earlier series/.test(readFileSync("pipeline/lib/verify.mjs", "utf8")), true);
   check("a reading's construction findings reach its revision, as an analysis's do", /kind === "analysis" \|\| kind === "paper" \? structural/.test(runSource), true);
 }
 

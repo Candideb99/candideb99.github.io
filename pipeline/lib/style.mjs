@@ -359,6 +359,11 @@ function structureFaults({ kind, lede, body }) {
     }
     const items = `${lede}\n${body}`.match(ITEM_BY_ITEM) ?? [];
     if (items.length >= 5) found.push(`${STRUCTURE} الخبر يسرد بنود الوثيقة واحداً واحداً («${[...new Set(items)].slice(0, 2).join("»، «")}»… ${items.length} مرات)؛ اجمعها بحسب ما تقوله: كم منها في كل اتجاه كما تعدّها المصادر، وأقوى ما في كل اتجاه في جملة أو جملتين، وما يعنيه ميزانها للقرار المقبل إن قالته المصادر، واحذف ما يكرر غيره.`);
+  }
+  // A reading too since 2026-12-16: one of a Fed note on Europe's gas carried 36 figures (years apart) in 678 words, three of
+  // its paragraphs rows of the note's tables, 37% of the body; none of the 11 published readings is caught (1 to 20
+  // figures each, at most 14% of a body in such rows).
+  if (kind === "news" || kind === "paper") {
     const readout = tableReadout(body);
     if (readout.caught) found.push(`${READOUT} المصدر رقماً رقماً: ${readout.rows.length} فقرات في كل منها خمسة أرقام أو أكثر بلا سبب ولا متحدث، ${Math.round(readout.share * 100)}% من المتن (أولها يبدأ «${readout.rows[0].split(/\s+/).slice(0, 6).join(" ")}…»)؛ النص يقول ما يُظهره الجدول في جملتين أو ثلاث: الأكبر، والشاذ، والتحول، والمقارنة التي تغيّر قراءة الرقم الرئيسي، ويترك الصفوف للجدول أو الرسم. لا يبقى صف لبلوغ عدد الكلمات.`);
   }
@@ -371,7 +376,7 @@ function structureFaults({ kind, lede, body }) {
   if (kind === "paper") {
     const named = lede.match(/\(\p{Lu}[\p{L}\p{M}.'’-]*(?:\s+[\p{L}\p{M}.'’-]+){1,4}\)/u);
     if (named || ledeWords > 60) {
-      found.push(`${STRUCTURE} مقدمة القراءة ${[named ? `تحمل أسماء الباحثين بالعربية واللاتينية («${named[0]}»)` : "", ledeWords > 60 ? `تبلغ ${ledeWords} كلمة` : ""].filter(Boolean).join(" و")}؛ اجعلها النتيجة وحدها في نحو 40 كلمة، والباحثون فيها عدد وجهة، وانقل أسماءهم جميعاً بأصلها اللاتيني وجهاتهم إلى أول فقرة بعدها، ولا تحذف اسماً.`);
+      found.push(`${STRUCTURE} مقدمة القراءة ${[named ? `تحمل أسماء الباحثين بالعربية واللاتينية («${named[0]}»)` : "", ledeWords > 60 ? `تبلغ ${ledeWords} كلمة` : ""].filter(Boolean).join(" و")}؛ اجعلها النتيجة وحدها في نحو 40 كلمة، والباحثون فيها عدد وجهة، وانقل أسماءهم جميعاً بأصلها اللاتيني إلى أول فقرة بعدها، في جملة تقول ما تتبّعوه أو قاسوه، ولا تحذف اسماً ولا تُعد جهة ذكرتها المقدمة.`);
     }
   }
   return found;

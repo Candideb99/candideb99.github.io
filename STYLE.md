@@ -291,7 +291,8 @@ has exactly our template. Now:
   sits in the headline, dek or box; the method gets the paragraph the reader needs to trust the number; the paper's
   caveats keep a paragraph of their own; no academic labels. 400-600 words (Reuters' write-ups of a Fed paper run about 300).
   Since 2026-12-16 the lede is the finding alone, its researchers a number and an institution («باحثان في…»); the first
-  paragraph after it names every author once, with the Latin original (`PAPER_CREDIT`, write.mjs).
+  paragraph after it names every author once, with the Latin original, in a sentence that also tells something
+  (`PAPER_CREDIT`, write.mjs). Its figures are chosen, about a dozen; the paper's earlier series is a sentence or two.
 - **Code checks** (`style.mjs`, hard for these two kinds): label subheads, a definition lede or one with no news,
   invented currency units, a closing watch-list, more than three «، أي» glosses. For every kind: the site quoting
   itself («في قراءة خازندار»، «ترى خازندار»: a reading is marked by its hedge), and a warning for significance
