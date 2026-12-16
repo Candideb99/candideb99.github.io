@@ -20,7 +20,8 @@
  *  - the headlines' rarer words in common (each word weighed by how few headlines carry it; places weigh nothing here,
  *    since a country alone never makes two stories one);
  *  - two subjects and a country in common, with a word of the headline.
- * A country, a section or a broad subject alone never qualifies.
+ * A country, a section or a broad subject alone never qualifies, and a name alone never brings a lesson under a
+ * news story: one that does not cite it stands there only when it teaches what the story tells (`teaches()`, 2026-12-16).
  *
  * The order is the reader's next question: the explainer of the event, then its later developments, then an analysis
  * of it, then its background, then a story only joined by a name. Never a story the piece cites (its foot lists them),
@@ -147,7 +148,10 @@ function indexOf(all) {
         else places.add(`tag:${t}`);
       }
     }
-    pieces.set(a.id, { a, seq, raw, words, titlePlaces, places, tags, time: Date.parse(a.data.publishedAt), role: roleOf(a) });
+    const role = roleOf(a);
+    // What a lesson is about, in its headline and its standfirst (teaches()).
+    const about = role === "explain" ? new Set([...headlineWords(`${a.data.title} ${a.data.subtitle ?? ""}`)].map(stem)) : undefined;
+    pieces.set(a.id, { a, seq, raw, words, about, titlePlaces, places, tags, time: Date.parse(a.data.publishedAt), role });
     for (const w of words) df.set(w, (df.get(w) ?? 0) + 1);
     for (const t of tags) {
       if (!tagStories.has(t)) tagStories.set(t, []);
@@ -274,6 +278,21 @@ function samePieces(x, y) {
 // coming back; DIP Holding's offering announced and priced 16 days apart).
 const RUNNING_DAYS = 21;
 
+/**
+ * How much of what a lesson teaches the story `x` tells: the weight of the story's headline words found in the lesson's
+ * headline or standfirst, the names in either headline left out. A lesson answers one question about one event, so
+ * the name it was asked of says nothing: of the 29 lessons the rule of 2026-12-14 put under stories they do not cite, ten
+ * were wrong and nine of those stood first in the text (Italy's fine on Meta under a lesson on its shares without a vote,
+ * three of QatarEnergy's deals under one on a customer's claim, Morgan Stanley's advice under JPMorgan's index by
+ * «مورغان»), each sharing a name and less than WEAK besides it.
+ */
+function teaches(index, x, lesson) {
+  const ofNames = new Set([...x.names, ...lesson.names].flatMap((t) => index.nameWords(t).map(stem)));
+  let told = 0;
+  for (const w of x.words) if (lesson.about.has(w) && !ofNames.has(w)) told += index.weight(w);
+  return told;
+}
+
 /** The evidence that `x` and `y` are one thread, and how strong. */
 function evidence(index, x, y) {
   const { weight, spread, cites, rareTags, nameWords } = index;
@@ -357,6 +376,8 @@ export function relatedStories(article, all, { n = 4, exclude = new Set(), days 
     }
     if (!best) continue;
     if (!best.cite && Math.abs(piece.time - self.time) > span) continue;
+    // Under a news story only: two lessons on one subject are each other's next page whatever their headlines share.
+    if (self.role === "news" && piece.role === "explain" && !best.cite && teaches(index, self, piece) < WEAK) continue;
     const later = piece.time > self.time;
     const tier = !best.strong ? 5 : piece.role === "explain" ? 1 : piece.role === "analysis" ? 3 : later ? 2 : 4;
     found.push({ a: piece.a, tier, ev: best, gap: Math.abs(piece.time - self.time) });

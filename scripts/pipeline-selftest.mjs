@@ -2308,6 +2308,8 @@ if (spawnSync("git", ["--version"]).status === 0) {
   // story; nothing read that link backwards), a company's running story follows, a shared theme tag or an indicator of
   // another country joins nothing (Dubai Islamic Bank's merger talks had led to Tesla's, China's PMI to Japan's), the
   // same event filed twice is printed once, a piece's own sources are never printed, and a page with no evidence gets none.
+  // Since 2026-12-16 the lesson on the accounting probe no longer stands under the founder's return, which shares only
+  // the company's name with it (below).
   {
     const { relatedStories } = await import(new URL("../src/lib/related.mjs", import.meta.url).href);
     const piece = (id, kind, section, date, title, tags, cites = []) => ({ id, data: { slug: id, kind, section, title, tags, publishedAt: `2026-${date}:00Z`, sources: [...cites.map((c) => ({ name: "خازندار", url: `/articles/${c}/` })), { name: "رويترز", url: "https://example.com/" }] } });
@@ -2337,8 +2339,29 @@ if (spawnSync("git", ["--version"]).status === 0) {
     check(
       "«اقرأ أيضاً»: the story's explainer first, then its sequel, then the analysis; a piece's sources and an event filed twice are never printed; a theme tag, an indicator of another country or a country alone joins nothing",
       ["gas-news", "nvda-probe", "nvda-huang", "nvda-analysis", "dib-merger", "tesla-merger", "pmi-china", "pmi-japan", "saudi-fuel", "saudi-pif"].map((id) => `${id}: ${next(id).join(" ")}`),
-      ["gas-news: gas-why", "nvda-probe: nvda-why nvda-huang nvda-analysis", "nvda-huang: nvda-why nvda-analysis nvda-probe", "nvda-analysis: nvda-why", "dib-merger: ", "tesla-merger: ", "pmi-china: ", "pmi-japan: ", "saudi-fuel: ", "saudi-pif: "],
+      ["gas-news: gas-why", "nvda-probe: nvda-why nvda-huang nvda-analysis", "nvda-huang: nvda-analysis nvda-probe", "nvda-analysis: nvda-why", "dib-merger: ", "tesla-merger: ", "pmi-china: ", "pmi-japan: ", "saudi-fuel: ", "saudi-pif: "],
     );
+    // A lesson that does not cite the story (2026-12-16): the company's name alone had put it first in the text, the fine
+    // on Meta leading to a lesson on its shares without a vote and QatarEnergy's purchase to one on a customer's claim,
+    // and one word of a bank's name led Morgan Stanley's advice on the Emirates to JPMorgan's index. It stands under a
+    // story only when they share what it teaches: its headline or its standfirst carries words of the story's besides
+    // the names. A lesson that cites the story needs no such proof.
+    {
+      const lessons = [
+        piece("meta-shares", "news", "technology", "11-10T08:00", "ميتا تدرس إصدار أسهم بلا حق تصويت لتمويل الذكاء الاصطناعي", ["ميتا", "الذكاء الاصطناعي"]),
+        piece("meta-why", "explainer", "explainers", "11-10T18:00", "لماذا قد يقبل المستثمرون أسهم ميتا الجديدة التي لا تمنح حق التصويت؟", ["ميتا"], ["meta-shares"]),
+        piece("meta-fine", "news", "technology", "11-14T08:00", "إيطاليا تغرّم ميتا 805 ملايين يورو لوصولها إلى الصور دون موافقة", ["ميتا", "إيطاليا"]),
+        piece("qatar-edison", "news", "energy", "11-12T08:00", "قطر للطاقة تمدد إشعار القوة القاهرة لإديسون الإيطالية", ["قطر للطاقة", "الغاز المسال", "قطر"]),
+        piece("qatar-why", "explainer", "explainers", "11-12T18:00", "هل تدفع قطر للطاقة تعويضاً لإديسون عن الشحنات الملغاة؟", ["قطر للطاقة", "الغاز المسال", "قطر"], ["qatar-edison"]),
+        piece("qatar-buys", "news", "energy", "11-16T08:00", "قطر للطاقة تشتري 3 ملايين طن سنوياً من الغاز المسال الأمريكي", ["قطر للطاقة", "الغاز المسال", "قطر"]),
+        piece("egypt-cuts", "news", "energy", "11-08T08:00", "مصر تعمّق خفض إمدادات الغاز لكبار منتجي الأسمدة إلى 33%", ["صناعة الأسمدة", "مصر"]),
+        piece("egypt-why", "explainer", "explainers", "11-09T08:00", "لماذا تخفض مصر الغاز عن مصانع الأسمدة وصادراتها تجلب الدولار؟", ["صناعة الأسمدة", "مصر"], ["egypt-cuts"]),
+        piece("egypt-price", "news", "energy", "11-15T08:00", "مصر ترفع سعر الغاز لمصانع الأسمدة 50% مؤقتاً مقابل حرية التصدير", ["صناعة الأسمدة", "مصر"]),
+      ];
+      const archive = [...all, ...lessons].sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+      const taught = (id) => relatedStories(archive.find((x) => x.id === id), archive, { n: 4 }).filter((x) => x.data.kind === "explainer").map((x) => x.id).join(" ");
+      check("a lesson stands under a story it does not cite only when they share what it teaches, never a company's name alone; under the story it cites it always stands", ["meta-fine", "qatar-buys", "egypt-price", "meta-shares", "qatar-edison", "egypt-cuts"].map((id) => `${id}: ${taught(id)}`), ["meta-fine: ", "qatar-buys: ", "egypt-price: egypt-why", "meta-shares: meta-why", "qatar-edison: qatar-why", "egypt-cuts: egypt-why"]);
+    }
     const articlesTs = readFileSync("src/lib/articles.ts", "utf8");
     check("the article page's related() passes the piece's cited stories as never to print", /exclude = new Set\(citedStories\(article, all\)/.test(articlesTs) && /relatedStories\(article, all, \{ n: count, exclude \}\)/.test(articlesTs), true);
   }

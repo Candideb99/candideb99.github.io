@@ -69,7 +69,7 @@ const path = articleHref(article);
 const { inText: alsoRead, beside: sideRelated, pieces: bodyPieces } = placeReadAlso(more, lessonPieces ?? (article.rendered?.html ? [{ html: article.rendered.html }] : null));
 // The line in the text names a piece of ours by its kind («شرح مبسّط», an analysis desk), as the rail's cards do: since
 // 2026-12-14 its first story is most often the explainer written about this one, and a question for a headline read as
-// a news story's without it.
+// a news story's without it. Its date follows, as on the cards (2026-12-16): a lesson answers for its day.
 const alsoKind = alsoRead && alsoRead.data.kind !== "news" ? (analysisLabel(alsoRead, all) ?? kindLabel(alsoRead.data.kind, alsoRead.data.section)) : undefined;
 // The paper does not end at the sources: the newest of the same section close the page, none of them already on it
 // (related, or in the «آخر الأخبار» strip above). The side column's «الأحدث» (the five newest stories) went on 2026-10-19
@@ -221,7 +221,7 @@ const jsonLd = [articleLd, breadcrumbLd];
                 <Fragment set:html={piece.html} />
                 <aside class="also" data-pagefind-ignore aria-labelledby="also-head">
                   <span id="also-head" class="also__head ui">اقرأ أيضاً</span>
-                  {alsoKind && <span class="also__kind ui">{alsoKind}</span>}
+                  {alsoKind && <span class="also__kind ui">{alsoKind} <time datetime={alsoRead.data.publishedAt}>{formatDate(alsoRead.data.publishedAt, { weekday: false })}</time></span>}
                   <a class="also__link" href={articleHref(alsoRead)} set:html={headline(alsoRead.data.title)} />
                 </aside>
                 <Fragment set:html={piece.after} />
