@@ -27,7 +27,7 @@ import { instrumentsOf, macroMarketOf, marketData, repeatsInstrument } from "../
 import { INSTRUMENTS, mergeHistory, recordedPrev, yahooQuote } from "../pipeline/lib/quotes.mjs";
 import { independentOutletCount } from "../pipeline/lib/news-evidence.mjs";
 import { boxFacts, figureOnly } from "../pipeline/lib/keyfacts.mjs";
-import { deskNotes, explainingFacts, keepDataChart, newsDepthBrief, newsFloor, normalizeChart, normalizeDraft, paperNotes, prioritizeContext, substantiveFacts, validateDraft, validateWhyBasis, writePaperReading } from "../pipeline/lib/write.mjs";
+import { heldQuestion, missingAuthors, writeExplainer, deskNotes, explainingFacts, keepDataChart, newsDepthBrief, newsFloor, normalizeChart, normalizeDraft, paperNotes, prioritizeContext, substantiveFacts, validateDraft, validateWhyBasis, writePaperReading } from "../pipeline/lib/write.mjs";
 import { EDITORIAL_CRAFT, NEWS_DEPTH, NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_WORDS } from "../pipeline/lib/editorial.mjs";
 import { arabicEdition, bestPdf, coveredBy, documentUrl, editionKey, previousEdition, releaseDocument, releaseStory, reportExcerpts } from "../pipeline/lib/reports.mjs";
 import { mergeNewsRefresh, recentNews, serializeArticle, weekStories } from "../pipeline/lib/article.mjs";
@@ -3793,6 +3793,63 @@ process.stdin.on("end", () => {
   check("a story published from the desk takes its handout photograph and an idea piece's drawing, and nothing from elsewhere",
     [siteFilesOf({ image: { url: "/photos/handouts/abc123.jpg" }, exhibit: { file: "/photos/exhibits/veblen-leisure.jpg" } }), siteFilesOf({ image: { url: "https://upload.wikimedia.org/a.jpg" }, exhibit: { file: "/photos/exhibits/../../.env" } }), siteFilesOf({}), /siteFilesOf\(parsed\?\.data\)/.test(deskSource), /get when\(\) \{ return newsLine\(/.test(deskSource), /plan\[1\] = withSections\(plan\[1\], sections\)/.test(deskSource)],
     [["/photos/handouts/abc123.jpg", "/photos/exhibits/veblen-leisure.jpg"], [], [], true, true, true]);
+}
+
+// 2026-12-16, the plan's three writing faults. An explainer's headline was fixed before anyone had read its stories, and
+// the planner who read them could not mend it; the house's 35-word limit was never read in «لماذا يهمّ»; a reading's lede
+// had to name every author in two scripts inside 60 words.
+{
+  const asked = "ألغت بلدية الميناء رسوم الوقوف، فلماذا قد لا يخف ازدحام وسطها؟";
+  const narrowed = "ألغت بلدية الميناء رسوم الوقوف مساءً، فلماذا قد لا يخف ازدحام وسطها؟";
+  check("the planner may narrow the premise of the editor's question", [heldQuestion(asked, narrowed), heldQuestion(asked, `  ${asked} `)], [narrowed, asked]);
+  check(
+    "another question, another question word, a statement, an overlong headline or no answer leaves the editor's question",
+    ["كيف ألغت بلدية الميناء رسوم الوقوف في وسطها؟", "فلماذا يرتفع سعر القمح بعد موسم وفير في الشمال؟", "ألغت بلدية الميناء رسوم الوقوف مساءً فخف ازدحام وسطها", `${"ألغت بلدية الميناء رسوم الوقوف مساءً ".repeat(3)}فلماذا؟`, null, undefined, 7].map((p) => heldQuestion(asked, p) === asked),
+    [true, true, true, true, true, true, true],
+  );
+  check("an idea piece's headline keeps its economist", [heldQuestion("لماذا يختفي النقد الجيد كما رأى غريشام؟", "لماذا يختفي النقد الجيد من السوق؟", { keep: ["غريشام"] }), heldQuestion("لماذا يختفي النقد الجيد كما رأى غريشام؟", "لماذا يختفي بعض النقد الجيد كما رأى غريشام؟", { keep: ["غريشام"] })], ["لماذا يختفي النقد الجيد كما رأى غريشام؟", "لماذا يختفي بعض النقد الجيد كما رأى غريشام؟"]);
+  const line = "ويدفع السائق الرسم نهاراً كما كان يدفعه من قبل في وسط المدينة.";
+  const explains = async (headline) => {
+    const seen = {};
+    const made = await writeExplainer({
+      topic: { question_ar: asked, answer_ar: "", concept_ar: "مرونة الطلب", concept_en: "elasticity" },
+      relatedArticles: [{ title: "بلدية الميناء تلغي رسوم الوقوف مساءً", section: "economy", publishedAt: "2026-11-20T08:00:00Z", lede: "ألغت البلدية رسوم الوقوف بعد السادسة مساءً.", body: line }],
+      log: () => {},
+      chatWith: async ({ role, user, validate }) => {
+        seen[role] = user;
+        const data = role === "planner"
+          ? { ...(headline === undefined ? {} : { headline }), insight: "الإلغاء يخص المساء.", path: [{ bridge: "ب", question: "س", answer: "ج", facts: [] }, { bridge: "ب", question: "س", answer: "ج", facts: [] }], ending: "خ" }
+          : { title: headline ?? asked, subtitle: "الرسوم باقية نهاراً", slug: "parking-fees-evening-city", lede: "ألغت البلدية رسوم الوقوف بعد السادسة مساءً.", body: Array.from({ length: 40 }, () => line).join("\n\n"), key_facts: [], tags: ["النقل"] };
+        validate(data);
+        return { data, model: "scripted" };
+      },
+    });
+    return [made.question, seen.writer.includes(`THE QUESTION: ${made.question}\n`), Object.hasOwn(made.draft.lessonPlan ?? {}, "headline")];
+  };
+  check("the writer is given the narrowed question, and the plan that travels with the draft carries no second headline", await explains(narrowed), [narrowed, true, false]);
+  check("a plan that leaves the headline out changes nothing", await explains(undefined), [asked, true, false]);
+  const runSource = readFileSync("pipeline/run.mjs", "utf8");
+  check("every lesson path (explainer, idea, rewrite) files the piece under the question its writer was given", [(runSource.match(/headline: question,/g) ?? []).length, /headline: topic\.question_ar/.test(runSource)], [3, false]);
+
+  const words = (n) => `${Array.from({ length: n }, () => "كلمة").join(" ")}.`;
+  const breathless = (whyItMatters, kind = "news") => {
+    const r = styleIssues({ title: "صادرات البلاد ترتفع 12% في أكتوبر", subtitle: "", lede: "", body: "", whyItMatters, keyFacts: [] }, { kind });
+    return [r.warnings, r.issues].map((list) => list.filter((w) => w.includes("فيها جملة من")).length);
+  };
+  check("a sentence past 35 words in «لماذا يهمّ» is a warning the desk reads, never a fault that stops a story; 35 words pass, and so do two sentences", [breathless(words(38)), breathless(words(35)), breathless(`${words(24)} ${words(30)}`)], [[1, 0], [0, 0], [0, 0]]);
+
+  const opens = (lede, kind = "paper") => structural(styleIssues({ title: "دراسة: الري الليلي يوفر ثلث المياه", subtitle: "", lede, body: "", whyItMatters: "", keyFacts: [] }, { kind }).warnings).filter((w) => w.includes("مقدمة القراءة")).length;
+  check(
+    "a reading whose lede prints its authors' names in two scripts, or runs past 60 words, goes back; a finding credited by number and institution passes, and no other kind is read",
+    [opens("خلص سامي خوري (Sami Khoury) ولينا حداد (Lina Haddad) إلى أن الري الليلي يوفر ثلث المياه."), opens(words(64)), opens("يوفر الري الليلي ثلث المياه، بحسب باحثَين في جامعة زراعية."), opens("قال سامي خوري (Sami Khoury) إن الري الليلي يوفر ثلث المياه.", "news")],
+    [1, 1, 0, 0],
+  );
+  const four = ["Sami Khoury", "Lina Haddad", "Omar Nassar", "Huda Aziz"];
+  check("authors credited after the lede count as named; up to four each is required, above four the first", [missingAuthors({ lede: "يوفر الري الليلي ثلث المياه.", body: four.join(" ") }, four), missingAuthors({ lede: "", body: "Khoury" }, four), missingAuthors({ lede: "", body: "Khoury" }, [...four, "Rana Salim"])], [[], four.slice(1), []]);
+  let asks = null;
+  await writePaperReading({ paper: { title_en: "t", institutionEn: "NBER", why_it_matters_ar: "", reading_angle_ar: "" }, text: "x", notes: { finding: "ن", peerReviewed: null, facts: [], authors: four.slice(0, 2).map((en) => ({ en, ar: "اسم", institutionEn: "", institutionAr: "" })) }, log: () => {}, chatWith: async (call) => { asks = `${call.system}\n${call.user}`; throw new Error("seen"); } }).catch(() => {});
+  check("the writer is told one thing about credit: the finding in the lede, every author right after it", [asks.includes("WHO FOUND IT. The lede is the finding"), /nam(?:e|ing) every author[^.]{0,80}in the lede|lede": "[^"]*naming every author/i.test(asks)], [true, false]);
+  check("a reading's construction findings reach its revision, as an analysis's do", /kind === "analysis" \|\| kind === "paper" \? structural/.test(runSource), true);
 }
 
 if (failed) {

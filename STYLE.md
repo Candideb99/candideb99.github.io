@@ -284,11 +284,14 @@ has exactly our template. Now:
   select.mjs), asked in that reader's words, and opens on the story that raised it: the lede is the news fact with
   its figure and date, then the answer; the dek is the answer. Its figures come from those stories, which are now
   its sources and are checked like an analysis's (`programmaticChecks()`); a paragraph that announces a hypothesis
-  («لو…»، «لنفترض…») may compute its own numbers. No fixed sections: at most three subheads, each the reader's next
+  («لو…»، «لنفترض…») may compute its own numbers. The researcher who plans it, the first to read the stories whole, may
+  narrow what the question takes as given to what they report, and nothing else in it (`heldQuestion()`). No fixed sections: at most three subheads, each the reader's next
   question or its answer stated as a fact; the piece ends on the last thing the reader needs or the next dated event. 450-700 words.
 - **A paper reading leads with the finding in plain words**; a statistic is translated before it is given and never
   sits in the headline, dek or box; the method gets the paragraph the reader needs to trust the number; the paper's
   caveats keep a paragraph of their own; no academic labels. 400-600 words (Reuters' write-ups of a Fed paper run about 300).
+  Since 2026-12-16 the lede is the finding alone, its researchers a number and an institution («باحثان في…»); the first
+  paragraph after it names every author once, with the Latin original (`PAPER_CREDIT`, write.mjs).
 - **Code checks** (`style.mjs`, hard for these two kinds): label subheads, a definition lede or one with no news,
   invented currency units, a closing watch-list, more than three «، أي» glosses. For every kind: the site quoting
   itself («في قراءة خازندار»، «ترى خازندار»: a reading is marked by its hedge), and a warning for significance

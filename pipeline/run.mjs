@@ -1134,8 +1134,9 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // and its mend as problems to cut; never a reason to reject the piece.
   // An analysis that wanders (more than three subheads, a lede past 75 words: lib/style.mjs structural(), 2026-11-11)
   // goes the same way: to its revision and its mend, never a rejection.
+  // So does a reading whose lede names its researchers before it has said what they found (2026-12-16).
   // A sum worked in the text with no worked example to show it (`TEXT_SUM`, 2026-11-24) goes the same way.
-  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM)) : kind === "analysis" ? structural(c.warnings) : []);
+  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
   const straightOut = review.verdict === "publish" && review.score >= 6 && checks.ok && !offPlan(checks).length;
   if (!straightOut) {
@@ -1309,7 +1310,7 @@ function runExplainer() {
     }
     const { topic, related, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, existingExplainers: explainers, log });
     log(`explainer question: ${topic.question_ar} (${topic.concept_en}); opens on "${related[0]?.title}"`);
-    const { draft, model: writerModel } = await writeExplainer({ topic, relatedArticles: related, log });
+    const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, log });
     // A chart of official data when one shows what the piece explains (the owner, 2026-09-24: "explainers usually add
     // graphs"); Claude chooses from a menu, code fetches the figures from the IMF or the World Bank.
     const dataChart = await chartFor(draft);
@@ -1322,9 +1323,9 @@ function runExplainer() {
       // Since 2026-10-23 an explainer opens on the stories that raised its question, so it is checked against them.
       checkSources: internalSources(related, { withText: true }),
       recentTitles: explainers,
-      story: { angle: topic.question_ar },
+      story: { angle: question },
       headlineHint: topic.concept_en,
-      headline: topic.question_ar,
+      headline: question,
       models: { editor: editorModel, writer: writerModel },
       existing,
       report,
@@ -1363,7 +1364,7 @@ function runIdea() {
         candidates = candidates.filter((i) => i.id !== idea.id);
         continue;
       }
-      const { draft, model: writerModel } = await writeIdea({ idea, topic, references, relatedArticles: related, log });
+      const { draft, model: writerModel, question } = await writeIdea({ idea, topic, references, relatedArticles: related, log });
       const dataChart = await chartFor(draft);
       if (dataChart) Object.assign(draft, { chart: dataChart, dataChart: true });
       const stories = internalSources(related, { withText: true });
@@ -1376,9 +1377,9 @@ function runIdea() {
         recentTitles: existing.filter((a) => a.kind === "idea" || a.kind === "explainer").map((a) => a.title),
         // No wordLimits: the reviser then writes as the explainer's does (WRITER_SYSTEM, not the analyst's), within the
         // validator's default bounds, which hold IDEA_WORDS' range.
-        story: { angle: topic.question_ar },
+        story: { angle: question },
         headlineHint: idea.economists[0].en,
-        headline: topic.question_ar,
+        headline: question,
         models: { editor: editorModel, writer: writerModel },
         existing,
         report,
@@ -1684,7 +1685,7 @@ async function rewriteExplainer(old, { existing, report, replace }) {
   const explainers = existing.filter((a) => a.kind === "explainer").map((a) => a.title);
   const { topic, related, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, existingExplainers: explainers, subject: old.title, log });
   log(`explainer question: ${topic.question_ar} (${topic.concept_en}); opens on "${related[0]?.title}"`);
-  const { draft, model: writerModel } = await writeExplainer({ topic, relatedArticles: related, log, today: old.publishedAt });
+  const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, log, today: old.publishedAt });
   const dataChart = await chartFor(draft);
   if (dataChart) Object.assign(draft, { chart: dataChart, dataChart: true });
   return finishHubPiece({
@@ -1694,9 +1695,9 @@ async function rewriteExplainer(old, { existing, report, replace }) {
     sources: internalSources(related),
     checkSources: internalSources(related, { withText: true }),
     recentTitles: explainers,
-    story: { angle: topic.question_ar },
+    story: { angle: question },
     headlineHint: topic.concept_en,
-    headline: topic.question_ar,
+    headline: question,
     models: { editor: editorModel, writer: writerModel },
     existing,
     report,

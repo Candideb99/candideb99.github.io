@@ -366,6 +366,14 @@ function structureFaults({ kind, lede, body }) {
     if (heads.length > 3) found.push(`${STRUCTURE} ${heads.length} عناوين فرعية، والتحليل حجة واحدة من ثلاث خطوات على الأكثر؛ القسم الذي يروي خبراً آخر من أخبار الأسبوع وليس خطوة في حجة العنوان يُحذف، ويبقى من وقائعه ما تحتاجه الحجة في جملة حيث تحتاجه.`);
     if (ledeWords > 75) found.push(`${STRUCTURE} مقدمة التحليل ${ledeWords} كلمة؛ هي جملتان أو ثلاث بأقل من 60 كلمة تقول الحجة مسنودة بواقعتها الأولى، وما زاد ينتقل إلى أول المتن.`);
   }
+  // A reading opens on what was found (PAPER_CREDIT, write.mjs): all 11 published to November printed their authors' names in
+  // two scripts in the lede, 6 of them before the finding, and 6 of those ledes ran to 63 words or more.
+  if (kind === "paper") {
+    const named = lede.match(/\(\p{Lu}[\p{L}\p{M}.'’-]*(?:\s+[\p{L}\p{M}.'’-]+){1,4}\)/u);
+    if (named || ledeWords > 60) {
+      found.push(`${STRUCTURE} مقدمة القراءة ${[named ? `تحمل أسماء الباحثين بالعربية واللاتينية («${named[0]}»)` : "", ledeWords > 60 ? `تبلغ ${ledeWords} كلمة` : ""].filter(Boolean).join(" و")}؛ اجعلها النتيجة وحدها في نحو 40 كلمة، والباحثون فيها عدد وجهة، وانقل أسماءهم جميعاً بأصلها اللاتيني وجهاتهم إلى أول فقرة بعدها، ولا تحذف اسماً.`);
+    }
+  }
   return found;
 }
 
@@ -885,6 +893,10 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true }
       const g = [...grams(contentWords(s))];
       return g.length >= 2 && g.filter((x) => bodyGrams.has(x)).length / g.length > 0.6;
     });
+    // The house's limit of 35 words was read in the body alone: since 10 November 43 of 111 boxes carried a longer sentence
+    // (20 of 221 before 17 October), against 8% of the body's sentences, each a fact, its inference and a condition in one.
+    const breath = sentencesOf(box).map((s) => s.split(/\s+/).length).find((n) => n > 35);
+    if (breath) warnings.push(`«لماذا يهمّ» فيها جملة من ${breath} كلمة؛ اقسمها حيث ينتهي ما حدث ويبدأ ما يترتب عليه، وصِل الثانية بالأولى، وأبقِ الشرط مع نتيجته والأرقام كما هي، ولا تضف شيئاً.`);
     if (recaps.length) warnings.push(`«لماذا يهمّ» تعيد جملة من المتن («${recaps[0].slice(0, 50)}…»)؛ هي نتيجة واحدة ملموسة لا يقولها المتن، لا ملخص.`);
     const boxHits = [...new Set(box.match(BOX_BANNED) ?? [])];
     if (boxHits.length) issues.push(`«لماذا يهمّ» تستعمل قالباً («${boxHits.join("»، «")}»)؛ اذكر بلداً عربياً أو شركة أو سعراً فقط إن ربطه مصدر بالخبر، وإلا قل ما يغيّره الحدث في سوقه، ولا تخاطب القارئ.`);

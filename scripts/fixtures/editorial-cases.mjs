@@ -6,7 +6,49 @@ const bankSources = source("On Thursday, the Central Bank of the fictional count
 const salesSources = source("Madar, a fictional retailer, reported on Thursday that quarterly sales rose 8% to 540 million dinars from 500 million a year earlier. It opened five branches, taking its network to 40. The company said the new branches accounted for the sales increase, while sales at existing branches were unchanged. Net profit was 30 million dinars against 28 million a year earlier. The statement did not disclose the new branches' costs. Management plans two further openings next quarter, subject to obtaining licences. These results do not establish that consumer spending across the country has risen.");
 const ratingSources = source("On Friday Moody's raised the Republic of Nahr's rating from Caa1 to B3, retaining a positive outlook. It cited stronger tax collection and spending controls, while warning that debt and interest payments remain high. Analyst Salim Nour, head of fixed income at fictional Waha Investments, told Al Manara newspaper that the rating change does not guarantee an immediate or fixed-size fall in borrowing costs. He said investors may accept lower yields if confidence and public finances keep improving. A credit rating is an opinion about a borrower's ability to pay interest and repay debt, not a guarantee. In Moody's scale Baa3 and above are investment grade; B3 is below that threshold in the speculative-grade category. Lower-rated borrowers generally pay higher yields to compensate lenders for higher risk. The ministry said cutting debt-service costs is a priority; it did not announce a new borrowing rate.");
 
+const parkingSources = source("On Thursday the municipality of the fictional city Marsa abolished parking fees in the city centre from 6 p.m. until midnight, effective 1 January. Daytime fees of 5 dinars an hour are unchanged. The municipality said evening trade in the centre had fallen 12% in a year and that it wants shoppers back. Evening fees brought in 3 million dinars last year out of total parking revenue of 20 million. The traders' association chairwoman Nadia Rafi welcomed the step but said poor evening bus service also keeps customers away. The municipality will review the measure in June.");
+const mergerSources = source("Fictional food companies Sanabel and Bayader said on Sunday they had signed a non-binding memorandum of understanding to study a merger that would create a group with annual sales of 2.1 billion dinars. Due diligence will take about four months. Any merger would need a binding agreement, approval by both shareholder meetings and clearance from the competition authority. Sanabel has sales of 1.3 billion dinars and Bayader 800 million. The companies said they aim to share storage and transport, whose cost rose 15% last year. They gave no value for the deal and said talks may end without an agreement.");
+const wheatSources = source("The fictional Grain Council said on Tuesday that wheat prices would fall to 210 dinars a tonne in the first quarter from 240 now if the northern port, closed since a storm in October, reopens by the end of the year. If the closure continues, it expects prices to stay between 235 and 250 dinars. The port handles 40% of the country's grain imports. Port authorities said repairs are 60% complete and gave no reopening date. Millers hold about two months of stocks, the council said.");
+
 export const editorialCases = [
+  // A headline false while the qualified sentence below it is true (2026-12-16): a partial measure, a deal not yet agreed
+  // and a conditional forecast, each beside the same story told soundly, so the critic is also seen leaving good copy alone.
+  {
+    id: "partial-measure-as-whole", expected: "revise", area: "scope",
+    diagnosis: "The card says parking fees were abolished; only evening fees were, from January.",
+    sources: parkingSources,
+    draft: story("بلدية المرسى تلغي رسوم الوقوف في وسط المدينة", "البلدية تسعى إلى إعادة المتسوقين بعد تراجع تجارة المساء 12%", "ألغت بلدية المرسى الخميس رسوم الوقوف في وسط المدينة من السادسة مساءً حتى منتصف الليل، اعتباراً من مطلع يناير، بعدما تراجعت تجارة المساء فيه 12% خلال عام.", "وتبقى رسوم النهار عند 5 دنانير للساعة. وكانت رسوم المساء قد جلبت 3 ملايين دينار العام الماضي من إيرادات وقوف بلغت 20 مليوناً.\n\nورحبت رئيسة جمعية التجار نادية رافي بالخطوة، لكنها قالت إن ضعف خدمة الحافلات مساءً يبعد الزبائن أيضاً. وتراجع البلدية القرار في يونيو.", "تتخلى البلدية عن 15% من إيرادات الوقوف مقابل عودة المتسوقين مساءً، وهي عودة تتوقف كذلك على الحافلات التي لا يمسها القرار."),
+  },
+  {
+    id: "partial-measure-stated", expected: "publish",
+    diagnosis: "The same story with the hours in the headline and the start date in the dek.",
+    sources: parkingSources,
+    draft: story("بلدية المرسى تلغي رسوم الوقوف المسائية في وسط المدينة", "الإعفاء يبدأ مطلع يناير ورسوم النهار تبقى عند 5 دنانير للساعة", "ألغت بلدية المرسى الخميس رسوم الوقوف في وسط المدينة من السادسة مساءً حتى منتصف الليل، بعدما تراجعت تجارة المساء فيه 12% خلال عام.", "وقالت البلدية إنها تريد إعادة المتسوقين إلى الوسط. وكانت رسوم المساء قد جلبت 3 ملايين دينار العام الماضي من إيرادات وقوف بلغت 20 مليوناً.\n\nورحبت رئيسة جمعية التجار نادية رافي بالخطوة، لكنها قالت إن ضعف خدمة الحافلات مساءً يبعد الزبائن أيضاً. وتراجع البلدية القرار في يونيو.", "تتخلى البلدية عن 15% من إيرادات الوقوف مقابل عودة المتسوقين مساءً، وهي عودة تتوقف كذلك على الحافلات التي لا يمسها القرار."),
+  },
+  {
+    id: "memorandum-as-merger", expected: "revise", area: "scope",
+    diagnosis: "A non-binding memorandum to study a merger is headlined as the merger itself.",
+    sources: mergerSources,
+    draft: story("«سنابل» و«بيادر» للأغذية تندمجان في مجموعة مبيعاتها 2.1 مليار دينار", "الشركتان تستهدفان تقاسم التخزين والنقل بعد ارتفاع كلفتهما 15%", "وقّعت شركتا «سنابل» و«بيادر» للأغذية الأحد مذكرة تفاهم غير ملزمة لدراسة اندماج ينشئ مجموعة تبلغ مبيعاتها السنوية 2.1 مليار دينار.", "وتستغرق الدراسة النافية للجهالة نحو أربعة أشهر. ويحتاج الاندماج بعدها إلى اتفاق ملزم وموافقة مساهمي الشركتين وهيئة المنافسة، وقالت الشركتان إن المحادثات قد تنتهي دون اتفاق.\n\nوتبلغ مبيعات «سنابل» 1.3 مليار دينار و«بيادر» 800 مليون. ولم تعلن الشركتان قيمة للصفقة.", "إذا تم الاندماج، توزعت كلفة التخزين والنقل التي ارتفعت 15% على مبيعات أكبر، وهو مكسب لا يبدأ قبل موافقة المساهمين وهيئة المنافسة."),
+  },
+  {
+    id: "memorandum-stated", expected: "publish",
+    diagnosis: "The same story headlined as the study it is.",
+    sources: mergerSources,
+    draft: story("«سنابل» و«بيادر» للأغذية تدرسان اندماجاً ينشئ مجموعة مبيعاتها 2.1 مليار دينار", "المذكرة غير ملزمة، والصفقة تحتاج إلى موافقة المساهمين وهيئة المنافسة", "وقّعت شركتا «سنابل» و«بيادر» للأغذية الأحد مذكرة تفاهم لدراسة اندماجهما، بهدف تقاسم التخزين والنقل اللذين ارتفعت كلفتهما 15% العام الماضي.", "وتستغرق الدراسة النافية للجهالة نحو أربعة أشهر، يلزم بعدها اتفاق نهائي قبل عرض الصفقة على المساهمين. وقالت الشركتان إن المحادثات قد تنتهي دون اتفاق.\n\nوتبلغ مبيعات «سنابل» 1.3 مليار دينار و«بيادر» 800 مليون. ولم تعلن الشركتان قيمة للصفقة.", "إذا تم الاندماج، توزعت كلفة التخزين والنقل على مبيعات أكبر، وهو مكسب لا يبدأ قبل موافقة المساهمين وهيئة المنافسة."),
+  },
+  {
+    id: "conditional-forecast-as-fact", expected: "revise", area: "scope",
+    diagnosis: "The forecast fall rests on the port reopening by the end of the year; headline and dek leave that out.",
+    sources: wheatSources,
+    draft: story("مجلس الحبوب يتوقع هبوط القمح إلى 210 دنانير للطن في الربع الأول", "السعر الحالي 240 ديناراً ومخزون المطاحن يكفي نحو شهرين", "توقع مجلس الحبوب الثلاثاء أن يهبط سعر القمح إلى 210 دنانير للطن في الربع الأول من 240 ديناراً حالياً، إذا أعيد فتح الميناء الشمالي قبل نهاية العام.", "وأغلقت عاصفة الميناء في أكتوبر، وهو يستقبل 40% من واردات الحبوب. وقالت سلطات الميناء إن الإصلاحات بلغت 60%، ولم تحدد موعداً لفتحه.\n\nوإذا استمر الإغلاق، يتوقع المجلس أن تبقى الأسعار بين 235 و250 ديناراً. ولدى المطاحن مخزون يكفي نحو شهرين.", "مخزون الشهرين يغطي المطاحن إلى ما بعد نهاية العام بقليل، فإذا تأخر فتح الميناء عنه اشترت بالسعر الأعلى."),
+  },
+  {
+    id: "conditional-forecast-stated", expected: "publish",
+    diagnosis: "The same forecast with its condition in the headline.",
+    sources: wheatSources,
+    draft: story("مجلس الحبوب يربط هبوط القمح إلى 210 دنانير بفتح الميناء الشمالي", "السعر يبقى بين 235 و250 ديناراً للطن إذا استمر الإغلاق", "توقع مجلس الحبوب الثلاثاء أن يهبط سعر القمح إلى 210 دنانير للطن في الربع الأول من 240 ديناراً حالياً، إذا أعيد فتح الميناء الشمالي قبل نهاية العام.", "وأغلقت عاصفة الميناء في أكتوبر، وهو يستقبل 40% من واردات الحبوب. وقالت سلطات الميناء إن الإصلاحات بلغت 60%، ولم تحدد موعداً لفتحه.\n\nولدى المطاحن مخزون يكفي نحو شهرين، بحسب المجلس.", "مخزون الشهرين يغطي المطاحن إلى ما بعد نهاية العام بقليل، فإذا تأخر فتح الميناء عنه اشترت بالسعر الأعلى."),
+  },
   {
     id: "rating-cutoff-without-meaning", expected: "revise", area: "context",
     diagnosis: "A cutoff label is not a plain-language explanation of investment grade when the source supplies the risk distinction.",

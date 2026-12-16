@@ -9,6 +9,7 @@ import { boxFacts, figureOnly, FIGURES_RULE, isFigure, repeatsTable } from "./ke
 import { cleanTags, storyText as taggedText } from "./tags.mjs";
 import { labelLine, quotedOutletsBlock } from "./outlets.mjs";
 import { fixNames } from "./copydesk.mjs";
+import { contentWords } from "./style.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { arabicRatio, domainOf, normalizeDigits, overlappingPhrases, truncate, ungroundedNumbers, wordCount } from "./util.mjs";
@@ -94,7 +95,7 @@ const SCHEMA_TEXT = `{
   "lede": "Opening paragraph: 2-3 sentences with the core news, the who/what/when, and the main number",
   "body": "The rest of the article in Markdown, with blank lines between coherent paragraphs, developed as NEWS DEPTH requires: the driver, the numbers in perspective, the reaction, the background and what comes next, each from the sources. No fixed paragraph count or one-provision-per-paragraph template. Lede plus body 350-650 words; under ${NEWS_FLOOR} the story is refused. Never pad or invent. Subheads ('## ') only where the piece is long enough to need them: one for about every 200 words and three at most, each over a section of two paragraphs or more; a story under 350 words needs none, and a single paragraph never gets one.",
   "key_facts": [{"label": "short Arabic label (2-5 words) naming what is measured, where and when, e.g. الوظائف المباشرة في المصانع الثلاثة; no source in brackets", "value": "a FIGURE exactly as sourced, with its unit, e.g. 4,000 or 1.7 مليار جنيه or 2.25%; never a name, a place, a date or a weekday"}],
-  "why_it_matters": "One or two fluent Arabic sentences in Khazendar's own voice: the wider economic significance, decisive constraint or trade-off inferred from supplied facts. No attributed analyst recap, vague reference, generic moral or invented outcome. Preserve the inference's conditions. Follow WHY IT MATTERS in the house brief; do not repeat the body's completed conclusion just to fill a second sentence.",
+  "why_it_matters": "One to three fluent Arabic sentences in Khazendar's own voice, none over 35 words: the wider economic significance, decisive constraint or trade-off inferred from supplied facts. No attributed analyst recap, vague reference, generic moral or invented outcome. Preserve the inference's conditions. Follow WHY IT MATTERS in the house brief; do not repeat the body's completed conclusion just to fill another sentence.",
   "why_basis": [{"fact": "one to four entries, each one concise reported premise underpinning the synthesis, not a new inference", "source": 1}],
   "tags": ["3-5 Arabic tags: institutions, countries, sectors, indicators"],
   "regions": ["1-3 region names, only from: ${REGION_NAMES}"],
@@ -496,7 +497,7 @@ Return the complete corrected ${short ? "story" : "article"} as one JSON object 
       if (news) validateWhyBasis(d, sources);
       // A reading's revision keeps every author it was written with (missingAuthors, below).
       const dropped = paper && notes?.authors ? missingAuthors(d, notes.authors.map((a) => a.en)) : [];
-      if (dropped.length) throw new Error(`keep every author in the lede, with the Latin original in parentheses once: missing ${dropped.join(", ")}`);
+      if (dropped.length) throw new Error(`keep every author in the first paragraph after the lede, with the Latin original in parentheses once: missing ${dropped.join(", ")}`);
     },
   });
   const revised = keepLessonParts(draft, keepDataChart(draft, normalizeDraft(data, { kind: kind || "news" })));
@@ -680,6 +681,41 @@ const EXPLAINER_SCHEMA = `{
 The key facts print under the heading «مفاهيم أساسية»: the two to five terms of the field the piece really teaches, each defined in one line as a textbook defines it; never a phrase of the piece's own made into a term to fill the list; an example stays in the text.`;
 
 /**
+ * The headline question of a lesson is asked by an editor who has read only headlines and openings, and is then held
+ * through every revision (run.mjs keepTitle). On 2026-11-22 «منعت تايوان البيع على المكشوف، فلماذا…؟» went out over a story
+ * of a ban below the last close alone; the planner, the first to read the stories whole, had written that the headline
+ * suggests a full ban, and nothing let it say so where it counts (1 of the 29 explainers since 23 October; none of 307
+ * news headlines, whose writers read their sources). The planner now returns the headline, as it came or with its premise
+ * cut to what the stories report; heldQuestion() keeps the editor's unless the answer is the same question.
+ */
+const PREMISE_CHECK = `BEFORE ANYTHING, THE HEADLINE'S PREMISE. The editor wrote this question from headlines, without reading the stories whole. Read what it takes as given (who did what, to whom, how far, and whether it is done): could it be false while the stories are true? A rule on part of a thing is not a rule on all of it; a plan, a bill or a deal awaiting approval is not done; what takes effect later has not happened yet; one group is not everyone; a forecast that rests on a condition is not a fact. Return it in "headline": word for word when the stories bear it out, as most do; otherwise the same question, opening on the same question word, with its premise cut to what they report, in at most 16 words and ending «؟».`;
+const QUESTION_WORD = /(?<![\p{L}\p{M}])(?:و|ف)?(لماذا|لمَ|كيف|هل|ماذا|ما|كم|متى|أين|من|مَن|أي)(?![\p{L}\p{M}])/u;
+
+/**
+ * The planner's headline when it is the editor's question with a narrower premise, else the editor's: a question of
+ * headline length, on the same question word, sharing two in five of the content words, and still carrying every word of
+ * `keep` the editor's had (the economist an idea piece names).
+ */
+export function heldQuestion(asked, proposed, { keep = [] } = {}) {
+  const was = String(asked ?? "").trim();
+  const now = typeof proposed === "string" ? proposed.trim().replace(/\s+/g, " ") : "";
+  if (!now || now === was || !/؟$/.test(now) || now.length < 15 || now.length > 95 || arabicRatio(now) < 0.85) return was;
+  if (was.match(QUESTION_WORD)?.[1] !== now.match(QUESTION_WORD)?.[1]) return was;
+  if (keep.some((w) => was.includes(w) && !now.includes(w))) return was;
+  const words = new Set(contentWords(was));
+  const kept = new Set(contentWords(now).filter((w) => words.has(w))).size;
+  return words.size && kept / words.size >= 0.4 ? now : was;
+}
+
+/** Puts the planner's headline in place of the editor's when heldQuestion() takes it, and says so in the log. */
+function settleQuestion(topic, plan, { keep, log }) {
+  const question = plan ? heldQuestion(topic.question_ar, plan.headline, { keep }) : topic.question_ar;
+  if (plan) delete plan.headline;
+  if (question !== topic.question_ar) log(`headline's premise narrowed to its stories: «${topic.question_ar}» → «${question}»`);
+  return question;
+}
+
+/**
  * The researcher's work before an explainer is written (the owner, 2026-11-08, of a test piece that went from the
  * reserves to gold's revaluation without warning: "you have to think like a researcher when writing this section, or
  * think like pop-science writer who simplifies for audience but still true to the subject and science"). The brief had
@@ -688,16 +724,17 @@ The key facts print under the heading «مفاهيم أساسية»: the two to 
  * the picture that carries it, the reader's questions on the way to it and what to leave out, and only then writes. One
  * call; the plan travels with the draft (`lessonPlan`, kept through revision by keepLessonParts) and is never published.
  */
-async function planExplainer({ topic, relatedArticles, log }) {
+async function planExplainer({ topic, relatedArticles, log, chatWith = chat }) {
   const user = `Plan an explainer for خازندار before anyone writes it. Work as a researcher who knows this field and its literature, and as a popular-science writer who makes it clear to anyone without making it less true.
-THE QUESTION (it will be the headline, and stays): ${topic.question_ar}
+THE QUESTION (it will be the headline): ${topic.question_ar}
 THE EDITOR'S SHORT ANSWER (correct it where the material or the field says otherwise): ${topic.answer_ar ?? ""}
 THE CONCEPT IT TURNS ON: ${topic.concept_ar} (${topic.concept_en})
 
 MATERIAL: the خازندار stories that raised the question. Every fact of these weeks in the plan comes from them, with its figure exactly as they give it.
 ${relatedArticles.map(relatedBlock).join("\n\n")}
 
-Work it out in this order:
+${PREMISE_CHECK}
+Then work it out in this order:
 1. THE INSIGHT: what someone who knows the field sees at once and the reader does not, the one idea that resolves the question, in one plain sentence.
 2. THE PICTURE: one everyday situation that works the way the mechanism works, so the reader can see it, and where it stops matching, so it never misleads.
 3. THE PATH: two or three questions a curious reader asks on the way from the puzzle to the insight (the page has three steps at most), in the order they arise, each raised by the answer to the one before. For each: the bridge, the sentence that turns what the reader has just learned into this question, so no step arrives without the reader wanting it; its answer in one sentence; the term of the field it needs, if any (Arabic and English; only a name the field really uses, as a first textbook indexes it, and null when the step's idea has none), with the relation that defines it or the standard measure and its limit; and the facts from the material it needs, copied with their figures. A question that does not lead to the insight is not on the path.
@@ -705,8 +742,8 @@ Work it out in this order:
 5. LEFT OUT: the facts in the material that are true and tempting but not on the path, each named. A good explainer is decided as much by what it leaves out.
 6. THE ENDING: the answer to the question in one plain sentence, and which part of the mechanism this week's event acts on, in the stories' facts only.
 7. THE SPECIALIST'S CHECK: anything above a specialist would call wrong, too simple to be true, or not what the field's own measures say, and the correct statement.
-Return one JSON object, in Arabic except a term's English: {"insight": "...", "picture": {"situation": "...", "limit": "..."}, "path": [{"bridge": "...", "question": "...", "answer": "...", "term": "Arabic (English): its relation or measure, or null", "facts": ["..."]}], "calculation": "...", "figure": "...", "left_out": ["..."], "ending": "...", "checks": ["..."]}`;
-  const { data } = await chat({
+Return one JSON object, in Arabic except a term's English: {"headline": "...", "insight": "...", "picture": {"situation": "...", "limit": "..."}, "path": [{"bridge": "...", "question": "...", "answer": "...", "term": "Arabic (English): its relation or measure, or null", "facts": ["..."]}], "calculation": "...", "figure": "...", "left_out": ["..."], "ending": "...", "checks": ["..."]}`;
+  const { data } = await chatWith({
     role: "planner",
     system: WRITER_SYSTEM,
     user,
@@ -728,14 +765,15 @@ Return one JSON object, in Arabic except a term's English: {"insight": "...", "p
  * (2026-10-23). Every current fact comes from those stories; standard definitions and mechanisms need no source.
  * Until then the explainer was "evergreen" and forbidden any news: the owner read four of them as machine writing.
  */
-export async function writeExplainer({ topic, relatedArticles, log, today = new Date() }) {
+export async function writeExplainer({ topic, relatedArticles, log, today = new Date(), chatWith = chat }) {
   // The researcher's plan first; a plan that fails leaves the writer to plan as it writes.
-  const plan = await planExplainer({ topic, relatedArticles, log }).catch((error) => {
+  const plan = await planExplainer({ topic, relatedArticles, log, chatWith }).catch((error) => {
     log(`explainer plan failed: ${String(error.message).slice(0, 140)}`);
     return null;
   });
+  const question = settleQuestion(topic, plan, { log });
   const user = `Write an explainer for خازندار: the answer to one question readers of this week's news are asking.
-THE QUESTION: ${topic.question_ar}
+THE QUESTION: ${question}
 THE SHORT ANSWER (the editor's; correct it where the material or standard economics says otherwise): ${topic.answer_ar ?? ""}
 THE CONCEPT IT TURNS ON: ${topic.concept_ar} (${topic.concept_en})
 Today (UTC): ${new Date(today).toISOString().slice(0, 10)}
@@ -746,7 +784,7 @@ ${relatedArticles.map(relatedBlock).join("\n\n")}
 HOW TO WRITE IT
 - Explain it as the best popular-science writers explain economics: a researcher's understanding, told as a story anyone can follow, and true enough that a specialist finds nothing wrong (the owner, 2026-11-08: "think like a researcher when writing this section, or think like pop-science writer who simplifies for audience but still true to the subject and science"; earlier the same day: "like economics textbooks with graphs, mathematics and everything (but simplified for everyone to understand)", "bachelor and master degree students level", "it should be for layperson too, so you have to strike a delicate balance"). A reader with no economics follows every sentence; a student of the field finds it worth reading.
 - ${plan ? "WRITE FROM THE PLAN" : "PLAN BEFORE WRITING, as a researcher would: the one insight that resolves the question, one everyday picture that works like the mechanism, the path of three or four questions from the puzzle to the insight, each raised by the answer to the one before, and what to leave out. Then write"}: the path is the body, in its order, one subheaded step per question, each step opening with its bridge, so the reader asks the question before its answer arrives, and every paragraph inside a step leading into the next; the picture carries the mechanism where it helps, and its limit is said once; what the plan leaves out stays out, however true; the ending is the last paragraph, under no subhead of its own: the answer to the headline with the worked example's result, and which part of the mechanism this week's event acts on, in the stories' facts only, never a motive or an effect they do not state.
-- THE HEADLINE is THE QUESTION as the reader would ask it: polish its words, never change what it asks; it stays through every revision. THE LEDE: the fact from the first story, with its figure and its day or date, then the puzzle it leaves; never the answer, never a definition. THE DEK: where the answer lies, in one plain sentence.
+- THE HEADLINE is THE QUESTION as the reader would ask it: polish its words, never change what it asks or widen what it takes as given; it stays through every revision. THE LEDE: the fact from the first story, with its figure and its day or date, then the puzzle it leaves; never the answer, never a definition. THE DEK: where the answer lies, in one plain sentence.
 - TERMS arrive in the step that needs them: the thing first in plain words, with people and things doing something; then its name in the Arabic that Arab universities and central banks use, with its English in parentheses once; then, where the step needs it, the relation that defines it as a formula in words, or the standard measure with its limit. One new term in a sentence at most. A term is a name the field really uses, one a first textbook lists in its index («تكلفة الفرصة البديلة»، «ميزان المدفوعات»): an idea with no such name is said in plain words and left unnamed, with no «يسمي الاقتصاديون» and no English beside it, and a name is never coined to have something to teach. Two real terms taught well are worth more than five. Every sentence has a concrete subject and a verb, never a chain of abstract nouns.
 - FIGURES: only the stories' facts a step needs, exactly as they give them; a round-number illustration once at most, said to be one; never an invented currency unit. Every figure you compute is the worked example's, where the page prints its formula, figures and working: the text says its result in words once, with what it means for the question, and never a computed result of its own.
 - THE WORKED EXAMPLE ("worked"): the one calculation the insight rests on, the measure the piece teaches (a ratio, a share, a change, a product, a decomposition), never a difference the text or the figure already shows; its result answers the headline's question (the size of the move a cause of this size makes, when that is the question), never a by-product of the mechanism worked the other way round; the stories' figures exactly as given, and a value they do not give that the sum needs as one round term marked "assumed"; "hypothetical" only when every number is round and made up; null when no calculation is the answer. Its "section" is the step it belongs to.
@@ -756,7 +794,7 @@ HOW TO WRITE IT
 LENGTH: 500-750 words in the lede and body together.
 Return one JSON object exactly in this shape:
 ${EXPLAINER_SCHEMA}`;
-  const { data, model } = await chat({
+  const { data, model } = await chatWith({
     role: "writer",
     system: WRITER_SYSTEM,
     user,
@@ -773,7 +811,7 @@ ${EXPLAINER_SCHEMA}`;
   // The plan travels with the draft (never published: serializeArticle keeps a fixed list of fields), so the reviser
   // keeps to its path and leaves out what it leaves out.
   if (plan) draft.lessonPlan = plan;
-  return { draft, model };
+  return { draft, model, question };
 }
 
 /** Word bounds of an idea piece (lede + body): the brief asks for 600-850; the validator tolerates a margin. */
@@ -804,7 +842,7 @@ const referenceBlock = (s, i) => `REFERENCE ${i + 1}: ${s.sourceNameEn} — "${s
  */
 async function planIdea({ idea, topic, references, relatedArticles, log }) {
   const user = `Plan a piece for «الفكر الاقتصادي» in خازندار before anyone writes it: one economist's idea, explained through a story of this week. Work as a historian of economic thought who knows the idea's literature and its critics, and as a popular-science writer who makes it clear to anyone without making it less true.
-THE QUESTION (it will be the headline, and stays): ${topic.question_ar}
+THE QUESTION (it will be the headline): ${topic.question_ar}
 THE EDITOR'S SHORT ANSWER (correct it where the references say otherwise): ${topic.answer_ar ?? ""}
 THE IDEA: ${idea.economists.map((e) => `${e.ar} (${e.en})`).join("، ")}, ${idea.year}, ${idea.work}. ${idea.idea}
 ITS SCHOOL: ${idea.school}
@@ -816,7 +854,8 @@ ${references.map(referenceBlock).join("\n\n")}
 THIS WEEK'S STORIES (every fact of these weeks comes from them, with its figure exactly as they give it):
 ${relatedArticles.map(relatedBlock).join("\n\n")}
 
-Work it out in this order:
+${PREMISE_CHECK} The economist it names stays in it.
+Then work it out in this order:
 1. THE IDEA: what the economist claimed, in one plain sentence, as the references state it (never the popular distortion), with the question the economist was answering in his or her own time.
 2. THE PICTURE: one everyday situation that works the way the idea works, and where it stops matching.
 3. THE PATH: two or three questions a curious reader asks on the way from the week's puzzle to the idea and back (the page has three steps at most), each raised by the answer to the one before; for each, the bridge (the sentence that turns what the reader has just learned into this question), its answer in one sentence, the term of the field it needs, if any (Arabic and English, a name the field really uses), and the facts it needs from the references or the stories. One step is WHAT IT CHANGED AND WHAT IS DISPUTED: what the idea changed in economics or in policy, and what later evidence or another school says against it, with who says it, from the references; an idea told as settled truth, or a rival school told as a caricature, misleads.
@@ -824,7 +863,7 @@ Work it out in this order:
 5. LEFT OUT: what in the references is true but not on the path, each named. The life story stays out: one sentence on who the economist was is all the piece needs, never schooling, posts, prizes or honours.
 6. THE ENDING: the answer to the headline in one plain sentence, and what the idea shows about this week's story, in the story's facts only, never what the economist would say of it.
 7. THE SPECIALIST'S CHECK: anything above a historian of thought or a specialist of the field would call wrong or too simple, with the correct statement.
-Return one JSON object, in Arabic except a term's English: {"idea": "...", "picture": {"situation": "...", "limit": "..."}, "path": [{"bridge": "...", "question": "...", "answer": "...", "term": "Arabic (English): its relation or measure, or null", "facts": ["..."]}], "calculation": "...", "figure": "...", "left_out": ["..."], "ending": "...", "checks": ["..."]}`;
+Return one JSON object, in Arabic except a term's English: {"headline": "...", "idea": "...", "picture": {"situation": "...", "limit": "..."}, "path": [{"bridge": "...", "question": "...", "answer": "...", "term": "Arabic (English): its relation or measure, or null", "facts": ["..."]}], "calculation": "...", "figure": "...", "left_out": ["..."], "ending": "...", "checks": ["..."]}`;
   const { data } = await chat({
     role: "planner",
     system: WRITER_SYSTEM,
@@ -852,8 +891,9 @@ export async function writeIdea({ idea, topic, references, relatedArticles, log,
     log(`idea plan failed: ${String(error.message).slice(0, 140)}`);
     return null;
   });
+  const question = settleQuestion(topic, plan, { keep: idea.economists.flatMap((e) => e.ar.split(/\s+/)).filter((w) => w.length > 2), log });
   const user = `Write this week's piece of «الفكر الاقتصادي» for خازندار: one economist's idea, explained through a story of this week.
-THE QUESTION (the headline): ${topic.question_ar}
+THE QUESTION (the headline): ${question}
 THE IDEA: ${idea.economists.map((e) => `${e.ar} (${e.en})`).join("، ")}, ${idea.year}, ${idea.work}. ${idea.idea}
 ITS SCHOOL: ${idea.school}
 Today (UTC): ${new Date(today).toISOString().slice(0, 10)}
@@ -891,7 +931,7 @@ ${IDEA_SCHEMA}`;
   });
   const draft = normalizeDraft(data, { kind: "explainer" });
   if (plan) draft.lessonPlan = plan;
-  return { draft, model };
+  return { draft, model, question };
 }
 
 /** Word bounds of a house analysis (lede + body) for validateDraft: the brief asks for 600-900; the validator tolerates a margin.
@@ -1192,6 +1232,16 @@ Short sentences, one idea each, none over 30 words. Paragraphs separated by blan
   return { draft: normalizeDraft(draft), model: frameModel || model };
 }
 
+/** Authors a reading names one by one; above it, the first «وزملاؤه». Every reading published to November had four or fewer. */
+export const NAMED_AUTHORS = 4;
+/**
+ * Where a reading says who did the study (one statement, read by the writer, the reviser and their retries). From 24
+ * October to December the schema asked for a lede under 60 words that also named every author and institution, so 6 of
+ * the 11 readings published opened at 63 to 81 words and 6 gave their Arabic and Latin names before the finding (the
+ * oil and core inflation reading of 13 November: four authors, eight names, then what they found).
+ */
+const PAPER_CREDIT = `WHO FOUND IT. The lede is the finding, and says who found it by number and institution alone («باحثان في البنك الدولي»), with no personal name. The first paragraph after it, before any subhead, credits them in one or two sentences: every author with the institution, each transliterated with the Latin original in parentheses once, the verb in their number; more than ${NAMED_AUTHORS}: the first and «وزملاؤه». No author is dropped to save words.`;
+
 const PAPER_SYSTEM = `You are the senior economics writer of خازندار (Khazendar), an Arabic-language economics and business publication for educated readers across the Arab world. You write Khazendar's readings of research (قراءة في ورقة بحثية): you take ONE recently published, freely available economics paper and report what it found to educated non-economists in plain Arabic, the way a science or economics reporter writes up a study: the finding first, in words a reader can picture, then how the researchers know, what else they found, what they cannot claim, and what it may mean for Arab economies. You are a careful reader, not a promoter: the paper's findings are reported exactly as the paper states them, with their magnitudes, units, samples and periods; its caveats are kept; nothing is added from memory; and no finding is ever described as proven (never «تثبت الدراسة»). A statistic (a correlation, a coefficient, an elasticity) is translated into what it means before it is given, and only when the reader needs it; a term of art the reader does not need to follow the finding is left out. The implications for Arab economies are a hedged reading (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one), never asserted, and never attributed to the site.
 
 THE PAPER IS ENGLISH; THE READING IS ARABIC REPORTING, NOT ITS TRANSLATION (the owner, 2026-10-24, on a reading that followed its paper's abstract sentence by sentence: "sounds robotic and less human").
@@ -1199,6 +1249,7 @@ THE PAPER IS ENGLISH; THE READING IS ARABIC REPORTING, NOT ITS TRANSLATION (the 
 - The paper's own coined terms are said as what they mean, never as a new Arabic noun: "delegability" is never «قابلية التفويض»; "human raters" are people («أشخاص»), never «مقيّمون بشريون»; "upper bound" is «حدّ أقصى», never «سقف أعلى»; "preregistered" is «حدّدها قبل أن يبدأ»; the paper's "contribution" is «ما يضيفه». English sentence shapes are rebuilt: "by having X do Y" is «كلّف X بـ», never «بأن جعل»; a clause wedged between commas («، مقيساً بـ…،») becomes its own sentence.
 - One word for one idea: once a term is chosen («التفويض» or «الإسناد»), it stays; two words for one thing tell the reader there are two things.
 - A number as plainly as the paper allows: where the paper itself says "about twelve minutes", so does the reading («نحو 12 دقيقة», never «11.8 دقيقة»); 31% not 31.0%; a count the reader cannot use (task statements, a sample, a version number) is left out.
+- ${PAPER_CREDIT}
 
 ${HOUSE_STYLE}`;
 
@@ -1211,8 +1262,8 @@ const PAPER_SCHEMA = `{
   "title": "Arabic title, 35-85 characters: the paper's central finding as a plain statement a reader understands without the paper (e.g. ورقة من الفيدرالي: الإيجارات المرتفعة تدفع المستأجرين إلى المدن الأرخص), ONE idea, no clickbait; a colon only to name the institution",
   "subtitle": "Arabic dek: one sentence (max 160 chars), complete on its own (no «هؤلاء/هذه» pointing back at the headline), saying what the finding means for the reader's money, prices or country, with at most one figure he can picture (a share, an amount, a year); never a correlation, a coefficient or another statistic, and never «عوائد» for both returns and yields in one sentence",
   "slug": "english-kebab-case-slug-4-to-7-words",
-  "lede": "Opening paragraph, 2-3 sentences, under 60 words: what the paper finds, in plain words, naming every author and institution; no day of posting and no repository name (the source list carries them)",
-  "body": "Markdown, 400-600 words together with the lede, in the order a reader's questions come, never the paper's own order (context, method, results, limits): what the finding means in practice (a case the notes give), how the researchers know in ONE sentence, the other findings, each statistic said as what it shows, the paper's own caveats (required: beside the finding they limit, or in a short paragraph), and a paragraph on Arab economies only from a note tagged region (otherwise nothing: never a paragraph on what the paper cannot tell about the region, and never one built on its income groups). Subheads are optional, at most three, each a plain statement or the reader's next question; never an academic paper's labels (السؤال، البيانات والطريقة، النتائج، الحدود). Paragraphs of one to three sentences separated by blank lines; no bullet lists.",
+  "lede": "Opening paragraph, 2 sentences, about 40 words: what the paper finds, in plain words, with the researchers as a number and an institution; no personal name, no day of posting and no repository name (the source list carries them)",
+  "body": "Markdown, 400-600 words together with the lede, in the order a reader's questions come, never the paper's own order (context, method, results, limits): who found it (WHO FOUND IT above), what the finding means in practice (a case the notes give), how the researchers know in ONE sentence, the other findings, each statistic said as what it shows, the paper's own caveats (required: beside the finding they limit, or in a short paragraph), and a paragraph on Arab economies only from a note tagged region (otherwise nothing: never a paragraph on what the paper cannot tell about the region, and never one built on its income groups). Subheads are optional, at most three, each a plain statement or the reader's next question; never an academic paper's labels (السؤال، البيانات والطريقة، النتائج، الحدود). Paragraphs of one to three sentences separated by blank lines; no bullet lists.",
   "key_facts": [{"label": "short Arabic label (2-5 words) naming what the figure measures in plain words", "value": "a figure exactly as it appears in the paper's text that a reader can read without statistics (a share, an amount, a rate, a count, a year), e.g. 75% or 3,058 أسرة; never a correlation, a regression coefficient, a window length or a sample setting"}],
   "why_it_matters": "One Arabic paragraph (40-90 words): the one use this finding has for Arab policymakers, businesses or readers, hedged once as a reading, never by naming the site; never a chain of «قد…», never open with «يعكس/يمثل/يُعدّ»",
   "tags": ["3-5 Arabic tags: the topic, the institution, the country or region studied, and always the tag أوراق بحثية"],
@@ -1311,7 +1362,7 @@ ${notes.facts.map((f, i) => `${i + 1}. ${f.fact} [${f.job}]`).join("\n")}
  */
 export async function writePaperReading({ paper, text, notes = null, log, chatWith = chat, today = new Date() }) {
   // A preprint is said to be one, as science desks report them; a central bank's working paper needs no such line.
-  const status = paper.preprint && notes?.peerReviewed !== true ? "\nStatus: a preprint, not yet peer-reviewed: say so once, in the lede or the sentence after it («في دراسة لم تخضع بعد للتحكيم»)" : "";
+  const status = paper.preprint && notes?.peerReviewed !== true ? "\nStatus: a preprint, not yet peer-reviewed: say so once, in the lede or in the sentence that credits the authors («في دراسة لم تخضع بعد للتحكيم»)" : "";
   const user = `PAPER BRIEF FROM THE EDITOR
 Paper: ${paper.title_en}
 Institution / series: ${paper.institutionEn}${paper.institutionAr ? ` (${paper.institutionAr})` : ""}${status}${!notes && paper.authors?.length ? `\nAuthors (the repository's record): ${paper.authors.join("; ")}` : ""}
@@ -1324,7 +1375,7 @@ ${notes ? paperNotesBlock(notes) : `THE PAPER'S TEXT (the only material you may 
 ${text}
 `}
 TASK
-Write the reading for خازندار${notes ? " from the notes" : ""}. Name every author (transliterated, with the Latin original in parentheses once; more than three: the first and «وزملاؤه») and the institution in the lede, with the verb in their number. Report the findings exactly as the ${notes ? "notes state" : "paper states"} them: the same numbers, units, directions, samples and periods, attributed as the Arab desks attribute a study («وخلص الباحثون إلى أن»، «بحسب الدراسة»), the sentences about what was found and never about the paper; if the ${notes ? "notes give" : "text gives"} no number for something, leave it out rather than supplying one. Say what a statistic means before you give it («لم تعد السندات ترتفع حين تهبط الأسهم» before any correlation), and give the number only when the reader gains from it; a statistic in the headline, the dek or the box is never right. Explain a term only where the reader needs it to follow the finding, once, in a plain sentence. The method takes ONE sentence; leave out its machinery (window lengths, survey frequencies, unit conversions, counts of task statements) unless it changes how the finding should be read. Keep the paper's own caveats. A paragraph on Arab economies is written only from a ${notes ? "note tagged region" : "passage of the text about a named Arab country"}, naming that country and its figure, as a hedged reading (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one), and never generalised from one country to the region as fact; without one there is no such paragraph, and never one built on the paper's income groups or on what the paper cannot tell about the region (that is the WHAT THE SOURCES DO NOT SAY habit). The editor's angle is direction only: where the ${notes ? "notes do" : "text does"} not support it, drop it. Never write «تثبت الدراسة» or claim proof. No first person.
+Write the reading for خازندار${notes ? " from the notes" : ""}. Report the findings exactly as the ${notes ? "notes state" : "paper states"} them: the same numbers, units, directions, samples and periods, attributed as the Arab desks attribute a study («وخلص الباحثون إلى أن»، «بحسب الدراسة»), the sentences about what was found and never about the paper; if the ${notes ? "notes give" : "text gives"} no number for something, leave it out rather than supplying one. Say what a statistic means before you give it («لم تعد السندات ترتفع حين تهبط الأسهم» before any correlation), and give the number only when the reader gains from it; a statistic in the headline, the dek or the box is never right. Explain a term only where the reader needs it to follow the finding, once, in a plain sentence. The method takes ONE sentence; leave out its machinery (window lengths, survey frequencies, unit conversions, counts of task statements) unless it changes how the finding should be read. Keep the paper's own caveats. A paragraph on Arab economies is written only from a ${notes ? "note tagged region" : "passage of the text about a named Arab country"}, naming that country and its figure, as a hedged reading (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one), and never generalised from one country to the region as fact; without one there is no such paragraph, and never one built on the paper's income groups or on what the paper cannot tell about the region (that is the WHAT THE SOURCES DO NOT SAY habit). The editor's angle is direction only: where the ${notes ? "notes do" : "text does"} not support it, drop it. Never write «تثبت الدراسة» or claim proof. No first person.
 LENGTH: 400-600 words in the lede and body together. A draft under 380 words is sent back.
 Return one JSON object exactly in this shape:
 ${PAPER_SCHEMA}`;
@@ -1345,21 +1396,22 @@ ${PAPER_SCHEMA}`;
       // Every author by name (2026-10-24: the published reading and three of five rewrites named one of two authors, one
       // of them with both in its notes).
       const missing = missingAuthors(d, notes?.authors?.map((a) => a.en) ?? paper.authors);
-      if (missing.length) throw new Error(`name every author in the lede (transliterated, with the Latin original in parentheses once): missing ${missing.join(", ")}`);
+      if (missing.length) throw new Error(`credit every author in the first paragraph after the lede (transliterated, with the Latin original in parentheses once): missing ${missing.join(", ")}`);
     },
   });
   return { draft: normalizeDraft(data), model };
 }
 
 /**
- * The authors a reading must name, by any surname in Latin (the first alone above three), or [] when none is missing.
+ * The authors a reading must name, by any surname in Latin (the first alone above NAMED_AUTHORS), or [] when none is
+ * missing. The lede and the body both count: where they stand is structureFaults()'s to say (style.mjs).
  * The writer is held to it, and so is the reviser: on 2026-10-24 a revision dropped the Latin originals of three Fed
  * authors the writer had named.
  */
 export function missingAuthors(draft, authors) {
   const names = (authors ?? []).filter(Boolean);
   const prose = `${draft?.lede ?? ""}\n${draft?.body ?? ""}`;
-  return (names.length > 3 ? names.slice(0, 1) : names).filter((name) => {
+  return (names.length > NAMED_AUTHORS ? names.slice(0, 1) : names).filter((name) => {
     const parts = String(name).split(/\s+/).filter(Boolean);
     return !(parts.length > 1 ? parts.slice(1) : parts).some((p) => prose.includes(p));
   });
