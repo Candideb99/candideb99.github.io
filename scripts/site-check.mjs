@@ -15,13 +15,16 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isFigure } from "../pipeline/lib/keyfacts.mjs";
-import { agendaFaults, articleFootFaults, bareFigures, boardFaults, clockFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, openingFaults, pageHeadFaults, photoCredit, photoSourceFaults, readAlsoFaults, readingFaults, readingsFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
+import { agendaFaults, articleFootFaults, bareFigures, boardFaults, clockFaults, conceptFaults, countFaults, figureModuleFaults, filePageFaults, filesIndexFaults, interactiveFaults, latestPageFaults, openingFaults, pageHeadFaults, photoCredit, photoSourceFaults, readAlsoFaults, readingFaults, readingsFaults, selfLabelLinks, topicPageFaults } from "./site-furniture.mjs";
 
 const DIST = path.resolve(process.argv[2] ?? "dist");
 if (!existsSync(DIST)) {
   console.log(`site-check: ${DIST} does not exist; build the site first (npm run build)`);
   process.exit(1);
 }
+
+const GUIDE_PAGE = path.join(DIST, "explainers", "terms", "index.html");
+const GUIDE = new Set(existsSync(GUIDE_PAGE) ? [...readFileSync(GUIDE_PAGE, "utf8").matchAll(/class="guide__item" id="([^"]+)"/g)].map((m) => m[1]) : []);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -107,6 +110,8 @@ for (const page of pages) {
   for (const what of figureModuleFaults(html)) fault(page, what);
   // An agenda note said again under a later event (agendaFaults(), 2026-11-20).
   for (const what of agendaFaults(html)) fault(page, what);
+  // A term of «دليل المفاهيم» twice, without its meaning or lesson, or a link to one it does not hold (conceptFaults(), 2026-12-16).
+  for (const what of conceptFaults(html, GUIDE)) fault(page, what);
   // «منذ ساعة», «غداً» or a module's «الآن» written into the built page, a price left behind without its day (clockFaults(), 2026-12-16).
   for (const what of clockFaults(html)) fault(page, what);
   // An instrument printed twice on the board, an instrument's oldest close without its move (boardFaults(), 2026-11-20).

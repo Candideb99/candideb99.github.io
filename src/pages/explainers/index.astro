@@ -12,13 +12,20 @@
  */
 import Base from "@layouts/Base.astro";
 import StoryCard from "@components/StoryCard.astro";
+import LinkRow from "@components/LinkRow.astro";
 import { getArticles } from "@lib/articles";
 import { EXPLAINER_KINDS, getSection } from "@lib/sections";
+import { CONCEPTS, conceptHref, conceptIndex, GUIDE_HREF } from "@lib/concepts";
 
 const section = getSection("explainers");
-const pieces = (await getArticles()).filter((a) => a.data.section === "explainers" && EXPLAINER_KINDS.some((k) => k.kind === a.data.kind));
+const articles = await getArticles();
+const pieces = articles.filter((a) => a.data.section === "explainers" && EXPLAINER_KINDS.some((k) => k.kind === a.data.kind));
 const lead = pieces[0];
 const blocks = EXPLAINER_KINDS.map((k) => ({ ...k, items: pieces.filter((a) => a !== lead && a.data.kind === k.kind).slice(0, k.take) })).filter((b) => b.items.length > 0);
+// The way in for a reader who met a term in a story (2026-12-16): the terms the news uses most, then the guide.
+const guide = new Map(conceptIndex(articles).map((c) => [c.id, c]));
+const terms = CONCEPTS.flatMap((e) => guide.get(e.id) ?? []).slice(0, 5).map((c) => ({ href: conceptHref(c), name: c.term }));
+if (terms.length) terms.push({ href: GUIDE_HREF, name: "كل المفاهيم" });
 const printed = [lead, ...blocks.flatMap((b) => b.items)].filter(Boolean).map((a) => a.id);
 ---
 
@@ -27,6 +34,7 @@ const printed = [lead, ...blocks.flatMap((b) => b.items)].filter(Boolean).map((a
     <header class="page-head">
       <h1 class="page-title">{section.name}</h1>
       <p class="page-intro">{section.description}</p>
+      <LinkRow label="دليل المفاهيم:" links={terms} />
     </header>
     {lead ? (
       <div class="hub__lead">

@@ -363,6 +363,24 @@ export function agendaFaults(html) {
 }
 
 /**
+ * «دليل المفاهيم» (2026-12-16, src/lib/concepts.ts): a term at one address with its meaning and its lesson, and no link
+ * to a term the guide does not hold (`ids`, read from the guide's own page): a lesson that went took its entry with it.
+ */
+export function conceptFaults(html, ids = null) {
+  const out = [];
+  const seen = new Set();
+  for (const m of html.matchAll(/<div class="guide__item" id="([^"]+)"[^>]*>([\s\S]*?)<\/div>/g)) {
+    if (seen.has(m[1])) out.push(`the guide prints «${m[1]}» twice`);
+    seen.add(m[1]);
+    const text = m[2].match(/class="guide__text"[^>]*>([\s\S]*?)<\/dd>/)?.[1].replace(/<[^>]+>/g, "").trim();
+    if (!text) out.push(`the guide's «${m[1]}» without its meaning`);
+    if (!/class="guide__lesson"[\s\S]*?href="\/articles\//.test(m[2])) out.push(`the guide's «${m[1]}» without its lesson`);
+  }
+  if (ids) for (const m of html.matchAll(/href="\/explainers\/terms\/#([^"]+)"/g)) if (!ids.has(m[1])) out.push(`a link to «${m[1]}», which the guide does not hold`);
+  return out;
+}
+
+/**
  * What a built page says of time (2026-12-16): only what stays true however old it grows. A time reads as its date and
  * an agenda's day by its name, which the page's clock turns into «منذ ساعتين» and «غداً» (Base.astro); a module is never
  * headed «الآن»; a price the last refresh did not reach prints its own day. With scripts off, the build of 24 November

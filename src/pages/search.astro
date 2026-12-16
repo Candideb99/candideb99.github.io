@@ -53,6 +53,8 @@ const browse = Object.entries(TOPICS)
       </div>
       {/* The page the query names: its subject's, file's, region's or section's own page, where its stories are kept. */}
       <p class="search__page ui" hidden><span class="search__page-label"></span> <a href="/"></a></p>
+      {/* And the term it names, in «دليل المفاهيم» (2026-12-16): what it means, above the stories that use it. */}
+      <p class="search__page search__term ui" hidden><span class="search__page-label"></span> <a href="/explainers/terms/"></a></p>
       <ol class="search__list"></ol>
       {/* Twenty at a time, and the rest a tap away: «110 نتائج، تُعرض أول 20» had no way to the other ninety. */}
       <button type="button" class="search__more" hidden>المزيد من النتائج</button>
@@ -87,6 +89,7 @@ const browse = Object.entries(TOPICS)
     var more = document.querySelector(".search__more");
     var browse = document.querySelector(".search__browse");
     var pageLine = document.querySelector(".search__page");
+    var termLine = document.querySelector(".search__term");
     // The subjects show while there is nothing to list: before a search, and when one finds nothing.
     function offer(show) {
       if (browse) browse.hidden = !show;
@@ -108,12 +111,16 @@ const browse = Object.entries(TOPICS)
       if (PAGES) return Promise.resolve(PAGES);
       return fetch("/search-pages.json")
         .then(function (r) { return r.json(); })
-        .then(function (list) { PAGES = new Map(list.map(function (p) { return [p[0], p]; })); return PAGES; })
+        .then(function (list) {
+          var of = function (term) { return new Map(list.filter(function (p) { return (p[1] === "t") === term; }).map(function (p) { return [p[0], p]; })); };
+          PAGES = { pages: of(false), terms: of(true) };
+          return PAGES;
+        })
         // A list that did not arrive is asked for again at the next search: kept as an empty one, a single failure left
         // «مصر» without its region's line until the page was loaded again (2026-11-23).
-        .catch(function () { return new Map(); });
+        .catch(function () { return { pages: new Map(), terms: new Map() }; });
     }
-    var KIND = { m: "صفحة الموضوع:", q: "صفحة القسم:", r: "صفحة المنطقة:", f: "صفحة الملف:" };
+    var KIND = { m: "صفحة الموضوع:", q: "صفحة القسم:", r: "صفحة المنطقة:", t: "في دليل المفاهيم:", f: "صفحة الملف:" };
     function pageKey(s) {
       return String(s == null ? "" : s).replace(/[ً-ْٰـ]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ").trim().toLowerCase();
     }
@@ -124,17 +131,19 @@ const browse = Object.entries(TOPICS)
     }
     // The line waits for the list, and is drawn only if the query is still the one it was read for.
     function showPage(q, id) {
-      if (!pageLine) return;
-      if (!q) { pageLine.hidden = true; return; }
-      pagesList().then(function (map) {
+      var lines = [[pageLine, "pages"], [termLine, "terms"]].filter(function (l) { return l[0]; });
+      if (!q) { lines.forEach(function (l) { l[0].hidden = true; }); return; }
+      pagesList().then(function (named) {
         if (id !== current) return;
-        var p = namedPage(map, q);
-        pageLine.hidden = !p;
-        if (!p) return;
-        pageLine.querySelector(".search__page-label").textContent = KIND[p[1]] || "";
-        var a = pageLine.querySelector("a");
-        a.textContent = p[2];
-        a.setAttribute("href", p[3] || "/tags/" + encodeURIComponent(p[2]) + "/");
+        lines.forEach(function (l) {
+          var p = namedPage(named[l[1]], q);
+          l[0].hidden = !p;
+          if (!p) return;
+          l[0].querySelector(".search__page-label").textContent = KIND[p[1]] || "";
+          var a = l[0].querySelector("a");
+          a.textContent = p[2];
+          a.setAttribute("href", p[3] || "/tags/" + encodeURIComponent(p[2]) + "/");
+        });
       });
     }
     // One whole word is searched as a whole word: Pagefind cuts the last word to its stem and matches it as the start of
@@ -475,6 +484,7 @@ const browse = Object.entries(TOPICS)
   .search__sort button[aria-pressed="true"] { color: var(--green); font-weight: 700; }
   /* The page the query names: a ruled line over the results, as «اقرأ أيضاً» runs inside a story. */
   .search__page { margin-top: 0.5rem; padding-block: 0.55rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); color: var(--ink-3); }
+  .search__page:not([hidden]) + .search__term { margin-top: 0; border-top: 0; }
   .search__page[hidden] { display: none; }
   .search__page-label { font-weight: 700; margin-inline-end: 0.25rem; }
   .search__page a { font-family: var(--font-body); font-weight: 700; font-size: var(--n-text); color: var(--green); text-decoration: none; }

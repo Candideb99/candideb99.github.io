@@ -1,0 +1,60 @@
+---
+/**
+ * «دليل المفاهيم» (2026-12-16, src/lib/concepts.ts has the rules): every term on one page, under its letter, with the
+ * definition our lesson gives it and the lesson. One page and not one per term: a definition is a line, and 196 pages
+ * of a line would be 196 empty pages. Plain links and addresses (#core-inflation), so it needs no script and Back
+ * returns the reader to the story. A lesson is opened from its start: its own glossary holds the sentence already
+ * read here, in a box printed twice (beside the text and, on a phone, inside it), where an address would land on the
+ * hidden copy.
+ */
+import Base from "@layouts/Base.astro";
+import { getArticles, articleHref } from "@lib/articles";
+import { conceptIndex, GUIDE_HREF } from "@lib/concepts";
+import { headline, isolateNumbers } from "@lib/bidi";
+
+const concepts = conceptIndex(await getArticles());
+const letters = [...new Set(concepts.map((c) => c.letter))].map((letter) => ({ letter, items: concepts.filter((c) => c.letter === letter) }));
+const intro = "معاني مصطلحات تتكرر في الأخبار الاقتصادية، ومع كل مصطلح الدرس الذي يشرحه.";
+---
+
+<Base title="دليل المفاهيم" description={intro} path={GUIDE_HREF} section="explainers" noindex={concepts.length === 0}>
+  <section class="wrap block" data-section="explainers" data-pagefind-ignore>
+    <header class="page-head">
+      <p class="page-head__section ui"><a href="/explainers/">مدخل إلى علم الاقتصاد</a></p>
+      <h1 class="page-title">دليل المفاهيم</h1>
+      <p class="page-intro">{intro} {concepts.length === 0 && <span>لم تُنشر دروس تعرّف مصطلحات الدليل بعد.</span>}</p>
+    </header>
+    <div class="guide">
+      {letters.map((l) => (
+        <section class="guide__letter" aria-labelledby={`letter-${l.items[0].id}`}>
+          <h2 id={`letter-${l.items[0].id}`} class="module__head">{l.letter}</h2>
+          <dl class="guide__list">
+            {l.items.map((c) => (
+              <div class="guide__item" id={c.id}>
+                <dt class="guide__term">{c.term}</dt>
+                <dd class="guide__text" set:html={isolateNumbers(c.definition)} />
+                <dd class="guide__lesson"><span class="guide__label ui">الدرس:</span> <a href={articleHref(c.lesson)} set:html={headline(c.lesson.data.title)} /></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Two columns that balance themselves on a desk, one on a phone; a letter stays whole, so no column opens on terms without their letter. */
+  .guide { columns: 2 24rem; column-gap: calc(var(--col-gap) * 2); column-rule: 1px solid var(--rule); }
+  .guide__letter { padding-bottom: 1.5rem; break-inside: avoid; }
+  .guide__list { margin: 0; }
+  .guide__item { break-inside: avoid; padding-block: 0.8rem; border-top: 1px solid var(--rule); scroll-margin-top: 4.5rem; }
+  .guide__item:first-child { border-top: 0; padding-top: 0.2rem; }
+  .guide__item:target { background: var(--paper-2); box-shadow: 0 0 0 0.6rem var(--paper-2); }
+  .guide__term { font-family: var(--font-title); font-weight: 700; font-size: var(--t-list); line-height: 1.45; color: var(--ink); }
+  .guide__text { margin: 0.1rem 0 0; font-size: var(--n-text); line-height: 1.75; color: var(--ink-2); max-width: var(--measure); }
+  .guide__lesson { margin: 0.3rem 0 0; font-size: var(--n-text); line-height: 1.6; }
+  .guide__label { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-3); margin-inline-end: 0.2rem; }
+  .guide__lesson a { color: var(--green); text-decoration: none; padding-block: 0.3rem; }
+  .guide__lesson a:hover { text-decoration: underline; }
+</style>

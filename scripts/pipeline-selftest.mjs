@@ -2939,7 +2939,10 @@ if (spawnSync("git", ["--version"]).status === 0) {
   const pageLabel = { textContent: "" };
   const pageLink = { textContent: "", href: "", setAttribute(name, value) { this[name] = value; } };
   const pageLine = { hidden: true, querySelector: (s) => (s === "a" ? pageLink : pageLabel) };
-  const nodes = { ".search__clear": element(), ".search__status": status, ".search__sort": { ...element(), querySelectorAll: () => buttons }, ".search__list": list, ".search__more": more, ".search__page": pageLine };
+  const termLabel = { textContent: "" };
+  const termLink = { textContent: "", href: "", setAttribute(name, value) { this[name] = value; } };
+  const termLine = { hidden: true, querySelector: (s) => (s === "a" ? termLink : termLabel) };
+  const nodes = { ".search__term": termLine, ".search__clear": element(), ".search__status": status, ".search__sort": { ...element(), querySelectorAll: () => buttons }, ".search__list": list, ".search__more": more, ".search__page": pageLine };
   // Each search waits until the test answers it; a held result's text, until the test releases it.
   const searches = [];
   const held = [];
@@ -2969,8 +2972,16 @@ if (spawnSync("git", ["--version"]).status === 0) {
   // /search-pages.json, served here by a stand-in `fetch`.
   const { NAME_FIXES } = await import("../pipeline/lib/spellings.mjs");
   const spellings = NAME_FIXES.map(([re, to]) => [re.source, re.flags, to]);
-  const pages = [["النفط", "m", "النفط", "/topics/energy/oil/"], ["دونالد ترامب", "f", "دونالد ترامب"], ["ترامب", "f", "دونالد ترامب"]];
-  const servePages = async (url) => ({ json: async () => (url === "/search-pages.json" ? pages : []) });
+  const pages = [["النفط", "m", "النفط", "/topics/energy/oil/"], ["دونالد ترامب", "f", "دونالد ترامب"], ["ترامب", "f", "دونالد ترامب"], ["عوائد السندات", "m", "السندات", "/topics/markets/bonds/"], ["عوائد السندات", "t", "عائد السند", "/explainers/terms/#bond-yield"]];
+  // The list does not arrive the first time it is asked for, and the searches after that one still offer their pages.
+  let down = true;
+  const servePages = async (url) => {
+    if (down) {
+      down = false;
+      throw new Error("offline");
+    }
+    return { json: async () => (url === "/search-pages.json" ? pages : []) };
+  };
   new Function("document", "history", "location", "__pagefind", "runSource", "spellings", "fetch", script.replace('import("/pagefind/pagefind.js")', "__pagefind()"))({ getElementById: () => input, querySelector: (s) => nodes[s] }, { replaceState() {} }, { pathname: "/search/", search: "" }, async () => pagefind, undefined, spellings, servePages);
   input.value = "النفط";
   form.fire("submit");
@@ -3031,6 +3042,43 @@ if (spawnSync("git", ["--version"]).status === 0) {
   ], [
     "أبل", ['"أبل"', 1, "نتيجة واحدة"], ['"النف"', 2], "ترامب", '"ترامب"', "نتيجتان عن «ترامب»", [false, "صفحة الملف:", "دونالد ترامب", `/tags/${encodeURIComponent("دونالد ترامب")}/`], "التضخم في مصر", ["false", "true"], [false, "صفحة الموضوع:", "/topics/energy/oil/"], ["true", "false"], 0,
   ]);
+  await ask("عوائد السندات");
+  const both = [pageLine.hidden, pageLink.href, termLine.hidden, termLabel.textContent, termLink.textContent, termLink.href];
+  await ask("النفط");
+  check("a query that names a subject and a term offers both, and a subject alone no term", [both, pageLine.hidden, termLine.hidden], [[false, "/topics/markets/bonds/", false, "في دليل المفاهيم:", "عائد السند", "/explainers/terms/#bond-yield"], false, true]);
+}
+
+// «دليل المفاهيم» (src/lib/concepts.ts, 2026-12-16): each term with a lesson's own definition, never one that is about
+// something else or about one week, and nothing without a lesson.
+{
+  const { CONCEPTS, conceptIndex, conceptNames } = await import(new URL("../src/lib/concepts.ts", import.meta.url).href);
+  const { normalizeArabic } = await import("../src/lib/tag-map.mjs");
+  const lesson = (id, title, facts, { body = "", kind = "explainer", at = "2026-11-01T08:00:00Z" } = {}) => ({ id, body, data: { kind, title, subtitle: "", publishedAt: at, keyFacts: facts.map(([label, value]) => ({ label, value })) } });
+  const read = (articles) => conceptIndex(articles).map((c) => [c.id, c.definition, c.lesson.id]);
+  check("an empty archive has an empty guide, and so has one without lessons", [read([]), read([lesson("n", "خبر", [["التضخم الأساسي", "تغير الأسعار من دون الغذاء والطاقة"]], { kind: "news" })]), conceptNames([])], [[], [], []]);
+  check("a definition carrying its week's figure is left for one that will still be true", read([
+    lesson("a", "التضخم الأساسي يتباطأ", [["التضخم الأساسي", "ارتفاع الأسعار بلا غذاء ولا طاقة، وبلغ 2.4% في أغسطس"]], { at: "2026-11-09T08:00:00Z" }),
+    lesson("b", "لماذا ترفع البنوك الفائدة؟", [["التَّضخّم الأساسي", "تغيّر الأسعار باستثناء الغذاء والطاقة"]]),
+  ]), [["core-inflation", "تغيّر الأسعار باستثناء الغذاء والطاقة", "b"]]);
+  const oil = lesson("oil", "لماذا هبط النفط؟", [["العقود الآجلة", "اتفاق على شراء براميل تُسلَّم لاحقاً بسعر اليوم"], ["علاوة المخاطر", "ما يدفعه المشترون تحسباً لانقطاع الإمدادات"]]);
+  const shares = lesson("shares", "لماذا هوى السهم؟", [["العقود الآجلة", "اتفاق على شراء مؤشر الأسهم لاحقاً بسعر اليوم"], ["علاوة المخاطر", "ما يطلبه المستثمر مقابل حمل المخاطرة"]]);
+  check("a lesson on shares gives no oil definition, and each risk premium its own", [read([shares]).map((r) => r[0]), read([oil, shares]).map((r) => [r[0], r[2]])], [["equity-risk-premium"], [["oil-futures", "oil"], ["oil-risk-premium", "oil"], ["equity-risk-premium", "shares"]]]);
+  const names = new Map(conceptNames(conceptIndex([oil, shares])).map(([key, label, href]) => [key, [label, href]]));
+  check("a search reads a term's spellings, a shared name leads to both, and a name we do not have to none", [names.get(normalizeArabic("العقود الاجلة")), names.get(normalizeArabic("عِلاوة المخاطر")), names.get(normalizeArabic("العقود الآجلة للأسهم"))], [
+    ["العقود الآجلة في سوق النفط", "/explainers/terms/#oil-futures"], ["علاوة المخاطر في سوق النفط، وعلاوة المخاطرة في الأسهم", "/explainers/terms/#oil-risk-premium"], undefined,
+  ]);
+  check("of two lessons the one whose headline names the term explains it", read([lesson("by", "لماذا تراجع الذهب؟", [["عائد السند", "ما يجنيه المشتري قياساً إلى ما دفعه"]], { at: "2026-11-20T08:00:00Z", body: "عائد السند عائد السند" }), lesson("on", "ارتفع عائد السندات، فمن ربح؟", [["عائد السند", "ما يجنيه المشتري سنوياً، ويتحرك عكس السعر"]])])[0][2], "on");
+  const owners = new Map();
+  for (const c of CONCEPTS) for (const key of new Set([c.term, ...c.labels, ...(c.search ?? [])].map(normalizeArabic))) owners.set(key, [...(owners.get(key) ?? []), c]);
+  check("concepts.json: one address a term, and a name two terms share is guarded in both", [new Set(CONCEPTS.map((c) => c.id)).size === CONCEPTS.length, CONCEPTS.filter((c) => !/^[a-z][a-z-]+$/.test(c.id)).length, [...owners.values()].filter((list) => list.length > 1 && list.some((c) => !c.about?.length)).length], [true, 0, 0]);
+  const { conceptFaults } = await import("./site-furniture.mjs");
+  const item = (id, text, href) => `<div class="guide__item" id="${id}"><dt class="guide__term">عائد السند</dt><dd class="guide__text">${text}</dd><dd class="guide__lesson"><a href="${href}">درس</a></dd></div>`;
+  check("the site check finds a term printed twice, one without its meaning or its lesson, and an address that leads nowhere", [
+    conceptFaults(item("a", "معنى", "/articles/x/") + item("a", "", "/articles/x/") + item("b", "معنى", "/y/")).length,
+    conceptFaults(item("a", "معنى", "/articles/x/")),
+    conceptFaults(`<a href="/explainers/terms/#gone">x</a>`, new Set(["a"])).length,
+    conceptFaults(`<a href="/explainers/terms/#a">x</a><a href="/explainers/terms/">كل المفاهيم</a>`, new Set(["a"])),
+  ], [3, [], 1, []]);
 }
 
 // A field Yahoo leaves empty is no price (a review of 2026-11-01: `regularMarketPrice: null` was read as 0 and reached

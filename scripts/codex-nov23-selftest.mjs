@@ -164,7 +164,8 @@ check("the search reads neither the standing note under the sources nor the seco
   check("a printed story opens its sources, the moving line heeds a change of motion setting, and the copy button keeps its own words",
     [source("src/components/Sources.astro").includes('window.addEventListener("beforeprint"'), source("src/components/Marquee.astro").includes('calm.addEventListener("change"'), source("src/components/Share.astro").includes("clearTimeout(back);")], [true, true, true]);
   const search = source("src/pages/search.astro");
-  check("a search whose results do not arrive says so, and a list that did not arrive is asked for again", [search.includes('say("تعذّر تحميل النتائج. تحقق من الاتصال وحاول مرة أخرى.");'), search.includes(".catch(function () { return new Map(); });"), search.includes("PAGES = new Map(); return PAGES; })")], [true, true, false]);
+  check("a search whose results do not arrive says so, and a list that did not arrive is asked for again", [search.includes('say("تعذّر تحميل النتائج. تحقق من الاتصال وحاول مرة أخرى.");'), // The list failing once and asked for again is run in pipeline-selftest.mjs (`down`); here, that a failure is never kept.
+    /\.catch\(function \(\) \{ return \{ pages: new Map\(\), terms: new Map\(\) \}; \}\);/.test(search), /catch\(function[^}]*PAGES = /.test(search)], [true, true, false]);
 }
 
 // Codex's sixth review of the same day.
