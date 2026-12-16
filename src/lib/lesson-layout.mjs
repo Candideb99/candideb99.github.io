@@ -59,6 +59,19 @@ function partSignature(part) {
 }
 
 /**
+ * The paragraphs at the top level of a body's HTML, never one inside a quotation, a list or a table: a cut there would
+ * break it in two. «اقرأ أيضاً» counts and cuts by the same paragraphs (lib/read-also.mjs).
+ * @param {string} html
+ * @returns {Array<{ html: string, start: number, end: number }>}
+ */
+export function topParagraphs(html) {
+  const opened = (tag, before) => (before.match(new RegExp(`<${tag}[\\s>]`, "g")) ?? []).length - (before.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
+  return [...html.matchAll(/<p[\s>][\s\S]*?<\/p>/g)]
+    .filter((m) => ["blockquote", "ul", "ol", "table"].every((tag) => opened(tag, html.slice(0, m.index)) === 0))
+    .map((m) => ({ html: m[0], start: m.index ?? 0, end: (m.index ?? 0) + m[0].length }));
+}
+
+/**
  * @param {string} html the body's rendered HTML
  * @param {{ diagram?: any, worked?: any }} parts the explainer's figure and worked example, each with its `section`
  * @returns {Array<{ html: string } | { part: "diagram" | "worked" }> | null} the body in pieces, or null for no cut
@@ -66,15 +79,10 @@ function partSignature(part) {
 export function placeLessonParts(html, parts) {
   html = String(html ?? "");
   const heads = [...html.matchAll(/<h2[\s>]/g)].map((m) => m.index ?? 0);
-  // Paragraphs at the top level of the body only: a cut inside a quotation or a list would break it in two.
-  const opened = (tag, before) => (before.match(new RegExp(`<${tag}[\\s>]`, "g")) ?? []).length - (before.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
-  const paragraphs = [...html.matchAll(/<p[\s>][\s\S]*?<\/p>/g)]
-    .filter((m) => ["blockquote", "ul", "ol", "table"].every((tag) => opened(tag, html.slice(0, m.index)) === 0))
-    .map((m) => {
-      const start = m.index ?? 0;
-      const text = textOf(m[0]);
-      return { end: start + m[0].length, section: heads.filter((h) => h < start).length, words: words(text), figures: figures(text) };
-    });
+  const paragraphs = topParagraphs(html).map((p) => {
+    const text = textOf(p.html);
+    return { end: p.end, section: heads.filter((h) => h < p.start).length, words: words(text), figures: figures(text) };
+  });
   /** @type {Array<{ at: number, part: "diagram" | "worked" }>} */
   const cuts = [];
   for (const name of /** @type {const} */ (["diagram", "worked"])) {

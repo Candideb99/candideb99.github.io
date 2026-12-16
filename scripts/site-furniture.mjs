@@ -5,6 +5,8 @@
  * of its own so the self-test can read it on a sample page.
  */
 import { INDEX_MAX, RUNNING_DAYS } from "../src/lib/files-index.mjs";
+import { topParagraphs } from "../src/lib/lesson-layout.mjs";
+import { READ_ALSO_MIN } from "../src/lib/read-also.mjs";
 
 /**
  * The faults of the parts a reader works with his pointer or finger (2026-11-16): a chart's note must have a line for
@@ -156,6 +158,40 @@ export function articleFootFaults(html) {
   }
   const kind = html.match(/<p class="article__kind"[^>]*>([\s\S]*?)<\/p>/)?.[1]?.replace(/<[^>]+>/g, "").trim();
   if (kind && kind !== "شرح مبسّط" && /<p class="sources__note"[^>]*>[\s\S]*?هذا الشرح/.test(sources)) out.push(`the note under «${kind}» calls it «هذا الشرح»`);
+  return out;
+}
+
+/**
+ * «اقرأ أيضاً» on an article page (2026-12-16, the improvement plan's §4A: the page of Emaar's offer held the
+ * explanation written about it in its HTML and showed it to nobody). The line printed outside the text was hidden by the
+ * page's own style until a script moved it in, so a story under five paragraphs never showed its first recommendation
+ * (75 of the archive's 569) and a reader without scripts never saw it on any story; counting links in the HTML missed
+ * it. Faults: the line outside the story's text, a style that hides it, a label with no story, the line inside a story
+ * too short for it (READ_ALSO_MIN, src/lib/read-also.mjs), and a recommended story printed a second time in the list
+ * beside the text, «المزيد من …» or the «آخر الأخبار» strip.
+ */
+export function readAlsoFaults(html) {
+  const out = [];
+  const links = (s) => new Set([...s.matchAll(/href="(\/articles\/[^"#?]+?)\/?"/g)].map((m) => m[1]));
+  const bodies = [...html.matchAll(/<div class="prose" data-body[^>]*>([\s\S]*?)<\/div>/g)].map((m) => m[1]);
+  const lines = [...html.matchAll(/<aside class="also"[\s\S]*?<\/aside>/g)].map((m) => m[0]);
+  const within = bodies.join("").match(/<aside class="also"/g)?.length ?? 0;
+  if (lines.length > 1) out.push(`the «اقرأ أيضاً» line printed ${lines.length} times`);
+  if (lines.length > within) out.push("the «اقرأ أيضاً» line printed outside the story's text, where it waits for a script");
+  const paragraphs = bodies.reduce((n, body) => n + topParagraphs(body).length, 0);
+  if (within && paragraphs < READ_ALSO_MIN) out.push(`the «اقرأ أيضاً» line inside a story of ${paragraphs} paragraphs (from ${READ_ALSO_MIN})`);
+  if (lines.some((l) => !links(l).size)) out.push("«اقرأ أيضاً» over no story in the text");
+  if (lines.length && [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].some((m) => /\.also(?:\[[^\]]*\])?\s*\{[^}]*(?:display:\s*none|visibility:\s*hidden)/.test(m[1]))) out.push("a style of the page hides the «اقرأ أيضاً» line");
+  const places = [
+    ["the line in the text", lines.join("")],
+    ["the list beside the text", html.match(/<section class="side-related"[\s\S]*?<\/section>/)?.[0] ?? ""],
+    ["«المزيد من …»", html.match(/<section class="wrap--article article__more"[\s\S]*?<\/section>/)?.[0] ?? ""],
+    ["the «آخر الأخبار» strip", html.match(/<ul class="ticker__list"[\s\S]*?<\/ul>/)?.[0] ?? ""],
+  ].map(([where, part]) => [where, links(part)]);
+  for (const href of new Set([...places[0][1], ...places[1][1]])) {
+    const at = places.filter(([, set]) => set.has(href)).map(([where]) => where);
+    if (at.length > 1) out.push(`a recommended story printed in ${at.join(" and in ")}: ${href}/`);
+  }
   return out;
 }
 

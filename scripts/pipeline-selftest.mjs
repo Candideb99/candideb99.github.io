@@ -41,6 +41,7 @@ import { IDEA_HOSTS, IDEA_SOURCE_CHARS, excerpt, fieldCounts, ideaCandidates, id
 import { selectIdea } from "../pipeline/lib/select.mjs";
 import { photoFree } from "../pipeline/lib/photo-key.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
+import { placeReadAlso } from "../src/lib/read-also.mjs";
 import { fixNames, judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { CUTTABLE, cutToSources, mendAddsTextSum, normalizeCritique, programmaticChecks, TEXT_SUM } from "../pipeline/lib/verify.mjs";
 import { noveltyFault } from "../pipeline/lib/images.mjs";
@@ -2419,6 +2420,41 @@ if (spawnSync("git", ["--version"]).status === 0) {
       articleFootFaults(page({ also: "/articles/gold-week/", side: "/articles/oil-week/", item: citeNew, note: "كُتب هذا التحليل" })).length,
     ], [4, 0]);
     check("the site check finds an empty side column ruled beside a short story", [articleFootFaults(`<div class="article__layout"><div class="article__main"></div><aside class="article__side" data-astro-cid-x> </aside></div>`).length, articleFootFaults(`<div class="article__layout"><div class="article__main"></div></div>`).length], [1, 0]);
+  }
+  // «اقرأ أيضاً» in the text and beside it (2026-12-16): on the page of Emaar's offer, three paragraphs long, the first
+  // recommendation (the explanation written about it) was in the HTML and shown to nobody; a page read without scripts
+  // showed it on no story at all.
+  {
+    const body = (n) => Array.from({ length: n }, (_, i) => `<p>فقرة ${i + 1}</p>`).join("\n");
+    const placed = (stories, pieces) => {
+      const { inText, beside, pieces: out } = placeReadAlso(stories, pieces);
+      const cut = (out ?? []).findIndex((p) => "html" in p && p.after !== undefined);
+      return [inText ?? null, beside.join(""), cut < 0 ? null : `${cut}:${(out[cut].html.match(/فقرة \d+(?=<\/p>$)/) ?? ["?"])[0]}`];
+    };
+    const whole = (n) => [{ html: body(n) }];
+    check("no related story prints no «اقرأ أيضاً»; one or several on a short story all stand in the list, none lost", [placed([], whole(5)), placed(["a"], whole(3)), placed(["a", "b", "c"], whole(3)), placed(["a", "b"], whole(4))], [[null, "", null], [null, "a", null], [null, "abc", null], [null, "ab", null]]);
+    check("on a story of five paragraphs the first stands after the third and the rest in the list", [placed(["a"], whole(5)), placed(["a", "b", "c"], whole(5)), placed(["a", "b"], whole(9))], [["a", "", "0:فقرة 3"], ["a", "bc", "0:فقرة 3"], ["a", "b", "0:فقرة 3"]]);
+    // A lesson cut around its figure: the third paragraph leads into the figure, so the line waits for the next that does
+    // not close its piece; with none left, the first recommendation opens the list.
+    const lesson = [{ html: body(3) }, { part: "diagram" }, { html: "<h2>ثان</h2><p>فقرة 4</p><p>فقرة 5</p>" }, { part: "worked" }];
+    const cutEverywhere = [1, 2, 3, 4, 5].flatMap((n) => [{ html: `<p>فقرة ${n}</p>` }, { part: "diagram" }]);
+    const quoted = [{ html: `<p>فقرة 1</p><blockquote><p>قول</p><p>قول</p></blockquote><p>فقرة 2</p><p>فقرة 3</p>` }];
+    check("the line never parts a paragraph from the figure it leads into, nor counts a quotation's paragraphs, and a body it cannot read keeps the list whole", [placed(["a", "b"], lesson), placed(["a", "b"], cutEverywhere), placed(["a", "b"], quoted), placed(["a", "b"], null)], [["a", "b", "2:فقرة 4"], [null, "ab", null], [null, "ab", null], [null, "ab", null]]);
+    const cut = placeReadAlso(["a"], whole(6)).pieces[0];
+    check("the body keeps every word around the line", cut.html + cut.after, body(6));
+
+    const { readAlsoFaults } = await import("./site-furniture.mjs");
+    const line = (slug) => `<aside class="also" data-astro-cid-x><span class="also__head ui">اقرأ أيضاً</span>${slug ? `<a class="also__link" href="/articles/${slug}/">x</a>` : ""}</aside>`;
+    const page = ({ n = 6, at = "in", slug = "a", side = ["b"], more = [], strip = [], style = "" }) => {
+      const cards = (list) => list.map((x) => `<a href="/articles/${x}/">i</a><a href="/articles/${x}/">x</a>`).join("");
+      const text = at === "in" ? `${body(Math.min(3, n))}${line(slug)}${n > 3 ? body(n - 3) : ""}` : body(n);
+      return `<style>${style}</style><ul class="ticker__list">${cards(strip)}</ul><div class="article__main"><div class="prose" data-body data-astro-cid-x>${text}</div>${at === "out" ? line(slug) : ""}</div>` +
+        `${side.length ? `<section class="side-related">${cards(side)}</section>` : ""}<section class="wrap--article article__more">${cards(more)}</section>`;
+    };
+    const hidden = ".article__main[data-astro-cid-x]>.also[data-astro-cid-x]{display:none}";
+    check("the site check finds the hidden line of the old page, on a short story and a long one", [readAlsoFaults(page({ n: 3, at: "out", style: hidden })).length, readAlsoFaults(page({ n: 6, at: "out", style: hidden })).length], [2, 2]);
+    check("…and the line inside a short story, over no story, and a recommended story printed again beside the text, under it or in the strip", [readAlsoFaults(page({ n: 3 })).length, readAlsoFaults(page({ slug: "" })).length, readAlsoFaults(page({ side: ["a", "b"] })).length, readAlsoFaults(page({ more: ["b"] })).length, readAlsoFaults(page({ strip: ["a"] })).length], [1, 1, 1, 1, 1]);
+    check("…and passes the line in a long story, the list alone on a short one, and a page with nothing related", [readAlsoFaults(page({ style: ".also[data-astro-cid-x]{display:flex}" })).length, readAlsoFaults(page({ n: 3, at: "none", side: ["a", "b"] })).length, readAlsoFaults(page({ at: "none", side: [], more: ["c", "d"], strip: ["e"] })).length], [0, 0, 0]);
   }
   // The privacy page (2026-11-20): the host is Cloudflare Pages (GitHub Pages the mirror), the reader's two stored choices
   // are said, and no library is named that no story uses.
