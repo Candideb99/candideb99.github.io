@@ -1,0 +1,116 @@
+{
+  "mode": "explainer",
+  "startedAt": "2026-12-17T07:49:02.086Z",
+  "durationSec": 552,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟",
+      "section": "explainers",
+      "outcome": "published",
+      "mendedAfterReview": 4,
+      "mendIssues": [
+        "Wrong mechanism (a real error): in the apartment comparison, «ومن يشتري بعد الإعلان يدفع الزيادة مقدماً، فيتساوى في الربح مع من سبقه» is wrong as stated. The owner at the moment of the announcement gains a windfall the later buyer never gets. The sentence also contradicts the draft's own «فيربح من الخبر من كان يحمل الدولار لحظة صدوره وحده». It should say that the later buyer earns only the ordinary return on a comparable investment, and that the gain from the news goes to whoever owned the apartment on the day of the announcement.",
+        "Unsupported claim (a real error) and «حساب بلا شرح:» in the closing paragraph. «لا يبرر وفق التكافؤ إلا جزءاً صغيراً من صعود المؤشر» and «وأغلب ما تبقى يأتي من مسار أطول للفائدة الأمريكية... ومن طلب الملاذ الآمن» are a split of the 1.5% rise that no source makes and the text never computes. The `worked` example was removed instead of corrected, so the answer to the headline has no worked calculation. It needs to return in `worked`: the jump that parity justifies for the January bet, from the probability of 80.4% (entered as a fraction), the size of the hike in percent, and a period the hike stays in place marked `assumed`. Then compare the result with the index's rise of more than 1.5%. The sentence that gives the result must state its condition: that it is an upper bound, assuming foreign rates stay unchanged. The word «أغلب» goes, since nothing in the sources supports that proportion.",
+        "«شكل ضعيف:» (problem 7 remains): the `diagram` is still a chain of boxes («تتغير توقعات الفائدة الأمريكية» … «يأتي قرار يناير بعد القفزة») describing a path over time. The field draws this idea as a curve of the exchange rate over time: a horizontal line for the long-run level, a jump above it at the moment expectations change, then a gradual decline towards it, with a mark at January's date showing that the decision comes after the jump.",
+        "«قفزة:» / «خارج الخيط:» (problem 5 partly remains): the one-sentence paragraph «والمؤشر الذي قفز يقيس الدولار أمام سلة عملات يغلب فيها اليورو، فيتفاوت صعود الدولار من عملة إلى أخرى» sits alone between the Dornbusch paragraph and «وهنا يفترق الدولار عن الشقة». It cuts the line from overshooting to the comparison and answers no part of the question «إلى أي حد يرتفع الدولار؟». Either remove it, keeping the index's definition in key_facts, or move it next to the closing paragraph's mention of the index's 1.5% rise."
+      ],
+      "slug": "why-dollar-rises-before-fed-rate-hike-6de111",
+      "title": "لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟",
+      "score": 8,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 11,
+    "failures": 0,
+    "promptTokens": 239782,
+    "completionTokens": 68107,
+    "cacheReadTokens": 82078,
+    "costUsd": 2.1176,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 11
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 7080,
+        "read": 0,
+        "out": 1352,
+        "usd": 0.0553
+      },
+      "planner": {
+        "calls": 1,
+        "in": 22851,
+        "read": 0,
+        "out": 8909,
+        "usd": 0.2924
+      },
+      "writer": {
+        "calls": 3,
+        "in": 48557,
+        "read": 54744,
+        "out": 31786,
+        "usd": 0.8894
+      },
+      "desk": {
+        "calls": 3,
+        "in": 36812,
+        "read": 27334,
+        "out": 17238,
+        "usd": 0.5344
+      },
+      "critic": {
+        "calls": 2,
+        "in": 42404,
+        "read": 0,
+        "out": 8822,
+        "usd": 0.3461
+      }
+    }
+  },
+  "log": [
+    "[07:49:02] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:49:15] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=776 in=3910 read=0 out=1149 attempt=1 ms=12592",
+    "[07:49:15] explainer question: لماذا يصعد الدولار اليوم لمجرد رهان على فائدة أمريكية أعلى غداً؟ (Uncovered interest rate parity and the pricing of rate expectations into the exchange rate); opens on \"الدولار يحوم قرب أعلى مستوى في 21 شهراً مع الرهان على مواصلة الفيدرالي التشديد\"",
+    "[07:50:38] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2786 in=22851 read=0 out=8909 attempt=1 ms=82812",
+    "[07:50:38] explainer plan: سعر صرف الدولار سعر أصل يُدفع اليوم ثمناً لكل ما يتوقع المستثمرون أن يكسبه حامله من فارق الفائدة على السنوات المقبلة، فإذا تغيّر هذا التوقع تغيّر السعر فوراً، م",
+    "[07:50:38]   plan step 1: الرفع المقبل لم يحدث بعد، فما الذي يجعل حيازة الدولار مجزية أصلاً حين تكون الفائدة الأمريكية أعلى؟ → ما الذي يكسبه بالضبط من يحمل الدولار بدل اليورو أو الإسترليني؟",
+    "[07:50:38]   plan step 2: إذا كان المكسب فارقاً لا يُقبض إلا حين تُطبَّق الفائدة الأعلى، فلماذا يرتفع السعر قبل يناير؟ → لماذا ينتقل رهان على فائدة الغد إلى سعر الصرف اليوم؟",
+    "[07:50:38]   plan step 3: إذا ارتفع الدولار، فقد صار أغلى على من يشتريه بعد ذلك. فأين يتوقف صعوده؟ → إلى أي حدّ يرتفع الدولار، ولماذا لا يواصل الصعود بلا نهاية؟",
+    "[07:50:38]   plan leaves out: تراجع الين إلى 162.1 للدولار وتجاوزه مستوى 162 لأول مرة منذ تدخل السلطات اليابانية أواخر يوليو، وقرار بنك اليابان الجمعة",
+    "[07:50:38]   plan leaves out: تفاصيل أسعار المنتجين الأمريكية وارتفاع تكاليف الخدمات، واستقرار مبيعات التجزئة في نوفمبر لأن تراجع البنزين عوّض مكاسب ق",
+    "[07:50:38]   plan leaves out: مستويات اليورو والإسترليني في تعاملات الخميس (1.0674 و1.2761 دولار)",
+    "[07:50:38]   plan leaves out: رأي كريس ويستون من «بيبرستون» بأن للولايات المتحدة ميزة نسبية في آفاق النمو، وتوقعه أن يرفع بنك إنجلترا الفائدة في فبراي",
+    "[07:50:38]   plan leaves out: بقاء التضخم في منطقة اليورو، المدفوع بالحرب، قرب مثلي المستهدف البالغ 2%",
+    "[07:50:38]   plan leaves out: توقع وليامز أن يستغرق خفض التضخم إلى المستهدف وقتاً أطول مما كان متوقعاً، إذ يكفي المسار تصريحه بأن الرفع ضروري على الأر",
+    "[07:50:38]   plan leaves out: قول رودا إن صعود الدولار يبدو مؤشراً مقلقاً على بحث الأسواق عن السيولة والأصول الآمنة: يُستعمل في التحقق تنبيهاً إلى أن ",
+    "[07:50:38] headline's premise narrowed to its stories: «لماذا يصعد الدولار اليوم لمجرد رهان على فائدة أمريكية أعلى غداً؟» → «لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟»",
+    "[07:52:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=9783 in=14676 read=18248 out=14554 attempt=1 ms=116704",
+    "[07:52:39] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=194 in=3170 read=0 out=203 attempt=1 ms=3240",
+    "[07:52:39] data chart: none fits this piece",
+    "[07:53:14] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=800 in=21618 read=0 out=4949 attempt=1 ms=34785",
+    "[07:53:14] desk model=claude-cli/claude-opus-5-5 applied=[subtitle,body] rejected=[]",
+    "[07:53:14] desk \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\": rewrote subtitle, body",
+    "[07:53:14] checks explainer \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\": 934 words, 1 issues, 0 warnings",
+    "[07:53:59] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3014 in=20472 read=0 out=5049 attempt=1 ms=45182",
+    "[07:53:59] critic explainer: revise score=9 issues=6",
+    "[07:53:59]   · أرقام لا تظهر في المصادر: 0.4. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[07:53:59]   · خطأ حسابي في المثال المحسوب: الصيغة «احتمال الرفع × (حجم الرفع × مدة بقائه)» تعطي 0.804 × 0.5 = نحو 0.4%، لكن `worked` يطبع النتيجة «40.2» بوحدة «%»، لأن الاحتم",
+    "[07:53:59]   · صياغة ملتبسة وتكرار في الفقرة الأخيرة: عبارة «وضعفت الرهانات على زيادات أوروبية بعد قرار الخميس» توحي بأن القرار صدر وأن الرهانات ضعفت عقبه، مع أن المصدر يقول إ",
+    "[07:53:59]   · إعادة رواية الخبر: جملتا «وكان جون وليامز... قد قال الثلاثاء إن رفع تكاليف الاقتراض سيكون ضرورياً...» و«ورأى رودا أن البيانات الأمريكية الأقوى من المتوقع...» في",
+    "[07:55:09] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=4128 in=16825 read=18248 out=9052 attempt=1 ms=69602",
+    "[07:55:46] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1278 in=7606 read=13667 out=5180 attempt=1 ms=37368",
+    "[07:55:46] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:55:46] desk \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\": rewrote body",
+    "[07:56:20] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2677 in=21932 read=0 out=3773 attempt=1 ms=33710",
+    "[07:56:20] critic (second pass) explainer: revise score=8",
+    "[07:57:21] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3011 in=17056 read=18248 out=8180 attempt=1 ms=61284",
+    "[07:58:13] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2963 in=7588 read=13667 out=7109 attempt=1 ms=52265",
+    "[07:58:13] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:58:13] desk \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\": rewrote body",
+    "[07:58:13] mended explainer \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\": the second pass's 4 finding(s) sent back once more",
+    "[07:58:13] published explainer \"لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية مجدداً قبل حدوثه؟\" -> why-dollar-rises-before-fed-rate-hike-6de111"
+  ]
+}
