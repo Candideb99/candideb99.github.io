@@ -31,7 +31,8 @@ import { readPace } from "./lib/pace.mjs";
 import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories } from "./lib/select.mjs";
 import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
-import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, programmaticChecks, TEXT_SUM } from "./lib/verify.mjs";
+import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, programmaticChecks, TEXT_SUM, WORKED_LOST } from "./lib/verify.mjs";
+import { asksForWorked, unshownResults } from "./lib/lesson.mjs";
 import { READOUT, readoutRoute, structural } from "./lib/style.mjs";
 import { copyEdit } from "./lib/copydesk.mjs";
 import { keptBlock, lessonsBlock, lessonsHash, loadLessons } from "./lib/lessons.mjs";
@@ -46,6 +47,7 @@ import { photoFree, usedPhotos } from "./lib/photo-key.mjs";
 import { cleanTags, storyText as tagsText } from "./lib/tags.mjs";
 import { ARTICLES_DIR, buildSlug, loadExistingArticles, mergeNewsRefresh, mergeRewrite, recentNews, serializeArticle, weekStories } from "./lib/article.mjs";
 import { usage as llmUsage } from "./lib/llm.mjs";
+import { accountRefused } from "./lib/refusals.mjs";
 import { USER_AGENT, domainOf, fetchPublic, fingerprint, hoursSince, isoNow, readState, restoredFigures, sleep } from "./lib/util.mjs";
 import { pickDataChart } from "./lib/datacharts.mjs";
 import { IDEA_MIN_CHARS, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "./lib/ideas.mjs";
@@ -1137,7 +1139,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // goes the same way: to its revision and its mend, never a rejection.
   // So does a reading whose lede names its researchers before it has said what they found (2026-12-16).
   // A sum worked in the text with no worked example to show it (`TEXT_SUM`, 2026-11-24) goes the same way.
-  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
+  // So does a worked example the calculator refused or the checks dropped, with the reason (`WORKED_LOST`, 2026-12-17).
+  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
   const straightOut = review.verdict === "publish" && review.score >= 6 && checks.ok && !offPlan(checks).length;
   if (!straightOut) {
@@ -1162,6 +1165,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
       log(`reject ${kind} "${draft.title}" after revision: ${checks.issues.join(" | ")}`);
       return { report, published: 0 };
     }
+    for (const warning of checks.warnings.filter((w) => w.startsWith(WORKED_LOST))) log(`  · after the revision: ${warning.slice(0, 160)}`);
     finalReview = await critique({ draft, sources: checkSources, ...flags, previousIssues: issues, log });
     log(`critic (second pass) ${kind}: ${finalReview.verdict} score=${finalReview.score}`);
     if (finalReview.verdict === "reject" || finalReview.score < 6) {
@@ -1206,6 +1210,29 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         if (error.meta?.quota || error.meta?.status === 401) throw error;
         log(`mend failed (${String(error.message).split("\n")[0].slice(0, 120)}); the reviewed draft goes on`);
       }
+    }
+    // A lesson whose calculation was asked for, or refused, and is still not there states no result that rests on it
+    // (2026-12-17): the dollar lesson's mend, asked for the working, wrote «أقل من ثلث صعود المؤشر» in the text and showed
+    // none. No reader comes after the mend, so code takes those sentences out; where the piece cannot lose them they stay,
+    // and the log and the file's warnings say so.
+    if (lesson === "explainer" && !draft.worked && (draft.workedRefused || asksForWorked([...issues, ...mendIssues]))) {
+      const recheck = (d) => {
+        const c = programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles });
+        const unshown = unshownResults(d).map((s) => `نتيجة بلا حساب: «${s.slice(0, 160)}»`);
+        return unshown.length ? { ...c, ok: false, issues: [...c.issues, ...unshown], unshown } : c;
+      };
+      const now = recheck(draft);
+      if (now.unshown) {
+        const cut = cutFaultySentences(draft, now, recheck, { max: 3 });
+        if (cut) {
+          draft = keepTitle(cut.draft);
+          checks = cut.checks;
+          log(`no working for a result: ${cut.cut.length} sentence(s) removed (${cut.cut.map((s) => `«${s.slice(0, 60)}…»`).join(" ")})`);
+        } else {
+          checks = { ...checks, warnings: [...checks.warnings, ...now.unshown] };
+          log(`no working for a result, and the piece cannot lose it: ${now.unshown.map((s) => s.slice(0, 120)).join(" | ")}`);
+        }
+      } else log(`the calculation asked for is not there${draft.workedRefused ? ` (${draft.workedRefused})` : ""}; no result rests on it`);
     }
   }
   // The check before publication, as for news (lib/precheck.mjs): the final text read against its own material, what
@@ -1298,7 +1325,9 @@ async function runHub(kind, section, produce) {
   } catch (error) {
     const message = String(error.message).split("\n")[0];
     log(`${kind} failed: ${message}`);
-    report.push({ headline: "", section, outcome: `error: ${message}` });
+    // A refusal says what it is: the account's, or the allowance's, never the story's (2026-12-17).
+    const waits = error.meta?.status === 401 ? "deferred: the model refused the newsroom's account" : error.meta?.quota ? "deferred: the model's allowance is spent" : null;
+    report.push({ headline: "", section, outcome: waits ?? `error: ${message}` });
     return { report, published: 0 };
   }
 }
@@ -2049,6 +2078,8 @@ async function main() {
   const outcome = await run();
   const summary = {
     mode: MODE,
+    // Its number on GitHub, so the news clock can tell a round the account was refused from one that worked (lib/refusals.mjs).
+    run: Number(process.env.GITHUB_RUN_ID) || null,
     startedAt: new Date(started).toISOString(),
     durationSec: Math.round((Date.now() - started) / 1000),
     published: outcome.published,
@@ -2061,7 +2092,7 @@ async function main() {
   const md = markdownSummary(summary);
   console.log(`\n${md}`);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, md);
-  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `published=${outcome.published}\n`);
+  if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `published=${outcome.published}\nrefused=${accountRefused(summary) ? 1 : 0}\n`);
 }
 
 main().catch((error) => {

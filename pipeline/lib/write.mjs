@@ -13,7 +13,7 @@ import { contentWords } from "./style.mjs";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { arabicRatio, domainOf, normalizeDigits, overlappingPhrases, truncate, ungroundedNumbers, wordCount } from "./util.mjs";
-import { keepLessonParts, LESSON_SCHEMA, normalizeDiagram, normalizeWorked } from "./lesson.mjs";
+import { keepLessonParts, LESSON_SCHEMA, normalizeDiagram, normalizeWorked, workedFault, workedRefusal } from "./lesson.mjs";
 
 const HOUSE_STYLE = `HOUSE STYLE (the practice of the Arabic economics desks: الشرق الأوسط، الاقتصادية، الشرق بلومبرغ، CNBC عربية، الجزيرة)
 ${EDITORIAL_CRAFT}
@@ -490,10 +490,14 @@ Return the complete corrected ${short ? "story" : "article"} as one JSON object 
     temperature: 0.25,
     maxTokens: wordLimits ? ANALYSIS_MAX_TOKENS : NEWS_MAX_TOKENS,
     log,
-    validate: (d) => {
+    validate: (d, { attempt } = {}) => {
       ensureTags(d, draft.tags);
       if (short) return validateDraft(d, { ...SHORT_WORDS, short: true });
       validateDraft(d, { ...(wordLimits ?? { minWords: newsFloor(notes) }), whyBox: kind !== "explainer" });
+      // A lesson's calculation refused, or asked for and missing, is said once, in this call: the second answer is taken
+      // as it comes, and the checks say what is still wrong with it.
+      const fault = kind === "explainer" && attempt === 1 ? workedFault(d, { draft, issues, sourceTexts: sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`) }) : null;
+      if (fault) throw new Error(fault);
       if (news) validateWhyBasis(d, sources);
       // A reading's revision keeps every author it was written with (missingAuthors, below).
       const dropped = paper && notes?.authors ? missingAuthors(d, notes.authors.map((a) => a.en)) : [];
@@ -549,6 +553,8 @@ export function normalizeDraft(d, { kind = "news" } = {}) {
     // The explainer as a simplified textbook lesson (lib/lesson.mjs, the owner, 2026-11-08): its worked example, whose
     // result code computes, and its diagram, drawn by the site from a template.
     worked: kind === "explainer" ? normalizeWorked(d.worked) : null,
+    // Why the calculator refused the example it was given, for the checks, the log and the next editor.
+    ...(kind === "explainer" && workedRefusal(d.worked) ? { workedRefused: workedRefusal(d.worked) } : {}),
     diagram: kind === "explainer" ? normalizeDiagram(d.diagram) : null,
   };
   // The box never repeats the piece's own table: in the week's review five of six values sat again in «أرقام الأسبوع»,
@@ -1337,7 +1343,7 @@ Return: {"finding":"<the paper's central finding as a reader would retell it to 
     log?.(`paper notes: ${data.facts.length} facts, ${authors.length} author(s)`);
     return { notes: { finding: String(data.finding).trim(), authors, peerReviewed: typeof data.peer_reviewed === "boolean" ? data.peer_reviewed : null, facts: data.facts.map((f) => ({ fact: String(f.fact).trim(), job: String(f.job ?? "") })) }, model };
   } catch (error) {
-    if (error.meta?.quota) throw error;
+    if (error.meta?.quota || error.meta?.status === 401) throw error;
     log?.(`paper notes failed: ${String(error.message).split("\n")[0]}; the writer works from the paper's text`);
     return null;
   }

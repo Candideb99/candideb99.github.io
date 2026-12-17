@@ -46,16 +46,36 @@ function takenOn(value) {
  * One question to Commons, its answer read as JSON. An overloaded search answers HTTP 200 with an error for a body
  * («cirrussearch-too-busy-error»), which the desk read as "0 usable of 0", no such photograph; a refusal (429, 503)
  * returned nothing and was not even logged. Found on 2026-12-17: in the newsroom's run of 2 November three searches that
- * give 12 to 24 files every other time came back empty, and «Nvidia» alone gave none while the fault was being traced. A
- * busy answer is asked again twice, then thrown, so the caller says the search was not answered. An outage never holds a
- * story: after two searches in a row without an answer, or a minute and a half of waiting in one run, each is asked once.
+ * give 12 to 24 files every other time came back empty, and «Nvidia» alone gave none while the fault was being traced.
+ *
+ * A busy answer is asked again, six times at most, then thrown, so the caller says the search was not answered. Measured
+ * the same day over 238 questions in four cloud runs: Commons answered 45% of them whatever came before, 48% of those sent
+ * the moment after a refusal, 44% after two seconds and 50% after six, so it is the tries that find an answer, not the
+ * pauses between them. Two tries more at 2 and 6 seconds had spent a run's minute and a half of waiting on its first
+ * stories, and every search after that was asked once: 39 of the 53 left without an answer. So short pauses, more tries,
+ * and no question asked twice in a run (one in eight was). An outage never holds a story: after three searches in a row
+ * without an answer, or three minutes of waiting in one run, each is asked once.
  */
 const BUSY = /too-busy|ratelimit|maxlag|readonly|timed? ?out|internal_api_error|HTTP (?:429|5\d\d)/i;
-const BUSY_WAITS = [2000, 6000];
-const WAIT_BUDGET_MS = 90000;
+const BUSY_WAITS = [500, 500, 1000, 1000, 2000, 2000];
+/** A refusal for asking too fast is the one that a pause does mend. */
+const TOO_FAST = /ratelimit|HTTP 429/i;
+const TOO_FAST_WAIT_MS = 3000;
+const WAIT_BUDGET_MS = 180000;
+const OUTAGE_AFTER = 3;
+/** This run's answers, by the question. */
+const ANSWERS = new Map();
 let unanswered = 0;
 let waited = 0;
-async function askCommons(params, { log = () => {}, waits = BUSY_WAITS } = {}) {
+/** For the self-tests: a run that has asked nothing yet. */
+export function resetCommons() {
+  ANSWERS.clear();
+  unanswered = 0;
+  waited = 0;
+}
+export async function askCommons(params, { log = () => {}, waits = BUSY_WAITS } = {}) {
+  const question = String(params);
+  if (ANSWERS.has(question)) return ANSWERS.get(question);
   for (let attempt = 0; ; attempt += 1) {
     let fault = "";
     let asked = 0;
@@ -64,6 +84,7 @@ async function askCommons(params, { log = () => {}, waits = BUSY_WAITS } = {}) {
       const payload = response.ok ? await response.json() : null;
       if (payload && !payload.error) {
         unanswered = 0;
+        ANSWERS.set(question, payload);
         return payload;
       }
       fault = payload?.error?.code ?? `HTTP ${response.status}`;
@@ -72,12 +93,12 @@ async function askCommons(params, { log = () => {}, waits = BUSY_WAITS } = {}) {
       unanswered += 1;
       throw error;
     }
-    if (!BUSY.test(fault) || attempt >= waits.length || unanswered >= 2 || waited >= WAIT_BUDGET_MS || asked > 10) {
+    if (!BUSY.test(fault) || attempt >= waits.length || unanswered >= OUTAGE_AFTER || waited >= WAIT_BUDGET_MS || asked > 10) {
       unanswered += 1;
       throw new Error(fault);
     }
     log(`commons is busy (${fault}); asked again`);
-    const wait = Math.max(asked * 1000, waits[attempt]);
+    const wait = Math.max(asked * 1000, waits[attempt], TOO_FAST.test(fault) && waits[attempt] ? TOO_FAST_WAIT_MS : 0);
     waited += wait;
     await sleep(wait);
   }

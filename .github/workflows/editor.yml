@@ -74,6 +74,7 @@ jobs:
       - name: Look for work (free checks, no Claude)
         id: precheck
         env:
+          KHAZENDAR_PROVIDER: ${{ vars.KHAZENDAR_PROVIDER }}
           GH_TOKEN: ${{ github.token }}
         run: node scripts/editor-precheck.mjs
 

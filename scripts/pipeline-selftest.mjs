@@ -35,7 +35,7 @@ import { cleanTags } from "../pipeline/lib/tags.mjs";
 import { canonicalRegions, countriesNamed, groundedRegions, unplacedActors } from "../pipeline/lib/regions.mjs";
 import { styleIssues, bareNameInDek, structural, WRITER_ONLY, READOUT, tableReadout, figureCount, readoutRoute, unjoinedParagraphs, subjectFirstSpeech } from "../pipeline/lib/style.mjs";
 import { weeklyParagraphFault } from "../pipeline/lib/write.mjs";
-import { CURVE_SHAPES, LESSON_SCHEMA, WORKED_OPS, keepLessonParts, lessonNumbers, lessonResults, normalizeDiagram, normalizeWorked, partLabels, textArithmetic } from "../pipeline/lib/lesson.mjs";
+import { CURVE_SHAPES, LESSON_SCHEMA, WORKED_OPS, asksForWorked, groundWorked, keepLessonParts, lessonNumbers, lessonResults, normalizeDiagram, normalizeWorked, partLabels, textArithmetic, unshownResults, workedFault, workedRefusal } from "../pipeline/lib/lesson.mjs";
 import { drawFigure } from "../src/lib/figures.mjs";
 import { IDEA_HOSTS, IDEA_SOURCE_CHARS, excerpt, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "../pipeline/lib/ideas.mjs";
 import { selectIdea } from "../pipeline/lib/select.mjs";
@@ -43,7 +43,7 @@ import { photoFree } from "../pipeline/lib/photo-key.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
 import { placeReadAlso } from "../src/lib/read-also.mjs";
 import { fixNames, judgeRewrite } from "../pipeline/lib/copydesk.mjs";
-import { CUTTABLE, cutToSources, mendAddsTextSum, normalizeCritique, programmaticChecks, TEXT_SUM } from "../pipeline/lib/verify.mjs";
+import { CUTTABLE, cutToSources, cutFaultySentences, mendAddsTextSum, normalizeCritique, programmaticChecks, TEXT_SUM, WORKED_LOST } from "../pipeline/lib/verify.mjs";
 import { noveltyFault } from "../pipeline/lib/images.mjs";
 import { ROUND_CLOSED, issuesToClose, silentFeeds, standingStories } from "../pipeline/lib/health.mjs";
 import { NEWSROOM_FILES, changedSince, commitSteps, gitStatus, snapshot, undoChanges } from "./desk-git.mjs";
@@ -1562,9 +1562,9 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const ofAmount = W("percent_of", [T(5, "%"), T(200, "ريال")]);
     const land = W("product", [T(10, "% من قيمة الأرض سنوياً"), T(5, "سنوات", { assumed: true })], { label: "r", unit: "% من قيمة الأرض" });
     check(
-      "a percentage of an amount is percent_of in the amount's unit; a product refuses an amount or two percentages and keeps a rate over years",
-      [W("product", [T(5, "%"), T(200, "ريال")]), W("product", [T(50, "%"), T(20, "%")]), W("product", [T(5, "%"), T(4, "سنوات")], { label: "r", unit: "ريال" }), ofAmount?.result, ofAmount && workingOf(ofAmount), land?.result.value, land && workingOf(land), W("percent_of", [T(200, "ريال"), T(5, "%")])],
-      [null, null, null, { label: "r", unit: "ريال", value: 10 }, "200 × 5 ÷ 100 = 10", 50, "10% × 5 = 50%", null],
+      "a percentage of an amount is in the amount's unit, by percent_of or by a product; a percentage of a percentage is a hundredth part of it; a rate over years stays",
+      [W("product", [T(5, "%"), T(200, "ريال")])?.result, W("product", [T(50, "%"), T(20, "%")])?.result, W("product", [T(5, "%"), T(4, "سنوات")], { label: "r", unit: "ريال" }), ofAmount?.result, ofAmount && workingOf(ofAmount), land?.result.value, land && workingOf(land), W("percent_of", [T(200, "ريال"), T(5, "%")])],
+      [{ label: "r", unit: "ريال", value: 10 }, { label: "r", unit: "%", value: 10 }, null, { label: "r", unit: "ريال", value: 10 }, "200 × 5 ÷ 100 = 10", 50, "10% × 5 = 50%", null],
     );
     const small = W("ratio", [T(2), T(200)]);
     const tiny = W("share", [T(3), T(7500)]);
@@ -1583,6 +1583,73 @@ if (spawnSync("git", ["--version"]).status === 0) {
       "a second sum in the text is warned beside an unrelated worked example; the box's own result said in words is not",
       [textArithmetic({ lede: "", body: second, worked: W("sum", [T(30, "ريال"), T(15, "ريال")]) }).length, textArithmetic({ lede: "", body: ownResult, worked: gasBox }).length],
       [1, 0],
+    );
+  }
+  // The dollar lesson of 2026-12-17 («لماذا يصعد الدولار مع الرهان على رفع الفائدة الأمريكية…»): its calculator multiplied an
+  // 80.4% chance by half a point and printed «40.2%»; the corrected example was dropped without a word for writing the
+  // chance as 0.804; and the mend, asked for the working, put «أقل من ثلث» in the text with none. The old code gives 40.2,
+  // refuses three factors, has no reason for any refusal and lets the sentence stand.
+  {
+    const { workingOf } = await import("../src/lib/worked.mjs");
+    const P = (terms, unit = "") => ({ title: "t", formula: "f", op: "product", terms: terms.map(([value, u = "", more = {}]) => ({ label: more.label ?? "x", value, unit: u, ...(more.assumed ? { assumed: true } : {}) })), result: { label: "r", unit } });
+    const years = [2, "سنة", { assumed: true }];
+    const cases = [
+      [P([[80.4, "%"], [0.5, "نقطة مئوية"]]), 0.4, "نقطة مئوية", "80.4% × 0.5 = 0.4"],
+      [P([[80.4, "%"], [0.5, "نقطة مئوية"], years], "%"), 0.8, "%", "80.4% × 0.5% × 2 = 0.8%"],
+      [P([[80.4, "%"], [50, "نقطة أساس"]]), 40.2, "نقطة أساس", "80.4% × 50 = 40.2"],
+      [P([[80.4, "%"], [50, "نقطة أساس"], years], "%"), 0.8, "%", "80.4% × 0.5% × 2 = 0.8%"],
+      [P([[5, "%"], [1250, "ريال"]]), 62.5, "ريال", "5% × 1,250 = 62.5"],
+      [P([[5, "% سنوياً"], [200, "ريال"], [3, "سنوات"]]), 30, "ريال", "5% × 200 × 3 = 30"],
+      [P([[12, "%"], [200, "عامل"]]), 24, "عامل", "12% × 200 = 24"],
+      [P([[0.1, "نقطة مئوية لكل 1%"], [8.6, "%"]], "نقطة مئوية"), 0.86, "نقطة مئوية", "0.1 × 8.6% = 0.86%"],
+      [P([[0.02, "نقطة مئوية لكل دولار"], [20, "دولار"]], "نقطة مئوية"), 0.4, "نقطة مئوية", "0.02 × 20 = 0.4"],
+      [P([[2, "مليون برميل"], [80, "دولار"]], "مليون دولار"), 160, "مليون دولار", "2 × 80 = 160"],
+    ];
+    check("a product takes a percentage, a point and a basis point for what each is, over two factors or three", cases.map(([w]) => { const n = normalizeWorked(w); return n && [n.result.value, n.result.unit, workingOf(n)]; }), cases.map(([, ...want]) => want));
+    // The line a reader checks by hand is true as printed, every «%» a hundredth part.
+    const side = (s) => s.split("×").reduce((r, f) => r * (Number(f.replace(/[^\d.−-]/g, "").replace("−", "-")) / (f.includes("%") ? 100 : 1)), 1);
+    check("…and the working printed is true", cases.map(([w]) => { const n = normalizeWorked(w); if (!n) return "none"; const [left, right] = workingOf(n).split("="); return Math.abs(side(left) / side(right) - 1) < 0.02; }), cases.map(() => true));
+    check(
+      "a product that cannot be right is refused with its reason, as is an example the form breaks; none given is no refusal",
+      [P([[5, "%"], [200, "ريال"]], "%"), P([[5, "%"], [4, "سنوات"]], "ريال"), P([[0.2, "% لكل 10 دولارات"], [20, "دولار"]], "%"), P([[2, "مليون برميل"], [80, "دولار"]], "مليار دولار"), P([["80.4%", "%"], [2]]), { ...P([[1], [2]]), op: "power" }].map((w) => [normalizeWorked(w), typeof workedRefusal(w)]).concat([[normalizeWorked(null), workedRefusal(null)], [Boolean(normalizeWorked(cases[0][0])), workedRefusal(cases[0][0])]]),
+      [...Array(6).fill([null, "string"]), [null, null], [true, null]],
+    );
+    const told = ["الدولار قرب أعلى مستوى في 21 شهراً\nتسعّر الأسواق رفعاً بنصف نقطة مئوية (0.5 نقطة) في يناير باحتمال 80.4%، وصعد مؤشر الدولار 1.5% منذ اجتماع الفيدرالي."];
+    const asFraction = groundWorked(normalizeWorked(P([[0.804], [0.5, "نقطة مئوية"], years], "%")), told);
+    check(
+      "a chance written as a fraction is the percentage the stories print; a figure in no story, or one with no unit beside a percentage, says what is wrong",
+      [asFraction.worked?.terms[0].value, asFraction.worked?.terms[0].unit, asFraction.worked?.result.value, groundWorked(normalizeWorked(P([[0.73], [0.5, "نقطة مئوية"]])), told), ...[[[80.4, "%"], [0.5, "", { label: "حجم الرفع" }]], [[80.4, "", { label: "احتمال الرفع" }], [0.5, "نقطة مئوية"]]].map((t) => /بلا وحدة/.test(groundWorked(normalizeWorked(P(t)), told).reason ?? ""))],
+      [80.4, "%", 0.8, { worked: null, reason: "ungrounded values 0.73" }, true, true],
+    );
+    const stories = [{ title: "الدولار", text: told[0] }];
+    const tail = "فإذا بقي رفع يناير عامين وثبتت الفائدة الأجنبية، فأقصى ما يبرره التكافؤ أقل من ثلث صعود مؤشر الدولار منذ اجتماع الفيدرالي، وقد تجاوز هذا الصعود 1.5%.";
+    const lesson = (worked, more = {}) => ({ title: "لماذا يصعد الدولار قبل رفع الفائدة؟", subtitle: "", lede: "صعد مؤشر الدولار 1.5% منذ اجتماع الفيدرالي.", body: `يكسب حامل الدولار الفارق بين فائدتين.\n\nويدفع المشترون ثمن هذا الفارق اليوم. ${tail}`, keyFacts: [], tags: [], regions: [], whyItMatters: "", chart: null, table: null, worked, diagram: null, ...more });
+    const lost = lesson(normalizeWorked(P([[73.1, "%"], [0.5, "نقطة مئوية"]])));
+    const lostOnce = programmaticChecks(lost, stories, { minWords: 0, explainer: true }).warnings.filter((w) => w.startsWith(WORKED_LOST)).length;
+    const lostAgain = programmaticChecks({ ...lost }, stories, { minWords: 0, explainer: true }).warnings.filter((w) => w.startsWith(WORKED_LOST)).length;
+    const refusedDraft = normalizeDraft({ title: "x", worked: P([[5, "%"], [200, "ريال"]], "%") }, { kind: "explainer" });
+    check("an example dropped or refused is said with its reason by every later check, not only the one that dropped it", [lost.worked, lostOnce, lostAgain, typeof refusedDraft.workedRefused, "workedRefused" in normalizeDraft({ title: "x" }, { kind: "explainer" })], [null, 1, 1, "string", false]);
+    const asked = ["«حساب بلا شرح:» The `worked` example was removed instead of corrected."];
+    const fault = (answer, draft = {}, issues = asked) => workedFault(answer, { draft, issues, sourceTexts: told });
+    check(
+      "the reviser is told of a refused example, and of one asked for and not given; a sound one, or one nobody asked for, passes",
+      [fault({ worked: P([[5, "%"], [200, "ريال"]], "%") }), fault({ worked: null }), fault({ worked: P([[80.4, "%"], [0.5, "نقطة مئوية"]]) }), fault({ worked: null }, {}, ["جملة طويلة"]), fault({ worked: null }, { worked: {} })].map((f) => typeof f),
+      ["string", "string", "object", "object", "object"],
+    );
+    check("only a lesson without its working has unshown results, in words or in figures", [unshownResults(lesson(null)), unshownResults(lesson({ result: {} })), unshownResults({ lede: "", body: "وخسر المؤشر نحو ربع مستواه. وإذا ضعف الإقبال تراجعت الأرباح." })], [[tail], [], []]);
+    // What run.mjs does where the calculation asked for is still missing after the mend: the sentence goes, the piece stays.
+    const bareCheck = (d) => { const c = programmaticChecks(d, stories, { minWords: 0, explainer: true }); const u = unshownResults(d); return u.length ? { ...c, ok: false, issues: [...c.issues, ...u] } : c; };
+    const before = lesson(null);
+    const sound = { ...before, body: "يكسب حامل الدولار الفارق بين فائدتين.\n\nويدفع المشترون ثمن هذا الفارق اليوم." };
+    const base = bareCheck(sound).issues.length;
+    const cut = cutFaultySentences(before, { ok: false, issues: [tail] }, (d) => { const c = bareCheck(d); return { ...c, ok: c.issues.length <= base, issues: c.issues.slice(base) }; }, { max: 3 });
+    check("the sentence that states it goes and the rest stands", [cut?.cut, cut?.draft.body], [[tail], sound.body]);
+    const runText = readFileSync(new URL("../pipeline/run.mjs", import.meta.url), "utf8");
+    const writeText = readFileSync(new URL("../pipeline/lib/write.mjs", import.meta.url), "utf8");
+    check(
+      "run.mjs sends the reason to the revision and the mend and takes unshown results out after them; the reviser is told once, inside its own call",
+      [/w\.startsWith\(WORKED_LOST\)\) : kind/.test(runText), /asksForWorked\(\[\.\.\.issues, \.\.\.mendIssues\]\)/.test(runText), /unshownResults\(d\)/.test(runText), /kind === "explainer" && attempt === 1 \? workedFault\(/.test(writeText), asksForWorked(asked), asksForWorked(["جملة طويلة"])],
+      [true, true, true, true, true, false],
     );
   }
   // A part's printed words are held as a chart's labels are (the third test lesson of 2026-11-08 computed a residual,
@@ -2805,6 +2872,34 @@ if (spawnSync("git", ["--version"]).status === 0) {
     CLAUDE_LIMIT.test("API Error: 529 Overloaded"),
     CLAUDE_LIMIT.test("Request timed out"),
   ], [true, true, true, false, false]);
+  // Claude closed the account for an afternoon (2026-12-17): tried three times as a blip, two published stories took a
+  // failed reading for it, and the owner was not told. Asked through chat() with a stand-in for the API.
+  {
+    const llm = await import("../pipeline/lib/llm.mjs");
+    const told = "This organization can't receive replies from Claude right now. An Admin of this organization can find the next step in the Anthropic Verification Portal: https://example.test/";
+    const keys = ["KHAZENDAR_PROVIDER", "CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"];
+    const env = keys.map((k) => process.env[k]);
+    const { fetch } = globalThis;
+    const asked = async (message) => {
+      let calls = 0;
+      const before = llm.usage.refused ?? null;
+      const lines = [];
+      globalThis.fetch = async () => (calls++, new Response(JSON.stringify({ error: { type: "permission_error", message } }), { status: 403, headers: { "content-type": "application/json" } }));
+      const error = await llm.chat({ role: "editor", system: "", user: "x", log: (l) => lines.push(l) }).then(() => null, (e) => e);
+      return [calls, error?.meta?.status ?? null, before === null ? null : llm.usage.refused - before, lines.every((l) => / login=refused:/.test(l))];
+    };
+    try {
+      process.env.KHAZENDAR_PROVIDER = "claude";
+      delete process.env.CLAUDE_CODE_OAUTH_TOKEN;
+      process.env.ANTHROPIC_API_KEY = "stand-in";
+      check("Claude closing the account is a refusal: asked once, marked, counted", await asked(told), [1, 401, 1, true]);
+    } finally {
+      globalThis.fetch = fetch;
+      keys.forEach((k, i) => (env[i] === undefined ? delete process.env[k] : (process.env[k] = env[i])));
+    }
+    check("what each Claude error means for the run", [`API Error: ${told}`, "API Error: This organization can’t receive replies from Claude right now.", "Your organization has disabled Claude subscription access for Claude Code", "You've hit your session limit · resets 5:30am (Europe/Berlin)", "API Error: 529 Overloaded", "claude cli timeout"].map((m) => { const f = llm.claudeFault?.(m) ?? {}; return f.status === 401 ? "refused" : f.quota ? `spent until ${f.resets}` : f.retryable ? "again" : "?"; }),
+      ["refused", "refused", "refused", "spent until 5:30am (Europe/Berlin)", "again", "again"]);
+  }
   // (2) The evidence keeps every quoted sentence: a quote the sentences do not hold as written, quotes before the figures'
   // sentences within the cap, past an oversized piece, and glued sentences split without cutting an initial.
   const { passagesOf } = await import("../pipeline/lib/snapshots.mjs");

@@ -22,7 +22,9 @@
  *   4. the earliest piece due (PIECES): from its time until WINDOW hours later, once, the days it runs.
  * A run counts as started whatever became of it (a failed one is not tried again every hour, which would pay for it
  * again), except one cancelled or skipped, which did nothing: "Pause everything" skips every run and cancels the ones
- * going (setPaused() in scripts/desk-lib.mjs), and after Resume what they were doing is due again, in its window. A
+ * going (setPaused() in scripts/desk-lib.mjs), and after Resume what they were doing is due again, in its window; and
+ * except one whose account the model refused before a single answer, which did nothing either and cost nothing: it is due
+ * again at the next hour, three times in a row (withoutRefused() in pipeline/lib/refusals.mjs, 2026-12-17). A
  * piece that cannot start in its window waits for its next day: nothing missed while paused is run late, so a resume
  * never brings a burst. The pieces themselves refuse to write without material (an explainer or an analysis wants three
  * news stories of the last 72 hours, the week's review five of the week; pipeline/run.mjs), so a piece due just after a
@@ -40,6 +42,7 @@ import { appendFileSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { PACES, readPace } from "../pipeline/lib/pace.mjs";
+import { withoutRefused } from "../pipeline/lib/refusals.mjs";
 
 const H = 3_600_000;
 const DAY_MS = 24 * H;
@@ -132,7 +135,7 @@ export function duePieces(now, history) {
 export function decide({ now, runs = [], reports = [], gap: gaps = GAP }) {
   const busy = runs.find((r) => r.status !== "completed");
   if (busy) return { start: false, mode: null, reason: `newsroom run ${busy.id} is ${String(busy.status).replace("_", " ")}` };
-  const history = { runs, reports };
+  const history = withoutRefused({ runs, reports });
   const pieces = duePieces(now, history);
   const piece = (p, why) => ({ start: true, mode: p.mode, reason: `${p.mode}, due from ${clock(p.slot)} UTC, ${why}` });
   const urgent = pieces.find((p) => p.closes - now <= URGENT_H * H);
@@ -147,13 +150,13 @@ export function decide({ now, runs = [], reports = [], gap: gaps = GAP }) {
   return { start: false, mode: null, reason: `the last news round started at ${clock(last)} UTC, ${since.toFixed(1)} hours ago, under the ${gap} hours kept ${gap === gaps.day ? "by day" : "at night"}; no piece is due` };
 }
 
-/** The run reports the newsroom commits (it keeps the newest 24 of every mode): { mode, startedAt }. */
+/** The run reports the newsroom commits (it keeps the newest 24 of every mode): { mode, startedAt, run, llm }. */
 export function readReports(dir = path.join("pipeline", "runs")) {
   const out = [];
   for (const f of readdirSync(dir).filter((f) => /^\d{4}-.*\.json$/.test(f))) {
     try {
       const report = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
-      if (report?.mode && report.startedAt) out.push({ mode: report.mode, startedAt: report.startedAt });
+      if (report?.mode && report.startedAt) out.push({ mode: report.mode, startedAt: report.startedAt, run: report.run ?? null, llm: report.llm ?? null });
     } catch {
       /* a damaged report says nothing about when a run began */
     }

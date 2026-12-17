@@ -57,6 +57,7 @@ jobs:
     outputs:
       published: ${{ steps.newsroom.outputs.published }}
       corrected: ${{ steps.recheck.outputs.published }}
+      refused: ${{ steps.newsroom.outputs.refused }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -282,6 +283,30 @@ jobs:
           done
           echo "push rejected three times"
           exit 1
+
+  # The model refused the newsroom's key or account: only the owner can settle that, so he hears of it now, not at the
+  # next morning's round (2026-12-17). Its own job, so nothing that writes the site may also open issues.
+  tell-owner:
+    name: Tell the owner the model refused the account
+    needs: run
+    if: needs.run.outputs.refused == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main  # with the refused run's report, just committed
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          KHAZENDAR_PROVIDER: ${{ vars.KHAZENDAR_PROVIDER }}
+        run: node scripts/refusal-alert.mjs
 
   deploy:
     name: Build and deploy

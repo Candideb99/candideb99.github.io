@@ -14,7 +14,8 @@
  * The figures come from the week's stories, as the owner asked on 2026-10-23 when he found explainers priced in invented
  * «وحدات نقدية» to be machine writing.
  */
-import { normalizeDigits } from "./util.mjs";
+import { PER_UNIT, isPercentUnit, pointsIn } from "../../src/lib/worked.mjs";
+import { normalizeDigits, ungroundedNumbers } from "./util.mjs";
 
 /**
  * A label at most `max` characters, cut at a word and never inside brackets: the first test lesson printed «…لو توقفت
@@ -59,8 +60,9 @@ export const WORKED_OPS = {
   recovery: { terms: [1, 1], percent: true, compute: ([fall]) => (fall > 0 && fall < 100 ? (fall / (100 - fall)) * 100 : null) },
   // A sensitivity applied to a change, a yearly rate over some years (2026-11-24): the European gas explainer of 23
   // November had no form that multiplies, so «0.1 × 8.6% = 0.86%» went into its text as a bare result, and the owner read
-  // "a calculation without explaining how it was done and why". Never a percentage of an amount: that is `percent_of`.
-  product: { terms: [2, 2], sign: "×", compute: ([a, b]) => a * b },
+  // "a calculation without explaining how it was done and why". Two factors or three, and a percentage in it is a
+  // hundredth part whatever it multiplies (multiply(), 2026-12-17).
+  product: { terms: [2, 3], sign: "×" },
   // A rate applied to an amount, the rate first: amount × rate ÷ 100, in the amount's unit. Codex, 2026-11-24: a product
   // of «5%» and «200 ريال» gave «1,000 %», since the printed 5 was multiplied as it stood.
   percent_of: { terms: [2, 2], compute: ([rate, amount]) => (amount * rate) / 100 },
@@ -72,8 +74,6 @@ export const WORKED_OPS = {
   annualized: { terms: [1, 1], percent: true, rate: true, words: "المعدل السنوي = ما يبلغه النمو إذا تكرر نمو الربع أربعة أرباع متتالية", compute: ([r]) => (Math.pow(1 + r / 100, 4) - 1) * 100 },
 };
 
-/** A unit that is a percentage, with or without what it is of («%»، «% من قيمة الأرض سنوياً»). */
-export const isPercentUnit = (u) => /^%/.test(String(u ?? "").trim());
 /** An amount of something: money, a commodity's measure, shares, area. A percentage of one is `percent_of`'s. */
 const AMOUNT_UNIT = /(?:^|\s)(?:ال)?(?:دولار(?:ات)?|ريال(?:ات)?|درهم|دراهم|جنيه(?:ات)?|يورو|دينار|دنانير|ين|يوان|روبية|روبيات|ليرة|ليرات|فرنك|برميل|براميل|طن|أطنان|أوقية|أونصة|سهم|أسهم|متر|أمتار)(?=\s|$)/;
 
@@ -94,12 +94,6 @@ function resultDecimals(raw, base) {
 const roundIllustration = (v) =>
   Number.isInteger(v) ? Math.abs(v) <= 10 || v % 5 === 0 : Math.abs(v) < 1 && Number(v.toPrecision(1)) === v;
 
-/**
- * A worked example as the writer gave it, made sound, or null: a known operation, the right number of labelled terms
- * with their values, one unit where the sum needs one, and the result computed here and rounded to the inputs' precision
- * (a percentage and a ratio to one decimal). A hypothetical example must use round numbers (none above ten that is not
- * a multiple of five), which the page labels as an illustration.
- */
 const UNIT_SCALES = [[/(?:^|\s)(?:آلاف|ألف)(?=\s|$)/, 1e3], [/(?:^|\s)(?:ملايين|مليون)(?=\s|$)/, 1e6], [/(?:^|\s)(?:مليارات|مليار)(?=\s|$)/, 1e9], [/(?:^|\s)(?:تريليونات|تريليون)(?=\s|$)/, 1e12]];
 /** A unit's scale word and what is left of it: «مليار دولار» is 1e9 of «دولار». */
 function scaleOf(unit) {
@@ -107,10 +101,66 @@ function scaleOf(unit) {
   return { factor: 1, base: String(unit ?? "").trim() };
 }
 
-export function normalizeWorked(w) {
-  if (!w || typeof w !== "object") return null;
+/** A unit that only counts how often a rate applies: years, quarters, times. Any other unit is an amount of something. */
+const TIMES_UNIT = /^(?:ال)?(?:سنة|سنوات|سنتان|سنتين|عام|أعوام|عامان|عامين|ربع|أرباع|فصل|فصول|شهر|شهور|أشهر|شهران|شهرين|أسبوع|أسابيع|أسبوعان|أسبوعين|يوم|أيام|يومان|يومين|ساعة|ساعات|مرة|مرات|مرتان|مرتين|ضعف|أضعاف|مثل|أمثال)(?:اً|ًا|ا)?(?=\s|$)/;
+/** A figure its label says is a pure number: an elasticity, a count, or a share written as a fraction. */
+const pureNumber = (t) => /مرون|معامل|حساسي|مضاعف|عدد/.test(t.label) || (Math.abs(t.value) <= 1 && /نسبة|حصة|احتمال/.test(t.label));
+
+/**
+ * A product as arithmetic has it: every percentage among its factors is a hundredth part. The lesson of 17 December on the
+ * dollar multiplied an 80.4% chance by a rise of half a point and got «40.2%» where the answer is 0.4: only «%» was
+ * read as a percentage, a percentage of one was refused, and three factors (the chance, the size of the rise, the
+ * years it lasts) had no form at all. Returns the result in its unit, with `operands` where the working needs the
+ * factors on another scale (basis points), or the `reason` it has none.
+ */
+function multiply(terms, givenUnit) {
+  const per = terms.find((t) => /(?:لكل|عن كل|مقابل كل)\s+(?!1(?![\d.,]))\d/.test(t.unit));
+  if (per) return { reason: `«${per.unit}»: اكتب المعامل لكل 1` };
+  const points = terms.map((t) => pointsIn(t.unit));
+  const rates = terms.map((t, i) => isPercentUnit(t.unit) || points[i] > 0);
+  const amounts = terms.filter((t, i) => !rates[i] && t.unit && !PER_UNIT.test(t.unit) && !TIMES_UNIT.test(t.unit));
+  const n = rates.filter(Boolean).length;
+  const product = (values) => values.reduce((r, v) => r * v, 1);
+  const unitIsRate = isPercentUnit(givenUnit) || pointsIn(givenUnit) > 0;
+  // Amounts of something multiply their scales too: two million barrels at 80 dollars are 160 million dollars.
+  const scale = product(terms.map((t) => scaleOf(t.unit).factor));
+  const badScale = () => amounts.length > 0 && scaleOf(givenUnit).factor !== scale && { reason: `وحدة النتيجة «${givenUnit}» لا تحمل مقياس الحدود (ألف أو مليون أو مليار)` };
+  if (!n) return badScale() || { raw: product(terms.map((t) => t.value)), unit: givenUnit };
+  if (points.filter(Boolean).length > 1) return { reason: "حدّان بالنقاط لا يُضرب أحدهما في الآخر" };
+  const inPercent = terms.map((t, i) => (points[i] ? Number((t.value * points[i]).toFixed(8)) : t.value));
+  const operands = (values) => (values.some((v, i) => v !== terms[i].value) ? values : null);
+  if (amounts.length) {
+    if (unitIsRate) return { reason: `نسبة من مبلغ («${amounts[0].unit}») نتيجتها بوحدة المبلغ، لا نسبة` };
+    if (amounts.length > 1 && (!givenUnit || badScale())) return badScale() || { reason: "اكتب وحدة النتيجة" };
+    return { raw: product(inPercent) / 100 ** n, unit: amounts.length > 1 ? givenUnit : amounts[0].unit, operands: operands(inPercent) };
+  }
+  if (givenUnit && !unitIsRate) return { reason: `النتيجة نسبة، لا «${givenUnit}»` };
+  const at = points.findIndex(Boolean);
+  // With no factor in points, a result asked for in basis points is said in percentage points.
+  const unit = at < 0 && pointsIn(givenUnit) === 0.01 ? "نقطة مئوية" : givenUnit || (at >= 0 ? terms[at].unit : "%");
+  const size = pointsIn(unit) || 1;
+  return { raw: product(inPercent) / 100 ** (n - 1) / size, unit, operands: operands(inPercent.map((v, i) => (i === at ? Number((v / size).toFixed(8)) : v))) };
+}
+
+/**
+ * A worked example as the writer gave it, made sound, or null: a known operation, the right number of labelled terms
+ * with their values, one unit where the sum needs one, and the result computed here and rounded to the inputs' precision
+ * (a percentage and a ratio to one decimal). A hypothetical example must use round numbers (none above ten that is not
+ * a multiple of five), which the page labels as an illustration.
+ */
+export const normalizeWorked = (w) => settleWorked(w).worked ?? null;
+/**
+ * Why the calculator refused an example, said to whoever wrote it, or null (none given, or sound). Until 2026-12-17 a
+ * refusal was silent: the example vanished, the log had nothing, and the next editor was asked for "the calculation"
+ * again with no word of what had been wrong with the last one.
+ */
+export const workedRefusal = (w) => settleWorked(w).reason ?? null;
+
+function settleWorked(w) {
+  if (!w || typeof w !== "object") return {};
+  const no = (reason) => ({ reason });
   const op = WORKED_OPS[w.op];
-  if (!op) return null;
+  if (!op) return no(`«${text(w.op, 30)}» ليست من العمليات المذكورة في op`);
   // An invented money unit («وحدة نقدية») is no unit (the owner, 2026-10-23, called pieces priced in it machine writing; the
   // first Ibn Khaldun dry run of 2026-11-20 used it): the figure stands without one.
   const unitOf = (u) => (/^وحد(?:ة|ات) نقدية$/.test(text(u, 30)) ? "" : text(u, 30));
@@ -118,24 +168,23 @@ export function normalizeWorked(w) {
   // page marks it, and it is the one figure not held to the stories (2026-11-24). An example of assumed terms only is
   // a hypothetical one.
   const terms = (Array.isArray(w.terms) ? w.terms : [])
-    .map((t) => ({ label: text(t?.label, 80), value: num(t?.value), unit: unitOf(t?.unit), ...(t?.assumed === true ? { assumed: true } : {}) }))
-    .filter((t) => t.label && t.value !== null);
-  if (terms.length < op.terms[0] || terms.length > op.terms[1]) return null;
-  if (op.sameUnit && new Set(terms.map((t) => t.unit)).size > 1) return null;
+    .map((t) => ({ label: text(t?.label, 80), value: num(t?.value), unit: unitOf(t?.unit), ...(t?.assumed === true ? { assumed: true } : {}) }));
+  // A term without a figure is refused, never left out: a sum of the rest is another sum.
+  if (terms.some((t) => !t.label || t.value === null)) return no("حدّ بلا اسم أو بلا قيمة عددية (الرقم وحده في value والوحدة في unit)");
+  if (terms.length < op.terms[0] || terms.length > op.terms[1]) return no(`عدد الحدود ${terms.length}، والعملية ${w.op} تأخذ ${op.terms[0] === op.terms[1] ? op.terms[0] : `من ${op.terms[0]} إلى ${op.terms[1]}`}`);
+  if (op.sameUnit && new Set(terms.map((t) => t.unit)).size > 1) return no("حدود هذه العملية تُكتب بوحدة واحدة");
+  // A move whose label says its points and whose unit was left empty is in points.
+  if (w.op === "product") for (const t of terms) if (!t.unit && /نقط(?:ة|تان|تين) مئوي|نقاط (?:ال)?مئوي|النقاط المئوية/.test(t.label) && !PER_UNIT.test(t.label)) t.unit = "نقطة مئوية";
   const hypothetical = w.hypothetical === true || terms.every((t) => t.assumed);
   if (hypothetical) for (const t of terms) delete t.assumed;
-  if (terms.some((t) => (hypothetical || t.assumed) && !roundIllustration(t.value))) return null;
-  // A product with a percentage is a percentage: an elasticity times a change, a yearly rate times years. A percentage
-  // times an amount, or of a percentage, is `percent_of`, and a product that says otherwise is refused, never computed.
-  const percents = terms.map((t) => isPercentUnit(t.unit));
-  const givenUnit = unitOf(w.result?.unit ?? "");
-  if (w.op === "product" && percents.some(Boolean)) {
-    const other = terms[percents.indexOf(false)];
-    if (!other || AMOUNT_UNIT.test(other.unit) || (givenUnit && !isPercentUnit(givenUnit))) return null;
-  }
-  if (w.op === "percent_of" && (!percents[0] || AMOUNT_UNIT.test(terms[0].unit))) return null;
+  const unround = terms.find((t) => (hypothetical || t.assumed) && !roundIllustration(t.value));
+  if (unround) return no(`القيمة المفترضة ${unround.value} غير مدوّرة (المقبول: 0.1، 0.5، 2، 10)`);
+  const product = w.op === "product" ? multiply(terms, unitOf(w.result?.unit ?? "")) : null;
+  if (product?.reason) return no(product.reason);
+  const rateFirst = isPercentUnit(terms[0].unit);
+  if (w.op === "percent_of" && (!rateFirst || AMOUNT_UNIT.test(terms[0].unit))) return no("أول حدّي percent_of النسبة، بوحدة %");
   // A rate put on another basis is a percentage, and one an economy can have: a level or an index has no such form.
-  if (op.rate && (!percents[0] || Math.abs(terms[0].value) >= 100)) return null;
+  if (op.rate && (!rateFirst || Math.abs(terms[0].value) >= 100)) return no("حدّ هذه العملية معدل نمو بوحدة %");
   // A share or a ratio of two amounts of one thing written on two scales («500 مليون دولار» of «2 مليار دولار») is
   // computed on one: divided as written, 500 ÷ 2 × 100 gave 25,000% where the answer is 25% (2026-11-23). The working
   // prints the figures on that one scale too (`operands`): «500 ÷ 2 × 100 = 25%» was a false line under a true result
@@ -143,12 +192,13 @@ export function normalizeWorked(w) {
   const scaled = (w.op === "ratio" || w.op === "share") ? terms.map((t) => ({ ...scaleOf(t.unit), value: t.value })) : null;
   const convert = scaled && scaled[0].base === scaled[1].base && scaled[0].factor !== scaled[1].factor;
   const unitScale = convert ? Math.min(scaled[0].factor, scaled[1].factor) : 1;
-  const operands = convert ? scaled.map((s) => Number(((s.value * s.factor) / unitScale).toFixed(6))) : null;
-  const raw = op.compute(convert ? scaled.map((s) => s.value * s.factor) : terms.map((t) => t.value));
-  if (raw === null || !Number.isFinite(raw)) return null;
-  // A product keeps the decimals its factors carry between them (0.1 × 8.6 = 0.86); every result at least two
-  // significant figures (resultDecimals()).
-  const base = op.decimals ?? (op.percent || w.op === "ratio" ? 1 : w.op === "product" || w.op === "percent_of" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value)))));
+  const operands = convert ? scaled.map((s) => Number(((s.value * s.factor) / unitScale).toFixed(6))) : product?.operands ?? null;
+  const raw = product ? product.raw : op.compute(convert ? scaled.map((s) => s.value * s.factor) : terms.map((t) => t.value));
+  if (raw === null || !Number.isFinite(raw)) return no("لا نتيجة لهذه الحدود");
+  // A product keeps the decimals its factors carry between them (0.1 × 8.6 = 0.86), two where a percentage divides it
+  // by a hundred (5% of 1,250 is 62.5, never 63); every result at least two significant figures (resultDecimals()).
+  const hundredths = w.op === "percent_of" || (product && terms.some((t) => isPercentUnit(t.unit) || pointsIn(t.unit)));
+  const base = op.decimals ?? (op.percent || w.op === "ratio" ? 1 : hundredths ? 2 : w.op === "product" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value)))));
   const decimals = resultDecimals(raw, base);
   const title = text(w.title, 120);
   // The two rate conversions are one fixed operation, said in words here: the writer's first (2026-12-17) came as a
@@ -156,14 +206,53 @@ export function normalizeWorked(w) {
   const formula = op.words ?? text(w.formula, 200);
   const unit = op.percent
     ? "%"
-    : w.op === "product" && percents.some(Boolean)
-      ? givenUnit || "%"
+    : product
+      ? product.unit
       : w.op === "percent_of"
         ? terms[1].unit
         : unitOf(w.result?.unit ?? (op.sameUnit ? terms[0].unit : ""));
   const result = { label: text(w.result?.label, 80), unit, value: round(raw, decimals) };
-  if (!title || !formula || !result.label) return null;
-  return { title, formula, op: w.op, terms, ...(operands ? { operands } : {}), result, hypothetical, section: sectionOf(w.section) };
+  if (!title || !formula || !result.label) return no("ينقص المثال عنوان أو صيغة أو اسم للنتيجة");
+  return { worked: { title, formula, op: w.op, terms, ...(operands ? { operands } : {}), result, hypothetical, section: sectionOf(w.section) } };
+}
+
+/**
+ * A worked example held to the stories (verify.mjs, and the reviser's own answer in write.mjs): every figure it gives as
+ * theirs, read as a chart's values are, and the words it prints. `{ worked }` when it stands, `{ worked: null, reason }`
+ * when it does not. A probability or a share written as a fraction (0.804) where the stories print the percentage (80.4%) is
+ * that percentage, when the result comes out the same: the dollar lesson's critic asked for it "as a fraction", and the
+ * checks then dropped the corrected example for a figure in no story. A figure the stories give that multiplies a
+ * percentage with no unit of its own cannot be computed safely (half a point, or half of it?), so its unit is asked for.
+ */
+export function groundWorked(worked, sourceTexts, computed = lessonResults(worked).join(" ")) {
+  if (!worked || worked.hypothetical) return { worked: worked ?? null };
+  const unknown = (value) => ungroundedNumbers(String(value), sourceTexts, { ignoreYears: false, everyFigure: true }).length > 0;
+  const hundred = (v) => Number((v * 100).toFixed(6));
+  const asPercent = (t) => !t.assumed && !t.unit && Math.abs(t.value) > 0 && Math.abs(t.value) < 1 && unknown(t.value) && !unknown(hundred(t.value));
+  if (worked.terms.some(asPercent)) {
+    const again = normalizeWorked({ ...worked, terms: worked.terms.map((t) => (asPercent(t) ? { ...t, value: hundred(t.value), unit: "%" } : t)) });
+    if (again?.result.value === worked.result.value && again.result.unit === worked.result.unit) worked = again;
+  }
+  const bad = [...new Set([...lessonNumbers(worked).filter(unknown), ...ungroundedNumbers(lessonText(worked), [...sourceTexts, computed])])];
+  if (bad.length) return { worked: null, reason: `ungrounded values ${bad.join(", ")}` };
+  const bare = worked.op === "product" && worked.terms.some((t) => isPercentUnit(t.unit) || pointsIn(t.unit)) && worked.terms.find((t) => !t.unit && !t.assumed && !pureNumber(t));
+  if (bare) return { worked: null, reason: `«${bare.label}» (${bare.value}) بلا وحدة: اكتب وحدته (نقطة مئوية، سنوات)` };
+  return { worked };
+}
+
+/** The editor's problems that ask for the calculation: its name in the draft, or the labels of the checks and the critic. */
+export const asksForWorked = (issues) => (issues ?? []).some((i) => /\bworked\b|المثال المحسوب|مثالاً? محسوباً?|حساب بلا شرح|حساب في المتن/.test(String(i)));
+
+/**
+ * What is wrong with a reviser's worked example, or null: refused by the calculator, its figures not the stories', or
+ * asked for and not given while the draft has none. The reviser is told once, inside its own call (write.mjs), so a
+ * slip of form (a fraction, a missing unit) is corrected there and not lost (2026-12-17).
+ */
+export function workedFault(answer, { draft, issues, sourceTexts }) {
+  const reason = workedRefusal(answer?.worked) ?? groundWorked(normalizeWorked(answer?.worked), sourceTexts).reason;
+  if (reason) return `"worked" was refused by the calculator (${reason})`;
+  if (!normalizeWorked(answer?.worked) && !draft?.worked && asksForWorked(issues)) return 'a problem asks for the calculation and "worked" is empty: give it there, or take out of the text every result, share or size that rests on it';
+  return null;
 }
 
 const SHIFTS = new Set(["demand_up", "demand_down", "supply_up", "supply_down"]);
@@ -396,6 +485,23 @@ export function textArithmetic(draft) {
   return found;
 }
 
+/** A size said in words, «أقل من ثلث»، «نحو ضعفي»: what a calculation gives and no figure in the sentence shows. */
+const SIZE_IN_WORDS = /(?<![\p{L}\p{M}])(?:من|نحو|قرابة|حوالي|إلا|سوى|إلى|يعادل|تعادل|يساوي|تساوي|يبلغ|تبلغ|يتجاوز|تتجاوز)\s+(?:نصف|ثلث|ثلثي|ثلثَي|ربع|خُمس|خُمسي|خُمسَي|سدس|سُدس|عُشر|ضعفي|ضعفَي|ضعفين|أضعاف|مثلي|مثلَي|أمثال)(?![\p{L}\p{M}])/u;
+const IF_SENTENCE = /(?<![\p{L}\p{M}])(?:و|ف)?إذا(?![\p{L}\p{M}])/u;
+
+/**
+ * The results a lesson with no worked example states under a condition, in figures (textArithmetic()) or in words:
+ * «فإذا بقي الرفع عامين…، فأقصى ما يبرره التكافؤ أقل من ثلث صعود المؤشر», which a mend wrote on 17 December in place of the
+ * calculation it had been asked for. Read only where a calculation is known to be missing (run.mjs): over the 55 published
+ * lessons such a sentence is as often a fact of the stories (2 of 3), so alone it accuses nothing.
+ */
+export function unshownResults(draft) {
+  if (!draft || draft.worked) return [];
+  const inFigures = textArithmetic(draft).map((s) => s.sentence);
+  const inWords = `${draft.lede ?? ""}\n${draft.body ?? ""}`.split(/(?<=[.؟!])\s+|\n+/).map((s) => s.trim()).filter((s) => s && !/^#/.test(s) && (IF_SENTENCE.test(s) || HYPOTHESIS.test(s)) && SIZE_IN_WORDS.test(s));
+  return [...new Set([...inFigures, ...inWords])];
+}
+
 /** A revision that dropped a lesson's part (the reviser answers with the keys it was asked for) keeps the one it had. */
 export function keepLessonParts(before, after) {
   const out = { ...after };
@@ -408,7 +514,7 @@ export function keepLessonParts(before, after) {
 
 /** The schema lines the explainer writer fills (write.mjs EXPLAINER_SCHEMA). */
 // Every label is short (at most six words): the page prints them beside their figures, and a long one is cut (text()).
-export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two terms multiplied: a sensitivity applied to a change, a yearly rate over a number of years; with a % term the result is a %) | "per_quarter" (one term: an annualised growth rate in %, as America publishes its quarter; the site computes the growth inside the quarter, compounding undone) | "annualized" (one term: one quarter's growth in %; the site computes the yearly rate it makes if kept up for four quarters) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change, recovery, per_quarter and annualized it is %; percent_of takes the amount's)"}, "hypothetical": false, which is true ONLY when every number is small and round, made up to illustrate; a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
+export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two or three terms multiplied: a sensitivity applied to a change, a yearly rate on an amount over a number of years; every % is computed as a hundredth part, so a probability or a share stays the % the material prints, never a fraction, and every term but a sensitivity carries its unit: نقطة مئوية, سنوات, a currency) | "per_quarter" (one term: an annualised growth rate in %, as America publishes its quarter; the site computes the growth inside the quarter, compounding undone) | "annualized" (one term: one quarter's growth in %; the site computes the yearly rate it makes if kept up for four quarters) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change, recovery, per_quarter and annualized it is %; percent_of takes the amount's)"}, "hypothetical": false, which is true ONLY when every number is small and round, made up to illustrate; a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
   "diagram": null or ONE figure, the graph the field itself draws for this mechanism (every label in Arabic and in the reader's words, at most six words; no number in a label unless the stories print it):
    {"type": "supply_demand", "title": "...", "price": "Arabic: the vertical axis, the price of the thing traded", "quantity": "Arabic: the horizontal axis", "supply": "Arabic name of the supply curve", "demand": "Arabic name of the demand curve", and EXACTLY ONE mechanism: "shift": "demand_up" | "demand_down" | "supply_up" | "supply_down" (with "shift2" for the other curve when both move), OR "control": {"kind": "floor" | "ceiling", "label": "Arabic: the price a rule holds above the market's (floor) or below it (ceiling), as the stories name it", "gap": "Arabic: what the gap between the quantities is (a surplus, a shortage, or what the stories call it)"}, OR "wedge": {"kind": "tax" | "subsidy", "label": "Arabic: the tax or subsidy as the stories name it", "lost": "Arabic: the trades it costs, if the default «صفقات ضائعة» does not fit"}, "caption": "one Arabic sentence: what happens and what follows"}
    or {"type": "schedule", "title": "...", "price": "Arabic axis name", "quantity": "Arabic axis name", "price_unit": "...", "quantity_unit": "...", "rows": [3-8 rows of {"price": number, "demand": number, "supply": number}, demand falling and supply rising as the price rises], "hypothetical": true only for whole numbers made up to illustrate (otherwise every number is one the stories print), "caption": "..."}: the site plots it and computes where the curves meet

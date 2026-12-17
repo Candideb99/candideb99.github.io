@@ -7,7 +7,7 @@
  *
  *   1. the newsroom and the deploy: the latest run failed, or two runs failed in the last day (one failure that later
  *      runs got past is a blip, and woke a 40-turn session for nothing before 2026-09-25);
- *   2. the newsroom's own last report: Claude refused the login (only the owner can renew the token);
+ *   2. the newsroom's own reports: the model refused the key or the account (only the owner can settle that);
  *   3. pictures: a news story of the last two days without one (filled by a plain workflow step, never by Claude);
  *   4. the photos already published, through the Commons API (fifty files a request) and, weekly, the other libraries'
  *      pages: a renamed file is re-addressed here in code; a file gone on two checks a day apart is re-picked
@@ -30,7 +30,8 @@ import path from "node:path";
 import YAML from "yaml";
 import { PHOTO_SEARCHES, ROUND_CLOSED, checkCommons, checkPages, commonsTitle, confirmLoss, issuesToClose, renamedUrl, silentFeeds, standingStories } from "../pipeline/lib/health.mjs";
 import { sharedPhotos } from "../pipeline/lib/photo-key.mjs";
-import { quietHours } from "./news-clock.mjs";
+import { ISSUE_MARK, accountRefused, lastAsked, refusalText, refusalTitle, refusingProvider } from "../pipeline/lib/refusals.mjs";
+import { quietHours, readReports } from "./news-clock.mjs";
 
 const DAY = 86_400_000;
 const now = Date.now();
@@ -74,17 +75,17 @@ for (const workflow of OFFLINE ? [] : ["newsroom.yml", "news-clock.yml", "deploy
   else fine.push(`${workflow}: ${lastDay.length} runs in the last day, none failed.`);
 }
 
-// 2. The newsroom's own last report: a refused login stops every story, and no editor can renew the owner's token.
-const lastReport = readJson(path.join("pipeline", "runs", "latest.json"));
-// The definition went missing in the multi-provider rewrite of 2026-10-17, and the round crashed here every day after
-// (ReferenceError) until 2026-10-23. `login=refused` is how pipeline/lib/llm.mjs marks a refused credential for any
-// provider; the words are the older reports' only sign.
-const refusedLogin = (lastReport?.log ?? []).some((l) => /llm fail/.test(l) && (/ login=refused:/.test(l) || /not logged in|\b401\b|authenticat|oauth|invalid (?:x-)?api[- ]key|credit balance|subscription access/i.test(l)));
-const provider = (process.env.KHAZENDAR_PROVIDER || "gemini").toUpperCase();
-const tokenTitle = `خازندار: ${provider} refuses the newsroom's credentials`;
-if (refusedLogin) {
-  owner.push({ key: "token", title: tokenTitle, text: `The newsroom's last run (${lastReport.startedAt}) could not authenticate with ${provider}, so no story is being written. Verify the credentials in .env, the control room's Settings or repository secrets.` });
-} else if (lastReport) cleared.add(tokenTitle);
+// 2. The newsroom's own reports: a refused key or account stops every story, and no editor can settle either. Judged by
+// the newest run that asked the model anything: a run that ended without a call says nothing of the account. The run
+// refused tells the owner itself (scripts/refusal-alert.mjs); this keeps his issue current and closes it once the model
+// answers again (2026-12-17; until then this round alone told him, up to a day later, and only of a refusal that was
+// still the last run's).
+const lastReport = lastAsked(readReports());
+const refusedLogin = accountRefused(lastReport);
+const provider = refusingProvider();
+const tokenTitle = refusalTitle(provider);
+if (refusedLogin) owner.push({ key: "token", title: tokenTitle, text: refusalText(provider, lastReport) });
+else if (lastReport) cleared.add(tokenTitle);
 
 // The published stories.
 const dir = path.join("content", "articles");
@@ -331,7 +332,6 @@ for (const [key, at] of Object.entries(state.woken)) if (hoursAgo(at) > 14 * 24)
 // three. And an issue for a finding the editor could not fix is closed once the finding is gone: the stall of early
 // October stayed open for weeks after stories ran again, and since an open issue is never opened twice, a new stall
 // would have raised no alarm (2026-10-31).
-const ISSUE_MARK = "Opened by the daily editor's round (scripts/editor-precheck.mjs).";
 if (ON_GITHUB) {
   let openIssues = null;
   try {

@@ -134,7 +134,7 @@ try {
   // 13, 14, 15. The picture desk.
   const images = source("pipeline/lib/images.mjs");
   const libs = source("pipeline/lib/photolibs.mjs");
-  check("after the allowance is refused once the picture desk asks the model no more in that search", [/if \(failed\?\.spent\) throw failed\.spent;/.test(images), /if \(failed && error\?\.meta\?\.quota\) failed\.spent = error;/.test(images)], [true, true]);
+  check("after the allowance or the account (2026-12-17) is refused once the picture desk asks the model no more in that search", [/if \(failed\?\.spent\) throw failed\.spent;/.test(images), /if \(failed && \(error\?\.meta\?\.quota \|\| error\?\.meta\?\.status === 401\)\) failed\.spent = error;/.test(images)], [true, true]);
   check("candidates no judge could be shown count as a search cut short", [/if \(!list\.length && unseen\) failures\.getStore\(\)\?\.push\(/.test(images)], [true]);
   check("Openverse's «wait N seconds» rests it for those seconds", [/openverseRestUntil = Math\.max\(openverseRestUntil, Date\.now\(\) \+ Math\.max\(1, wait\) \* 1000\)/.test(libs)], [true]);
 

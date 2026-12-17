@@ -113,7 +113,7 @@ async function ask(options) {
   } catch (error) {
     tally(/timeout|timed out|aborted/i.test(String(error?.message)) ? "time" : "failed");
     failed?.push(error);
-    if (failed && error?.meta?.quota) failed.spent = error;
+    if (failed && (error?.meta?.quota || error?.meta?.status === 401)) failed.spent = error;
     throw error;
   }
 }
@@ -2734,7 +2734,7 @@ Return JSON: {"news_photo":true,"this_story":true,"watermark":false,"clear":true
         },
       });
     } catch (error) {
-      if (error.meta?.quota) throw error;
+      if (error.meta?.quota || error.meta?.status === 401) throw error;
       log(`image: handout check failed (${String(error.message).split("\n")[0].slice(0, 120)})`);
       continue;
     }

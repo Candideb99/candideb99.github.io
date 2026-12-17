@@ -183,6 +183,72 @@ await check("day and night", () => {
   assert.ok(WINDOW >= 6, "a piece needs several firings to find the newsroom free");
 });
 
+// 2b. A round the model's account refused before a single answer did nothing and cost nothing (2026-12-17: Claude refused
+// the 11:16 round whole and wrote again by 14:34, and the next round waited the full gap).
+{
+  const gave = { calls: 40, failures: 1, refused: 0 };
+  const none = { calls: 0, failures: 1, refused: 1 };
+  const round = (mode, startedAt, llm, run = null) => ({ mode, startedAt, run, llm });
+  const at = (hhmm) => `2026-11-19T${hhmm}:00Z`;
+  const done = ["explainer", "reports"].map((mode) => round(mode, at(`${PIECES.find((p) => p.mode === mode).at}`), gave));
+  const morning = [...done, round("news", at("06:30"), gave, 1)];
+  const gh = (id, mode, hhmm) => ({ ...dispatched(mode, at(hhmm)), id });
+  await check("a news round refused whole is due again at the next hour, on GitHub's list too", () => {
+    const reports = [...morning, round("news", at("11:16"), none, 2)];
+    assert.equal(pick(at("12:16"), [gh(2, "news", "11:15"), gh(1, "news", "06:29")], reports), "news");
+  });
+  await check("one that wrote, or was refused halfway, holds the gap", () => {
+    for (const llm of [gave, { calls: 12, failures: 1, refused: 1 }]) assert.equal(pick(at("12:16"), [gh(2, "news", "11:15")], [...morning, round("news", at("11:16"), llm, 2)]), null);
+  });
+  await check("a spent allowance is no refusal: the round holds the gap", () => {
+    assert.equal(pick(at("12:16"), [gh(2, "news", "11:15")], [...morning, round("news", at("11:16"), { calls: 0, failures: 1, refused: 0 }, 2)]), null);
+  });
+  await check("three tries at the next hours, then the usual gap", () => {
+    const refused = ["09:20", "10:20", "11:20", "12:20"].map((t, i) => round("news", at(t), none, 10 + i));
+    assert.equal(pick(at("12:19"), [], [...done, round("news", at("04:40"), gave), ...refused.slice(0, 3)]), "news");
+    assert.equal(pick(at("13:20"), [], [...done, round("news", at("04:40"), gave), ...refused]), null);
+    assert.equal(pick(at("16:55"), [], [...done, round("analysis", at("14:30"), none, 20), round("news", at("04:40"), gave), ...refused]), "news");
+  });
+  await check("a piece refused is due again in its window once the model answers", () => {
+    const refused = ["09:20", "10:20", "11:20", "12:20"].map((t, i) => round("news", at(t), none, 10 + i));
+    const reports = [...done, ...refused, round("analysis", at("14:30"), none, 20)];
+    assert.equal(pick(at("15:30"), [], reports), null);
+    assert.equal(pick(at("18:00"), [gh(20, "analysis", "14:29")], [...reports, round("news", at("16:55"), gave, 21)]), "analysis");
+  });
+  const { accountRefused, lastAsked, refusalText, refusalTitle } = await import("../pipeline/lib/refusals.mjs").catch(() => ({}));
+  await check("the owner hears of the account's state from the newest run that asked the model", () => {
+    const refused = round("news", at("11:16"), none, 2);
+    assert.equal(accountRefused(lastAsked([refused, ...morning])), true);
+    assert.equal(accountRefused(lastAsked([...morning, refused, round("explainer", at("12:16"), { calls: 0, failures: 0, refused: 0 })])), true, "a run that asked nothing says nothing");
+    assert.equal(accountRefused(lastAsked([refused, ...morning, round("news", at("14:34"), gave)])), false);
+    assert.equal(accountRefused(lastAsked([])), false);
+  });
+  await check("his issue names no more of his account than that it was refused, and the same title opens and closes it", () => {
+    assert.match(refusalText("CLAUDE", { startedAt: at("11:16") }), /2026-11-19T11:16.*refused by CLAUDE/);
+    const code = (file) => readFileSync(path.join(ROOT, "scripts", file), "utf8");
+    assert.equal(refusalTitle("CLAUDE"), "خازندار: CLAUDE refuses the newsroom's account");
+    assert.match(code("editor-precheck.mjs"), /const tokenTitle = refusalTitle\(provider\);[\s\S]*else if \(lastReport\) cleared\.add\(tokenTitle\);/);
+    assert.match(code("refusal-alert.mjs"), /const title = refusalTitle\(provider\);/);
+    for (const file of ["editor-precheck.mjs", "refusal-alert.mjs"]) assert.match(code(file), /const provider = refusingProvider\(\);/);
+    // Each is told which model the newsroom writes with: the morning round was not, and would have named another.
+    for (const [file, script] of [["editor.yml", "editor-precheck"], ["newsroom.yml", "refusal-alert"]]) {
+      const step = readFileSync(path.join(ROOT, ".github", "workflows", file), "utf8").split(/^ {6}- /m).find((s) => s.includes(`run: node scripts/${script}.mjs`));
+      assert.match(step ?? "", /KHAZENDAR_PROVIDER: \$\{\{ vars\.KHAZENDAR_PROVIDER \}\}/, `${file} does not tell ${script} the provider`);
+    }
+  });
+  await check("a refused run says so to the workflow, which tells the owner in a job of its own", () => {
+    const run = readFileSync(path.join(ROOT, "pipeline", "run.mjs"), "utf8");
+    assert.match(run, /run: Number\(process\.env\.GITHUB_RUN_ID\) \|\| null,/);
+    assert.match(run, /\\nrefused=\$\{accountRefused\(summary\) \? 1 : 0\}/);
+    const text = readFileSync(path.join(ROOT, ".github", "workflows", "newsroom.yml"), "utf8");
+    assert.match(text, /^ {6}refused: \$\{\{ steps\.newsroom\.outputs\.refused \}\}$/m);
+    const job = text.match(/^ {2}tell-owner:\n([\s\S]*?)^ {2}deploy:/m)?.[1] ?? "";
+    assert.match(job, /needs: run\n {4}if: needs\.run\.outputs\.refused == '1'/);
+    assert.match(job, /permissions:\n {6}contents: read\n {6}issues: write/);
+    assert.match(job, /run: node scripts\/refusal-alert\.mjs/);
+  });
+}
+
 // 3. The morning round's day without news counts from the end of a pause, which the clock's skipped runs mark.
 await check("a resume after a day's pause is not a stall; a real stall still is", () => {
   const now = T("2026-11-22T12:00:00Z");

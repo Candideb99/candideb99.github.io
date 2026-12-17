@@ -24,9 +24,9 @@ import { claudeEffort } from "./claude-effort.mjs";
 import { inlineImage } from "./images.mjs";
 import { fixNames } from "./spellings.mjs";
 import { USER_AGENT, fetchWithTimeout, stripHtml } from "./util.mjs";
+import { askCommons } from "./commons.mjs";
 import { exhibitOf, printable, PD_PUBLISHED_YEARS } from "./exhibits.mjs";
 
-const API = "https://commons.wikimedia.org/w/api.php";
 /** An artist named without a death year: only a drawing this old is surely free (an artist of 20 then is dead 70 years). */
 export const NAMED_UNDATED_YEARS = 150;
 const PER_SEARCH = 12;
@@ -120,9 +120,7 @@ async function browseCategory(name, log) {
   if (!words.length) return [];
   try {
     const find = new URLSearchParams({ action: "query", format: "json", list: "search", srsearch: name, srnamespace: "14", srlimit: "8" });
-    const found = await fetchWithTimeout(`${API}?${find}`, { headers: { "user-agent": USER_AGENT } }, 20000);
-    if (!found.ok) return [];
-    const titles = ((await found.json())?.query?.search ?? []).map((hit) => String(hit.title ?? ""));
+    const titles = ((await askCommons(find, { log }))?.query?.search ?? []).map((hit) => String(hit.title ?? ""));
     const category = titles.find((t) => words.every((w) => t.toLowerCase().includes(w)));
     if (!category) {
       log(`exhibit: commons category "${name}": none carries its name`);
@@ -138,12 +136,8 @@ async function browseCategory(name, log) {
 
 async function records(params, what, log) {
   try {
-    const response = await fetchWithTimeout(`${API}?${params}`, { headers: { "user-agent": USER_AGENT } }, 20000);
-    if (!response.ok) {
-      log(`exhibit: ${what} HTTP ${response.status}`);
-      return [];
-    }
-    const pages = Object.values((await response.json())?.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
+    // A busy Commons is asked again (askCommons()): its refusal, an error in an HTTP 200, had read as no such drawing.
+    const pages = Object.values((await askCommons(params, { log }))?.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
     return pages.flatMap((page) => {
       const info = page.imageinfo?.[0];
       if (!info) return [];

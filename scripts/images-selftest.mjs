@@ -2223,13 +2223,16 @@ const office = file("Staff at work in an open-plan office in London, England.jpg
   const tooBusy = () => new Response(JSON.stringify({ error: { code: "cirrussearch-too-busy-error", info: "Search is currently too busy." } }), { status: 200 });
   const refused = () => new Response("", { status: 429 });
   let sent = 0;
-  const ask = async (answers, search = searchCommons) => {
+  const { resetCommons = () => {} } = await import("../pipeline/lib/commons.mjs");
+  // Each a run of its own, unless it goes on from the one before (`on`: its query is then a new one, never asked yet).
+  const ask = async (answers, search = searchCommons, on = "") => {
+    if (!on) resetCommons();
     const lines = [];
     const heard = {};
     sent = 0;
     globalThis.fetch = async () => answers[Math.min(sent++, answers.length - 1)]();
     try {
-      const files = await search("Yanbu", { log: (l) => lines.push(l), tally: (code, n) => (heard[code] = (heard[code] ?? 0) + n), waits: [0, 0] });
+      const files = await search(on || "Yanbu", { log: (l) => lines.push(l), tally: (code, n) => (heard[code] = (heard[code] ?? 0) + n), waits: [0, 0] });
       return { files: files.map((f) => f.title), sent, lines, heard };
     } finally {
       globalThis.fetch = realFetch;
@@ -2242,9 +2245,69 @@ const office = file("Staff at work in an open-plan office in London, England.jpg
   check("busy three times: not answered, said so, and never counted as no photograph", [never.files, never.sent, never.lines.at(-1), never.heard], [[], 3, 'commons "Yanbu": not answered (cirrussearch-too-busy-error)', { unread: 1 }]);
   const walled = await ask([refused], searchCommonsCategory);
   check("a refused category (429) is told as well", [walled.files, walled.lines.at(-1), walled.heard], [[], 'commons category "Yanbu": not answered (HTTP 429)', { unread: 1 }]);
-  const outage = await ask([tooBusy]);
-  const back = await ask([found]);
-  check("after two searches without an answer each is asked once; an answer ends that", [outage.sent, back.files, (await ask([tooBusy, found])).sent], [1, ["Port of Yanbu.jpg"], 2]);
+  const first = await ask([tooBusy]);
+  const second = await ask([tooBusy], searchCommons, "Yanbu port");
+  const third = await ask([tooBusy], searchCommons, "Yanbu refinery");
+  const outage = await ask([tooBusy], searchCommons, "Yanbu tankers");
+  const back = await ask([found], searchCommons, "Yanbu sea");
+  check("after three searches without an answer each is asked once; an answer ends that", [first.sent, second.sent, third.sent, outage.sent, back.files, (await ask([tooBusy, found], searchCommons, "Yanbu night")).sent], [3, 3, 3, 1, ["Port of Yanbu.jpg"], 2]);
+  // Commons answered 45% of the questions of 17 December's cloud runs, whatever the pause before them, and the desk's own
+  // rules (two more tries, at 2 and 6 seconds, 90 seconds of waiting in a run) left 38 of a news round's 85 searches
+  // unanswered. The same Commons here, by a fixed row of draws, the time counted and not spent.
+  {
+    const realTimeout = globalThis.setTimeout;
+    let spent = 0;
+    const run = async (share, n = 85) => {
+      resetCommons();
+      spent = 0;
+      let unread = 0;
+      let seed = 7;
+      let asked = 0;
+      globalThis.setTimeout = (f, ms) => ((spent += ms), realTimeout(f, 0));
+      globalThis.fetch = async () => (asked++, (seed = (seed * 48271) % 2147483647) / 2147483647 < share ? found() : tooBusy());
+      try {
+        for (let i = 0; i < n; i += 1) await searchCommons(`crane ${i}`, { tally: (code, k) => (unread += code === "unread" ? k : 0) });
+        return { unread, asked, spent: spent / 1000 };
+      } finally {
+        globalThis.setTimeout = realTimeout;
+        globalThis.fetch = realFetch;
+        resetCommons();
+      }
+    };
+    const busyDay = await run(0.45);
+    check("a Commons that answers 45% of the tries leaves under a tenth of a round's searches unanswered, within three minutes of waiting", [busyDay.unread <= 8, busyDay.spent <= 182], [true, true]);
+    const worse = await run(0.3);
+    check("…and one that answers 30%, as it did that evening, leaves under a sixth", [worse.unread <= 14, worse.spent <= 182], [true, true]);
+    const down = await run(0);
+    check("a Commons that answers nothing holds no story: under half a minute, then each search once", [down.unread, down.spent < 30, down.asked < 110], [85, true, true]);
+    let paused = 0;
+    globalThis.setTimeout = (f, ms) => ((paused += ms), realTimeout(f, 0));
+    const slow = [refused, found];
+    globalThis.fetch = async () => slow.shift()();
+    try {
+      await searchCommons("crane 429");
+    } finally {
+      globalThis.setTimeout = realTimeout;
+      globalThis.fetch = realFetch;
+    }
+    check("told it asks too fast (429), it waits three seconds", paused, 3000);
+  }
+  // One question in eight of those runs had been asked already in the same run.
+  {
+    resetCommons();
+    let asked = 0;
+    const gave = [];
+    globalThis.fetch = async () => (asked++, found());
+    try {
+      for (let i = 0; i < 2; i += 1) gave.push(await searchCommons("Yanbu quay", { tally: (code, n) => code === "got" && gave.push(n) }));
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    check("a question asked twice in a run is sent once, and its files are told and given both times", [asked, gave.map((g) => (Array.isArray(g) ? g.map((f) => f.title) : g)), gave[1] !== gave[3]], [1, [3, ["Port of Yanbu.jpg"], 3, ["Port of Yanbu.jpg"]], true]);
+  }
+  // The drawing desk asks the same Commons (exhibit-desk.mjs): its refusal had read as no such drawing.
+  check("the drawing desk asks through the same door", [(readFileSync(new URL("../pipeline/lib/exhibit-desk.mjs", import.meta.url), "utf8").match(/await askCommons\(/g) ?? []).length, /commons\.wikimedia\.org\/w\/api/.test(readFileSync(new URL("../pipeline/lib/exhibit-desk.mjs", import.meta.url), "utf8"))], [2, false]);
+  resetCommons();
 }
 
 // ---------------------------------------------------------------------------------------------------------------

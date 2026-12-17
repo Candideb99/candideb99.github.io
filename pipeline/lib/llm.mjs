@@ -21,7 +21,7 @@ import { CLAUDE_EFFORTS } from "./claude-effort.mjs";
  * All other configured providers stay in "idle mode" with their credentials safely preserved.
  */
 
-export const usage = { calls: 0, failures: 0, promptTokens: 0, completionTokens: 0, cacheReadTokens: 0, costUsd: 0, byModel: {}, byRole: {} };
+export const usage = { calls: 0, failures: 0, refused: 0, promptTokens: 0, completionTokens: 0, cacheReadTokens: 0, costUsd: 0, byModel: {}, byRole: {} };
 
 /** A role's share of the run (Claude calls only, refused answers included, since they cost the same): which desk spends
  *  the tokens, read from the run report instead of guessed (2026-10-31: "check if there is a bug that causes tokens waste"). */
@@ -206,6 +206,20 @@ export function claudeCliEnv(system = "") {
 
 /** The plan's allowance refused the call: "You've hit your session limit", "… weekly limit", "usage limit reached". */
 export const CLAUDE_LIMIT = /hit your (?:[\w-]+ )?limit|usage limit (?:reached|exceeded)|limit reached\b.*\bresets/i;
+/**
+ * Claude refuses the login or the account, which no second try mends. "Your organization has disabled Claude subscription
+ * access for Claude Code" refused every call from 1 to 17 October 2026; "This organization can't receive replies from
+ * Claude right now. An Admin of this organization can find the next step in the Anthropic Verification Portal" every call
+ * of 17 December's 11:16 round (lib/refusals.mjs).
+ */
+export const CLAUDE_REFUSED = /not logged in|\b401\b|authenticat|oauth|invalid (?:x-)?api[- ]key|credit balance|subscription access|can(?:no|['’])t receive replies from claude|verification portal|organization has been disabled/i;
+
+/** What a Claude error means for the run: the account refused (status 401), the plan's allowance spent (quota), or a fault worth another try. */
+export function claudeFault(message) {
+  if (CLAUDE_REFUSED.test(message)) return { status: 401 };
+  if (CLAUDE_LIMIT.test(message)) return { quota: true, status: 429, resets: (message.match(/resets\s+([^\n]+)/i) || [])[1]?.trim() ?? null };
+  return { retryable: true };
+}
 
 async function callClaudeCli({ model, system, user, images = [], timeoutMs, effort }) {
   const { spawn } = await import("node:child_process");
@@ -256,7 +270,7 @@ async function callClaudeCli({ model, system, user, images = [], timeoutMs, effo
     });
     child.on("close", (code) => {
       clearTimeout(timer);
-      if (code !== 0 && !out) return reject(new LlmError(`claude cli exit ${code}: ${err.slice(0, 200)}`, CLAUDE_LIMIT.test(err) ? { quota: true, status: 429 } : { retryable: true }));
+      if (code !== 0 && !out) return reject(new LlmError(`claude cli exit ${code}: ${err.slice(0, 200)}`, claudeFault(err)));
       resolve(out);
     });
     child.stdin.end(input);
@@ -275,14 +289,10 @@ async function callClaudeCli({ model, system, user, images = [], timeoutMs, effo
   if (!payload) throw new LlmError("claude cli returned non-JSON output", { sample: result.slice(0, 200), retryable: true });
   if (payload.is_error) {
     const message = String(payload.result ?? "");
-    // "Your organization has disabled Claude subscription access for Claude Code" refused every call from 1 to
-    // 17 October 2026: a refusal, not a blip to retry.
-    const login = /not logged in|\b401\b|authenticat|oauth|invalid (?:x-)?api[- ]key|credit balance|subscription access/i.test(message);
     // "You've hit your session limit · resets 5:30am (Europe/Berlin)": the plan's allowance, shared with every Claude
     // use on the account, is spent until the reset. On 2026-10-31 a dry run asked three times at every step, and two
     // chosen stories failed and took the rejection mark; like the ChatGPT allowance, it defers instead (meta.quota).
-    if (!login && CLAUDE_LIMIT.test(message)) throw new LlmError(`claude cli: ${message.slice(0, 200)}`, { quota: true, status: 429, resets: (message.match(/resets\s+([^\n]+)/i) || [])[1]?.trim() ?? null });
-    throw new LlmError(`claude cli: ${message.slice(0, 200)}`, login ? { status: 401 } : { retryable: true });
+    throw new LlmError(`claude cli: ${message.slice(0, 200)}`, claudeFault(message));
   }
   const used = payload.usage ?? {};
   usage.calls += 1;
@@ -337,7 +347,7 @@ async function callClaudeApi({ model, system, user, images = [], timeoutMs, temp
     const err = payload.error || {};
     const code = response.status;
     const message = err.message || response.statusText;
-    const login = code === 401 || /invalid (?:x-)?api[- ]key/i.test(message);
+    const login = code === 401 || CLAUDE_REFUSED.test(message);
     throw new LlmError(`claude-api (${actualModel}): ${code} ${message}`, login ? { status: 401 } : { retryable: [429, 500, 502, 503, 504].includes(code) });
   }
 
@@ -797,6 +807,7 @@ export async function chat({ role, system, user, images = [], json = true, valid
       log(`llm fail role=${role} provider=${provider} model=${modelName} attempt=${attempt}${error.meta?.status === 401 ? " login=refused" : ""}: ${String(error.message).slice(0, 200)}${sample}`);
       if (error.meta?.quota) throw error;
       if (error.meta?.status === 401) {
+        usage.refused += 1;
         refused = true;
         break;
       }

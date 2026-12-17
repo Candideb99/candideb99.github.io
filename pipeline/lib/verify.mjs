@@ -5,10 +5,12 @@ import { STITCH, styleIssues } from "./style.mjs";
 import { labelLine, unlabelledOutlets } from "./outlets.mjs";
 import { quoteFound } from "./factcheck.mjs";
 import { fixNames } from "./copydesk.mjs";
-import { HYPOTHESIS, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
+import { HYPOTHESIS, groundWorked, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
 
 /** The checks' warning for a sum worked in an explainer's text with no worked example (2026-11-24; run.mjs routes it). */
 export const TEXT_SUM = "حساب في المتن:";
+/** The checks' warning for a worked example refused or dropped, with its reason (2026-12-17; run.mjs routes it too). */
+export const WORKED_LOST = "worked example dropped:";
 
 /**
  * A mend that works a sum into an explainer's text where the draft it mends had none (run.mjs): its refusal, or null.
@@ -160,17 +162,24 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   // The lesson's parts (lib/lesson.mjs): a real worked example's figures and a flow diagram's values come from the
   // stories, as a chart's do; a part that does not is dropped, never the piece. Its result is computed by code.
   // Its printed words are held too, as a chart's title and labels are; a figure there may also be what code computed.
-  for (const key of ["worked", "diagram"]) {
+  if (draft.worked && !draft.worked.hypothetical) {
+    const held = grounded ? groundWorked(draft.worked, sourceTexts, computedFigures(draft)) : { worked: null, reason: "explainers carry no source data" };
+    draft.worked = held.worked;
+    if (held.reason) draft.workedRefused = held.reason;
+  }
+  // The reason stays with the draft (the reviser answers with a new one), so every later check says it again: until
+  // 2026-12-17 it was said once, by the pass that dropped the example, and the next pass had nothing to report.
+  if (draft.workedRefused) warnings.push(`${WORKED_LOST} ${draft.workedRefused}. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.`);
+  for (const key of ["diagram"]) {
     const figures = lessonNumbers(draft[key]);
     const words = lessonText(draft[key]);
     if (!figures.length && !/\d/.test(normalizeDigits(words))) continue;
     const computed = computedFigures(draft);
     // Every figure, as a chart's values: joined without their units, a whole number up to 31 passed as a day or a small
-    // count, so an invented «21 ريال» and «7 ريال» stood as the stories' (Codex, 2026-11-24). Replayed over the six
-    // published worked examples that day: none changes.
+    // count (Codex, 2026-11-24); the worked example's are read the same way (groundWorked()).
     const bad = grounded ? [...ungroundedNumbers(figures.join(" "), sourceTexts, { ignoreYears: false, everyFigure: true }), ...ungroundedNumbers(words, [...sourceTexts, computed])] : [];
     if (bad.length || !grounded) {
-      warnings.push(`${key === "worked" ? "worked example" : "diagram"} dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
+      warnings.push(`diagram dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
       draft[key] = null;
     }
   }
