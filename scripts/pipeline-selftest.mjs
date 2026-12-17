@@ -35,7 +35,7 @@ import { cleanTags } from "../pipeline/lib/tags.mjs";
 import { canonicalRegions, countriesNamed, groundedRegions, unplacedActors } from "../pipeline/lib/regions.mjs";
 import { styleIssues, bareNameInDek, structural, WRITER_ONLY, READOUT, tableReadout, figureCount, readoutRoute, unjoinedParagraphs, subjectFirstSpeech } from "../pipeline/lib/style.mjs";
 import { weeklyParagraphFault } from "../pipeline/lib/write.mjs";
-import { CURVE_SHAPES, keepLessonParts, lessonNumbers, lessonResults, normalizeDiagram, normalizeWorked, partLabels, textArithmetic } from "../pipeline/lib/lesson.mjs";
+import { CURVE_SHAPES, LESSON_SCHEMA, WORKED_OPS, keepLessonParts, lessonNumbers, lessonResults, normalizeDiagram, normalizeWorked, partLabels, textArithmetic } from "../pipeline/lib/lesson.mjs";
 import { drawFigure } from "../src/lib/figures.mjs";
 import { IDEA_HOSTS, IDEA_SOURCE_CHARS, excerpt, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "../pipeline/lib/ideas.mjs";
 import { selectIdea } from "../pipeline/lib/select.mjs";
@@ -1465,6 +1465,37 @@ if (spawnSync("git", ["--version"]).status === 0) {
     [recovery?.result.value, recovery?.result.unit, Boolean(baseEffect.worked), baseChecked.issues.some((i) => i.includes("30.7")), normalizeWorked({ title: "t", formula: "f", op: "recovery", terms: [{ label: "a", value: 120 }], result: { label: "r" } })],
     [30.7, "%", true, false, null],
   );
+  // One growth rate on the other's basis (2026-12-17): the lesson on America's annualised quarter beside the euro area's own
+  // turned each into the other in its prose, with no working, since no form here compounds.
+  const { workingOf } = await import("../src/lib/worked.mjs");
+  const rateOn = (op, value, unit = "%") => normalizeWorked({ title: "نمو الربع على قياس واحد", formula: "نمو الربع = المعدل الذي إذا تكرر أربعة أرباع بلغ المعدل السنوي", op, terms: [{ label: "النمو بمعدل سنوي", value, unit }], result: { label: "النمو خلال الربع" } });
+  const inQuarter = ["per_quarter", 2.8, "%"];
+  const onePace = { title: "نمت اليابان 2.8% وكوريا 0.5%، فأيهما أسرع؟", subtitle: "", lede: "نمت اليابان بمعدل سنوي 2.8% في الربع الثالث.", body: "ونمو اليابان داخل الربع نفسه نحو 0.7%، وهو ما يقارن بنمو كوريا البالغ 0.5%.", keyFacts: [], tags: [], regions: [], whyItMatters: "", chart: null, table: null, worked: rateOn(...inQuarter), diagram: null };
+  const paceChecked = programmaticChecks(onePace, [{ title: "نمو اليابان", text: "نما اقتصاد اليابان بمعدل سنوي 2.8% في الربع الثالث، ونمت كوريا 0.5% عن الربع السابق." }], { minWords: 0, explainer: true });
+  check(
+    "an annualised rate is turned into the quarter's and back with its compounding shown, stays with the story's figure, and lets the text say it rounded",
+    [rateOn(...inQuarter)?.result.value, rateOn(...inQuarter) && workingOf(rateOn(...inQuarter)), rateOn("per_quarter", 12.7)?.result.value, rateOn("annualized", 0.5)?.result.value, rateOn("annualized", -1.2) && workingOf(rateOn("annualized", -1.2)), Boolean(onePace.worked), paceChecked.issues.some((i) => i.includes("0.7"))],
+    [0.69, "100 × 1.0069 × 1.0069 × 1.0069 × 1.0069 ≈ 102.8", 3.03, 2, "100 × 0.988 × 0.988 × 0.988 × 0.988 ≈ 95.3", true, false],
+  );
+  check("its formula is said in words, never in a programmer's signs", ["per_quarter", "annualized"].map((op) => /[\^√*]|أس|جذر/.test(normalizeWorked({ title: "t", formula: "النمو الفصلي = (1 + المعدل السنوي)^(1/4) − 1", op, terms: [{ label: "a", value: 2.8, unit: "%" }], result: { label: "r" } })?.formula ?? "^")), [false, false]);
+  check("a level, a rate of a hundred or more and a rate without its sign have no such form", [rateOn("per_quarter", 108, "نقطة"), rateOn("per_quarter", 120), rateOn("annualized", 0.4, "")], [null, null, null]);
+  // The lesson written again that night was thrown away whole for the second quarter's rate on the same basis, which its
+  // critic had asked for; and no long piece had the cut that saves a news story from one unsourced figure.
+  const paceSources = [{ title: "نمو كوريا", text: "نمت كوريا 0.5% عن الربع السابق، بعد نموها 0.9% في الربع الثاني. ونمت اليابان بمعدل سنوي 2.8%." }];
+  const pace = (body, worked) => ({ ...onePace, title: "نمت اليابان 2.8% وكوريا 0.5%، فأيهما أسرع؟", lede: "نمت كوريا 0.5% في الربع الثالث.", body, worked });
+  const paceIssues = (d) => programmaticChecks({ ...d }, paceSources, { minWords: 0, explainer: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).length;
+  const bothRates = "وهذا نحو 2% بمعدل سنوي. وبالحساب نفسه كان نمو الربع الثاني البالغ 0.9% يعادل نحو 3.6% في السنة.";
+  check("beside a worked conversion the piece's other rates may be said on the same basis; a rate nobody computed may not", [paceIssues(pace(bothRates, rateOn("annualized", 0.5))), paceIssues(pace("وهذا نحو 2% بمعدل سنوي. وقد يبلغ 6.4% في السنة المقبلة.", rateOn("annualized", 0.5))), paceIssues(pace("وهذا نحو 9.1% بمعدل سنوي.", null))], [0, 1, 1]);
+  const longPiece = pace("وهذا نحو 2% بمعدل سنوي. وقد بلغ النمو 6.4% في مناطق الجنوب. ويبقى الطلب قوياً.\n\nولو نمت كوريا 1.3% كل ربع لتجاوزت جارتها بفارق 7.9 نقطة.", rateOn("annualized", 0.5));
+  const saved = cutToSources(longPiece, paceSources, { news: false, explainer: true });
+  check("a lesson loses the sentence of an unsourced figure and keeps what code computed, its announced hypothesis and the rest", [saved?.cut.length, /6\.4/.test(saved?.draft.body ?? "6.4"), /نحو 2% بمعدل/.test(saved?.draft.body ?? ""), /7\.9/.test(saved?.draft.body ?? ""), /ويبقى الطلب/.test(saved?.draft.body ?? ""), saved ? paceIssues(saved.draft) : null], [1, false, true, true, true, 0]);
+  check("every long piece goes through that cut, after its revision and after its mend", (readFileSync("pipeline/run.mjs", "utf8").match(/lastCut\([^)]*as: cutAs/g) ?? []).length, 2);
+  check(
+    "every calculation the pipeline may make is one the site's schema and the writer's brief know",
+    Object.keys(WORKED_OPS).map((op) => [op, readFileSync("src/content.config.ts", "utf8").includes(`"${op}"`), readFileSync("src/components/WorkedExample.astro", "utf8").includes(`"${op}"`), LESSON_SCHEMA.includes(`"${op}"`)].slice(1).every(Boolean)).every(Boolean),
+    true,
+  );
+  check("the critic of a lesson asks what its reader would wrongly carry away from the result or the figure", /What would a reader wrongly carry away from that result/.test(readFileSync("pipeline/lib/verify.mjs", "utf8")), true);
   // A calculation with no working (2026-11-24, the owner on the European gas explainer of 23 November: «ولو افترضنا
   // للتوضيح أن هذه المرونة 0.1، فإن صعود السعر 8.6% لا يجلب سوى نحو 0.86%» "gave a calculation without explaining how
   // it was done and why"). The worked example had no product and took no value the stories lack beside their real

@@ -43,6 +43,14 @@ export function workingOf(worked) {
     case "product": return `${a}${pct(0)} × ${b}${pct(1)} = ${r}${resultPct}`;
     case "percent_of": return `${b} × ${a} ÷ 100 = ${r}${resultPct}`;
     case "share": return `${a} ÷ ${b} × 100 = ${r}%`;
+    // A hundred grown by the quarter's rate four times over: the compounding itself, which a reader can check by hand.
+    case "per_quarter":
+    case "annualized": {
+      const quarter = worked.op === "per_quarter" ? worked.result.value : worked.terms[0].value;
+      const times = Number((1 + quarter / 100).toFixed(6));
+      const year = Number((100 * times ** 4).toFixed(1));
+      return `100${` × ${figure(times)}`.repeat(4)} ≈ ${figure(year)}`;
+    }
     case "recovery": return `${a} ÷ (100 − ${a}) × 100 = ${r}%`;
     default: return `(${b} − ${a}) ÷ ${a} × 100 = ${r}%`;
   }

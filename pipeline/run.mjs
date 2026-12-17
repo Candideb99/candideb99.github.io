@@ -355,9 +355,9 @@ const WRITERS_FAULT = /أرقام لا تظهر في المصادر|نسبة ا�
  * 20-22 October were thrown away for one sentence each). Runs before the last desk pass, which waits for the writer's
  * faults to be gone; the checks run again after it, and the critic's second pass reads the cut draft.
  */
-function lastCut(draft, checks, { sources, recheck }) {
+function lastCut(draft, checks, { sources, recheck, as }) {
   if (checks.ok || !checks.issues.some((i) => CUTTABLE.test(i))) return { draft, checks };
-  const cut = cutToSources(draft, sources);
+  const cut = cutToSources(draft, sources, as);
   if (!cut) {
     log("last cut: nothing that can be cut (a figure in the headline, the dek or a subhead, or a stitch in the lede)");
     return { draft, checks };
@@ -1110,6 +1110,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // A reading's headline is held against the last four days' news too, never only against its own kind's.
   const newsTitles = (existing ?? []).filter((a) => a.kind === "news" && hoursSince(a.publishedAt) < 96).map((a) => a.title);
   const flags = { [kind]: true, [lesson]: true, newsTitles };
+  const cutAs = { news: false, explainer: lesson === "explainer" };
   let checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
   log(`checks ${kind} "${draft.title}": ${checks.metrics.words} words, ${checks.issues.length} issues, ${checks.warnings.length} warnings`);
   // A lesson part dropped for its figures is said by name: two explainers of 9 and 10 November ran without their worked
@@ -1151,6 +1152,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     writerModel = `${writerModel} → ${revision.model}`;
     revised = true;
     checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
+    // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
+    ({ draft, checks } = lastCut(draft, checks, { sources: checkSources ?? [], as: cutAs, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     ({ draft, checks } = await lastDeskPass(draft, checks, { sources: checkSources ?? [], kind: deskKind, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     draft = keepTitle(draft);
     if (!checks.ok) {
@@ -1188,6 +1191,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         let mended = keepTitle((await copyDeskPass(keepTitle(mend.draft), { kind: deskKind, sources: checkSources ?? [] })).draft);
         let mendedChecks = recheck(mended);
         // As a news story's mend (2026-10-28): one more desk pass before a mend is thrown away for the desk's fault.
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = lastCut(mended, mendedChecks, { sources: checkSources ?? [], as: cutAs, recheck }));
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, recheck }));
         mended = keepTitle(mended);
         if (mendedChecks.ok) {

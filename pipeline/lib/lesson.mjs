@@ -64,6 +64,12 @@ export const WORKED_OPS = {
   // A rate applied to an amount, the rate first: amount × rate ÷ 100, in the amount's unit. Codex, 2026-11-24: a product
   // of «5%» and «200 ريال» gave «1,000 %», since the printed 5 was multiplied as it stood.
   percent_of: { terms: [2, 2], compute: ([rate, amount]) => (amount * rate) / 100 },
+  // One growth rate said on the other's basis, compounding and all (2026-12-17): the lesson of 30 October set America's
+  // 3.4%, an annualised rate, beside the euro area's 0.4%, one quarter's, and turned both over in its prose («0.84%»,
+  // «1.6%», «24%») with no working, since no form here compounds. The four quarters are the operation's, so no figure the
+  // stories lack is asked for. Two decimals at least: at one, 12.7% a year gave 3.0%, which compounds to 12.6%.
+  per_quarter: { terms: [1, 1], percent: true, rate: true, decimals: 2, words: "نمو الربع = المعدل الذي إذا تكرر أربعة أرباع متتالية بلغ المعدل السنوي", compute: ([r]) => (Math.pow(1 + r / 100, 1 / 4) - 1) * 100 },
+  annualized: { terms: [1, 1], percent: true, rate: true, words: "المعدل السنوي = ما يبلغه النمو إذا تكرر نمو الربع أربعة أرباع متتالية", compute: ([r]) => (Math.pow(1 + r / 100, 4) - 1) * 100 },
 };
 
 /** A unit that is a percentage, with or without what it is of («%»، «% من قيمة الأرض سنوياً»). */
@@ -128,6 +134,8 @@ export function normalizeWorked(w) {
     if (!other || AMOUNT_UNIT.test(other.unit) || (givenUnit && !isPercentUnit(givenUnit))) return null;
   }
   if (w.op === "percent_of" && (!percents[0] || AMOUNT_UNIT.test(terms[0].unit))) return null;
+  // A rate put on another basis is a percentage, and one an economy can have: a level or an index has no such form.
+  if (op.rate && (!percents[0] || Math.abs(terms[0].value) >= 100)) return null;
   // A share or a ratio of two amounts of one thing written on two scales («500 مليون دولار» of «2 مليار دولار») is
   // computed on one: divided as written, 500 ÷ 2 × 100 gave 25,000% where the answer is 25% (2026-11-23). The working
   // prints the figures on that one scale too (`operands`): «500 ÷ 2 × 100 = 25%» was a false line under a true result
@@ -140,10 +148,12 @@ export function normalizeWorked(w) {
   if (raw === null || !Number.isFinite(raw)) return null;
   // A product keeps the decimals its factors carry between them (0.1 × 8.6 = 0.86); every result at least two
   // significant figures (resultDecimals()).
-  const base = op.percent || w.op === "ratio" ? 1 : w.op === "product" || w.op === "percent_of" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value))));
+  const base = op.decimals ?? (op.percent || w.op === "ratio" ? 1 : w.op === "product" || w.op === "percent_of" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value)))));
   const decimals = resultDecimals(raw, base);
   const title = text(w.title, 120);
-  const formula = text(w.formula, 200);
+  // The two rate conversions are one fixed operation, said in words here: the writer's first (2026-12-17) came as a
+  // programmer types it, «(1 + المعدل السنوي)^(1/4) − 1», which the page cannot set and most readers cannot read.
+  const formula = op.words ?? text(w.formula, 200);
   const unit = op.percent
     ? "%"
     : w.op === "product" && percents.some(Boolean)
@@ -333,6 +343,18 @@ export function lessonResults(...parts) {
   return parts.flatMap((p) => (p && !p.hypothetical && !(p.terms ?? []).some((t) => t.assumed) ? [p.result?.value, p.net, p.equilibrium?.price, p.equilibrium?.quantity] : [])).filter((v) => Number.isFinite(v));
 }
 
+/**
+ * The other rates a piece prints, put on the basis its worked example teaches: grounded, since code computes each from a
+ * figure the piece prints and the stories hold. The growth lesson written again on 2026-12-17 said the second quarter's
+ * 0.6% overtook America's rate «by the same sum», its critic asked for the figure, the reviser gave it (2.4%), and the
+ * piece was thrown away for a figure in no source.
+ */
+export function sameBasis(worked, prose) {
+  if (!WORKED_OPS[worked?.op]?.rate) return [];
+  const rates = [...normalizeDigits(String(prose ?? "")).matchAll(/([-−]?)(?<![\d.,])(\d+(?:\.\d+)?)\s*%/g)].map((m) => Number(m[2]) * (m[1] ? -1 : 1));
+  return [...new Set(rates)].map((value) => normalizeWorked({ title: "-", formula: "-", op: worked.op, terms: [{ label: "-", value, unit: "%" }], result: { label: "-" } })?.result.value).filter((v) => Number.isFinite(v));
+}
+
 /** An explainer's sentence that works through a hypothesis («لو…»، «بافتراض…»): the text's own illustrations. */
 export const HYPOTHESIS = /(?<![\p{L}\p{M}])(?:و|ف)?(?:لو|لنفترض|نفترض|افترض|افترضنا|بافتراض|فلنفترض)(?![\p{L}\p{M}])/u;
 
@@ -386,7 +408,7 @@ export function keepLessonParts(before, after) {
 
 /** The schema lines the explainer writer fills (write.mjs EXPLAINER_SCHEMA). */
 // Every label is short (at most six words): the page prints them beside their figures, and a long one is cut (text()).
-export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two terms multiplied: a sensitivity applied to a change, a yearly rate over a number of years; with a % term the result is a %) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change and recovery it is %; percent_of takes the amount's)"}, "hypothetical": false, which is true ONLY when every number is small and round, made up to illustrate; a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
+export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two terms multiplied: a sensitivity applied to a change, a yearly rate over a number of years; with a % term the result is a %) | "per_quarter" (one term: an annualised growth rate in %, as America publishes its quarter; the site computes the growth inside the quarter, compounding undone) | "annualized" (one term: one quarter's growth in %; the site computes the yearly rate it makes if kept up for four quarters) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change, recovery, per_quarter and annualized it is %; percent_of takes the amount's)"}, "hypothetical": false, which is true ONLY when every number is small and round, made up to illustrate; a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
   "diagram": null or ONE figure, the graph the field itself draws for this mechanism (every label in Arabic and in the reader's words, at most six words; no number in a label unless the stories print it):
    {"type": "supply_demand", "title": "...", "price": "Arabic: the vertical axis, the price of the thing traded", "quantity": "Arabic: the horizontal axis", "supply": "Arabic name of the supply curve", "demand": "Arabic name of the demand curve", and EXACTLY ONE mechanism: "shift": "demand_up" | "demand_down" | "supply_up" | "supply_down" (with "shift2" for the other curve when both move), OR "control": {"kind": "floor" | "ceiling", "label": "Arabic: the price a rule holds above the market's (floor) or below it (ceiling), as the stories name it", "gap": "Arabic: what the gap between the quantities is (a surplus, a shortage, or what the stories call it)"}, OR "wedge": {"kind": "tax" | "subsidy", "label": "Arabic: the tax or subsidy as the stories name it", "lost": "Arabic: the trades it costs, if the default «صفقات ضائعة» does not fit"}, "caption": "one Arabic sentence: what happens and what follows"}
    or {"type": "schedule", "title": "...", "price": "Arabic axis name", "quantity": "Arabic axis name", "price_unit": "...", "quantity_unit": "...", "rows": [3-8 rows of {"price": number, "demand": number, "supply": number}, demand falling and supply rising as the price rises], "hypothetical": true only for whole numbers made up to illustrate (otherwise every number is one the stories print), "caption": "..."}: the site plots it and computes where the curves meet
