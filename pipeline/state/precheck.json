@@ -19615,6 +19615,44 @@
           "noted": []
         }
       ]
+    },
+    "fao-food-price-index-falls-november-sugar-7b8eae": {
+      "at": "2026-12-17T09:05:38.029Z",
+      "title": "مؤشر فاو لأسعار الغذاء يتراجع 1.3% في نوفمبر مع هبوط السكر",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 1,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "أما مؤشر اللحوم فاستقر تقريباً عن أكتوبر، وبقي أدنى 0.6% من مستواه قبل عام، في قراءة قد تراجعها فاو لاحقاً لأنها تُحتسب جزئياً من أسعار متوقعة.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
     }
   },
   "held": [
