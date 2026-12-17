@@ -41,14 +41,77 @@ export function withStandIns(standIns) {
  * Commons answered all of the three last morning rounds' 512 searches.
  */
 const failures = new AsyncLocalStorage();
+
+/**
+ * What one story's search did, tier by tier, for the run report (pickImage()'s `onSearch`). The report keeps a run's last
+ * 150 log lines and a story's search writes 200 to 400, so for all but a run's last story «why has this one no
+ * photograph?» meant the cloud's own log, while GitHub still had it (2026-12-17). One short line a tier:
+ *
+ *   "place got 45 new 45 fit 12 saw 12 14s 2c: abroad 7 front 8 judge 2"
+ *
+ * got: files its searches returned, repeats included; new: those no earlier tier of this story had met; fit: those left
+ * after the desk's own checks; saw: shown to a judge; then its seconds and its model calls. Zeros are left out; «nothing»
+ * is a tier whose searches found no file at all. The reasons, each counting files once a tier:
+ *   rights   the licence does not let the paper run it      file     no photograph it can print (type, size, shape, a graphic)
+ *   used     another story runs it, or another of its shoot  abroad   taken elsewhere, or not at the place the tier is for
+ *   subject  shows something or someone else                front    a building's front, where the tier takes none
+ *   quality  archival, a scan, a cliché, amateur, unclear, stamped, unserious
+ *   judge    looks in which the judge took none              unread   searches refused, thumbnails that did not load
+ *   time     searches and model calls cut by their time limit failed  model calls that failed
+ * No caption, prompt, address or picture is kept.
+ */
+const newSearch = () => ({ started: Date.now(), tiers: [], now: null, since: 0, met: new Set(), used: new Set(), from: new Map(), asked: 0, unanswered: 0 });
+const search = () => failures.getStore()?.search ?? null;
+/** The tier the search is in from here on; one entered again adds to its own line. */
+function tier(name) {
+  const s = search();
+  if (!s) return;
+  if (s.now) s.now.ms += Date.now() - s.since;
+  s.since = Date.now();
+  s.now = s.tiers.find((x) => x.name === name) ?? null;
+  if (!s.now) s.tiers.push((s.now = { name, ms: 0, got: 0, fresh: 0, calls: 0, fit: new Set(), saw: new Set(), no: new Map() }));
+}
+/** Counts for the tier: `what` a number, or the photograph itself, which a tier counts once for each reason. */
+function tally(code, what = 1) {
+  const now = search()?.now;
+  if (!now) return;
+  if (code === "got" || code === "calls") now[code] += what;
+  else if (code === "fit" || code === "saw") now[code].add(photoKey(what.url));
+  else {
+    const entry = now.no.get(code) ?? { n: 0, files: new Set() };
+    if (typeof what === "number") entry.n += what;
+    else entry.files.add(photoKey(what.url));
+    now.no.set(code, entry);
+  }
+}
+/** What a Commons search tells of itself (commons.mjs), its silences kept apart: too many and the search was cut short (pickImage()). */
+const heard = (code, n) => {
+  const s = search();
+  if (s && (code === "unread" || code === "time")) s.unanswered += n;
+  tally(code, n);
+};
+const VERDICT_REASON = { WRONG_PERSON: "subject", WRONG_SUBJECT: "subject", STALE_EVENT: "subject", WRONG_PLACE: "abroad", FAILED: "failed" };
+/** The finished record: { end: the tier whose photograph runs, or "text"; s; calls; tiers }. */
+function searchRecord(s, image) {
+  if (s.now) s.now.ms += Date.now() - s.since;
+  const line = (x) => {
+    const counts = [["got", x.got], ["new", x.fresh], ["fit", x.fit.size], ["saw", x.saw.size]].filter(([, n]) => n).map(([k, n]) => `${k} ${n}`);
+    const reasons = [...x.no].map(([code, e]) => `${code} ${e.n + e.files.size}`);
+    return `${[x.name, ...(counts.length ? counts : x.name === "plan" ? [] : ["nothing"]), `${Math.round(x.ms / 1000)}s`, ...(x.calls ? [`${x.calls}c`] : [])].join(" ")}${reasons.length ? `: ${reasons.join(" ")}` : ""}`;
+  };
+  return { end: image ? s.from.get(photoKey(image.url)) ?? s.now?.name ?? "" : "text", s: Math.round((Date.now() - s.started) / 1000), calls: s.tiers.reduce((n, x) => n + x.calls, 0), tiers: s.tiers.map(line) };
+}
+
 async function ask(options) {
   const failed = failures.getStore();
   // The plan's allowance is spent: every later call of this search would be refused the same way. The desk carries on
   // past a failed call by design, and after the first refusal of 15 November it made twelve more in 25 seconds.
   if (failed?.spent) throw failed.spent;
+  tally("calls");
   try {
     return await outside.chat(options);
   } catch (error) {
+    tally(/timeout|timed out|aborted/i.test(String(error?.message)) ? "time" : "failed");
     failed?.push(error);
     if (failed && error?.meta?.quota) failed.spent = error;
     throw error;
@@ -132,7 +195,16 @@ export function simplerQueries(query) {
   const named = core.filter((w) => /\p{Lu}/u.test(w));
   const plain = core.filter((w) => !/\p{Lu}/u.test(w) && /\p{L}/u.test(w));
   if (named.length && plain.length >= 2) out.push(`${plain[plain.length - 1]} ${named.join(" ")}`);
-  if (core.length > 2) out.push(core.slice(0, 2).join(" "));
+  // A name of three words or more whole, never its first two: «King Abdullah Port cranes» fell to «King Abdullah» (the
+  // king), «Ras Al Khair industrial complex» to «Ras Al» (camels in Ras al-Khaimah), «Dubai Financial Market traders» to
+  // «Dubai Financial» (its metro stop), and the name itself was never asked: 65 of 92 such searches in 37 stories' logs
+  // (2026-12-17). A phrase with more names than these three may be two people («Alparslan Bayraktar Abdulaziz bin
+  // Salman»): its first two words still follow.
+  const start = core.findIndex((w, i) => [w, core[i + 1], core[i + 2]].every((x) => /^\p{Lu}/u.test(x ?? "")));
+  const end = start < 0 ? -1 : core.findIndex((w, i) => i > start && !/^\p{Lu}/u.test(w));
+  const name = start < 0 ? [] : core.slice(start, end < 0 ? undefined : end);
+  if (name.length) out.push(name.join(" "));
+  if (core.length > 2 && !(start === 0 && name.length === 3 && named.length === 3)) out.push(core.slice(0, 2).join(" "));
   // One name alone, and only a site's or a company's: one word of a two-word name («Ras», «Jensen»), a country, a city of
   // the desk's own list or a country's adjective («Egyptian», «Turkish») fetches everything filed under it.
   const lone = named.length === 1 ? named[0].toLowerCase() : "";
@@ -1074,7 +1146,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       ? queries.map((query) => [
           query,
           Promise.resolve()
-            .then(() => outside.searchLibraries(query, { log, simpler: simplerQueries(query) }))
+            .then(() => outside.searchLibraries(query, { log, simpler: simplerQueries(query), tally }))
             .catch((error) => {
               log(`libraries "${query}": ${error.message}`);
               return [];
@@ -1089,8 +1161,13 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
     // their names, descriptions or "taken on" categories. Only for the writer's own subjects: on generic sector
     // scenes the year fetched fresh but unrelated files ("oil pipeline 2026" → fishing boats) that crowded the
     // four-photo shortlist, and a pipeline from 2015 looks like one from 2026.
-    const fresh = category || !freshFirst || query.includes(year) ? [] : await outside.searchCommons(`${query} ${year}`, { limit: perQuery, log });
-    let results = category ? await outside.searchCommonsCategory(query, { limit: perQuery * 2, log }) : await outside.searchCommons(query, { limit: perQuery, log });
+    const commons = (q) => {
+      const s = search();
+      if (s) s.asked += 1;
+      return category ? outside.searchCommonsCategory(q, { limit: perQuery * 2, log, tally: heard }) : outside.searchCommons(q, { limit: perQuery, log, tally: heard });
+    };
+    const fresh = category || !freshFirst || query.includes(year) ? [] : await commons(`${query} ${year}`);
+    let results = await commons(query);
     // A place's search is never shortened: «Saltend chemical plant» became «plant» (vegetation) and «Hull» (Hull,
     // Illinois) on 2026-09-28; the place's name alone is already one of its searches.
     let used = query;
@@ -1098,7 +1175,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
     // West Virginia (2026-10-30). Two people searched together may still fall to the first of them.
     for (const alternative of simplify && !category ? simplerQueries(query).filter((q) => simplify !== "names" || q.split(/\s+/).length >= 2) : []) {
       if (results.length || fresh.length) break;
-      results = await outside.searchCommons(alternative, { limit: perQuery, log });
+      results = await commons(alternative);
       used = alternative;
     }
     results = [...fresh, ...results];
@@ -1120,16 +1197,28 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
     // two heritage walls, while its two fruit markets with their shoppers, uploaded earlier, were cut (the owner: "there are
     // no saudi markets pictures?"); the same run showed four of Jubail's 36 and four of the Strait of Hormuz's 22.
     const share = Math.max(category ? CATEGORY_SHARE : 2, Math.ceil(max / searches.length));
+    // Files of this search left out as frames of a shoot another story runs, by the shoot's name (below).
+    const ofUsedShoots = [];
     const consider = (list, { subject, thing } = forCommons) => {
     let added = 0;
     let taken = 0;
+    const record = search();
     for (const image of list) {
       const key = `key:${photoKey(image.url)}`;
+      if (record?.now && !record.met.has(key)) {
+        record.met.add(key);
+        record.now.fresh += 1;
+      }
       // A photograph another story ran PHOTO_REST_DAYS ago or more goes through every test below and is then set aside for
       // the last pass (RESTED), unless this story's judges or checks already refused it (`title:`).
       const resting = seen.has(`rested:${key}`) && !seen.has(`title:${image.title}`) && !seen.has(`found:${key}`);
-      if ((seen.has(image.url) || seen.has(`title:${image.title}`) || seen.has(key)) && !resting) continue;
+      if ((seen.has(image.url) || seen.has(`title:${image.title}`) || seen.has(key)) && !resting) {
+        if (record?.used.has(key)) tally("used", image);
+        continue;
+      }
       if (inUsedSeries(seen, image.title)) {
+        tally("used", image);
+        ofUsedShoots.push(seriesKey(image.title).replace(/^series0?:/, ""));
         log(`image: dropped "${String(image.title).slice(0, 70)}" — another frame of a series a published story runs`);
         seen.add(image.url);
         continue;
@@ -1162,6 +1251,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       // Exchange» alone, exchange students' snapshots filled half a judge's shortlist for the trading floor (2026-10-27).
       const bar = image.library === "pexels" || image.library === "unsplash" || shorter ? 0.3 : 0.5;
       if (relevant < bar) {
+        tally("subject", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — names too little of ${subject.join(", ")}`);
         continue;
       }
@@ -1176,6 +1266,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       // 2020 is still a 1963 photo.
       const year = photoYear(image, { upload: false });
       if (year && year < 2005) {
+        tally("quality", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — dated ${year}, an archival picture`);
         continue;
       }
@@ -1183,21 +1274,25 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       // decision showed the temple of Abu Simbel at a glance (2026-09-28, after the owner found a market scene not
       // serious enough there). Money runs as the agencies photograph it: notes counted, stacked or in hand.
       if (SCAN.test(String(image.title ?? "")) || DEPICTION.test(String(image.categories ?? ""))) {
+        tally("quality", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — a scan of a note's or a coin's face, not a photograph`);
         continue;
       }
       const military = `${image.title ?? ""} ${image.description ?? ""}`;
       if (civilian && (WARSHIP.test(military) || TROOPS.test(military))) {
+        tally("subject", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — ${WARSHIP.test(military) ? "a warship or weapon" : "soldiers or a patrol"}, and the story is not about the military`);
         continue;
       }
       // A building's front, a branch or a skyline, and the stock cliché (frontOfBuilding(), stockFault()).
       if (!fronts && frontOfBuilding(image)) {
+        tally("front", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — a building's front, a branch or a skyline, which says whose or where, not what happened`);
         continue;
       }
       const cliche = stockFault(image);
       if (cliche) {
+        tally("quality", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — ${cliche}`);
         continue;
       }
@@ -1210,6 +1305,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       const theirs = (words) => theirNames.some((name) => namesPerson(words.join(" "), name));
       const unwanted = people === "none" ? named : named.filter((words) => (allowedSurnames ? !words.some((w) => allowedSurnames.includes(w)) : !words.some((w) => asked.has(w))) && !theirs(words));
       if (unwanted.length) {
+        tally("subject", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — shows ${unwanted.map((w) => w[0]).join(", ")}, not the story's people`);
         continue;
       }
@@ -1219,6 +1315,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       const ours = Boolean(allowedSurnames) && named.some((words) => words.some((w) => allowedSurnames.includes(w)));
       const ownEvent = event.length > 0 && namesAPlace(image, event);
       if (people !== "by-query" && !ours && !ownEvent && EVENT.test(`${image.title ?? ""} ${image.description ?? ""}`)) {
+        tally("subject", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — an event's photograph, people and banners`);
         continue;
       }
@@ -1226,6 +1323,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       // A search for the story's people keeps only files that name one of them (namesPerson()): «Amin H. Nasser» brought
       // tombs in South Kalimantan and Indonesia's vice-president, Ma'ruf Amin (2026-09-24).
       if (theirNames.length && !ofTheirs) {
+        tally("subject", image);
         log(`image: dropped "${String(image.title).slice(0, 70)}" — names none of the story's people`);
         continue;
       }
@@ -1236,6 +1334,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
       // Relevance weighs as much as the newest year: a fitting 2019 tanker comes before a 2026 beach.
       const score = 6 * relevant + recencyScore(image) + (image.width >= 1600 ? 1 : 0) + (home ? 4 : 0) + (atThePlace ? 4 : 0) + withPeople + liveliness(image);
       if (resting) {
+        tally("used", image);
         seen.add(`found:${key}`);
         exclude.add(`found:${key}`);
         RESTED.set(key, { ...image, query, ...(category ? { category: query } : {}), home, score, theirs: ofTheirs > 0 });
@@ -1253,6 +1352,13 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
     return added;
     };
     const added = consider(results);
+    // One used shoot can be a search's whole answer: every usable file «Jensen Huang» gave was of one Stanford evening another
+    // story ran, all left out, and the story of Asia's rally on his return ran as text with 110 more files of him unseen
+    // (24 November, found 2026-12-17; 7 of 2,141 searches in 37 stories' logs, Amodei's and Nvidia's among them). When
+    // such shoots took half the answer or more, the search is made once more without their names.
+    if (!category && ofUsedShoots.length && ofUsedShoots.length * 2 >= results.length) {
+      consider(await commons(`${used} ${[...new Set(ofUsedShoots)].slice(0, 3).map((name) => `-intitle:"${name}"`).join(" ")}`));
+    }
     // Commons first; the other libraries (photolibs.mjs) when it has fewer than five fitting pictures for this
     // search, which keeps Openverse's 200 anonymous searches a day for the searches that need them.
     // The first two searches of a pass always ask them too: Commons' five "fitting" trading floors were named
@@ -1266,6 +1372,7 @@ export async function collect(queries, log, { perQuery = 6, max = 8, exclude = n
     // come back one of each in turn and are mostly passers-by's snapshots of one named place (2026-11-12).
     const isStock = (c) => c.library === "pexels" || c.library === "unsplash";
     const answer = libraries && !category ? await fromLibraries.get(query) : [];
+    tally("got", answer.length);
     if (libraries && !category) consider(stockFirst ? [...answer.filter(isStock), ...answer.filter((c) => !isStock(c))] : answer, forLibraries);
   }
   candidates.sort((a, b) => b.score - a.score);
@@ -1511,6 +1618,7 @@ export function storyText(draft, max = 3000) {
 
 /** Inlines the best candidates for the vision model (at most six). */
 async function shortlist(candidates, log, stockFirst = false) {
+  for (const c of candidates) tally("fit", c);
   const list = [];
   const inlined = [];
   let unseen = 0;
@@ -1536,9 +1644,11 @@ async function shortlist(candidates, log, stockFirst = false) {
     const small = candidate.official ? { maxWidth: 800 } : undefined;
     const dataUrl = (await outside.inlineImage(candidate.thumb ?? String(candidate.url).replace(/\/1280px-/, "/500px-"), log, small)) ?? (candidate.thumbAlt ? await outside.inlineImage(candidate.thumbAlt, log, small) : null);
     if (!dataUrl) {
+      tally("unread", candidate);
       unseen += 1;
       continue;
     }
+    tally("saw", candidate);
     list.push(candidate);
     inlined.push(dataUrl);
   }
@@ -2182,7 +2292,10 @@ export function namesAPlace(image, places) {
 async function chooseVerified(opts) {
   const { list, inlined, log, gate = false, reserve = null } = opts;
   const image = await judge(opts);
-  if (!image) return null;
+  if (!image) {
+    tally("judge");
+    return null;
+  }
   const chosen = list.find((c) => c.url === image.url) ?? {};
   const thumbnail = inlined?.[list.indexOf(chosen)] ?? null;
   if (gate && image.says === false) {
@@ -2270,6 +2383,7 @@ async function settle({ image, chosen, thumbnail, draft, story, log, neutral = f
     log(`image: second check failed (${error.message.split("\n")[0]}); photo refused`);
   }
   if (verdict !== "OK") {
+    tally(VERDICT_REASON[verdict] ?? "quality", image);
     // Excluded by URL, by file title and by the photo's own identity: Commons serves one file under several URLs and widths.
     const keys = [image.url, `key:${photoKey(image.url)}`, ...(chosen.title ? [`title:${chosen.title}`] : [])];
     for (const k of keys) exclude.add(k);
@@ -2308,6 +2422,7 @@ async function settle({ image, chosen, thumbnail, draft, story, log, neutral = f
         log(`image: the held frame's second reading failed (${error.message.split("\n")[0]})`);
       }
       if (rest === "OK") {
+        search()?.from.set(photoKey(image.url), search().now?.name);
         amateur.held = people.length ? markFilePhoto(held, chosen, people) : markFilePhoto(await asIllustrationIfElsewhere(held, chosen, draft, log), chosen, [], filed);
         // Taken in the story's own country, by its record: such a snapshot runs before an illustration from elsewhere
         // (findImage(): homeSnapshot()). A photograph of a place more than two years old says it is a file photograph.
@@ -2320,6 +2435,7 @@ async function settle({ image, chosen, thumbnail, draft, story, log, neutral = f
   }
   // The story's people are the subject wherever they were photographed: their photo is marked as a file
   // photo when it is one, never relabelled as an illustration.
+  search()?.from.set(photoKey(image.url), search().now?.name);
   let passed = people.length ? markFilePhoto(image, chosen, people) : markFilePhoto(await asIllustrationIfElsewhere(image, chosen, draft, log), chosen, [], filed);
   // A stand-in no record places in the story's country is an illustration, and says so (standInUnplaced()).
   if (passed && !people.length && report.verdict === "GENERIC_OK" && !String(passed.alt ?? "").includes(ILLUSTRATIVE) && !String(passed.alt ?? "").includes("أرشيفية") && standInUnplaced(chosen, draft)) {
@@ -2397,11 +2513,14 @@ function atHome(candidates, draft, log, known = []) {
   return candidates.filter((c) => {
     const abroad = closeUpOfMaterial(c) ? null : placedAbroad(c, draft);
     if (abroad) log(`image: dropped "${String(c.title).slice(0, 70)}" — taken in ${abroad}, which the story does not name`);
+    if (abroad) tally("abroad", c);
     // Nor does a market under a story about the state's accounts (treasuryFault()).
     const market = abroad ? null : treasuryFault(c, draft);
+    if (market) tally("subject", c);
     if (market) log(`image: dropped "${String(c.title).slice(0, 70)}" — ${market}`);
     // Nor a stranger's face, which can only stand in (strangerFace()).
     const stranger = !abroad && !market && strangerFace(c, draft, c.home, known);
+    if (stranger) tally("abroad", c);
     if (stranger) log(`image: dropped "${String(c.title).slice(0, 70)}" — ${STRANGER_DROP}`);
     return !abroad && !market && !stranger;
   });
@@ -2411,6 +2530,7 @@ const STRANGER_DROP = "a stranger's face: nothing places it in the story's count
 function faceless(candidates, draft, log) {
   return candidates.filter((c) => {
     const stranger = strangerFace(c, draft, c.home);
+    if (stranger) tally("abroad", c);
     if (stranger) log(`image: dropped "${String(c.title).slice(0, 70)}" — ${STRANGER_DROP}`);
     return !stranger;
   });
@@ -2422,16 +2542,24 @@ export async function pickImage(args) {
   // (a library that fails in a new way, a slip in this file) used to throw that work away. It runs without a photo.
   // `onError`: a caller that remembers searches (backfill-images.mjs) must not take a failure for "nothing fits", so it
   // hears of the desk's own exception and of a search a failed model call cut short (`failures`).
+  // `onSearch`: the run report hears what the search did (searchRecord()), whatever came of it.
   const failed = [];
+  failed.search = newSearch();
+  const { search: done } = failed;
+  let image = null;
   try {
-    const image = await failures.run(failed, () => findImage(args));
+    image = await failures.run(failed, () => findImage(args));
     if (image) await outside.noteUse(image, args.log).catch(() => {});
-    else if (failed.length) args.onError?.(failed[0]);
+    // Commons left a quarter of the searches without an answer: «nothing fits» was not looked at in full.
+    if (!image && !failed.length && done.unanswered && done.unanswered * 4 >= done.asked) failed.push(new Error(`Commons did not answer ${done.unanswered} of ${done.asked} searches`));
+    if (!image && failed.length) args.onError?.(failed[0]);
     return image;
   } catch (error) {
     args.log?.(`image: the picture desk failed (${String(error?.message ?? error).split("\n")[0]}); the story runs without a photo`);
     args.onError?.(error);
     return null;
+  } finally {
+    args.onSearch?.(searchRecord(done, image));
   }
 }
 
@@ -2548,11 +2676,14 @@ async function handoutTier({ draft, log, sources = [], photoDir = null, exclude 
   const offered = [];
   for (const source of sources) {
     for (const photo of source.photos ?? []) {
+      tally("got", 1);
       const fault = handoutFault(photo, { story: draft, source });
+      if (fault) tally("rights", photo);
       // One another story already runs is passed over here, so the next is still read: the cascade checked it after the
       // tier had chosen it, and a story whose first handout was taken ran as text with a second never tried (a review of
       // 2026-11-01).
       const taken = !fault && (exclude.has(photo.url) || exclude.has(`/photos/handouts/${handoutName(photo.url)}`));
+      if (taken) tally("used", photo);
       if (taken) log(`image: handout passed over (${source.sourceNameEn ?? source.sourceName ?? "source"}): another story runs it`);
       else if (!fault) offered.push({ photo, source, body: creditedBody(photo) });
       else if (creditedBody(photo)) log(`image: handout passed over (${source.sourceNameEn ?? source.sourceName ?? "source"}): ${fault}`);
@@ -2561,11 +2692,16 @@ async function handoutTier({ draft, log, sources = [], photoDir = null, exclude 
   for (const { photo, source, body } of offered.slice(0, 2)) {
     const outlet = source.sourceNameEn ?? source.sourceName ?? "the source";
     const got = await outside.fetchHandout(photo.url, log);
-    if (!got) continue;
+    if (!got) {
+      tally("unread", photo);
+      continue;
+    }
     if (got.width < 700) {
+      tally("file", photo);
       log(`image: handout from ${outlet} passed over: ${got.width} pixels wide`);
       continue;
     }
+    tally("saw", photo);
     let read;
     try {
       read = await ask({
@@ -2606,6 +2742,7 @@ Return JSON: {"news_photo":true,"this_story":true,"watermark":false,"clear":true
     const caption = fixNames(String(v.caption_ar ?? "").trim());
     const credit = String(v.credit_ar ?? "").replace(/^«|»$/g, "").trim();
     if (!v.news_photo || !v.this_story || v.watermark || v.clear === false || !/[؀-ۿ]/.test(caption) || !/[؀-ۿ]/.test(credit)) {
+      tally("judge");
       log(`image: handout from ${outlet} refused: ${String(v.reason ?? "").slice(0, 140)}`);
       continue;
     }
@@ -2613,6 +2750,7 @@ Return JSON: {"news_photo":true,"this_story":true,"watermark":false,"clear":true
     // under its nine-month profit as a handout, captioned as its headquarters, the one tier the rule never reached
     // (2026-10-30, the audit of 31 October).
     if (v.front === true && !aboutBuildings(draft)) {
+      tally("front", photo);
       log(`image: handout from ${outlet} refused: a building's front, which says whose, never what happened (${String(v.reason ?? "").slice(0, 100)})`);
       continue;
     }
@@ -2637,6 +2775,7 @@ Return JSON: {"news_photo":true,"this_story":true,"watermark":false,"clear":true
 
 async function findImage({ draft, story, log, exclude = new Set(), sources = [], photoDir = null }) {
   // The event's own handout, credited by the outlet to the institution, comes before every library (handoutTier()).
+  if (sources.some((s) => s.photos?.length)) tier("handout");
   const handout = await handoutTier({ draft, log, sources, photoDir, exclude });
   if (handout && !exclude.has(handout.url)) return handout;
   // The photographs other stories already run, before this story's passes add their refusals: each by its own identity
@@ -2664,6 +2803,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
     if (marked[1] === "rested") exclude.add(`rested:${key}`);
   }
   const used = new Set(exclude);
+  if (search()) search().used = used;
   const civilian = civilianStory(draft);
   // A story about buildings may run a building (frontOfBuilding()); every other story's passes drop fronts in code.
   const fronts = aboutBuildings(draft);
@@ -2684,6 +2824,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   let brandQueries = [];
   let brandCategories = [];
   let claimant = null;
+  tier("plan");
   try {
     ({ queries, place, people, side = [], peopleAr = {}, focus, places, placeQueries, categories = [], message = "", messageQueries = [], event = [], eventQueries = [], company = null, brandQueries = [], brandCategories = [], claimant = null } = await genericQueries({ draft, story, log, sources }));
   } catch (error) {
@@ -2723,6 +2864,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
     // of 2026-11-06). The photographs other stories run and the refusals for what a frame shows stay out.
     let spokesman = null;
     if (claimant) {
+      tier("spokesman");
       const again = new Set([...used, ...(exclude.hard ?? [])]);
       spokesman = await claimantPhoto({ claimant, draft, story, log, exclude: again, desk });
       for (const x of again) exclude.add(x);
@@ -2743,6 +2885,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
     // The country rule of the pass that found it: the story's own people are theirs wherever they stood (peoplePhoto()).
     const candidates = found.filter((c) => !restedShown.has(c.url) && (!home || c.home || placedAtHome(c, draft)) && (c.theirs || atHome([c], draft, log, known).length)).sort((a, b) => b.score - a.score);
     if (!candidates.length) return null;
+    tier("rested");
     for (const c of candidates) restedShown.add(c.url);
     log(`image: ${home ? "before any illustration from elsewhere" : "nothing new was found"}; ${candidates.length} photograph(s)${home ? " taken in the story's own country that" : ""} other stories ran ${PHOTO_REST_DAYS} days or more ago may run again: ${candidates.map((c) => String(c.title ?? "").slice(0, 50)).join(" | ")}`);
     const free = new Set(candidates.flatMap((c) => [c.url, `key:${photoKey(c.url)}`]));
@@ -2790,6 +2933,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // file photos lowest of all (Tim Cook at an EU meeting over a US patent verdict, Scott Bessent smiling at a podium
   // over sanctions on Iranian aviation, 2 of 5, where an Iran Air airliner scored 5).
   if (people.length && focus === "people") {
+    tier("people");
     const image = await peoplePhoto({ people, ar: peopleAr, draft, story, log, exclude, known, side, amateur });
     if (image) return image;
   }
@@ -2798,14 +2942,16 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // "people and banners", and the planner, told a conference venue is not a place, made the airport where an attack fell
   // the story's place, so the Future Investment Initiative's postponement ran a Saudia airliner at a gate.
   if (event.length && eventQueries.length) {
+    tier("event");
     log(`image: the story's own event (${event.join(", ")}): ${eventQueries.join(" | ")}`);
     const found = atHome(await collect(eventQueries, log, { perQuery: 12, max: 16, exclude, people: known.length ? known : "none", place, places: event, event, libraries: true, civilian, simplify: false, fronts }), draft, log, known);
-    const candidates = found.filter((c) => namesAPlace(c, event));
+    const candidates = found.filter((c) => namesAPlace(c, event) || tally("subject", c));
     if (found.length > candidates.length) log(`image: ${found.length - candidates.length} file(s) dropped for naming none of ${event.join(", ")}`);
     const image = candidates.length ? await twoLooks({ candidates, draft, story, log, exclude, relaxed: false, tierNote: eventTierNote(event), event, filed: true, ...desk }) : null;
     if (image) return image;
   }
   if ((places.length && placeQueries.length) || categories.length) {
+    tier("place");
     // The first place search is a place's name alone (genericQueries), however the planner spelled it in `places`.
     if (places.length && placeQueries.length) places = [...new Set([...places, placeQueries[0]])];
     else placeQueries = [];
@@ -2816,7 +2962,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
     log(`image: tier 1, the story's own place (${places.join(", ") || "none named"}): ${placeQueries.join(" | ") || "no search"}; categories: ${browse.join(" | ")}`);
     const found = atHome(await collect(placeQueries, log, { perQuery: 12, max: 16, exclude, people: "none", place, places, categories: browse, libraries: true, civilian, simplify: false, fronts, about }), draft, log, known);
     // A file filed under one of those categories is there by Commons' own filing, whether or not its name repeats the place.
-    const candidates = found.filter((c) => c.category || namesAPlace(c, places));
+    const candidates = found.filter((c) => c.category || namesAPlace(c, places) || tally("abroad", c));
     if (found.length > candidates.length) log(`image: ${found.length - candidates.length} file(s) dropped for naming none of ${places.join(", ")}`);
     // A third look when the categories gave more than two looks can show: the files a category holds were found by
     // Commons' own filing, the most exact search the desk has.
@@ -2825,6 +2971,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
     if (!candidates.length) log("image: no photograph of the story's own place");
   }
   if (offeredSourcePhotos(sources).length) {
+    tier("sources");
     let brief = null;
     try {
       brief = await sourceBrief({ sources, draft, places, log });
@@ -2839,7 +2986,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
       // this pass takes only photographs whose record says they were taken there. A likeness from nowhere in
       // particular waits for the passes after it, which search the country itself: the stress test of 2026-09-28 found
       // an unplaced Pexels tanker taken here for Oman's growth forecast, ahead of Oman's own ports.
-      const candidates = place.length ? found.filter((c) => c.home) : found;
+      const candidates = place.length ? found.filter((c) => c.home || tally("abroad", c)) : found;
       if (found.length > candidates.length) log(`image: ${found.length - candidates.length} likeness(es) set aside for the country's own photographs`);
       const image = await twoLooks({ candidates, draft, story, log, exclude, relaxed: false, people: ownPeople, tierNote: briefTierNote(brief.shows), ...desk });
       if (image) return image;
@@ -2847,6 +2994,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   }
   const specific = treasuryQueries((draft.imageQueries?.length ? draft.imageQueries : []).slice(0, 3), draft, log, "the writer's searches");
   if (specific.length) {
+    tier("writer");
     log(`image: tier 3, the writer's own subjects: ${specific.join(" | ")}`);
     const candidates = atHome(await collect(specific, log, { exclude, fresh: true, civilian, fronts }), draft, log, known);
     if (candidates.length) {
@@ -2863,6 +3011,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // story's own people (a chief executive answering for the matter at a hearing), so this pass keeps them.
   queries = [...new Set([...messageQueries, ...queries])].slice(0, 6);
   if (queries.length) {
+    tier("subject");
     log(`image: tier 4, the story's point and its subject: ${queries.join(" | ")}${place.length ? ` (home: ${place.join(", ")})` : ""}`);
     const candidates = atHome(await collect(queries, log, { perQuery: 12, max: 12, exclude, people: known.length ? known : "none", place, libraries: true, civilian, fronts }), draft, log, known);
     if (!candidates.length) log("image: no candidates for the fallback queries");
@@ -2874,10 +3023,12 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // Its head office is searched whatever the planner asked (brandPhoto()), so a company without brand searches still has
   // its pass.
   if (company && !(reserve.ready && namesBrand(reserve.ready, companyNames(draft)))) {
+    tier("brand");
     const image = await brandPhoto({ company, queries: brandQueries, categories: brandCategories, draft, story, log, exclude, civilian, desk });
     if (image) return image;
   }
   if (people.length && focus !== "people") {
+    tier("people");
     const image = await peoplePhoto({ people, ar: peopleAr, draft, story, log, exclude, ...desk });
     if (image) return image;
   }
@@ -2886,6 +3037,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // photograph had run before any illustration was looked for (Dukan Dam under the attack on the Khor Mor gas field,
   // 2026-11-09). The illustration's search forgives a photograph's place, as the neutral pass does.
   if (reserve.ready) {
+    tier("compare");
     // Only beside a photograph the check took for the story's own subject (RIGHT), where a site the story names on the
     // side had passed (the dam). Beside a stand-in of the story's own sector (GENERIC_OK) an illustration adds another
     // stand-in from elsewhere: the analysis of Saudi ports of 9 November swapped its anonymous container port for a
@@ -2909,10 +3061,12 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // recognisable at a glance and never two in two days (hubPhoto()), before any stand-in of its sector or snapshot.
   const hub = marketCity(draft);
   if (hub) {
+    tier("city");
     const image = await hubPhoto({ hub, draft, story, log, exclude, desk });
     if (image) return image;
   }
   if (!queries.length) return (await reused()) ?? lastAmateur();
+  tier("last");
   const last = await lastResort({ draft, story, log, exclude, known, side });
   if (last) return homeSnapshot(last) ?? (await restedHome(last)) ?? last;
   // A snapshot of the story's own subject in its own country, or a photograph of it another story ran a month ago or more,
@@ -2922,6 +3076,7 @@ async function findImage({ draft, story, log, exclude = new Set(), sources = [],
   // The last pass may take a photo the passes before it refused for where it was taken or for a caption naming
   // that place: that is what it is for (the bond explainer lost the Frankfurt exchange floor to its caption,
   // 2026-09-24). Its own checks judge every photo afresh; the photos other stories run stay out.
+  tier("neutral");
   const again = new Set([...used, ...(exclude.hard ?? [])]);
   const scene = await neutralScene({ draft, story, log, exclude: again, queries, place, fronts });
   for (const x of again) exclude.add(x);
@@ -2953,7 +3108,7 @@ async function brandPhoto({ company, queries, categories = [], draft, story, log
   const found = await collect(searches, log, { perQuery: 12, max: 24, exclude, people: "none", libraries: true, civilian, simplify: false, fronts: true, fresh: true, categories });
   // A sign before a station: the files that call themselves a sign or a pylon show the logo near (BRAND_RULE), where the
   // forecourts ranked ahead of them were views from across the road, every one refused (BP, 2026-10-30).
-  const named = found.filter((c) => namesBrand(c, names));
+  const named = found.filter((c) => namesBrand(c, names) || tally("subject", c));
   const candidates = [...named.filter((c) => BRAND_SIGN.test(`${c.title ?? ""} ${c.description ?? ""}`)), ...named.filter((c) => !BRAND_SIGN.test(`${c.title ?? ""} ${c.description ?? ""}`))];
   if (found.length > candidates.length) log(`image: ${found.length - candidates.length} file(s) dropped for not naming ${names.join(" or ")}`);
   if (!candidates.length) {
@@ -3021,6 +3176,7 @@ async function peoplePhoto({ people, ar = {}, draft, story, log, exclude, civili
   const recent = found.filter((c) => {
     const taken = photoYear(c);
     if (taken && taken < oldest) {
+      tally("quality", c);
       log(`image: set aside "${String(c.title).slice(0, 60)}" — a ${taken} photograph of a person, older than ${oldest}`);
       return false;
     }
@@ -3129,6 +3285,7 @@ function officialTierNote(sources) {
 async function officialPhoto({ people = [], eventNames = [], draft, story, log, exclude, photoDir = null, known = [], side = [] }) {
   const sources = officialSourcesFor(draft, people);
   if (!sources.length) return null;
+  tier("official");
   const at = Date.parse(draft?.publishedAt ?? draft?.date ?? "") || Date.now();
   const since = new Date(at - OFFICIAL_DAYS * OFFICIAL_DAY_MS).toISOString().slice(0, 10);
   const until = new Date(at + OFFICIAL_DAY_MS).toISOString().slice(0, 10);
@@ -3156,7 +3313,8 @@ async function officialPhoto({ people = [], eventNames = [], draft, story, log, 
     }
   }
   // Never one another story runs, under any of its addresses: a White House frame is its Commons copy (photoKey()).
-  const fresh = pool.filter((c) => !excluded(exclude, c) && !exclude.has(`/photos/handouts/${c.stored}`));
+  tally("got", pool.length);
+  const fresh = pool.filter((c) => (!excluded(exclude, c) && !exclude.has(`/photos/handouts/${c.stored}`)) || tally("used", c));
   if (pool.length > fresh.length) log(`image: ${pool.length - fresh.length} of the offices' photographs already run on other stories`);
   if (!fresh.length) return null;
   // The frames whose caption names most of the headline's people first (a Kremlin caption names Putin's guests, never him).
@@ -3386,7 +3544,7 @@ async function hubPhoto({ hub, draft, story, log, exclude, desk }) {
   if (await hubRationed(log)) return null;
   log(`image: the city's business district (${hub.city}), the story being about its own stock market: ${hub.queries.join(" | ")}; its categories: ${hub.categories.join(" | ")}`);
   const found = await collect(hub.queries, log, { perQuery: 12, max: 24, exclude, people: "none", libraries: true, civilian: true, simplify: false, fronts: true, fresh: true, categories: hub.categories });
-  const named = found.filter((c) => namesHub(c, hub));
+  const named = found.filter((c) => namesHub(c, hub) || tally("abroad", c));
   if (found.length > named.length) log(`image: ${found.length - named.length} file(s) dropped for naming none of ${hub.city}'s business landmarks`);
   const candidates = atHome(named, draft, log);
   if (!candidates.length) {

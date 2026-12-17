@@ -766,7 +766,7 @@ async function produceStory({ story, candidates, existing, recentTitles, models,
 
   // The whole story and its sources' own lead photographs go to the picture desk: the cascade's place and the
   // subject of the sources' photographs come before the writer's searches (lib/images.mjs findImage()).
-  const image = refresh ? refresh.data.image : TEXT_ONLY ? null : await pickImage({ draft, story, log, exclude: usedImages(existing), sources, photoDir: HANDOUT_DIR });
+  const image = refresh ? refresh.data.image : TEXT_ONLY ? null : await pickImage({ draft, story, log, exclude: usedImages(existing), sources, photoDir: HANDOUT_DIR, onSearch: (search) => (entry.photoSearch = search) });
   if (image?.url) RUN_IMAGES.add(image.url);
   const slug = refresh ? refresh.data.slug : buildSlug(draft, story);
   let markdown = serializeArticle({
@@ -1237,7 +1237,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // again under its own address keeps its photograph, and is pictured only when it had none.
   // «مدخل إلى علم الاقتصاد» runs no photograph (the owner, 2026-11-20): its figures carry the page (photoFree(), photo-key.mjs).
   // `photoDir`: a head of state's office's photograph is kept on the site, never linked from the office (images.mjs keepOfficial()).
-  const image = TEXT_ONLY || replace?.hasImage || photoFree(section) ? null : await pickImage({ draft: { ...draft, kind }, story, log, exclude: usedImages(existing), photoDir: HANDOUT_DIR });
+  const image = TEXT_ONLY || replace?.hasImage || photoFree(section) ? null : await pickImage({ draft: { ...draft, kind }, story, log, exclude: usedImages(existing), photoDir: HANDOUT_DIR, onSearch: (search) => (entry.photoSearch = search) });
   if (image?.url) RUN_IMAGES.add(image.url);
   const slug = replace?.slug ?? buildSlug(draft, { headlineHint });
   // «من زمن الفكرة»: an idea piece whose idea has no drawing in the catalogue may get one the newsroom judges fits, most

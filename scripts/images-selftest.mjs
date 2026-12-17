@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The picture desk, tested on cases whose right answer is known (261 checks), with scripted stand-ins for Claude, Wikimedia Commons,
+ * The picture desk, tested on cases whose right answer is known (278 checks), with scripted stand-ins for Claude, Wikimedia Commons,
  * the other libraries and the thumbnails: no model call, no network. Written 2026-09-28 after the owner asked for the
  * image engine to be stress-tested ("it might still be buggy"), so that the cascade's order, its place filter, the
  * repeat guard, its behaviour when a service fails, and the reading of accented names cannot regress unseen. The gate
@@ -11,12 +11,12 @@
 import { withStandIns, pickImage, standInUnplaced, placedAtHome, neutralQueries, simplerQueries, headlinePeople, headlineCompany, namesCompany, namesBrand, namesPerson, namesAPlace, seriesKey, marketCity, namesHub, hubByCity, recentHubs, storyText, offeredSourcePhotos, placedAbroad, closeUpOfMaterial, creditedBody, handoutFault, fold, frontOfBuilding, stockFault, aboutBuildings, captionFlaws, photoRules, publishedFault, treasuryStory, arabicSearches, sniffImage, noveltyFault, groundedClaimant, stampedSource, officialSourcesFor, officialEventFits, officeOwn, countriesByName, RATE_DECISION, ILLUSTRATIVE } from "../pipeline/lib/images.mjs";
 import { parseKremlinList, parseKremlinPhotos, parseWhiteHouseList, parseWhiteHousePhotos, englishDate, kanteiActionsPath, parseKanteiList, parseKanteiPhotos, parsePmIndiaGallery, parseEcReportages, parseEcPhotos, parseRssItems, parseCasaRosadaPhotos, parseFlickrFeed, flickrLicence, withEnglishCountries, OFFICIAL_SOURCES, HELD_SOURCES } from "../pipeline/lib/official-photos.mjs";
 import { createHash } from "node:crypto";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import YAML from "yaml";
 import { photoKey, sharedPhotos } from "../pipeline/lib/photo-key.mjs";
-import { BAD_TITLE, badTitle, cleanArtist, creditName, attributionLine, searchCommons } from "../pipeline/lib/commons.mjs";
+import { BAD_TITLE, badTitle, cleanArtist, creditName, attributionLine, searchCommons, searchCommonsCategory } from "../pipeline/lib/commons.mjs";
 
 let failed = 0;
 function check(name, got, want) {
@@ -118,7 +118,7 @@ const fileNameIn = (prompt) => String(prompt).match(/^File name: (.*)$/m)?.[1] ?
  * "throw"); `judge(titles, prompt)` returns the 1-based choice or 0; `verify(fileName, prompt)` returns a verdict or
  * throws; `brief` is the source-photo reader's answer. Returns the photo, every search asked, and the calls made.
  */
-async function scenario({ draft, world = {}, categoryWorld = {}, libs = {}, plan, judge, verify = () => "RIGHT", brief = null, byText = null, sources = [], exclude = new Set(), lastResort = { scene: null, country: null, institution: null, city: null }, handout = null, handoutWidth = 975, photoDir = null, recentHubs = [], official = {} }) {
+async function scenario({ draft, busy = false, world = {}, categoryWorld = {}, libs = {}, plan, judge, verify = () => "RIGHT", brief = null, byText = null, sources = [], exclude = new Set(), lastResort = { scene: null, country: null, institution: null, city: null }, handout = null, handoutWidth = 975, photoDir = null, recentHubs = [], official = {} }) {
   const searched = [];
   const calls = [];
   const judgePrompts = [];
@@ -132,12 +132,16 @@ async function scenario({ draft, world = {}, categoryWorld = {}, libs = {}, plan
     officialRead: async (url) => (officialReads.push(url), official[url] ?? null),
     fetchHandout: async (url) => ({ width: handoutWidth, height: 557, savedWidth: Math.min(handoutWidth, 1280), savedHeight: 557, buffer: Buffer.from("x"), preview: "data:image/jpeg;base64,AAAA", url }),
     saveHandout: async (got, file) => { saved.push(file); },
-    searchCommons: async (query) => {
+    searchCommons: async (query, { tally = () => {} } = {}) => {
       searched.push(query);
-      return (world[query] ?? []).map((f) => ({ ...f }));
+      // `busy`: Commons answers none of this world's searches (askCommons(), commons.mjs).
+      if (busy) tally("unread", 1);
+      else tally("got", world[query]?.length ?? 0);
+      return busy ? [] : (world[query] ?? []).map((f) => ({ ...f }));
     },
-    searchCommonsCategory: async (name) => {
+    searchCommonsCategory: async (name, { tally = () => {} } = {}) => {
       searched.push(`category:${name}`);
+      tally("got", categoryWorld[name]?.length ?? 0);
       return (categoryWorld[name] ?? []).map((f) => ({ ...f }));
     },
     searchLibraries: async (query) => (libs[query] ?? []).map((f) => ({ library: "pexels", ...f })),
@@ -192,11 +196,13 @@ async function scenario({ draft, world = {}, categoryWorld = {}, libs = {}, plan
   });
   // What the desk reports to a caller that remembers searches (pickImage's `onError`).
   const errors = [];
+  // What the search did, for the run report (pickImage's `onSearch`).
+  let record = null;
   try {
     // IMAGES_SELFTEST_LOG=1 prints the desk's own log for every case.
     const log = process.env.IMAGES_SELFTEST_LOG ? (line) => console.log(`      ${line}`) : () => {};
-    const image = await pickImage({ draft, story: { angle: "" }, log, exclude, sources, photoDir, onError: (error) => errors.push(error) });
-    return { image, searched, calls, inlined, judgePrompts, verifyPrompts, plannerPrompts, saved, errors, officialReads };
+    const image = await pickImage({ draft, story: { angle: "" }, log, exclude, sources, photoDir, onError: (error) => errors.push(error), onSearch: (r) => (record = r) });
+    return { image, record, searched, calls, inlined, judgePrompts, verifyPrompts, plannerPrompts, saved, errors, officialReads };
   } finally {
     restore();
   }
@@ -2205,6 +2211,82 @@ const office = file("Staff at work in an open-plan office in London, England.jpg
     [list.length, list[0]?.title, roEvent.date, ro.length, ro[0]?.thumb.includes("big_6"), attributionLine(ro[0] ?? {}), photoKey(ro[0]?.url) === photoKey(`/photos/handouts/${ro[0]?.stored}`), officialEventFits(roEvent, { source: byId.govro, draft: { title: "رومانيا والولايات المتحدة", tags: ["رومانيا", "الولايات المتحدة"] }, others: [] })],
     [1, "Prime Minister Luca Niculescu Meets The President of The United States", "2026-11-19", 1, true, "Government of Romania · Reproduction authorised · الحكومة الرومانية", true, "it names United States"],
   );
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Commons answering «too busy» with HTTP 200 and an error for a body, or refusing (2026-12-17): both were read as no such
+// photograph, the second without a line in the log. `waits` at zero: no test waits.
+{
+  const realFetch = globalThis.fetch;
+  const frame = (title, extra = {}) => ({ title: `File:${title}`, index: 1, imageinfo: [{ mime: "image/jpeg", width: 1600, height: 1067, url: `https://upload.wikimedia.org/wikipedia/commons/a/ab/${title.replace(/ /g, "_")}`, extmetadata: { LicenseShortName: { value: "CC BY 4.0" }, Artist: { value: "Tester" } }, ...extra }] });
+  const found = () => new Response(JSON.stringify({ query: { pages: { 1: frame("Port of Yanbu.jpg"), 2: frame("Yanbu fan art.jpg", { extmetadata: { LicenseShortName: { value: "CC BY-NC 4.0" } } }), 3: frame("Yanbu small.jpg", { width: 640, height: 480 }) } } }), { status: 200 });
+  const tooBusy = () => new Response(JSON.stringify({ error: { code: "cirrussearch-too-busy-error", info: "Search is currently too busy." } }), { status: 200 });
+  const refused = () => new Response("", { status: 429 });
+  let sent = 0;
+  const ask = async (answers, search = searchCommons) => {
+    const lines = [];
+    const heard = {};
+    sent = 0;
+    globalThis.fetch = async () => answers[Math.min(sent++, answers.length - 1)]();
+    try {
+      const files = await search("Yanbu", { log: (l) => lines.push(l), tally: (code, n) => (heard[code] = (heard[code] ?? 0) + n), waits: [0, 0] });
+      return { files: files.map((f) => f.title), sent, lines, heard };
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  };
+  const once = await ask([tooBusy, found]);
+  check("a busy Commons search is asked again, and its photograph found", [once.files, once.sent], [["Port of Yanbu.jpg"], 2]);
+  check("a search tells what it gave: files, those its licence refuses, those no page can print", once.heard, { got: 3, rights: 1, file: 1 });
+  const never = await ask([tooBusy]);
+  check("busy three times: not answered, said so, and never counted as no photograph", [never.files, never.sent, never.lines.at(-1), never.heard], [[], 3, 'commons "Yanbu": not answered (cirrussearch-too-busy-error)', { unread: 1 }]);
+  const walled = await ask([refused], searchCommonsCategory);
+  check("a refused category (429) is told as well", [walled.files, walled.lines.at(-1), walled.heard], [[], 'commons category "Yanbu": not answered (HTTP 429)', { unread: 1 }]);
+  const outage = await ask([tooBusy]);
+  const back = await ask([found]);
+  check("after two searches without an answer each is asked once; an answer ends that", [outage.sent, back.files, (await ask([tooBusy, found])).sent], [1, ["Port of Yanbu.jpg"], 2]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// A name of three words or more is asked whole once its phrase finds nothing, never by its first two (2026-12-17).
+check(
+  "a shortened search keeps the whole name; two people still fall to the first of them",
+  [simplerQueries("King Abdullah Port cranes"), simplerQueries("Dubai Financial Market traders 2026"), simplerQueries("Ras Al Khair industrial complex"), simplerQueries("New York Stock Exchange traders")[0], simplerQueries("Alparslan Bayraktar Abdulaziz bin Salman Antalya")],
+  [["King Abdullah Port"], ["Dubai Financial Market"], ["complex Ras Al Khair", "Ras Al Khair"], "New York Stock Exchange", ["Alparslan Bayraktar Abdulaziz", "Alparslan Bayraktar"]],
+);
+
+// ---------------------------------------------------------------------------------------------------------------
+// A shoot another story runs that fills a search's whole answer (2026-12-17): the search is made once more without it.
+{
+  const rally = { ...developers, title: "الأسهم الآسيوية تتجه إلى أقوى جلسة منذ يوليو مع عودة هوانغ إلى قيادة إنفيديا", subtitle: "", tags: ["أسواق الأسهم"], regions: ["آسيا"], section: "markets" };
+  const stanford = [1, 15, 18, 27].map((n) => file(`Jensen huang stanford 2026-04-30 0${n}.jpg`, { date: "2026-04-30" }));
+  const other = file("Jensen Huang testifying before the Senate.jpg", { date: "2026-05-03" });
+  const plan = planFor({ people: [{ name: "Jensen Huang", ar: "جنسن هوانغ", headline: "هوانغ" }], focus: "people" });
+  const without = 'Jensen Huang -intitle:"jensen huang stanford"';
+  const run = (world, exclude) => scenario({ draft: rally, plan, world, exclude, judge: pickTitle("Huang") });
+  const r = await run({ "Jensen Huang": stanford, [without]: [other] }, new Set([file("Jensen huang stanford 2026-04-30 020.jpg").url]));
+  check("a used shoot that fills a search: the search is made once more without it", [r.image?.title, r.searched.filter((q) => q === without).length], [other.title, 1]);
+  const fine = await run({ "Jensen Huang": [...stanford.slice(0, 1), other, file("Jensen Huang at Computex.jpg")] }, new Set([file("Jensen huang stanford 2026-04-30 020.jpg").url]));
+  check("one frame of a used shoot among others: no second search", [Boolean(fine.image), fine.searched.some((q) => q.includes("-intitle"))], [true, false]);
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The search record of a story in the run report (searchRecord(), 2026-12-17): its log was lost for all but a run's last.
+{
+  const plan = planFor({ places: ["New Administrative Capital"], place_queries: ["New Administrative Capital"], place_categories: [] });
+  const used = file("Central business district 1, New Administrative Capital.jpg");
+  const world = { "New Administrative Capital": [cbd, bonn], "construction site Egypt": [dahab, file("Construction site in Berlin, Germany.jpg")] };
+  const ran = await scenario({ draft: developers, plan, world, judge: (titles) => (titles.length ? 1 : 0), verify: () => "GENERIC_OK", exclude: new Set([used.url]) });
+  const plain = (r) => r?.tiers.map((t) => t.replace(/ \d+s\b/, ""));
+  check("the record names the tier whose photograph runs", [ran.image?.title, ran.record?.end], [dahab.title, "subject"]);
+  check("each tier says what it got, what was new, and why each file went", plain(ran.record)?.slice(0, 3), ["plan 1c", "place got 2 new 2: used 1 subject 1", "subject got 2 new 2 fit 1 saw 1 2c: abroad 1"]);
+  const text = await scenario({ draft: developers, plan, world, judge: () => 0 });
+  check("a story left as text says so, with the looks in which the judge took none", [text.image, text.record?.end, plain(text.record)?.find((t) => t.startsWith("place"))], [null, "text", "place got 2 new 2 fit 1 saw 1 1c: subject 1 judge 1"]);
+  const size = JSON.stringify(text.record ?? "").length;
+  check("the record stays small and carries no address, title or prompt", [size > 60 && size < 700, /http|\.jpg|Capital|data:/i.test(JSON.stringify(text.record ?? "http"))], [true, false]);
+  const cut = await scenario({ draft: developers, plan, world, judge: () => 0, busy: true });
+  check("Commons silent: the search was cut short, so nobody records «nothing fits»", [cut.image, cut.errors.length, /did not answer/.test(cut.errors[0]?.message ?? ""), /unread/.test(cut.record?.tiers.join() ?? ""), text.errors.length], [null, 1, true, true, 0]);
+  check("both of the newsroom's calls keep the record with their story", readFileSync(new URL("../pipeline/run.mjs", import.meta.url), "utf8").match(/onSearch: \(search\) => \(entry\.photoSearch = search\)/g)?.length, 2);
 }
 
 console.log(failed ?`\n${failed} check(s) FAILED` : "\nall checks passed");

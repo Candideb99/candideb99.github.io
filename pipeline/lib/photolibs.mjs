@@ -74,19 +74,26 @@ async function openverseTurn(work) {
  * needed and never saw, 2026-10-27). `simpler`: the shorter forms of the phrase (images.mjs simplerQueries()); when the
  * phrase gives nothing usable, the first of them is asked once. Each result says which phrase found it (`searched`).
  */
-export async function searchOpenverse(query, { limit = 10, log = () => {}, simpler = [] } = {}) {
-  if (openverseRefused || openverseResting()) return [];
+export async function searchOpenverse(query, { limit = 10, log = () => {}, simpler = [], tally = () => {} } = {}) {
+  if (openverseRefused || openverseResting()) {
+    tally("unread");
+    return [];
+  }
   const params = new URLSearchParams({ q: query, license: "by,by-sa,cc0,pdm", page_size: "20", mature: "false", excluded_source: "wikimedia", extension: "jpg" });
   try {
     // A search queued behind three that failed is not sent once the breaker has opened. A failure is counted before the
     // turn is handed on: counted after it, the three searches waiting behind the third timeout started a moment before the
     // breaker opened, and each pass lost another 45 seconds (the cloud logs of 2026-10-30, 19:24:17 → 19:25:02).
     const response = await openverseTurn(async () => {
-      if (openverseResting()) return null;
+      if (openverseResting()) {
+        tally("unread");
+        return null;
+      }
       try {
         const answer = await fetchWithTimeout(`https://api.openverse.org/v1/images/?${params}`, { headers: { "user-agent": USER_AGENT } }, 45000);
         if (answer.status >= 500) {
           log(`openverse "${query}": HTTP ${answer.status}`);
+          tally("unread");
           openverseFailed(log);
           return null;
         }
@@ -94,11 +101,13 @@ export async function searchOpenverse(query, { limit = 10, log = () => {}, simpl
         return answer;
       } catch (error) {
         log(`openverse "${query}": ${error.message}`);
+        tally(silence(error));
         openverseFailed(log);
         return null;
       }
     });
     if (!response) return [];
+    if (!response.ok) tally("unread");
     if (response.status === 429) {
       // A minute's limit says to wait seconds, the day's limit hours: only the second ends Openverse for the run.
       const wait = Number(response.headers.get("retry-after"));
@@ -153,17 +162,23 @@ export async function searchOpenverse(query, { limit = 10, log = () => {}, simpl
       if (out.length >= limit) break;
     }
     log(`openverse "${query}": ${out.length} usable of ${(payload.results ?? []).length}`);
-    if (!out.length && simpler[0] && simpler[0] !== query) return await searchOpenverse(simpler[0], { limit, log });
+    if (!out.length && simpler[0] && simpler[0] !== query) return await searchOpenverse(simpler[0], { limit, log, tally });
     return out;
   } catch (error) {
     log(`openverse "${query}": ${error.message}`);
+    tally(silence(error));
     openverseFailed(log);
     return [];
   }
 }
 
+/** A library's silence, as the story's search record counts it (images.mjs): its time ran out, or it refused. */
+function silence(error) {
+  return /timeout|aborted/i.test(`${error?.name} ${error?.message}`) ? "time" : "unread";
+}
+
 /** Pexels, when PEXELS_API_KEY is set. */
-export async function searchPexels(query, { limit = 8, log = () => {} } = {}) {
+export async function searchPexels(query, { limit = 8, log = () => {}, tally = () => {} } = {}) {
   const key = process.env.PEXELS_API_KEY;
   if (!key) return [];
   const params = new URLSearchParams({ query, per_page: "15", orientation: "landscape" });
@@ -171,6 +186,7 @@ export async function searchPexels(query, { limit = 8, log = () => {} } = {}) {
     const response = await fetchWithTimeout(`https://api.pexels.com/v1/search?${params}`, { headers: { authorization: key, "user-agent": USER_AGENT } }, 20000);
     if (!response.ok) {
       log(`pexels "${query}": HTTP ${response.status}`);
+      tally("unread");
       return [];
     }
     const payload = await response.json();
@@ -203,12 +219,13 @@ export async function searchPexels(query, { limit = 8, log = () => {} } = {}) {
     return out;
   } catch (error) {
     log(`pexels "${query}": ${error.message}`);
+    tally(silence(error));
     return [];
   }
 }
 
 /** Unsplash, when UNSPLASH_ACCESS_KEY is set. Its photos are always shown from its own servers, as it requires. */
-export async function searchUnsplash(query, { limit = 8, log = () => {} } = {}) {
+export async function searchUnsplash(query, { limit = 8, log = () => {}, tally = () => {} } = {}) {
   const key = process.env.UNSPLASH_ACCESS_KEY;
   if (!key) return [];
   const params = new URLSearchParams({ query, per_page: "15", orientation: "landscape", content_filter: "high" });
@@ -216,6 +233,7 @@ export async function searchUnsplash(query, { limit = 8, log = () => {} } = {}) 
     const response = await fetchWithTimeout(`https://api.unsplash.com/search/photos?${params}`, { headers: { authorization: `Client-ID ${key}`, "accept-version": "v1", "user-agent": USER_AGENT } }, 20000);
     if (!response.ok) {
       log(`unsplash "${query}": HTTP ${response.status}`);
+      tally("unread");
       return [];
     }
     const payload = await response.json();
@@ -249,6 +267,7 @@ export async function searchUnsplash(query, { limit = 8, log = () => {} } = {}) 
     return out;
   } catch (error) {
     log(`unsplash "${query}": ${error.message}`);
+    tally(silence(error));
     return [];
   }
 }
@@ -259,8 +278,8 @@ export async function searchUnsplash(query, { limit = 8, log = () => {} } = {}) 
  * another the first filled it. Once Openverse stopped timing out its Flickr snapshots took every place and Pexels' modern
  * offices never reached the judges of the AI-agents reading (2026-10-27).
  */
-export async function searchLibraries(query, { log = () => {}, simpler = [] } = {}) {
-  const lists = await Promise.all([searchOpenverse(query, { log, simpler }), searchPexels(query, { log }), searchUnsplash(query, { log })]);
+export async function searchLibraries(query, { log = () => {}, simpler = [], tally = () => {} } = {}) {
+  const lists = await Promise.all([searchOpenverse(query, { log, simpler, tally }), searchPexels(query, { log, tally }), searchUnsplash(query, { log, tally })]);
   const out = [];
   for (let i = 0; i < Math.max(...lists.map((list) => list.length)); i += 1) for (const list of lists) if (list[i]) out.push(list[i]);
   return out;

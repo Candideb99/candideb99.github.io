@@ -1,4 +1,4 @@
-import { USER_AGENT, fetchWithTimeout, stripHtml } from "./util.mjs";
+import { USER_AGENT, fetchWithTimeout, sleep, stripHtml } from "./util.mjs";
 
 const API = "https://commons.wikimedia.org/w/api.php";
 /** Anchored at both ends: "CC BY-NC-SA 4.0" once passed on its "CC BY" prefix. */
@@ -28,10 +28,6 @@ export function badTitle(title) {
 }
 
 /**
- * Searches Wikimedia Commons for editorial photographs matching `query`.
- * Only permissively licensed bitmap photos with attribution metadata are returned.
- */
-/**
  * When the photograph was taken, as far as its record says: "2026-05-14", or the year alone when the field
  * is prose ("Taken on 28 June 2019" → "2019"); "" when it says nothing. It was cut to ten characters,
  * which turned prose into "Taken on 2".
@@ -46,7 +42,57 @@ function takenOn(value) {
   return year ? year[1] : "";
 }
 
-export async function searchCommons(query, { limit = 10, log = () => {} } = {}) {
+/**
+ * One question to Commons, its answer read as JSON. An overloaded search answers HTTP 200 with an error for a body
+ * («cirrussearch-too-busy-error»), which the desk read as "0 usable of 0", no such photograph; a refusal (429, 503)
+ * returned nothing and was not even logged. Found on 2026-12-17: in the newsroom's run of 2 November three searches that
+ * give 12 to 24 files every other time came back empty, and «Nvidia» alone gave none while the fault was being traced. A
+ * busy answer is asked again twice, then thrown, so the caller says the search was not answered. An outage never holds a
+ * story: after two searches in a row without an answer, or a minute and a half of waiting in one run, each is asked once.
+ */
+const BUSY = /too-busy|ratelimit|maxlag|readonly|timed? ?out|internal_api_error|HTTP (?:429|5\d\d)/i;
+const BUSY_WAITS = [2000, 6000];
+const WAIT_BUDGET_MS = 90000;
+let unanswered = 0;
+let waited = 0;
+async function askCommons(params, { log = () => {}, waits = BUSY_WAITS } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    let fault = "";
+    let asked = 0;
+    try {
+      const response = await fetchWithTimeout(`${API}?${params}`, { headers: { "user-agent": USER_AGENT } }, 20000);
+      const payload = response.ok ? await response.json() : null;
+      if (payload && !payload.error) {
+        unanswered = 0;
+        return payload;
+      }
+      fault = payload?.error?.code ?? `HTTP ${response.status}`;
+      asked = Number(response.headers?.get?.("retry-after")) || 0;
+    } catch (error) {
+      unanswered += 1;
+      throw error;
+    }
+    if (!BUSY.test(fault) || attempt >= waits.length || unanswered >= 2 || waited >= WAIT_BUDGET_MS || asked > 10) {
+      unanswered += 1;
+      throw new Error(fault);
+    }
+    log(`commons is busy (${fault}); asked again`);
+    const wait = Math.max(asked * 1000, waits[attempt]);
+    waited += wait;
+    await sleep(wait);
+  }
+}
+
+/** A search that got no answer, as the story's search record counts it (`tally`, images.mjs): its time ran out, or it was refused. */
+const noAnswer = (error) => (/timeout|aborted/i.test(`${error?.name} ${error?.message}`) ? "time" : "unread");
+
+/**
+ * Searches Wikimedia Commons for editorial photographs matching `query`.
+ * Only permissively licensed bitmap photos with attribution metadata are returned. `tally(code, n)` hears what the
+ * search gave: "got" files, those refused for their licence ("rights") or as no photograph this paper can print ("file"),
+ * and a search without an answer ("unread", "time").
+ */
+export async function searchCommons(query, { limit = 10, log = () => {}, tally = () => {}, waits } = {}) {
   const params = new URLSearchParams({
     action: "query",
     format: "json",
@@ -60,18 +106,17 @@ export async function searchCommons(query, { limit = 10, log = () => {} } = {}) 
     iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Attribution|Credit|ImageDescription|DateTimeOriginal|Categories",
   });
   try {
-    const response = await fetchWithTimeout(`${API}?${params}`, { headers: { "user-agent": USER_AGENT } }, 20000);
-    if (!response.ok) return [];
-    const payload = await response.json();
+    const payload = await askCommons(params, { log, waits });
     // The search's own order, which the API returns as `index`: the pages come back keyed by page id, and
     // taking them in that order kept the oldest uploads (the lowest ids) and dropped the newest (2026-09-23:
     // for "Donald Trump Xi Jinping" the 2017 and 2018 files came first and May 2026's were cut).
     const pages = Object.values(payload?.query?.pages ?? {}).sort((a, b) => (a.index ?? 0) - (b.index ?? 0));
-    const out = photographs(pages);
+    const out = photographs(pages, tally);
     log(`commons "${query}": ${out.length} usable of ${pages.length}`);
     return out.slice(0, limit);
   } catch (error) {
-    log(`commons "${query}": ${error.message}`);
+    log(`commons "${query}": not answered (${error.message})`);
+    tally(noAnswer(error), 1);
     return [];
   }
 }
@@ -85,14 +130,13 @@ const GENERIC_PLACE_WORDS = new Set(["the", "and", "of", "in", "at", "de", "al",
  * names, and only one whose name carries every distinctive word of the place («Port of Umm Qasr» for «Umm Qasr port»);
  * newest additions first; the same filters as a search.
  */
-export async function searchCommonsCategory(name, { limit = 20, log = () => {} } = {}) {
+export async function searchCommonsCategory(name, { limit = 20, log = () => {}, tally = () => {}, waits } = {}) {
   const words = fold(name).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 2 && !GENERIC_PLACE_WORDS.has(w));
   if (!words.length) return [];
   try {
     const find = new URLSearchParams({ action: "query", format: "json", list: "search", srsearch: name, srnamespace: "14", srlimit: "8" });
-    const found = await fetchWithTimeout(`${API}?${find}`, { headers: { "user-agent": USER_AGENT } }, 20000);
-    if (!found.ok) return [];
-    const titles = ((await found.json())?.query?.search ?? []).map((hit) => String(hit.title ?? ""));
+    const found = await askCommons(find, { log, waits });
+    const titles = (found.query?.search ?? []).map((hit) => String(hit.title ?? ""));
     const category = titles.find((title) => {
       const said = fold(title).split(/[^\p{L}\p{N}]+/u);
       return words.every((w) => said.includes(w));
@@ -115,22 +159,24 @@ export async function searchCommonsCategory(name, { limit = 20, log = () => {} }
       iiurlwidth: "1280",
       iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|Attribution|Credit|ImageDescription|DateTimeOriginal|Categories",
     });
-    const response = await fetchWithTimeout(`${API}?${params}`, { headers: { "user-agent": USER_AGENT } }, 20000);
-    if (!response.ok) return [];
+    const answer = await askCommons(params, { log, waits });
     // Keyed by page id; the newest uploads first, as the category lists its newest additions.
-    const pages = Object.values((await response.json())?.query?.pages ?? {}).sort((a, b) => String(b.imageinfo?.[0]?.timestamp ?? "").localeCompare(String(a.imageinfo?.[0]?.timestamp ?? "")));
-    const out = photographs(pages);
+    const pages = Object.values(answer.query?.pages ?? {}).sort((a, b) => String(b.imageinfo?.[0]?.timestamp ?? "").localeCompare(String(a.imageinfo?.[0]?.timestamp ?? "")));
+    const out = photographs(pages, tally);
     log(`commons ${category}: ${out.length} usable of ${pages.length}`);
     return out.slice(0, limit);
   } catch (error) {
-    log(`commons category "${name}": ${error.message}`);
+    log(`commons category "${name}": not answered (${error.message})`);
+    tally(noAnswer(error), 1);
     return [];
   }
 }
 
 /** A query's pages that are photographs this paper may run (JPEG, a free licence, 1000 pixels wide, a photograph's shape), shaped as the desk reads them. */
-function photographs(pages) {
+function photographs(pages, tally = () => {}) {
     const out = [];
+    let rights = 0;
+    let file = 0;
     for (const page of pages) {
       const info = page.imageinfo?.[0];
       if (!info) continue;
@@ -138,12 +184,19 @@ function photographs(pages) {
       const license = meta.LicenseShortName?.value ?? "";
       const title = String(page.title ?? "");
       // Photographs are JPEGs; PNG and WebP files on Commons are mostly maps, diagrams and screenshots.
-      if (!/^image\/jpeg$/i.test(info.mime ?? "")) continue;
-      if (!ALLOWED_LICENSE.test(license) || FORBIDDEN_LICENSE.test(license)) continue;
-      if (badTitle(title)) continue;
-      if ((info.width ?? 0) < 1000 || (info.height ?? 0) < 600) continue;
       const ratio = info.width / info.height;
-      if (ratio < 0.95 || ratio > 2.6) continue;
+      if (!/^image\/jpeg$/i.test(info.mime ?? "")) {
+        file += 1;
+        continue;
+      }
+      if (!ALLOWED_LICENSE.test(license) || FORBIDDEN_LICENSE.test(license)) {
+        rights += 1;
+        continue;
+      }
+      if (badTitle(title) || (info.width ?? 0) < 1000 || (info.height ?? 0) < 600 || ratio < 0.95 || ratio > 2.6) {
+        file += 1;
+        continue;
+      }
       const artist = creditName(meta);
       const cleanUrl = (u) => String(u ?? "").replace(/^https:\/\/thumb\.wikimedia\.org\//, "https://upload.wikimedia.org/").replace(/\?.*$/, "");
       out.push({
@@ -162,6 +215,9 @@ function photographs(pages) {
         categories: stripHtml(meta.Categories?.value ?? "").slice(0, 500),
       });
     }
+    tally("got", pages.length);
+    if (rights) tally("rights", rights);
+    if (file) tally("file", file);
     return out;
 }
 
