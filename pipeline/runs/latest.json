@@ -1,21 +1,204 @@
 {
-  "mode": "analysis",
-  "startedAt": "2026-12-17T14:39:10.328Z",
-  "durationSec": 840,
-  "published": 1,
+  "mode": "news",
+  "startedAt": "2026-12-17T16:07:09.908Z",
+  "durationSec": 2264,
+  "published": 2,
   "refreshed": 0,
   "report": [
     {
-      "headline": "تراجع أسعار الغذاء العالمية في نوفمبر وأثره على فاتورة الاستيراد العربية مع صعود الدولار",
-      "section": "analysis",
-      "outcome": "published",
-      "mendedAfterReview": 5,
+      "headline": "المركزي المصري يثبت الفائدة عند 20% في آخر اجتماعات 2026 رغم رفع أسعار الوقود",
+      "section": "economy",
+      "importance": 9,
+      "sources": [
+        "https://asharqbusiness.com/banks/160850/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%A8%D9%82%D9%8A-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%AF%D9%88%D9%86-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1-%D8%B1%D8%BA%D9%85-%D8%B1%D9%81%D8%B9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF/",
+        "https://economymiddleeast.com/news/egypts-central-bank-keeps-interest-rates-unchanged-in-final-monetary-policy-meeting-of-2026/",
+        "https://www.albayan.ae/economy/business/arab-economy/1572610",
+        "https://www.snabusiness.com/article/1912004-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%8A%D8%A8%D9%82%D9%8A-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%AA%D8%BA%D9%8A%D9%8A%D8%B1"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والسطر التمهيدي يحددان البلد (المركزي المصري) وما تغيّر وما بقي: تثبيت الإيداع عند 20% والإقراض عند 21% بعد رفع 100 نقطة أساس في أكتوبر، رغم رفع الوقود في 10 ديسمبر. ولا تناقض بين «تتوقف عن رفع الفائدة» والتثبيت.",
+              "repair": "يحسن أن يقول السطر التمهيدي ما يعنيه القرار: «لجنة السياسة النقدية توقف دورة التشديد في اجتماعها الأخير لهذا العام بعد رفع الفائدة 100 نقطة أساس في أكتوبر، وترجع القرار إلى عدم اليقين بشأن التضخم»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "المصادر تقدّم ثلاثة تفسيرات. الأول سبب القرار كما ورد في بيان اللجنة، والمسودة تحمله. الثاني التوقعات المنقسمة بين التثبيت ورفع 100 نقطة أساس، والمسودة تحمله. الثالث ردود المحللين، وتحمله المسودة منقوصاً إذ يغيب شق تشديد الفيدرالي عند شفيع (SOURCE 1). ويغيب كذلك التضخم العام السنوي 14.3% (SOURCE 1، SOURCE 2) وأثر الوقود في تكاليف النقل والإنتاج (SOURCE 3).",
+              "repair": "يُضاف التضخم العام السنوي وتفصيل زيادات الوقود والغاز وآليتها، وتُستكمل عبارة شفيع عن الفيدرالي. وفي «لماذا يهمّ» يُربط أثر الوقود بالتضخم العام لا الأساسي: «وإذا دفعت هذه الزيادة التضخم العام فوق 14.3% في الأشهر المقبلة…». فالمصادر تقول إن الوقود يرفع تكاليف النقل والإنتاج، ولا تقول إنه يرفع المقياس الأساسي تحديداً."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "عنصر العنوان الجديد «رغم رفع أسعار الوقود» يعود إليه المتن في فقرته الأولى، لكن بجملة نسب مئوية واحدة، ثم ينتقل إلى التضخم الشهري، ويأتي ربط شفيع بالوقود في الفقرة الثانية بعد التوقعات. وتنتهي القصة بإحصاء تاريخي (متوسط 2025) وهدف 2027 تحت عنوان فرعي لا يسمّيهما. أما «لماذا يهمّ» فيضيف استدلالاً مشروطاً معقولاً: بيانات نوفمبر تسبق زيادة 10 ديسمبر، وتسارع التضخم قد يضغط لاستئناف الرفع.",
+              "repair": "الترتيب المقترح: اللِّيد، ثم فقرة الوقود كاملة مع أثرها في التكاليف (SOURCE 1، SOURCE 3)، ثم فقرة التضخم العام والأساسي والشهري، ثم التوقعات المنقسمة وتفسيرا شفيع وسليم معاً، ثم السوق، ثم الخلفية تحت العنوان الفرعي الحالي، ثم خاتمة عن توقعات البنك للتضخم وهدفه. وفي الصندوق تُكتب الجملة الأولى: «فأثرها لم يظهر بعد في بيانات التضخم الرسمية»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام مطابقة للمصادر: 20% و21%، و10 ديسمبر، و9.6%-10.4%، و1.7% مقابل 0.7%، والتضخم الأساسي 14.3% من 13.1%، و19% إلى 20%، و14.1% من 28.3%، والهدف 7%±2 في الربع الأخير من 2027. والسوق مقيس بمقياس واحد مقابل الإغلاق السابق ومؤرَّخ بتعاملات الخميس، ومؤشر إيجي إكس 30 مستبعد بحق لغياب إغلاقه السابق.",
+              "repair": "يحسن تدقيق صياغة الفقرة الأولى: «وزادت أسعار المستهلكين في المدن 1.7% على أساس شهري في نوفمبر» بدل «وكانت الأسعار قد تسارعت قبل ذلك، إذ زادت»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يكفي العنوان والسطر التمهيدي وحدهما ليعرف قارئ البطاقة البلد والجهة والقرار. فالبنك المركزي المصري ثبّت الفائدة رغم رفع الوقود، وأوقف رفعاً بدأه في أكتوبر بزيادة 100 نقطة أساس كانت الأولى منذ مارس 2024 (SOURCE 1). ويوضح اللِّيد أن 20% سعر الإيداع وأن الإقراض عند 21%. ويحدد التوقيت بأسبوع بعد زيادة 10 ديسمبر، ويذكر سبب اللجنة (SOURCE 2، SOURCE 3).",
+              "repair": "يحسن أن يقول السطر التمهيدي «توقف دورة التشديد» بدل «توقف رفع الفائدة»، كما في SOURCE 3 وSOURCE 4."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل التقرير التفسيرات الثلاثة التي تقدمها المصادر. الأول سبب اللجنة، وهو تطورات التضخم وعدم اليقين (SOURCE 2، SOURCE 3). الثاني انقسام التوقعات بين التثبيت ورفع 100 نقطة أساس (SOURCE 2). الثالث تفسيرا شفيع وسليم، ومعهما رفع الفيدرالي إلى 4%-4.25% (SOURCE 1). ويحمل كذلك أثر الوقود في تكاليف النقل والإنتاج منسوباً إلى «البيان» (SOURCE 3). أما «لماذا يهمّ» فيبني على مقدمتين ثابتتين: بيانات نوفمبر تسبق زيادة 10 ديسمبر، والتضخم العام بلغ 14.3%. ويستنتج منهما استنتاجاً مشروطاً متناسباً: الضغط لاستئناف الرفع والابتعاد عن هدف 7%، بشرط «إذا» واحد.",
+              "repair": "يحسن نسب تقييم كارلا سليم إلى «الشرق» كما نُسب تصريح شفيع، فكلاهما ورد في تقريرها (SOURCE 1)."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "الجديد في العنوان هو «رغم رفع أسعار الوقود»، ويُفصَّل مباشرة بعد اللِّيد: أسعار السولار والبنزين، ثم الغاز للمصانع، ثم أثر ذلك في التكاليف. يلي ذلك التضخم السنوي والشهري والأساسي، ثم التوقعات وتفسيرا المحللين معاً، ثم السوق. وتأتي الخلفية تحت «من الخفض إلى الرفع في عام واحد»، والآفاق تحت «توقعات التضخم حتى 2027». كل عنوان فرعي يسمّي ما تحته، وتحت كل منهما فقرتان.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأرقام كلها مطابقة للمصادر: أسعار الفائدة، وأسعار الوقود، والغاز 12.9%، والتضخم 14.3% و12.7% و1.7% و13.1%، والفيدرالي، ومتوسطا 2025 و2024، وتوقعات 13% و8%، والهدف 7%±2، والدولار 54.10 مقابل 54.15 في تعاملات الخميس. لكن عبارة «ما زالت موجبة بهامش مريح مع تسارع الأسعار» تبدّل استدراك SOURCE 1 («رغم تسارع التضخم») بمجرد تزامن، وتسبقها عبارة تعريفية لا لزوم لها.",
+              "repair": "«فقالت إن أسعار الفائدة الحقيقية ما زالت موجبة عند مستويات مريحة رغم تسارع التضخم، وهو ما يحافظ على جاذبية أدوات الدين المصرية للمستثمرين الباحثين عن عوائد مرتفعة»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 4,
       "mendIssues": [
-        "ما بقي من الملاحظتين 5 و6 (تكرار الاستنتاج): فكرة أن من يربط عملته بالدولار يصله التراجع كما هو تُقال مرتين بالمعنى نفسه، في المتن «أما من يربط عملته بالدولار فيصله هبوط السكر والذرة كما هو» وفي «لماذا يهمّ» «أما من يربط عملته بالدولار فيصله التراجع كاملاً». والجملة الثانية من الصندوق «تقتطع كلفة الصرف جزءاً من هبوط الأسعار العالمية» تكرر فقرة «ومن يدفع ثمن غذائه بالدولار…» دون أن تضيف معنى. والصندوق يعلّق قوة الدولار على زيادة الفيدرالي وحدها، مع أن المتن يربطها أيضاً بقرارَي المركزي الأوروبي وبنك إنجلترا. الإصلاح: حذف جملة الربط من الصندوق والإبقاء عليها في المتن حيث تكتمل بصعود الأرز والحليب المجفف. ثم بناء الصندوق على ما لا يقوله المتن صراحة: هبوط نوفمبر جاء جزئياً من ضعف الريال البرازيلي، أي من حركة عملة، وما يُدفع بعده معرّض لحركة عملة معاكسة لدى المستورد، واتجاه هذه الحركة تحدده زيادة يناير وقرارا الخميس الأوروبي والبريطاني.",
-        "ما بقي من الملاحظة 4 (السكر): «وقام هبوط السكر على عامل عملة يمكن أن ينحسر». الجملة تُسقط العامل الثاني الذي يذكره المصدر الأول، وهو إنتاج الهند الأعلى في مطلع الموسم. والتقرير يقول إن التراجع يعود «أساساً» إلى الريال، لا كلياً. الإصلاح: «وجاء هبوط السكر أساساً من عامل عملة يمكن أن ينحسر، ومن إنتاج هندي أعلى في مطلع الموسم».",
-        "الدك غامض الإحالة: «والمستورد الذي يدفع بعده يواجه دولاراً…». لا يتضح على ماذا يعود الضمير في «بعده»، أعلى المؤشر أم على نوفمبر. الإصلاح: «ومن يشتري بعد نوفمبر يدفع بدولار في أعلى مستوياته منذ مارس 2025».",
-        "صياغة مرتبكة في اللّيد: «والشهران منفصلان: تراجع نوفمبر قيس بأسعار ذلك الشهر». العبارة إدارية ومبهمة. الإصلاح: «لكن تراجع نوفمبر يقيس أسعار ذلك الشهر، أما ما يُشترى بعده فيُدفع بدولار صعد بعد قرار الاحتياطي الفيدرالي الأخير».",
-        "حكم يُقدَّم كأنه واقعة: «فالمستورد الذي تثقل فاتورته الأرز والحليب المجفف والزيوت يجد في أرقام نوفمبر ارتياحاً أقل كثيراً». الزيوت تراجعت 0.5% في نوفمبر ولم ترتفع، بحسب المصدر الأول، و«أقل كثيراً» تقدير غير مقيس. الإصلاح: «فالمستورد الذي تثقل فاتورته الأرز والحليب المجفف لا يجد في أرقام نوفمبر الارتياح الذي يوحي به المؤشر العام، ومن تثقلها الزيوت يجد ارتياحاً طفيفاً»."
+        "تعريف لمصطلح مألوف لقارئ خازندار ما زال في المتن، وهو بقية الملاحظة 5 من المراجعة السابقة: «فقالت إن الفائدة الحقيقية، أي بعد احتساب التضخم، ما زالت موجبة». الصيغة اختُصرت لكن التعريف بقي، ولا يورده أي مصدر. تُحذف «أي بعد احتساب التضخم» وتعود الجملة إلى منطق SOURCE 1: «فقالت إن أسعار الفائدة الحقيقية ما زالت موجبة عند مستويات مريحة رغم تسارع التضخم، وهو ما يحافظ على جاذبية أدوات الدين المصرية للمستثمرين الباحثين عن عوائد مرتفعة». فعبارة «مع تسارع الأسعار» في المسودة تُسقط معنى الاستدراك الذي في «رغم» عند SOURCE 1.",
+        "الأرقام كلها مطابقة للمصادر: أسعار الفائدة، وأسعار الوقود، والغاز 12.9%، والتضخم 14.3% و12.7% و1.7% و13.1%، والفيدرالي، ومتوسطا 2025 و2024، وتوقعات 13% و8%، والهدف 7%±2، والدولار 54.10 مقابل 54.15 في تعاملات الخميس. لكن عبارة «ما زالت موجبة بهامش مريح مع تسارع الأسعار» تبدّل استدراك SOURCE 1 («رغم تسارع التضخم») بمجرد تزامن، وتسبقها عبارة تعريفية لا لزوم لها. — «فقالت إن أسعار الفائدة الحقيقية ما زالت موجبة عند مستويات مريحة رغم تسارع التضخم، وهو ما يحافظ على جاذبية أدوات الدين المصرية للمستثمرين الباحثين عن عوائد مرتفعة».",
+        "يحسن أن يقول السطر التمهيدي «توقف دورة التشديد» بدل «توقف رفع الفائدة»، كما في SOURCE 3 وSOURCE 4.",
+        "يحسن نسب تقييم كارلا سليم إلى «الشرق» كما نُسب تصريح شفيع، فكلاهما ورد في تقريرها (SOURCE 1)."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 1,
+        "rounds": 2,
+        "found": 2,
+        "unsourcedCut": 1
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 192,
+        "calls": 15,
+        "tiers": [
+          "handout got 13 saw 2 14s 2c: rights 8 judge 2",
+          "plan 17s 1c",
+          "place got 3 1s: file 3",
+          "sources nothing 9s 1c",
+          "writer got 31 new 14 fit 3 saw 3 27s 1c: file 17 quality 3 subject 8 judge 1",
+          "subject got 200 new 84 fit 18 saw 12 18s 2c: file 75 front 4 quality 5 subject 37 rights 4 used 2 judge 2",
+          "people got 42 new 11 fit 3 saw 3 29s 2c: file 26 used 1 subject 7 quality 2 judge 2",
+          "last got 120 new 23 fit 10 saw 10 53s 4c: file 78 quality 12 used 1 unread 1 subject 8 judge 1",
+          "rested fit 3 saw 3 22s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "رفعت الحكومة أسعار البنزين والسولار في 10 ديسمبر بنسب تراوحت بين 9.6% و10.4%",
+          "source": 1
+        },
+        {
+          "fact": "ارتفع التضخم العام السنوي في المدن إلى 14.3% في نوفمبر من 12.7% في أكتوبر",
+          "source": 1
+        },
+        {
+          "fact": "تضيف زيادات الوقود ضغوطاً على تكاليف النقل والإنتاج وأسعار السلع والخدمات",
+          "source": 3
+        },
+        {
+          "fact": "يستهدف البنك المركزي متوسط تضخم سنوي عند 7% بهامش نقطتين مئويتين في الربع الأخير من 2027",
+          "source": 2
+        }
+      ],
+      "slug": "egypt-central-bank-holds-rates-fuel-hike-63196f",
+      "title": "المركزي المصري يثبّت الفائدة عند 20% رغم رفع أسعار الوقود",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "الاقتصاد الإيراني ينكمش 10.8% في النصف الأول من السنة الإيرانية",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://www.brecorder.com/news/40454105/irans-half-year-gdp-contracts-108-amid-war-with-us-statistics-centre",
+        "https://www.albayan.ae/economy/business/world-economy/1572604",
+        "https://www.haberturk.com/ekonomi/iran-ekonomisinde-sert-daralma-3935777",
+        "https://www.dunya.com/ekonomi/iran-ekonomisinde-cift-haneli-kuculme-haberi-851385"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والدك يحددان البلد والمؤشر والفترة. والاستهلال يميز الناتج الإجمالي شاملاً النفط (10.8%) من غير النفطي (4%)، ويحدد أن المقارنة سنوية وأن المصدر مركز الإحصاء عبر التلفزيون الرسمي.",
+              "repair": "تجنباً لتكرار «الإيراني/الإيرانية» في العنوان: «الاقتصاد الإيراني ينكمش 10.8% في النصف الأول من العام الفارسي مع الحرب»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "المصادر تقدم السبب: الهجمات والعقوبات على النفط والحصار (المصدر 4)، والحصار وهبوط إيرادات النفط مصدراً للنقد الأجنبي (المصدر 3)، وقيود هرمز والرد الأمريكي (المصدر 2). والمسودة تنقل ذلك كله، لكن بترتيب يعيد الحصار مرتين. ولا تقدم المصادر توقعات ولا ردود فعل ولا موعد إصدار تالياً. و«لماذا يهمّ» يكرر استنتاج «دنيا» بدل أن يربط المقارنة بقناة النقد الأجنبي.",
+              "repair": "يُجمع السياق في قسم واحد بترتيب زمني، ويُعاد بناء «لماذا يهمّ» على أثر انكماش القطاع الأسرع تراجعاً، وهو المصدر الرئيسي للعملة الصعبة."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الجديد في العنوان هو انكماش 10.8%، ويليه تفسير «دنيا» مباشرة، وهذا سليم. لكن الفقرة الأولى من المتن تعيد الاستهلال حرفياً تقريباً، ويُروى الحصار في الفقرتين الثالثة والرابعة، وتأتي خلفية العقوبات القائمة قبل الحرب في الآخر، ثم تختم فقرة «وبذلك اجتمعت...» بتلخيص مجرد.",
+              "repair": "تُحذف الجملة المكررة في رأس المتن والفقرة الختامية، ويُعاد ترتيب الخلفية زمنياً: عقوبات، ثم حرب 28 فبراير، ثم هرمز، ثم حصار أبريل، ثم هبوط إيرادات النفط."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأرقام والفترة (21 مارس – 22 سبتمبر 1405، على أساس سنوي) صحيحة، واستنتاج أن الفترة تلي اندلاع الحرب يدعمه تاريخ 28 فبراير. لكن «حاصر صادراته النفطية في موانئها» تضخّم «زاد من تقييد»، و«أول حصيلة» لا سند لها. و«توصف بـ«الخنق الاقتصادي»» بصيغة المجهول تخفي من يصف الحملة بذلك.",
+              "repair": "«زاد تقييد صادراته النفطية»، وحذف «أول حصيلة»، وإبقاء التسمية بين علامتي تنصيص كما وردت في المصدر 2: «ضمن حملة «الخنق الاقتصادي» التي تشنها واشنطن على طهران»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يقول العنوان والدك إن الاقتصاد الإيراني انكمش 10.8%، وإن الناتج غير النفطي انكمش 4%، في ظل الحرب والحصار الأمريكي والعقوبات. البلد والفترة واضحان، ولا فاعل مجهول على البطاقة.",
+              "repair": "عنوان أوضح للقارئ: «الاقتصاد الإيراني ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب مع الولايات المتحدة»، أو الإبقاء على «مع الحرب» وتوحيد «العام الإيراني»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر السبب: هجمات أمريكا وإسرائيل والعقوبات والحصار في المصدر 4، والحصار منذ أبريل وتشديد العقوبات وهبوط إيرادات النفط في المصدر 3، وقيود هرمز والرد الأمريكي في المصدر 2. والمسودة تنقل ذلك كله. ولا تقدم المصادر توقعات ولا ردود فعل ولا موعد إصدار تالياً. واستدلال الصندوق بأن القطاع الأسرع انكماشاً هو مصدر النقد الأجنبي مبني على مقدمات مدعومة: إجمالي 10.8% مقابل 4% لغير النفط، والنفط مصدر رئيسي للعملة الصعبة.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الجديد في العنوان، أي انكماش 10.8%، تطوره فقرة الفترة ثم تفسير «دنيا»، ثم الخلفية بترتيب زمني تحت عنوان فرعي واحد يعلو ثلاث فقرات. لكن الفقرة الثانية تعيد الاستهلال، وجملة «وأصاب الإجراءان النفط من جهتين» تعيد ما روته الفقرة السابقة، والجملة الثانية في «لماذا يهمّ» صدى لاستنتاج «دنيا».",
+              "repair": "تحل عبارة المركز الحرفية (المصدر 2) محل الفقرة الثانية، وتُضم نتيجة هبوط إيرادات النفط إلى فقرة الحصار، وتُحذف الجملة الثانية من الصندوق أو تُستبدل بالاستدلال المقترح."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الفترة من 21 مارس إلى 22 سبتمبر على أساس سنوي، كما في المصدر 3. والرقمان مطابقان. واستنتاج أن الفترة كلها تلي اندلاع الحرب في 28 فبراير، وأن فترة المقارنة تسبقها، يدعمه التاريخ. ويطابق «زادت القيود على صادرات كانت تخضع أصلاً لعقوبات مشددة» نص المصدر 2، ونُسبت «الخنق الاقتصادي» إلى واشنطن كما في المصدر نفسه.",
+              "repair": "توحيد «العام الإيراني» بين العنوان والمتن."
+            }
+          }
+        }
+      ],
+      "lastCut": 1,
+      "mendedAfterReview": 9,
+      "mendIssues": [
+        "ينقص التقرير (الطول): يبلغ الاستهلال والمتن نحو 294 كلمة، أي دون حد 300 كلمة للخبر المنشور. لا يُعالج ذلك بالحشو. يُستبدل بالفقرة الثانية («وقال المركز إن نسبة 10.8% تشمل قطاع النفط، فهي تقيس الاقتصاد كله، أما الرقم الثاني فيقتصر على النشاط الواقع خارج النفط») نصُّ المركز كما نقله التلفزيون الرسمي في المصدر 2: «ونقل التلفزيون الرسمي عن المركز قوله إن نمو الناتج المحلي الإجمالي خلال الأشهر الستة الأولى من العام 1405 \"بلغ سالب 10,8 بالمئة شاملاً النفط، وسالب 4 بالمئة باستثناء النفط\"»، ويُدمج في الفقرة الأولى التي تنقل البيانات عن التلفزيون. يبقى التقرير بذلك ضمن ما تحمله المصادر.",
+        "رُوي مرتين: الفقرة الثانية تعيد التمييز الذي قدّمه الاستهلال («الناتج المحلي الإجمالي… وأن الناتج من دون النفط»)، و«الرقم الثاني» إحالة غامضة إلى رقم لم يُذكر في الفقرة نفسها. الإصلاح: تحل محلها عبارة المركز الحرفية من المصدر 2 كما في البند السابق، أو تُحذف.",
+        "«وأصاب الإجراءان النفط من جهتين: فالحصار يطال الموانئ التي تخرج منها الشحنات، والعقوبات تستهدف صادرات النفط نفسها»: تعيد هذه الجملة وصف الإجراءين اللذين روتهما الفقرة السابقة، و«الموانئ التي تخرج منها الشحنات» شرح لا يقدمه أي مصدر. الإصلاح: تُحذف الجملة، وتُضم النتيجة إلى آخر فقرة الحصار: «وأدى الحصار وتشديد العقوبات إلى تراجع كبير في إيرادات النفط، وهي من أبرز مصادر النقد الأجنبي لإيران، بحسب «خبر تورك»» (المصدر 3).",
+        "«لماذا يهمّ»: الجملة الثانية «وامتداد التراجع إلى الناتج غير النفطي يعني أن الضرر يتجاوز إيرادات النفط إلى النشاط الاقتصادي خارج الطاقة» تكرر استنتاج «دنيا» الوارد في المتن («لم تبق محصورة في قطاع الطاقة») ولا تضيف معنى. الإصلاح: تُحذف ويكتفى بالجملة الأولى، أو تُستبدل باستدلال محدود يضيف معنى: «وبما أن الناتج غير النفطي انكمش هو الآخر، فلا يعوض نموٌّ خارج النفط ما يخسره الاقتصاد من تراجع قطاعه النفطي».",
+        "اسمان لشيء واحد: يقول العنوان «النصف الأول من العام الفارسي»، ويقول الاستهلال والمتن «العام الإيراني 1405». يُعتمد اسم واحد، والأولى أن يكون «العام الإيراني» في العنوان أيضاً.",
+        "تكرار آلي لفاتحة الفقرة: تبدأ الفقرتان الثالثة والرابعة بـ«ووصفت». الإصلاح المقترح للرابعة: «وفي تقرير استند إلى ما بثه التلفزيون الرسمي، ذكرت قناة «خبر تورك» التركية أن الاقتصاد الإيراني كان يعمل قبل الحرب تحت عقوبات…»، ويُستغنى عن «انكماش الـ10.8% بالحاد» لأنه يكرر الرقم.",
+        "الجديد في العنوان، أي انكماش 10.8%، تطوره فقرة الفترة ثم تفسير «دنيا»، ثم الخلفية بترتيب زمني تحت عنوان فرعي واحد يعلو ثلاث فقرات. لكن الفقرة الثانية تعيد الاستهلال، وجملة «وأصاب الإجراءان النفط من جهتين» تعيد ما روته الفقرة السابقة، والجملة الثانية في «لماذا يهمّ» صدى لاستنتاج «دنيا». — تحل عبارة المركز الحرفية (المصدر 2) محل الفقرة الثانية، وتُضم نتيجة هبوط إيرادات النفط إلى فقرة الحصار، وتُحذف الجملة الثانية من الصندوق أو تُستبدل بالاستدلال المقترح.",
+        "عنوان أوضح للقارئ: «الاقتصاد الإيراني ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب مع الولايات المتحدة»، أو الإبقاء على «مع الحرب» وتوحيد «العام الإيراني».",
+        "توحيد «العام الإيراني» بين العنوان والمتن."
       ],
       "precheck": {
         "ok": true,
@@ -24,229 +207,261 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "rested",
-        "s": 294,
-        "calls": 22,
+        "end": "place",
+        "s": 217,
+        "calls": 17,
         "tiers": [
-          "plan 8s 1c",
-          "writer got 72 new 34 fit 1 saw 1 43s 2c: file 16 subject 3 quality 1 abroad 8",
-          "subject got 165 new 106 fit 13 saw 7 113s 6c: file 40 subject 28 used 8 quality 4 unread 4 abroad 6",
-          "last got 39 new 12 fit 5 saw 5 16s 2c: file 14 quality 7 subject 3 rights 2 abroad 3 judge 1",
-          "neutral got 200 new 18 fit 19 saw 8 97s 9c: file 57 subject 29 used 8 quality 14 front 1 unread 1 abroad 3",
-          "rested fit 8 saw 6 17s 2c"
+          "handout got 17 0s: rights 17",
+          "plan 13s 1c",
+          "place got 280 new 88 fit 15 saw 15 50s 5c: unread 1 file 129 quality 15 subject 18 front 2 used 2 rights 1 abroad 2 judge 2",
+          "sources got 93 new 50 fit 9 saw 9 61s 3c: unread 4 file 30 quality 1 subject 8 front 1 abroad 12 judge 2",
+          "writer got 47 new 11 fit 7 saw 6 25s 2c: file 28 subject 4 front 2 unread 2 quality 1 abroad 1",
+          "subject got 192 new 65 fit 12 saw 7 47s 3c: unread 9 file 82 front 4 quality 8 used 11 subject 20 rights 7 abroad 6 judge 1",
+          "last got 49 new 24 fit 1 saw 1 21s 3c: file 15 quality 13 unread 1 rights 1 used 5 abroad 4 subject 1"
         ]
       },
-      "slug": "food-prices-dip-dollar-arab-import-bill-56c703",
-      "title": "قوة الدولار قد تقلص ما يصل المستوردين من تراجع أسعار الغذاء",
-      "score": 8,
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "انكمش الناتج المحلي الإجمالي لإيران 10.8% شاملاً النفط في النصف الأول من العام الإيراني 1405",
+          "source": 2
+        },
+        {
+          "fact": "تمتد الفترة من 21 مارس إلى 22 سبتمبر، والانكماش محسوب على أساس سنوي",
+          "source": 3
+        },
+        {
+          "fact": "انكمش الناتج المحلي من دون النفط 4% في الفترة نفسها",
+          "source": 3
+        },
+        {
+          "fact": "أدى الحصار البحري الأمريكي على الموانئ وتشديد العقوبات إلى هبوط إيرادات النفط، وهي من أبرز مصادر النقد الأجنبي لإيران",
+          "source": 3
+        }
+      ],
+      "slug": "iran-economy-contracts-first-half-war-78337b",
+      "title": "اقتصاد إيران ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب",
+      "score": 9,
       "image": "photo"
+    },
+    {
+      "headline": "المركزي الأوروبي يرفع الفائدة إلى 2.75% ويرجئ عودة التضخم إلى 2% حتى 2029",
+      "section": "economy",
+      "importance": 8,
+      "outcome": "deferred: run budget spent"
+    },
+    {
+      "headline": "بريطانيا تقترب من مضاعفة حصة الطماطم المغربية المعفاة من الرسوم ثلاث مرات",
+      "section": "economy",
+      "importance": 6,
+      "outcome": "deferred: run budget spent"
     }
   ],
   "llm": {
-    "calls": 32,
-    "failures": 0,
-    "promptTokens": 392193,
-    "completionTokens": 88331,
-    "cacheReadTokens": 64088,
-    "costUsd": 3.1786,
+    "calls": 64,
+    "failures": 2,
+    "promptTokens": 1107401,
+    "completionTokens": 244245,
+    "cacheReadTokens": 177823,
+    "costUsd": 8.8966,
     "byModel": {
-      "claude-cli/claude-opus-5-5": 32
+      "claude-cli/claude-opus-5-5": 64
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 4227,
+        "in": 162186,
         "read": 0,
-        "out": 1225,
-        "usd": 0.0414
-      },
-      "writer": {
-        "calls": 9,
-        "in": 70889,
-        "read": 36754,
-        "out": 31386,
-        "usd": 0.9703
+        "out": 4784,
+        "usd": 0.7444
       },
       "desk": {
-        "calls": 3,
-        "in": 35079,
-        "read": 27334,
-        "out": 19006,
-        "usd": 0.5609
+        "calls": 11,
+        "in": 113454,
+        "read": 68335,
+        "out": 47461,
+        "usd": 1.501
+      },
+      "writer": {
+        "calls": 14,
+        "in": 231242,
+        "read": 109488,
+        "out": 106862,
+        "usd": 3.2579
       },
       "critic": {
-        "calls": 10,
-        "in": 115068,
+        "calls": 11,
+        "in": 158089,
         "read": 0,
-        "out": 17124,
-        "usd": 0.8028
+        "out": 34998,
+        "usd": 1.3321
       },
       "checker": {
-        "calls": 1,
-        "in": 10526,
+        "calls": 6,
+        "in": 46243,
         "read": 0,
-        "out": 8870,
-        "usd": 0.2195
+        "out": 34667,
+        "usd": 0.8783
       },
       "vision": {
-        "calls": 8,
-        "in": 92316,
+        "calls": 21,
+        "in": 218364,
         "read": 0,
-        "out": 10720,
-        "usd": 0.5837
+        "out": 15473,
+        "usd": 1.1829
       }
     }
   },
   "log": [
-    "[14:49:37] image: dropped \"The history of shipping containers\" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"Pier 86 Grain Terminal\" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"Southern pacific railroad ferries Past and present\" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"Sharpness Docks\" — names too little of grain, ship, unloading",
-    "[14:49:37] image: dropped \"Edward N. Saunders Jr. at PRR Unloaders\" — names too little of grain, ship, unloading",
-    "[14:49:37] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[14:49:39] commons \"rice sacks market\": 5 usable of 10",
-    "[14:49:39] image: dropped \"Farm crops; a practical treatise on the growing of American field crop\" — names too little of rice, sacks, market",
-    "[14:49:39] image: dropped \"Canadian grocer July-December 1896 (1889) (14784967805).jpg\" — names too little of rice, sacks, market",
-    "[14:49:39] image: dropped \"Illinois Agricultural Association record (microform) (1923) (164856013\" — names too little of rice, sacks, market",
-    "[14:49:39] image: dropped \"RoRo ship 'Akritas' (IMO 8020599) leaving the Port of Haifa, Israel, p\" — taken in Israel, which the story does not name",
-    "[14:49:39] image: dropped \"Ship loaders at the CBH Grain Jetty, November 2020.jpg\" — taken in Australia, which the story does not name",
-    "[14:49:39] image: dropped \"Bird on a sack of rice.jpg\" — taken in India, which the story does not name",
-    "[14:49:39] image: dropped \"Closed currency exchange counter in Thailand\" — taken in Thailand, which the story does not name",
-    "[14:49:39] image: dropped \"Aerial view of cargo ship and trucks at a port in Dhaka, Bangladesh.\" — taken in Bangladesh, which the story does not name",
-    "[14:49:39] image: dropped \"A farmer sits among stacked grain sacks in a rural setting, showcasing\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[14:49:57] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1517 in=11823 read=0 out=1767 attempt=1 ms=17369",
-    "[14:49:57] image: \"'Arklow Wood' unloading grain at Rosyth - geograph.org.uk - \" names the story's topic without saying its point (The headline is about food importers, and a grain ship unloading at a port is that side of the story at work. This frame is a 2023 daylight colour shot, sharp, ); checked now and kept in reserve while the desk looks further",
-    "[14:50:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1166 in=9393 read=0 out=1266 attempt=1 ms=12790",
-    "[14:50:10] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"'Arklow Wood' unloading grain at Rosyth - geograph.org.uk - \": The caption names Rosyth, and the Forth bridges in the frame place it in Scotland, a country this world food-price story",
-    "[14:50:27] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1310 in=11657 read=0 out=1542 attempt=1 ms=16113",
-    "[14:50:27] image: \"Belfast Port - Ship Unloading\" names the story's topic without saying its point (A bulk carrier unloading in daylight is a clear, professional picture of food imports, the importers' side the headline is about, and nothing in the frame ties ); checked now and kept in reserve while the desk looks further",
-    "[14:50:43] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1363 in=9193 read=0 out=1451 attempt=1 ms=15697",
-    "[14:50:43] image: second check (claude-cli/claude-opus-5-5) RECAPTION \"Belfast Port - Ship Unloading\": A bulk carrier at a port pictures the world grain and food import trade, and the frame names no country, but the caption",
-    "[14:50:45] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=156 in=1102 read=0 out=189 attempt=1 ms=2662",
-    "[14:51:01] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1381 in=9186 read=0 out=1478 attempt=1 ms=15679",
-    "[14:51:01] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Belfast Port - Ship Unloading\": The photograph shows a generic dry-bulk carrier at a Belfast quay with no cargo visible, so it reads as shipping or frei",
-    "[14:51:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=552 in=3092 read=0 out=587 attempt=1 ms=6379",
-    "[14:51:07] image: last resort: grain cargo ship unloading | grain cargo ship unloading industrial",
-    "[14:51:08] commons \"grain cargo ship unloading\": 10 usable of 15",
-    "[14:51:08] image: dropped \"Unloading bags from the schooner 'Gerard', 1918(GN02308).jpg\" — dated 1918, an archival picture",
-    "[14:51:08] image: dropped \"Unloading bags from the schooner 'Gerard', Port Adelaide 1918(GN02311)\" — dated 1918, an archival picture",
-    "[14:51:08] image: dropped \"Unloading bags from the schooner 'Gerard', Port Adelaide c1918(GN02312\" — dated 1918, an archival picture",
-    "[14:51:08] image: dropped \"Havenarbeiders op een vrachtschip bezig met lossen van zakken graan.jp\" — names too little of grain, cargo, ship, unloading",
-    "[14:51:08] image: dropped \"Joseph Walter - Shipping off Bristol.jpg\" — names too little of grain, cargo, ship, unloading",
-    "[14:51:08] image: dropped \"David Dows (schooner) - Union Railroad Elevator Company, Toledo, Ohio \" — dated 1882, an archival picture",
-    "[14:51:08] image: dropped \"Operated by Union Railroad Elevator Company, Toledo, Ohio LCCN97519467\" — dated 1882, an archival picture",
-    "[14:51:08] image: dropped \"Illinois Agricultural Association record (microform) (1935) (164690778\" — names too little of grain, cargo, ship, unloading",
-    "[14:51:08] commons \"grain cargo ship unloading industrial\": 0 usable of 0",
-    "[14:51:08] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[14:51:11] commons \"grain cargo\": 13 usable of 24",
-    "[14:51:11] image: dropped \"Unloading bags of grain at Port Adelaide, c1918(GN02310).jpg\" — dated 1918, an archival picture",
-    "[14:51:11] image: dropped \"Launch of the cargo ship 'Kelmscott' (22977301121).jpg\" — dated 1943, an archival picture",
-    "[14:51:11] image: dropped \"Grain de Sail II in Saint-Malo, November 2023.jpg\" — taken in France, which the story does not name",
-    "[14:51:11] image: dropped \"Grain de Sail II in Saint-Malo, November 2023 (2).jpg\" — taken in France, which the story does not name",
-    "[14:51:11] image: dropped \"Canadian Ranger, Toronto.jpg\" — taken in Canada, which the story does not name",
-    "[14:51:17] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=319 in=12198 read=0 out=478 attempt=1 ms=5547",
-    "[14:51:17] image: vision rejected all candidates (fallback pass) (None fits. Photos 1-4 are amateur phone snapshots of Grain de Sail, a small sailing cargo yacht moored in Saint-Malo. It is a quaint curiosity rather than a working food-import scene, and reads as a sailboat, not grain trade or food importers paying in dollars. Photo 5 is a distant black-and-white film shot with an archival look, which the rules exclude.)",
-    "[14:51:17] image: last pass, a neutral illustration: US dollar banknotes counting | grain ship unloading port | currency exchange counter | US dollars | grain ship unloading | rice sacks market",
-    "[14:51:17] commons \"US dollar banknotes counting\": 0 usable of 2",
-    "[14:51:17] openverse \"currency exchange counter\": 2 usable of 4",
-    "[14:51:17] openverse \"US dollar banknotes counting\": 0 usable of 1",
-    "[14:51:17] commons \"counting US\": 3 usable of 24",
-    "[14:51:17] image: dropped \"Count Basie portrait.jpg\" — names too little of counting",
-    "[14:51:17] openverse \"grain ship unloading port\": 5 usable of 6",
-    "[14:51:17] openverse \"grain ship unloading\": 10 usable of 13",
-    "[14:51:17] openverse \"rice sacks market\": 7 usable of 12",
-    "[14:51:17] openverse \"US dollars\": 10 usable of 20",
-    "[14:51:17] openverse \"counting US\": 10 usable of 20",
-    "[14:51:17] pexels \"grain ship unloading\": 8 usable",
-    "[14:51:17] pexels \"rice sacks market\": 8 usable",
-    "[14:51:17] pexels \"US dollars\": 8 usable",
-    "[14:51:17] pexels \"currency exchange counter\": 8 usable",
-    "[14:51:17] pexels \"grain ship unloading port\": 8 usable",
-    "[14:51:18] pexels \"US dollar banknotes counting\": 8 usable",
-    "[14:51:18] image: set aside \"Close-up of person counting cash with a calculator and paperwork on a \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: set aside \"Close-up of hands counting hundred dollar bills with a calculator in t\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: set aside \"Close-up of hands counting a stack of US dollar banknotes on a dark ta\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: set aside \"Detailed image of hands counting US dollar bills on a desk, emphasizin\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: set aside \"Close-up of hands counting US dollar bills on a marble background, hig\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: dropped \"A mom teaching her daughter how to count using apples at the park\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"Sir, you can count us\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"Belgium-6414 - Castle of the Count Walls\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"and more guns... 121228.223\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"Belgium-6406 - Castle Walls\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"Belgium-6398B - Gravensteen\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"UK 2010 election: What if proportional representation had been used?\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"6th Regiment, Advanced Camp, Land Navigation\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] image: dropped \"Future Music Festival 2011\" — names too little of dollar, banknotes, counting",
-    "[14:51:18] commons \"grain ship unloading port\": 7 usable of 13",
-    "[14:51:18] image: dropped \"A CLOUD OF DUST ATTENDS THE UNLOADING OF A GRAIN SHIP AT PORT COVINGTO\" — dated 1973, an archival picture",
-    "[14:51:18] image: dropped \"Unloading bags from the schooner 'Gerard', Port Adelaide 1918(GN02311)\" — dated 1918, an archival picture",
-    "[14:51:18] image: dropped \"Unloading bags from the schooner 'Gerard', Port Adelaide c1918(GN02312\" — dated 1918, an archival picture",
-    "[14:51:18] image: dropped \"Unloading bags from the schooner 'Gerard', 1918(GN02308).jpg\" — dated 1918, an archival picture",
-    "[14:51:18] image: dropped \"Korean dock workers unloading grain, Busan, April 1952 (16867782778).j\" — a warship or weapon, and the story is not about the military",
-    "[14:51:18] image: dropped \"View of a bustling shipyard with cranes and ships under a clear blue s\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] image: dropped \"A busy industrial port with large cargo cranes lining the waterway. Vi\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] image: dropped \"A cargo ship loaded with containers at Hamburg's bustling commercial d\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] image: dropped \"The history of shipping containers\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] image: dropped \"Southern pacific railroad ferries Past and present\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] image: dropped \"Edward N. Saunders Jr. at PRR Unloaders\" — names too little of grain, ship, unloading, port",
-    "[14:51:18] commons \"currency exchange counter\": 9 usable of 11",
-    "[14:51:18] image: dropped \"Bell telephone magazine (1922) (14569440700).jpg\" — names too little of currency, exchange, counter",
-    "[14:51:18] image: dropped \"Wall Street guide - (1902) (14804326533).jpg\" — names too little of currency, exchange, counter",
-    "[14:51:18] image: set aside \"Man at a currency exchange office window, showing currency rates insid\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:18] image: \"A businessman changes money at a currency exchange counter indoors.\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
-    "[14:51:18] image: dropped \"Sandakan airport\" — names too little of currency, exchange, counter",
-    "[14:51:19] commons \"US dollars\": 9 usable of 24",
-    "[14:51:19] image: dropped \"Confederate 100 Dollars.jpg\" — dated 1862, an archival picture",
-    "[14:51:19] image: dropped \"CSA-T21-$20-1862.jpg\" — dated 1862, an archival picture",
-    "[14:51:19] image: dropped \"U.S. hundred dollar bill, 1999.jpg\" — dated 1999, an archival picture",
-    "[14:51:19] image: dropped \"Recto Bank of Burlington (Vermont) 2 dollars 1844 urn-3 HBS.Baker.AC 1\" — dated 1844, an archival picture",
-    "[14:51:19] image: dropped \"Recto Mahaiwe Bank (Massachusetts) 10 dollars 1855 urn-3 HBS.Baker.AC \" — dated 1855, an archival picture",
-    "[14:51:19] image: dropped \"Dollarnote hq.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[14:51:19] image: dropped \"Three Dollar Bill.jpg\" — dated 2004, an archival picture",
-    "[14:51:19] image: dropped \"1804 Silver Dollar (Class III).jpg\" — dated 1804, an archival picture",
-    "[14:51:19] image: dropped \"NNC-US-1877-G$20-Liberty Head (Twenty Dollars & motto).jpg\" — dated 1877, an archival picture",
-    "[14:51:19] image: set aside \"High-resolution image depicting a variety of US dollar bills, showcasi\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:19] image: set aside \"Close-up shot of multiple US twenty dollar bills spread out, symbolizi\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[14:51:19] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[14:51:21] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[14:51:27] commons \"grain ship unloading\": not answered (cirrussearch-too-busy-error)",
-    "[14:51:27] commons \"grain ship\": 18 usable of 24",
-    "[14:51:27] image: dropped \"The history of shipping containers\" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"Pier 86 Grain Terminal\" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"66714 Cromer Lifeboat from Grain Foster Yeoman GBRf to Tonbridge West \" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"Southern pacific railroad ferries Past and present\" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"Sharpness Docks\" — names too little of grain, ship, unloading",
-    "[14:51:27] image: dropped \"Edward N. Saunders Jr. at PRR Unloaders\" — names too little of grain, ship, unloading",
-    "[14:51:27] commons \"rice sacks market\": 5 usable of 10",
-    "[14:51:27] image: dropped \"Farm crops; a practical treatise on the growing of American field crop\" — names too little of rice, sacks, market",
-    "[14:51:27] image: dropped \"Canadian grocer July-December 1896 (1889) (14784967805).jpg\" — names too little of rice, sacks, market",
-    "[14:51:27] image: dropped \"Illinois Agricultural Association record (microform) (1923) (164856013\" — names too little of rice, sacks, market",
-    "[14:51:27] image: dropped \"Bird on a sack of rice.jpg\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[14:51:27] image: dropped \"A farmer sits among stacked grain sacks in a rural setting, showcasing\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[14:51:27] image: dropped \"A businessman changes money at a currency exchange counter indoors.\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[14:51:46] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1429 in=11680 read=0 out=1706 attempt=1 ms=18059",
-    "[14:51:49] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=197 in=1181 read=0 out=227 attempt=1 ms=3197",
-    "[14:51:53] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=230 in=8819 read=0 out=321 attempt=1 ms=3898",
-    "[14:51:53] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Cargo ship docked at an industrial port with cranes unloadin\": The bulk carrier's hull carries the shipping company name «BERGE B…» in large yellow letters, one of the most legible th",
-    "[14:52:04] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=779 in=11674 read=0 out=990 attempt=1 ms=10470",
-    "[14:52:08] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=436 in=1171 read=0 out=473 attempt=1 ms=4660",
-    "[14:52:18] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=735 in=8820 read=0 out=816 attempt=1 ms=9124",
-    "[14:52:18] image: second check (claude-cli/claude-opus-5-5) STOCK — refused \"Hands counting 100 dollar bills using a calculator and money\": A staged top-down stock shot of hundred-dollar bills strewn around a calculator and a money counter is a cash-pile clich",
-    "[14:52:36] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1569 in=11690 read=0 out=1805 attempt=1 ms=18224",
-    "[14:52:41] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=434 in=1188 read=0 out=463 attempt=1 ms=4745",
-    "[14:52:54] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1179 in=8812 read=0 out=1256 attempt=1 ms=12787",
-    "[14:52:54] image: second check (claude-cli/claude-opus-5-5) AMATEUR — refused \"Detailed view of multiple US dollar bills against a black ba\": A loose pile of dollar notes flash-lit on a black cloth with a cyan colour cast is a casual staged snapshot, not an agen",
-    "[14:52:54] image: nothing new was found; 8 photograph(s) other stories ran 30 days or more ago may run again: Close-up of hands counting hundred dollar bills wi | Close-up of hands counting a stack of US dollar ba | Detailed image of hands counting US dollar bills o | Close-up of hands counting US dollar bills on a ma | High-resolution image depicting a variety of US do | Close-up shot of multiple US twenty dollar bills s | Close-up of person counting cash with a calculator | Man at a currency exchange office window, showing ",
-    "[14:53:05] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=808 in=11515 read=0 out=979 attempt=1 ms=11399",
-    "[14:53:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=391 in=9344 read=0 out=469 attempt=1 ms=4955",
-    "[14:53:10] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"Detailed image of hands counting US dollar bills on a desk, \": The headline turns on the dollar's strength, and hands counting US dollar notes show that currency's own notes changing ",
-    "[14:53:10] image: \"Detailed image of hands counting US dollar bills on a desk, \" stands in: its record places it in none of the story's countries; captioned «صورة تعبيرية»",
-    "[14:53:10] image: a photograph another story ran 30 days or more ago runs again: \"Detailed image of hands counting US dollar bills on a desk, \"",
-    "[14:53:10] published analysis \"قوة الدولار قد تقلص ما يصل المستوردين من تراجع أسعار الغذاء\" -> food-prices-dip-dollar-arab-import-bill-56c703"
+    "[16:36:48] image: dropped \"A bustling market scene in Amman, showcasing traditional Middle Easter\" — names too little of shoppers",
+    "[16:36:48] image: dropped \"Black and white photo of a busy indoor market with people shopping.\" — names too little of shoppers",
+    "[16:36:48] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[16:36:50] commons \"Tehran bazaar market street\": 1 usable of 1",
+    "[16:36:50] image: dropped \"A striking black and white aerial view showcasing Erbil's town square,\" — names too little of bazaar, market, street",
+    "[16:36:50] image: dropped \"Vibrant scene inside the Grand Bazaar with shoppers and colorful goods\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[16:36:50] image: dropped \"A black and white depiction of Istanbul's bustling Grand Bazaar hallwa\" — taken in Turkey, which the story does not name",
+    "[16:36:50] image: dropped \"A bustling street with shops and people in a bazaar in Izmir, Turkey.\" — taken in Turkey, which the story does not name",
+    "[16:36:50] image: dropped \"Black and white photo of an Egyptian street market with a boy pushing \" — taken in Egypt, which the story does not name",
+    "[16:36:50] image: dropped \"A bustling market scene in Amman, showcasing traditional Middle Easter\" — taken in Jordan, which the story does not name",
+    "[16:36:50] image: dropped \"A street vendor with a banana cart at a colorful outdoor market stall.\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[16:36:50] image: dropped \"A bustling Istanbul street market at night, showcasing colorful fruits\" — taken in Turkey, which the story does not name",
+    "[16:36:50] image: dropped \"Black and white photo of porters with trolleys in Istanbul's streets, \" — taken in Turkey, which the story does not name",
+    "[16:36:50] image: 4 likeness(es) set aside for the country's own photographs",
+    "[16:37:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=961 in=12078 read=0 out=1158 attempt=1 ms=10939",
+    "[16:37:02] image: vision rejected all candidates (None fits. The story is about Iran's GDP contraction driven by oil sanctions and the port blockade, and an everyday bazaar crowd pictures household spending rather than output. Candidate 2 is also an amateur snapshot, and none shows the sources' porters-and-cart scene. Candidate 4 is a single-product nut stall, candidate 5 is a carpet close-up (folklore), and candidates 1 and 6 are architectural interiors with no economic activity. Candidate 3 is washed out and amateur.)",
+    "[16:37:14] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=783 in=10641 read=0 out=1012 attempt=1 ms=12366",
+    "[16:37:14] image: vision rejected all candidates (None fits. Candidates 2 and 3 carry a 'JULIA MAUDLIN ©' watermark in the corner, and 3 is also black-and-white and looks archival. Candidate 1 is a heavily processed tourist view of the Grand Bazaar's ornate ceiling, so it reads as a landmark rather than the economy at work. It also lacks the porters and carts of the sources' photograph. Desk rules keep tourist bazaars and shopper markets off GDP stories. This story is driven by oil exports, sanctions and the port blockade, so a later search should look for oil or port scenes in Iran.)",
+    "[16:37:14] image: tier 3, the writer's own subjects: Iranian oil tanker | Bandar Abbas port | Iranian rial banknotes",
+    "[16:37:14] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[16:37:16] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[16:37:23] commons \"Iranian oil tanker 2026\": 3 usable of 5",
+    "[16:37:23] commons \"Iranian oil tanker\": 5 usable of 12",
+    "[16:37:23] image: dropped \"Sailors and Marines board M-T Celestial Sea (9700459).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[16:37:23] image: dropped \"Sailors and Marines board M-T Celestial Sea (9700469).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[16:37:23] image: dropped \"Sailors and Marines board M-T Celestial Sea (9700373).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[16:37:24] commons \"Bandar Abbas port 2026\": 0 usable of 1",
+    "[16:37:24] commons \"Bandar Abbas port\": 8 usable of 12",
+    "[16:37:24] image: dropped \"Bandar Abbas Taleghani Boulevard (2).jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:24] image: dropped \"Bandar Abbas Taleghani Boulevard (1).jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:24] commons \"Iranian rial banknotes 2026\": 0 usable of 5",
+    "[16:37:24] commons \"Iranian rial banknotes\": not answered (cirrussearch-too-busy-error)",
+    "[16:37:24] commons \"banknotes Iranian\": not answered (cirrussearch-too-busy-error)",
+    "[16:37:25] commons \"Iranian rial\": 3 usable of 12",
+    "[16:37:25] image: dropped \"500 Rials banknote Reza Shah.JPG\" — dated 1938, an archival picture",
+    "[16:37:25] image: dropped \"Currency symbols of the Saudi Riyal and the Iranian Rial.jpg\" — taken in Saudi Arabia, which the story does not name",
+    "[16:37:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=628 in=13852 read=0 out=835 attempt=1 ms=10099",
+    "[16:37:35] image: \"Bandar-e-Abbas coast.jpg\" names the story's topic without saying its point (Photos 1-3 carry the FARS agency stamp, and they show a named British tanker seized in 2019, which would mislead under this story. Photo 4 is a city skyline and); checked now and kept in reserve while the desk looks further",
+    "[16:37:39] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=208 in=8769 read=0 out=302 attempt=1 ms=3523",
+    "[16:37:39] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Bandar-e-Abbas coast.jpg\": This is a beach at Bandar Abbas with tiny ships far off on the horizon, a coastline near the port rather than the port o",
+    "[16:37:39] image: tier 4, the story's point and its subject: Iranian oil tanker anchored | Shahid Rajaee port containers | Iran factory workers | Iranian oil tanker | Iran oil refinery | Kharg Island terminal (home: Iran, Iranian, Tehran, Bandar Abbas, Khuzestan, Abadan)",
+    "[16:37:39] pexels \"Iran factory workers\": 8 usable",
+    "[16:37:39] commons \"Iranian oil tanker anchored\": 0 usable of 0",
+    "[16:37:39] pexels \"Iran oil refinery\": 8 usable",
+    "[16:37:39] pexels \"Shahid Rajaee port containers\": 8 usable",
+    "[16:37:39] pexels \"Iranian oil tanker anchored\": 8 usable",
+    "[16:37:40] commons \"anchored Iranian\": not answered (cirrussearch-too-busy-error)",
+    "[16:37:40] pexels \"Kharg Island terminal\": 8 usable",
+    "[16:37:40] pexels \"Iranian oil tanker\": 8 usable",
+    "[16:37:40] commons \"Iranian oil\": 5 usable of 24",
+    "[16:37:40] image: dropped \"National Iranian Oil Company headquarters 1.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:40] image: dropped \"National Iranian Oil Company headquarters 2.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:40] image: dropped \"Pars Oil & Gas Company.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:40] image: dropped \"Abadan the city of Oil.jpg\" — dated 1960, an archival picture",
+    "[16:37:40] image: set aside \"A fleet of cargo ships anchored offshore against a serene ocean backdr\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:40] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:40] image: \"Aerial shot of a tanker ship anchored in the vibrant blue Ligurian Sea\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[16:37:40] image: set aside \"Oil tanker 'Northsea Shipping' sailing on calm waters during twilight,\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:42] commons \"Shahid Rajaee port containers\": 2 usable of 24",
+    "[16:37:42] image: set aside \"A bustling port scene with colorful cargo containers at sunrise. Ideal\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:42] commons \"Iran factory workers\": 24 usable of 24",
+    "[16:37:42] image: dropped \"Black and white photo of a construction site in Shiraz, Iran with work\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[16:37:42] image: dropped \"Men sorting soap blocks arranged in rows in a manufacturing facility.\" — names too little of factory, workers",
+    "[16:37:42] commons \"Iranian oil tanker\": not answered (cirrussearch-too-busy-error)",
+    "[16:37:43] commons \"tanker Iranian\": 10 usable of 24",
+    "[16:37:43] image: dropped \"Iranian naval forces board MT Wila, August 12, 2020.jpg\" — a warship or weapon, and the story is not about the military",
+    "[16:37:43] image: dropped \"AGM-65 Maverick mounted on boat (01).jpg\" — dated 1985, an archival picture",
+    "[16:37:43] image: dropped \"Iranian naval forces board MT Wila, August 12, 2020 (3).jpg\" — a warship or weapon, and the story is not about the military",
+    "[16:37:43] image: dropped \"Bouw tanker voor Perzie bij Verolme Dok & scheepsbouw Maatschappij, Be\" — dated 1958, an archival picture",
+    "[16:37:43] image: dropped \"Tewaterlating van de tanker 'Mohammed Reza Shah' door prinses Margriet\" — dated 1959, an archival picture",
+    "[16:37:43] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[16:37:43] image: set aside \"Oil tanker navigating calm ocean waters near a coastal harbor. Clear d\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:43] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:43] commons \"Iran oil refinery\": 13 usable of 24",
+    "[16:37:43] image: dropped \"Abadan Catalitic facilities.jpg\" — dated 1970, an archival picture",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Rafabadan.jpg\" — dated 1970, an archival picture",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Abadanoilrefinery2.jpg\" — dated 1970, an archival picture",
+    "[16:37:43] image: dropped \"Iranian students visit Iranian facilities – Persian Gulf Star Refinery\" — an event's photograph, people and banners",
+    "[16:37:43] image: dropped \"Large industrial storage tanks with green railings against a clear blu\" — names too little of oil, refinery",
+    "[16:37:43] image: dropped \"A towering industrial chimney with a dramatic flame against a dark sky\" — names too little of oil, refinery",
+    "[16:37:43] image: dropped \"Skyline view of an industrial factory with tall chimneys against a cle\" — names too little of oil, refinery",
+    "[16:37:43] image: set aside \"A detailed view of an industrial refinery featuring pipelines and larg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:37:43] image: dropped \"A striking view of an industrial facility in Zuid-Holland, illuminated\" — names too little of oil, refinery",
+    "[16:37:44] commons \"Kharg Island terminal\": not answered (cirrussearch-too-busy-error)",
+    "[16:37:44] commons \"Kharg Island\": 1 usable of 24",
+    "[16:37:44] image: dropped \"Khalk.jpg\" — dated 1973, an archival picture",
+    "[16:37:44] image: dropped \"Sunny day view of Batangas Port with a docked yellow ferry and passeng\" — names too little of terminal",
+    "[16:37:44] image: dropped \"A large ferry named ŞH-Beyoğlu docked at a modern urban pier on a sunn\" — names too little of terminal",
+    "[16:37:44] image: dropped \"A passenger ferry docked at Sandwip, Chittagong with cargo in the fore\" — names too little of terminal",
+    "[16:37:44] image: dropped \"Two ferries docked at Bangka Belitung Islands harbor in Indonesia unde\" — names too little of terminal",
+    "[16:37:44] image: dropped \"A female factory worker in India manages a sewing machine in a bustlin\" — taken in India, which the story does not name",
+    "[16:37:44] image: dropped \"Ferry and terminal structures at a Canary Islands port, Spain, under a\" — taken in Spain, which the story does not name",
+    "[16:37:44] image: dropped \"Aerial shot of the Xiamen Port Ferry Terminal and surrounding coastlin\" — taken in China, which the story does not name",
+    "[16:37:44] image: dropped \"Cargo vessel moored at Kochi, Kerala, India, showcasing global contain\" — taken in India, which the story does not name",
+    "[16:37:44] image: dropped \"Colorful stacked cargo containers at a shipping yard in Jakarta, Indon\" — taken in Indonesia, which the story does not name",
+    "[16:37:44] image: dropped \"Aerial shot of a tanker ship anchored in the vibrant blue Ligurian Sea\" — taken in Italy, which the story does not name",
+    "[16:37:53] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=622 in=12365 read=0 out=879 attempt=1 ms=9272",
+    "[16:37:53] image: \"A large oil refinery complex next to the water with cloudy s\" names the story's topic without saying its point (The story's contraction is driven by oil exports choked by sanctions and the port blockade, so the oil sector at work fits. Every Iranian-sourced candidate is r); checked now and kept in reserve while the desk looks further",
+    "[16:38:09] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1538 in=8818 read=0 out=1638 attempt=1 ms=15574",
+    "[16:38:09] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"A large oil refinery complex next to the water with cloudy s\": This tropical riverside refinery, with green banks across a broad brown river, appears to be Bangkok's Bangchak refinery",
+    "[16:38:26] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1269 in=12395 read=0 out=1483 attempt=1 ms=16224",
+    "[16:38:26] image: vision rejected all candidates (fallback pass) (No candidate is usable. 4 and 5 show Iran's Shahid Rajaee port, the right subject, but each carries a FARS watermark. 6 carries a Mehr watermark and shows children in a brickyard, a poverty image. 1 shows a stranger's face in a frame nothing places in Iran. 3 is unrelated. 2 is a heavily colour-filtered stock frame of a real, readably named foreign tanker (Hunter Freya); under a story about Iran's oil sanctions and port blockade it would mislead readers about that ship.)",
+    "[16:38:29] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=201 in=2612 read=0 out=243 attempt=1 ms=3073",
+    "[16:38:29] image: last resort: oil tanker export terminal Iran | oil tanker export terminal | oil tanker export terminal industrial",
+    "[16:38:29] commons \"oil tanker export terminal Iran\": 1 usable of 2",
+    "[16:38:30] commons \"oil tanker export terminal\": 13 usable of 23",
+    "[16:38:30] image: dropped \"Oil tanker Abqaiq in 2003.jpg\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030629-N-4790M-003 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030628-N-6077T-005 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030629-N-4790M-006 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030629-N-4790M-004 USS Chosin (CG 65) enforces an exclusionary\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"Tanker offshore terminal.jpg\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030628-N-6077T-006 Commercial oil tanker AbQaiq is helped into\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"Oeltanker 1.jpg\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"US Navy 030628-N-6077T-003 An SH-60 Seahawk attached to Light Helicopt\" — dated 2003, an archival picture",
+    "[16:38:30] image: dropped \"Iraq's petroleum and gas infrastructure. LOC 2002627639.jpg\" — dated 2002, an archival picture",
+    "[16:38:30] image: dropped \"Iraq's petroleum and gas infrastructure. LOC 2007629280.jpg\" — dated 2003, an archival picture",
+    "[16:38:30] commons \"oil tanker export terminal industrial\": not answered (cirrussearch-too-busy-error)",
+    "[16:38:30] commons \"oil tanker\": 19 usable of 24",
+    "[16:38:30] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:38:30] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:38:30] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:38:30] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
+    "[16:38:30] image: set aside \"Crude Oil Tanker in Port Arthur, Texas.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:38:30] image: \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[16:38:30] image: set aside \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:38:30] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
+    "[16:38:30] image: dropped \"An oil tanker sails past Cochin Port, Vallarpadam Island.jpg\" — taken in India, which the story does not name",
+    "[16:38:30] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
+    "[16:38:30] image: dropped \"Silver Muna, an Oil and Chemical Tanker moored on the shores of Dar es\" — taken in Tanzania, which the story does not name",
+    "[16:38:30] image: dropped \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — taken in Turkey, which the story does not name",
+    "[16:38:42] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=892 in=10146 read=0 out=1104 attempt=1 ms=11728",
+    "[16:38:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=284 in=8936 read=0 out=375 attempt=1 ms=4624",
+    "[16:38:47] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"ISS005-E-11900 lrg (1x1 cropped).jpg\": A straight-down astronaut view of Kharg Island does not read at a glance as oil exports: the tanks and jetties are speck",
+    "[16:38:47] image: the snapshot held back was taken in the story's own country and reads at a glance; it runs before any illustration from elsewhere: \"Abadan Refinery - panoramio.jpg\"",
+    "[16:38:47] published \"اقتصاد إيران ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب\" -> iran-economy-contracts-first-half-war-78337b",
+    "[16:39:34] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2482 in=5728 read=0 out=6394 attempt=1 ms=46924",
+    "[16:39:56] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=912 in=6875 read=0 out=2675 attempt=1 ms=22010",
+    "[16:41:10] llm fail role=writer provider=claude model=claude-opus-5-5 attempt=1: body word count out of range (300-1100): 298",
+    "[16:44:12] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=18646 in=8932 read=18248 out=20886 attempt=2 ms=179711",
+    "[16:44:53] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1730 in=6037 read=0 out=5654 attempt=1 ms=41018",
+    "[16:44:54] evidence pair \"اقتصاد إيران ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب\": 0 proved error(s) live (v74), 0 with the kept lessons (v0); the private drafts are not published",
+    "[16:44:54] run budget of 35 minutes spent; \"المركزي الأوروبي يرفع الفائدة إلى 2.75% ويرجئ عودة التضخم إلى 2% حتى 2029\" waits for the next run",
+    "[16:44:54] run budget of 35 minutes spent; \"بريطانيا تقترب من مضاعفة حصة الطماطم المغربية المعفاة من الرسوم ثلاث مرات\" waits for the next run"
   ]
 }

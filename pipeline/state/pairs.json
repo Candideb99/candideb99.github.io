@@ -3319,6 +3319,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-17T16:38:47.137Z",
+      "slug": "iran-economy-contracts-first-half-war-78337b",
+      "checker": "63ea2c3866.2",
+      "lessons": "v74",
+      "lessonsHash": "600f8bd15a",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 16,
+        "notFound": 3,
+        "checked": 20,
+        "words": 303,
+        "keyFacts": 2,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 15,
+        "notFound": 7,
+        "checked": 23,
+        "words": 363,
+        "keyFacts": 2,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 15,
+        "notFound": 7,
+        "checked": 23,
+        "words": 363,
+        "keyFacts": 2,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }

@@ -19681,6 +19681,119 @@
           "noted": []
         }
       ]
+    },
+    "egypt-central-bank-holds-rates-fuel-hike-63196f": {
+      "at": "2026-12-17T16:23:17.129Z",
+      "title": "المركزي المصري يثبّت الفائدة عند 20% رغم رفع أسعار الوقود",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v74",
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 27,
+            "weak": 1,
+            "noEvidence": 1,
+            "notFound": 2,
+            "confirmed": 2,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 10,
+              "field": "keyFacts",
+              "class": "internal",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "زيادة أسعار البنزين والسولار في ديسمبر: بين 9.6% و10.4%",
+              "quote": "فأصبح لتر السولار، الذي تعتمد عليه وسائل نقل الركاب والبضائع، بـ22.50 جنيه بدلاً من 20.50 جنيه، وارتفع بنزين 92 إلى 24.50 جنيه من 22.25 جنيه، وبنزين 95 إلى 26.50 جنيه من 24 جنيهاً.",
+              "source": "the story itself",
+              "sourceN": 0,
+              "correction": "The prices the story prints imply increases of about 9.8% (diesel), 10.1% (92-octane) and 10.4% (95-octane), so the range is roughly 9.8% to 10.4%; none of the listed products rose 9.6%, a figure the story copied from its source."
+            },
+            {
+              "id": 13,
+              "field": "body",
+              "class": "internal",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "ورفعت الحكومة أسعار البنزين والسولار في 10 ديسمبر بنسب تراوحت بين 9.6% و10.4%، في ثاني زيادة هذا العام.",
+              "quote": "فأصبح لتر السولار، الذي تعتمد عليه وسائل نقل الركاب والبضائع، بـ22.50 جنيه بدلاً من 20.50 جنيه، وارتفع بنزين 92 إلى 24.50 جنيه من 22.25 جنيه، وبنزين 95 إلى 26.50 جنيه من 24 جنيهاً.",
+              "source": "the story itself",
+              "sourceN": 0,
+              "correction": "The prices the story prints imply increases of about 9.8% (diesel) to 10.4% (95-octane), not a low end of 9.6%."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 2
+          }
+        },
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 29,
+            "weak": 2,
+            "noEvidence": 1,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [],
+            "removed": [
+              {
+                "sentence": "وخفّض البنك المركزي الفائدة 100 نقطة أساس في فبراير بعد تحسن مؤشرات التضخم، ثم ثبّتها في خمسة اجتماعات متتالية من أبريل إلى سبتمبر.",
+                "said": "sourced"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "iran-economy-contracts-first-half-war-78337b": {
+      "at": "2026-12-17T16:38:47.107Z",
+      "title": "اقتصاد إيران ينكمش 10.8% في النصف الأول من العام الإيراني مع الحرب",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v74",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 19,
+            "checked": 19,
+            "supported": 17,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

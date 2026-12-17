@@ -13264,7 +13264,7 @@
       "outcome": "listed"
     },
     "samsung-133-billion-texas-chip-investment-5e0950": {
-      "at": "2026-12-17T11:16:03.241Z",
+      "at": "2026-12-17T16:06:02.814Z",
       "kind": "news",
       "writer": "claude-cli/claude-opus-5-5",
       "lessons": "v74",
@@ -13272,12 +13272,40 @@
       "publishedAt": "2026-12-17T07:21:46.196Z",
       "sourcesRead": 4,
       "sourcesAll": 4,
-      "outcome": "failed",
-      "failures": 1,
-      "error": "Model (claude/claude-opus-5-5) failed for role checker:"
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 34,
+        "checked": 34,
+        "supported": 31,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "لكن إذا كان عملاء رقائق الذكاء الاصطناعي يجدون صعوبة في تغيير المورّد بعد اختياره، فقد تخسر سامسونج الطلبيات التي تحسمها «تي إس إم سي» قبل أن تبدأ مصانع تايلور الثلاثة الجديدة الإنتاج."
+      ],
+      "weak": [
+        {
+          "sentence": "أعلنت سامسونج إلكترونيكس الكورية الجنوبية أنها تعتزم رفع استثماراتها في تصنيع الرقائق بولاية تكساس الأمريكية إلى ما يصل إلى 133 مليار دولار، على أن تخصص منها نحو 75 مليار دولار لبناء ثلاثة مصانع جديدة في مدينة تايلور، قادرة على الإنتاج بتقنية 2 نانومتر أو تقنيات أكثر تقدماً.",
+          "quote": "Samsung said it would spend about $75 billion of the nearly $96 billion in additional investment on three fabrication plants in Taylor, capable of producing chips using 2nm and more advanced processes."
+        },
+        {
+          "sentence": "وكانت خطة سامسونج السابقة تزيد على 37 مليار دولار، وغطت موقعيها في أوستن وتايلور المجاورة، فتبلغ الاستثمارات الإضافية قرابة 96 مليار دولار.",
+          "quote": "Samsung’s previous investment plan of more than $37 billion covered both Austin and nearby Taylor."
+        }
+      ],
+      "outcome": "clean"
     },
     "dollar-near-21-month-high-fed-tightening-8070fb": {
-      "at": "2026-12-17T11:16:03.248Z",
+      "at": "2026-12-17T16:06:02.821Z",
       "kind": "news",
       "writer": "claude-cli/claude-opus-5-5",
       "lessons": "v74",
@@ -13285,9 +13313,33 @@
       "publishedAt": "2026-12-17T07:09:18.516Z",
       "sourcesRead": 3,
       "sourcesAll": 3,
-      "outcome": "failed",
-      "failures": 1,
-      "error": "Model (claude/claude-opus-5-5) failed for role checker:"
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 31,
+        "checked": 31,
+        "supported": 29,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا رفع المركزي الأوروبي الفائدة الخميس وأحجم بنك إنجلترا عنها، تتقلص ميزة الفائدة الأمريكية أمام اليورو وتبقى قائمة أمام الإسترليني."
+      ],
+      "weak": [
+        {
+          "sentence": "يستند صعود الدولار إلى فجوة بين فيدرالي تسعّر الأسواق احتمال رفعه الفائدة مجدداً في يناير بنسبة 80.4%، وبنكين أوروبي وبريطاني تراجعت الرهانات على زيادات إضافية منهما.",
+          "quote": "واستمد الدولار دعماً إضافياً من ضعف المؤشرات الاقتصادية في أوروبا وبريطانيا، بحسب رودا، إذ أسهمت بيانات مؤشر مديري المشتريات الضعيفة في منطقة اليورو، والارتفاع الأقل من المتوقع في التضخم البريطاني، في تقليص الرهانات على مزيد من زيادات الفائدة من جانب البنك المركزي الأوروبي وبنك إنجلترا."
+        }
+      ],
+      "outcome": "clean"
     }
   }
 }

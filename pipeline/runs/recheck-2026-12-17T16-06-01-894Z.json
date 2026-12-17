@@ -1,0 +1,79 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-17T16:06:01.894Z",
+  "durationSec": 67,
+  "read": 2,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "samsung-133-billion-texas-chip-investment-5e0950",
+      "title": "سامسونج تعتزم استثمار ما يصل إلى 133 مليار دولار في تصنيع الرقائق بتكساس",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 34,
+        "checked": 34,
+        "supported": 31,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "dollar-near-21-month-high-fed-tightening-8070fb",
+      "title": "الدولار يحوم قرب أعلى مستوى في 21 شهراً مع الرهان على مواصلة الفيدرالي التشديد",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 31,
+        "checked": 31,
+        "supported": 29,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 2,
+    "failures": 0,
+    "promptTokens": 20338,
+    "completionTokens": 16721,
+    "cacheReadTokens": 0,
+    "costUsd": 0.4157,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 2
+    },
+    "byRole": {
+      "checker": {
+        "calls": 2,
+        "in": 20338,
+        "read": 0,
+        "out": 16721,
+        "usd": 0.4157
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[16:06:02] second look: 2 to read now (1 published pieces not yet read; 310 read clean before publication and left out of the audit sample)",
+    "[16:07:05] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2827 in=11351 read=0 out=7811 attempt=1 ms=58266",
+    "[16:07:05] samsung-133-billion-texas-chip-investment-5e0950: 34 of 34 sentences checked · 31 supported · 1 without a source · 0 confirmed error(s)",
+    "[16:07:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2409 in=8987 read=0 out=8910 attempt=1 ms=63282",
+    "[16:07:09] dollar-near-21-month-high-fed-tightening-8070fb: 31 of 31 sentences checked · 29 supported · 1 without a source · 0 confirmed error(s)"
+  ]
+}
