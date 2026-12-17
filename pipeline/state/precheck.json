@@ -19653,6 +19653,34 @@
           }
         }
       ]
+    },
+    "food-prices-dip-dollar-arab-import-bill-56c703": {
+      "at": "2026-12-17T14:48:16.528Z",
+      "title": "قوة الدولار قد تقلص ما يصل المستوردين من تراجع أسعار الغذاء",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 42,
+            "checked": 42,
+            "supported": 27,
+            "weak": 4,
+            "noEvidence": 2,
+            "notFound": 9,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
