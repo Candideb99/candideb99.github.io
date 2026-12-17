@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-11-24T06:37:49.284Z",
+  "updatedAt": "2026-12-17T07:22:13.847Z",
   "sources": [
     {
       "id": "fed",
       "name": "الاحتياطي الفيدرالي الأمريكي",
       "what": "جدول اجتماعات لجنة السوق المفتوحة",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-11-17"
     },
     {
@@ -14,7 +14,7 @@
       "name": "الاحتياطي الفيدرالي الأمريكي",
       "what": "مواعيد نشر محاضر الاجتماعات",
       "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2026-12-30"
     },
     {
@@ -22,7 +22,7 @@
       "name": "البنك المركزي الأوروبي",
       "what": "جدول اجتماعات مجلس المحافظين",
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2028-12-07"
     },
     {
@@ -30,7 +30,7 @@
       "name": "بنك إنجلترا",
       "what": "مواعيد لجنة السياسة النقدية",
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-16"
     },
     {
@@ -38,7 +38,7 @@
       "name": "بنك اليابان",
       "what": "جدول اجتماعات السياسة النقدية",
       "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-17"
     },
     {
@@ -46,7 +46,7 @@
       "name": "البنك المركزي التركي",
       "what": "تقويم لجنة السياسة النقدية",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-06-10"
     },
     {
@@ -54,7 +54,7 @@
       "name": "مكتب إحصاءات العمل الأمريكي",
       "what": "مواعيد إصدار مؤشر أسعار المستهلكين",
       "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-10"
     },
     {
@@ -62,7 +62,7 @@
       "name": "مكتب إحصاءات العمل الأمريكي",
       "what": "مواعيد إصدار تقرير الوظائف",
       "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-03"
     },
     {
@@ -70,7 +70,7 @@
       "name": "مكتب التحليل الاقتصادي الأمريكي",
       "what": "جدول إصدار الناتج المحلي ونفقات الاستهلاك الشخصي",
       "url": "https://www.bea.gov/news/schedule",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-22"
     },
     {
@@ -78,7 +78,7 @@
       "name": "مكتب الإحصاء الأوروبي (يوروستات)",
       "what": "تقويم الإصدارات: التقديرات الأولية للتضخم والناتج المحلي",
       "url": "https://ec.europa.eu/eurostat/news/release-calendar",
-      "readAt": "2026-11-24T06:37:49.284Z",
+      "readAt": "2026-12-17T07:22:13.847Z",
       "until": "2027-12-01"
     },
     {
@@ -86,102 +86,19 @@
       "name": "المكتب الوطني للإحصاء في الصين",
       "what": "تقويم الإصدارات الدورية",
       "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/",
+      "readAt": "2026-12-17T07:22:13.847Z",
+      "until": null
+    },
+    {
+      "id": "ins-tn",
+      "name": "المعهد الوطني للإحصاء في تونس",
+      "what": "رزنامة النشر: مؤشر الأسعار عند الاستهلاك العائلي",
+      "url": "https://ins.tn/ar/calendar",
       "readAt": "2026-11-24T06:37:49.284Z",
-      "until": "2026-12-15"
+      "until": null
     }
   ],
   "events": [
-    {
-      "date": "2026-11-25",
-      "title": "الناتج المحلي الأمريكي للربع الثالث (التقدير الثاني)",
-      "short": "الناتج المحلي الأمريكي للربع الثالث",
-      "org": "مكتب التحليل الاقتصادي الأمريكي",
-      "kind": "data",
-      "time": "13:30 UTC",
-      "url": "https://www.bea.gov/news/schedule",
-      "source": "bea"
-    },
-    {
-      "date": "2026-11-25",
-      "title": "مؤشر نفقات الاستهلاك الشخصي الأمريكي عن أكتوبر",
-      "short": "نفقات الاستهلاك الأمريكية عن أكتوبر",
-      "org": "مكتب التحليل الاقتصادي الأمريكي",
-      "kind": "data",
-      "note": "مقياس التضخم الذي يعتمده الاحتياطي الفيدرالي",
-      "time": "13:30 UTC",
-      "url": "https://www.bea.gov/news/schedule",
-      "source": "bea"
-    },
-    {
-      "date": "2026-12-01",
-      "title": "التضخم في منطقة اليورو عن نوفمبر (تقدير أولي)",
-      "short": "تضخم منطقة اليورو عن نوفمبر",
-      "org": "مكتب الإحصاء الأوروبي (يوروستات)",
-      "kind": "data",
-      "time": "10:00 UTC",
-      "url": "https://ec.europa.eu/eurostat/news/release-calendar",
-      "source": "eurostat"
-    },
-    {
-      "date": "2026-12-04",
-      "title": "تقرير الوظائف الأمريكي عن نوفمبر",
-      "short": "الوظائف الأمريكية عن نوفمبر",
-      "org": "مكتب إحصاءات العمل الأمريكي",
-      "kind": "data",
-      "time": "13:30 UTC",
-      "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "source": "bls-jobs"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "التضخم في الصين عن نوفمبر",
-      "short": "التضخم الصيني عن نوفمبر",
-      "org": "المكتب الوطني للإحصاء في الصين",
-      "kind": "data",
-      "time": "01:30 UTC",
-      "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/",
-      "source": "nbs"
-    },
-    {
-      "date": "2026-12-09",
-      "title": "قرار الفائدة: الاحتياطي الفيدرالي الأمريكي",
-      "short": "الفيدرالي: قرار الفائدة",
-      "org": "الاحتياطي الفيدرالي الأمريكي",
-      "kind": "rates",
-      "note": "يليه مؤتمر صحفي؛ البنوك المركزية الخليجية المرتبطة بالدولار تتبعه عادة في اليوم نفسه",
-      "time": "19:00 UTC",
-      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "source": "fed"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "قرار الفائدة: البنك المركزي التركي",
-      "short": "المركزي التركي: قرار الفائدة",
-      "org": "البنك المركزي التركي",
-      "kind": "rates",
-      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
-      "source": "cbrt"
-    },
-    {
-      "date": "2026-12-10",
-      "title": "التضخم الأمريكي (مؤشر أسعار المستهلكين) عن نوفمبر",
-      "short": "التضخم الأمريكي عن نوفمبر",
-      "org": "مكتب إحصاءات العمل الأمريكي",
-      "kind": "data",
-      "time": "13:30 UTC",
-      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "source": "bls-cpi"
-    },
-    {
-      "date": "2026-12-15",
-      "title": "بيانات النشاط الاقتصادي في الصين (الإنتاج الصناعي ومبيعات التجزئة)",
-      "short": "بيانات النشاط في الصين",
-      "org": "المكتب الوطني للإحصاء في الصين",
-      "kind": "data",
-      "time": "02:00 UTC",
-      "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/",
-      "source": "nbs"
-    },
     {
       "date": "2026-12-17",
       "title": "قرار الفائدة: بنك إنجلترا",

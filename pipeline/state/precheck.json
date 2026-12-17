@@ -19519,6 +19519,102 @@
           "noted": []
         }
       ]
+    },
+    "brent-rises-iran-broadens-shipping-attacks-f928a3": {
+      "at": "2026-12-17T07:00:13.220Z",
+      "title": "برنت يصعد إلى 88 دولاراً مع توسيع إيران هجماتها على السفن التجارية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v74",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 28,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "صعد الخامان القياسيان نحو 3% الأربعاء، متعافيين من أدنى مستوياتهما في أربعة أشهر سجلاها في وقت سابق من الأسبوع.",
+              "quote": "وصعد خام \"برنت\" فوق 87 دولاراً للبرميل بعدما أضاف 3.6% يوم الأربعاء، فيما ارتفع خام \"غرب تكساس\" الوسيط مقترباً من 80 دولاراً.",
+              "source": "Asharq Business",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "dollar-near-21-month-high-fed-tightening-8070fb": {
+      "at": "2026-12-17T07:09:18.525Z",
+      "title": "الدولار يحوم قرب أعلى مستوى في 21 شهراً مع الرهان على مواصلة الفيدرالي التشديد",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v74",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 29,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "samsung-133-billion-texas-chip-investment-5e0950": {
+      "at": "2026-12-17T07:21:46.207Z",
+      "title": "سامسونج تعتزم استثمار ما يصل إلى 133 مليار دولار في تصنيع الرقائق بتكساس",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v74",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 31,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
