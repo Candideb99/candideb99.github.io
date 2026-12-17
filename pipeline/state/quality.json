@@ -500,126 +500,134 @@
       "read": 8,
       "confirmedPerStory": 0,
       "photosPending": 1
+    },
+    {
+      "date": "2026-12-17",
+      "published": 5,
+      "news": 4,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 3,
+      "confirmedPerStory": 0,
+      "photosPending": 1
     }
   ],
-  "updatedAt": "2026-11-23T19:20:26.619Z",
+  "updatedAt": "2026-12-17T14:33:47.416Z",
   "week": {
-    "published": 57,
-    "news": 46,
+    "published": 5,
+    "news": 4,
     "revisedShare": 1,
-    "styleFaultsPerStory": 0.02,
-    "styleWarningsPerStory": 0.22,
+    "styleFaultsPerStory": 0,
+    "styleWarningsPerStory": 0.25,
     "corrections": 0,
     "usefulness": {
       "withLessons": {
-        "stories": 38,
-        "words": 415,
-        "keyFacts": 3.1
+        "stories": 3,
+        "words": 597,
+        "keyFacts": 5.7
       },
       "control": {
-        "stories": 7,
-        "words": 587,
-        "keyFacts": 5.1
+        "stories": 0,
+        "words": null,
+        "keyFacts": null
       }
     },
     "precheck": {
-      "checked": 53,
-      "clean": 49,
-      "repaired": 3,
-      "held": 1,
-      "errorsFound": 5,
-      "unsourcedCut": 1,
-      "heldTitles": [
-        "وكالة الطاقة الدولية: استهلاك مراكز البيانات للكهرباء قد يتضاعف بحلول 2030"
-      ]
-    },
-    "outcomes": {
-      "repairedBeforePublication": 4,
-      "correctionsVerifiedClean": 0,
-      "correctionsNotVerifiedYet": 0,
-      "heldBeforePublication": 1,
-      "correctionsStuck": 0
-    },
-    "secondLook": {
-      "read": 19,
-      "clean": 13,
-      "corrected": 0,
-      "stands": 0,
-      "refused": 0,
-      "listed": 6,
-      "unverifiable": 0,
-      "confirmedPerStory": 0,
-      "withLessons": {
-        "read": 15,
-        "confirmedPerStory": 0
-      },
-      "claudeWithout": {
-        "read": 4,
-        "confirmedPerStory": 0
-      }
-    },
-    "runs": {
-      "count": 24,
-      "written": 40,
-      "refused": 4,
-      "callsPerStory": 25,
-      "tokensPerStory": 517802,
-      "costPerStory": 3.55,
-      "note": "from the run reports kept (the newest 24)"
-    },
-    "recurring": []
-  },
-  "weekBefore": {
-    "published": 90,
-    "news": 77,
-    "revisedShare": 0.99,
-    "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.64,
-    "corrections": 3,
-    "usefulness": {
-      "withLessons": {
-        "stories": 60,
-        "words": 454,
-        "keyFacts": 4
-      },
-      "control": {
-        "stories": 17,
-        "words": 452,
-        "keyFacts": 3.6
-      }
-    },
-    "precheck": {
-      "checked": 85,
-      "clean": 72,
-      "repaired": 13,
+      "checked": 4,
+      "clean": 4,
+      "repaired": 0,
       "held": 0,
-      "errorsFound": 15,
-      "unsourcedCut": 1,
+      "errorsFound": 0,
+      "unsourcedCut": 0,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 15,
-      "correctionsVerifiedClean": 3,
+      "repairedBeforePublication": 0,
+      "correctionsVerifiedClean": 0,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 44,
-      "clean": 32,
-      "corrected": 3,
+      "read": 3,
+      "clean": 0,
+      "corrected": 0,
       "stands": 0,
       "refused": 0,
-      "listed": 9,
+      "listed": 1,
       "unverifiable": 0,
-      "confirmedPerStory": 0.07,
+      "confirmedPerStory": 0,
       "withLessons": {
-        "read": 34,
-        "confirmedPerStory": 0.09
+        "read": 1,
+        "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 10,
-        "confirmedPerStory": 0
+        "read": 0,
+        "confirmedPerStory": null
+      }
+    },
+    "runs": {
+      "count": 4,
+      "written": 5,
+      "refused": 0,
+      "callsPerStory": 21.2,
+      "tokensPerStory": 448469,
+      "costPerStory": 2.87,
+      "note": "from the run reports kept (the newest 24)"
+    },
+    "recurring": []
+  },
+  "weekBefore": {
+    "published": 0,
+    "news": 0,
+    "revisedShare": null,
+    "styleFaultsPerStory": null,
+    "styleWarningsPerStory": null,
+    "corrections": 0,
+    "usefulness": {
+      "withLessons": {
+        "stories": 0,
+        "words": null,
+        "keyFacts": null
+      },
+      "control": {
+        "stories": 0,
+        "words": null,
+        "keyFacts": null
+      }
+    },
+    "precheck": {
+      "checked": 0,
+      "clean": 0,
+      "repaired": 0,
+      "held": 0,
+      "errorsFound": 0,
+      "unsourcedCut": 0,
+      "heldTitles": []
+    },
+    "outcomes": {
+      "repairedBeforePublication": 0,
+      "correctionsVerifiedClean": 0,
+      "correctionsNotVerifiedYet": 0,
+      "heldBeforePublication": 0,
+      "correctionsStuck": 0
+    },
+    "secondLook": {
+      "read": 0,
+      "clean": 0,
+      "corrected": 0,
+      "stands": 0,
+      "refused": 0,
+      "listed": 0,
+      "unverifiable": 0,
+      "confirmedPerStory": null,
+      "withLessons": {
+        "read": 0,
+        "confirmedPerStory": null
+      },
+      "claudeWithout": {
+        "read": 0,
+        "confirmedPerStory": null
       }
     },
     "runs": {
@@ -631,21 +639,12 @@
       "costPerStory": null,
       "note": "from the run reports kept (the newest 24)"
     },
-    "recurring": [
-      {
-        "what": "second look: attribution errors",
-        "stories": 2,
-        "examples": [
-          "dip-holding-shares-rise-dubai-debut-da4063: قال خالد بن كلبان، رئيس مجلس إدارة الشركة، إن طلبات الاكتتاب بلغت نحو أربعة أضعاف الأسهم المعروضة.",
-          "irgc-hormuz-closed-three-tankers-mines-92bbd3: ولم تتمكن رويترز من التحقق من الرواية الإيرانية بشأن الناقلات."
-        ]
-      }
-    ]
+    "recurring": []
   },
   "lessons": {
-    "version": 73,
+    "version": 74,
     "active": 10,
-    "learnedFrom": 270,
+    "learnedFrom": 273,
     "kept": null,
     "lastTest": {
       "at": "2026-11-23T11:20:24.033Z",
@@ -698,7 +697,7 @@
     }
   },
   "evidence": {
-    "pairs": 72,
+    "pairs": 73,
     "vsKept": {
       "n": 0,
       "better": 0,
