@@ -1,321 +1,35 @@
 {
-  "mode": "reports",
-  "startedAt": "2026-12-17T08:55:19.106Z",
-  "durationSec": 619,
-  "published": 1,
+  "mode": "news",
+  "startedAt": "2026-12-17T11:16:16.741Z",
+  "durationSec": 42,
+  "published": 0,
   "refreshed": 0,
   "report": [
     {
-      "headline": "منظمة الأغذية والزراعة (فاو): أبرز ما في «مؤشر أسعار الغذاء لمنظمة الأغذية والزراعة» (نوفمبر 2026)",
-      "section": "economy",
-      "importance": 7,
-      "sources": [
-        "https://www.fao.org/worldfoodsituation/foodpricesindex/en/"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان والعنوان الفرعي يحددان معاً ما تغيّر: تراجع شهري بنسبة 1.3%. ويحددان ما بقي على حاله: المؤشر أعلى 5.4% من مستواه قبل عام، وأدنى 17.6% من ذروة مارس 2022. ويُفهم من الاسم أن الجهة منظمة أممية معروفة، فلا يلتبس الأمر على القارئ.",
-              "repair": ""
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المتن ينقل أسباب كل مجموعة كما يوردها المصدر 1: ضعف الريال البرازيلي وإنتاج الهند في السكر، والحصاد الأمريكي ومحاصيل أمريكا الجنوبية في الذرة، والتكاليف والطلب الآسيوي في الأرز، وماليزيا والهند في زيت النخيل، والطلب من آسيا وشمال أفريقيا مع مخاطر النينيو في الألبان. وينقل أيضاً المواعيد المقبلة: حصص الاستيراد الصينية في يناير، وانتهاء الحصة الأمريكية للحوم البقر، وموسم السكر الهندي 2026/2027. لكن مربع «لماذا يهمّ» لا يضيف إلى هذه الأسباب معنى اقتصادياً.",
-              "repair": "يُعاد بناء المربع على الفرق بين أسباب عابرة (الموسم والعملة) ومعروض سكر شحيح وفق توقعات الهند، بشرط واضح ومن دون تكرار الأسباب."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "الجديد في العنوان هو «هبوط السكر»، والمتن يطوّره في ثلاث فقرات متتالية بعد المقدمة: الحجم، ثم السبب، ثم ما حدّ من الهبوط. هذا بناء سليم. لكن التقرير ينتهي بفقرة منهجية عن حساب مؤشر اللحوم، وهي لا تخدم الخبر.",
-              "repair": "تُحذف الفقرة الأخيرة أو تُدمج قيداً قصيراً في فقرة اللحوم. ويمكن تخفيف تكرار المستويات بالنقاط التي يطبعها الجدول، والإبقاء في النص على التغير وسببه."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام كلها مطابقة للمصدر 1: 132.0 نقطة، و-1.7 نقطة، و-1.3%، و+5.4%، و-17.6%، والسكر -9.7% و+23.6%، والحبوب -2.8% و+7.6%، والزيوت -0.5% و+20.2%، والألبان +1.4% و-12.1%، واللحوم -0.6%، والأرز +4.8%، والحليب المجفف 5.4% و5.3%. وخلايا الجدول صحيحة كلها، ووصف السكر بأنه صاحب «أكبر انخفاض» تؤيده أرقام المجموعات.",
-              "repair": "يُذكر أساس المقارنة في جملة الألبان: «وصعد مؤشر الألبان 1.4% عن أكتوبر إلى 119.7 نقطة». ويُفضَّل «حصة الاستيراد بالرسوم المخفّضة» على «حصة استيراد» ترجمةً لـ tariff-rate quota."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان والسطر التمهيدي يوضحان ما تغير: تراجع المؤشر العالمي 1.3% في نوفمبر بقيادة السكر. ويوضحان ما بقي على حاله: المؤشر أعلى 5.4% من مستواه قبل عام وأدنى 17.6% من ذروة مارس 2022. والمنظمة معرّفة باسمها الكامل في المقدمة.",
-              "repair": "يُستحسن ألا يبدأ السطر التمهيدي بـ«لكن» لأنه يُقرأ وحده على البطاقة: «وبقي المؤشر أعلى 5.4% من مستواه قبل عام، وأدنى 17.6% من ذروته في مارس 2022»."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "أسباب كل مجموعة الواردة في المصدر 1 موجودة في المتن، وكذلك المواعيد المقبلة: موسم الهند 2026/2027، وحصص الصين في يناير، وانتهاء الحصة الأمريكية في نهاية نوفمبر. أما المربع فاستدلاله معقول، إذ قد لا تدوم الأسعار الأدنى إذا انحسر أثر الريال، والشرط مصرَّح به. لكن مقدمته «لا من وفرة في المعروض» تناقض ما يقوله المصدر عن إنتاج الهند المرتفع في مطلع الموسم.",
-              "repair": "تُصاغ المقدمة على الفرق بين ضغط آني (العملة وإنتاج مطلع الموسم) وتوقعات شحّ للموسم كله، كما في البند الأول من المشكلات."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "الجديد في العنوان «هبوط السكر» يتطور في ثلاث فقرات متتالية بعد المقدمة: الحجم، ثم السبب، ثم ما حدّ من الهبوط. وتنتهي القصة الآن بالألبان بدل الفقرة المنهجية. لكن الفقرة الأولى تكرر المقدمة، وفقرة الألبان تكرر الفقرة الأولى.",
-              "repair": "يُحذف التكرار كما في البند الثاني من المشكلات. ويمكن الاكتفاء في النص بالتغير وسببه وترك مستويات النقاط للجدول."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام كلها مطابقة للمصدر 1 مع أساس مقارنتها: 132.0، و-1.7 نقطة عن أكتوبر المعدّل، و-9.7%، و+23.6%، و-2.8%، و+7.6%، و4.8%، و-0.5%، و+20.2%، و-0.6%، و+1.4%، و-12.1%، و5.4% و5.3%. وخلايا الجدول صحيحة. وقيد المراجعة على مؤشر اللحوم محفوظ بإيجاز.",
-              "repair": ""
-            }
-          }
-        }
-      ],
-      "mendedAfterReview": 5,
-      "mendIssues": [
-        "خطأ في مقدمة مربع «لماذا يهمّ»: عبارة «جاء هبوط السكر في نوفمبر من ضغط العملة على البائعين، لا من وفرة في المعروض» تنفي عاملاً من عوامل العرض يذكره المصدر 1 صراحة: «Additional downward pressure on prices stemmed from higher early-season sugar production in India». فارتفاع إنتاج الهند في مطلع الموسم وفرةٌ في المعروض أسهمت في الهبوط. ثم إن البناء «، لا من…» هو الصيغة التي تنهى عنها القواعد. الإصلاح: «جاء هبوط السكر في نوفمبر أساساً من ضعف الريال البرازيلي الذي دفع المنتجين إلى البيع، ومن إنتاج هندي مرتفع في مطلع الموسم، بينما تشير توقعات الهند للموسم كله 2026/2027 إلى إمدادات عالمية أشحّ.»",
-        "التكرار: الفقرة الأولى من المتن تعيد ما قالته المقدمة، ففيها «فقد انخفض مؤشرا السكر والحبوب» بعد «مع انخفاض أسعار السكر والحبوب» في المقدمة. وتعود فقرة الألبان إلى المعنى نفسه بعبارة «وكان مؤشر الألبان الوحيد الذي صعد» بعد «في حين ارتفع مؤشر منتجات الألبان وحده». الإصلاح: تُبقى الفقرة الأولى على الجديد وحده، أي تراجع اللحوم والزيوت تراجعاً طفيفاً وصعود الألبان وحدها. وتبدأ فقرة الألبان بالرقم مباشرة: «وصعد مؤشر الألبان 1.4% عن أكتوبر إلى 119.7 نقطة…».",
-        "أسباب كل مجموعة الواردة في المصدر 1 موجودة في المتن، وكذلك المواعيد المقبلة: موسم الهند 2026/2027، وحصص الصين في يناير، وانتهاء الحصة الأمريكية في نهاية نوفمبر. أما المربع فاستدلاله معقول، إذ قد لا تدوم الأسعار الأدنى إذا انحسر أثر الريال، والشرط مصرَّح به. لكن مقدمته «لا من وفرة في المعروض» تناقض ما يقوله المصدر عن إنتاج الهند المرتفع في مطلع الموسم. — تُصاغ المقدمة على الفرق بين ضغط آني (العملة وإنتاج مطلع الموسم) وتوقعات شحّ للموسم كله، كما في البند الأول من المشكلات.",
-        "الجديد في العنوان «هبوط السكر» يتطور في ثلاث فقرات متتالية بعد المقدمة: الحجم، ثم السبب، ثم ما حدّ من الهبوط. وتنتهي القصة الآن بالألبان بدل الفقرة المنهجية. لكن الفقرة الأولى تكرر المقدمة، وفقرة الألبان تكرر الفقرة الأولى. — يُحذف التكرار كما في البند الثاني من المشكلات. ويمكن الاكتفاء في النص بالتغير وسببه وترك مستويات النقاط للجدول.",
-        "يُستحسن ألا يبدأ السطر التمهيدي بـ«لكن» لأنه يُقرأ وحده على البطاقة: «وبقي المؤشر أعلى 5.4% من مستواه قبل عام، وأدنى 17.6% من ذروته في مارس 2022»."
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "subject",
-        "s": 186,
-        "calls": 9,
-        "tiers": [
-          "plan 18s 1c",
-          "writer got 60 new 29 fit 9 saw 6 51s 2c: unread 1 file 15 subject 1",
-          "subject got 184 new 130 fit 20 saw 12 64s 3c: file 38 subject 30 unread 6 used 1 quality 6 front 2",
-          "brand got 138 new 91 fit 2 saw 2 21s 1c: file 5 subject 76 unread 1 judge 1",
-          "people got 40 new 3 fit 2 saw 2 22s 1c: unread 1 rights 2 file 2 subject 8 judge 1",
-          "compare nothing 9s 1c"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "تراجع السكر جاء أساساً من هبوط الريال البرازيلي الذي شجع المنتجين البرازيليين على زيادة المبيعات",
-          "source": 1
-        },
-        {
-          "fact": "ارتفاع إنتاج السكر في الهند مطلع الموسم مقارنة بالفترة نفسها من العام الماضي أضاف ضغطاً نزولياً على الأسعار",
-          "source": 1
-        },
-        {
-          "fact": "توقعات انخفاض إنتاج الهند من السكر في موسم 2026/2027 زادت المخاوف بشأن معروض عالمي شحيح أصلاً وحدّت من تراجع الأسعار",
-          "source": 1
-        },
-        {
-          "fact": "مؤشر السكر بقي في نوفمبر أعلى 23.6% من مستواه قبل عام",
-          "source": 1
-        }
-      ],
-      "slug": "fao-food-price-index-falls-november-sugar-7b8eae",
-      "title": "مؤشر فاو لأسعار الغذاء يتراجع 1.3% في نوفمبر مع هبوط السكر",
-      "score": 9,
-      "image": "photo"
+      "headline": "",
+      "section": "news",
+      "outcome": "error: Model (claude/claude-opus-5-5) failed for role editor:"
     }
   ],
   "llm": {
-    "calls": 20,
-    "failures": 0,
-    "promptTokens": 314679,
-    "completionTokens": 60104,
-    "cacheReadTokens": 63830,
-    "costUsd": 2.3038,
-    "byModel": {
-      "claude-cli/claude-opus-5-5": 20
-    },
-    "byRole": {
-      "desk": {
-        "calls": 4,
-        "in": 38246,
-        "read": 27334,
-        "out": 18115,
-        "usd": 0.5523
-      },
-      "writer": {
-        "calls": 4,
-        "in": 65092,
-        "read": 36496,
-        "out": 19326,
-        "usd": 0.7082
-      },
-      "critic": {
-        "calls": 4,
-        "in": 64160,
-        "read": 0,
-        "out": 11824,
-        "usd": 0.4931
-      },
-      "checker": {
-        "calls": 2,
-        "in": 12234,
-        "read": 0,
-        "out": 6730,
-        "usd": 0.1835
-      },
-      "vision": {
-        "calls": 6,
-        "in": 71117,
-        "read": 0,
-        "out": 4109,
-        "usd": 0.3667
-      }
-    }
+    "calls": 0,
+    "failures": 3,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
   },
   "log": [
-    "[09:04:07] image: dropped \"Abandoned Storehouses\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Old Market's Window\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Large cargo being loaded onto a ship at a busy commercial shipyard wit\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Abandoned Storehouses\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"A serene view of cranes and dock in an industrial harbor setting.\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"The current 'Janitor'\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Abandoned Storehouses\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Top view of cargo boats loaded with sand along a vibrant riverbank.\" — names too little of sugar, loading, port",
-    "[09:04:07] image: dropped \"Castelinho\" — names too little of sugar, loading, port",
-    "[09:04:07] image: set aside \"Aerial view of a cargo ship loading grain at a bustling industrial por\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[09:04:07] image: dropped \"Railway Overpass\" — names too little of sugar, loading, port",
-    "[09:04:07] commons \"sugar sacks warehouse\": not answered (cirrussearch-too-busy-error)",
-    "[09:04:07] commons \"sugar sacks\": not answered (cirrussearch-too-busy-error)",
-    "[09:04:08] commons \"sugar cane\": 16 usable of 24",
-    "[09:04:08] image: dropped \"Planting Sugar Cane in Puerto Rico.jpg\" — dated 1905, an archival picture",
-    "[09:04:08] image: dropped \"Sugar cane mill driven by bullock.jpg\" — dated 1890, an archival picture",
-    "[09:04:08] image: dropped \"Barbados - Carting sugar canes.jpg\" — dated 1907, an archival picture",
-    "[09:04:08] image: dropped \"Sugar cane field in Puerto Rico (LOC).jpg\" — dated 1939, an archival picture",
-    "[09:04:08] image: dropped \"Young boy grinding sugar cane between Flumpa and Kpeyi, Liberia (West \" — dated 1968, an archival picture",
-    "[09:04:08] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:04:11] commons \"sugar mill Brazil\": 10 usable of 24",
-    "[09:04:11] image: dropped \"Travels in Brazil (1816) (14780621964).jpg\" — dated 1816, an archival picture",
-    "[09:04:11] image: dropped \"Parque Lage - Escola de Artes Visuais | 140714-0015279-jikatu\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"Ruined Sugar Mill - Santo Amaro - Near Salvador - Bahia - Brazil 01\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[09:04:11] image: dropped \"An abandoned factory amid a grassy landscape, showcasing industrial de\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"Ruined Sugar Mill in Santo Amaro - Near Salvador - Bahia - Brazil 02\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[09:04:11] image: dropped \"A classic windmill with red blades in Guatiza, Spain under a clear blu\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"A rustic wooden windmill set against a vibrant blue sky with scattered\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"Black and white photo of an abandoned industrial site by the river wit\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"Silhouetted industrial structures against a vibrant sunset sky.\" — names too little of sugar, mill",
-    "[09:04:11] image: dropped \"A view of the historic Völklingen Ironworks industrial facility under \" — names too little of sugar, mill",
-    "[09:04:11] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:04:13] commons \"maize harvest\": 12 usable of 24",
-    "[09:04:13] image: dropped \"Harvest of maize in the United States.jpg\" — shows william, not the story's people",
-    "[09:04:13] image: dropped \"Dried corn cobs laid out on a stone wall under the sun. Perfect for ag\" — names too little of maize, harvest",
-    "[09:04:25] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=544 in=12751 read=0 out=764 attempt=1 ms=9881",
-    "[09:04:25] image: \"Sugarcane harvest Piracicaba 05 2009 5783.JPG\" names the story's topic without saying its point (This daylight colour frame shows a mechanized sugarcane harvest in Brazil, the crop and country behind November's sugar slump, which led the index lower. It sho); checked now and kept in reserve while the desk looks further",
-    "[09:04:36] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=994 in=10628 read=0 out=1085 attempt=1 ms=11387",
-    "[09:04:36] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"Sugarcane harvest Piracicaba 05 2009 5783.JPG\": A sharp, clear frame of mechanised sugarcane harvesting in Brazil shows the commodity at source in the country whose pro",
-    "[09:04:45] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=486 in=13293 read=0 out=746 attempt=1 ms=7959",
-    "[09:04:45] image: \"Sugarcane harvesting equipment Piracicaba 05 2009 5845.JPG\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[09:04:45] image: the company's own brand (Food and Agriculture Organization / FAO): FAO headquarters Rome | Food and Agriculture Organization headquarters | FAO building Rome; its categories: Food and Agriculture Organization",
-    "[09:04:45] pexels \"FAO headquarters Rome\": 8 usable",
-    "[09:04:45] pexels \"FAO building Rome\": 8 usable",
-    "[09:04:45] pexels \"Food and Agriculture Organization headquarters\": 8 usable",
-    "[09:04:45] commons \"FAO headquarters Rome 2026\": 12 usable of 12",
-    "[09:04:45] openverse \"FAO building Rome\": 10 usable of 20",
-    "[09:04:46] openverse \"FAO headquarters Rome\": 10 usable of 20",
-    "[09:04:46] openverse \"Food and Agriculture Organization headquarters\": 10 usable of 20",
-    "[09:04:46] commons \"FAO headquarters Rome\": 22 usable of 24",
-    "[09:04:46] image: dropped \"Sultan Salauddin Tuku and Luigi DEramo at FAO headquarters in Rome 202\" — shows salauddin, salauddin, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"Agriculture Secretary Sonny Perdue European Tour, Italy (20200129-OSEC\" — shows sonny, qu, sonny, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:04:46] image: dropped \"Sheikh Hasina Speech at FAO Headquarters, Rome, Italy, 2023-07-24 (PID\" — shows hasina, sheikh, mujib, not the story's people",
-    "[09:04:46] image: dropped \"View of the United Nations Office in Geneva adorned with flags of vari\" — names too little of headquarters",
-    "[09:04:46] image: dropped \"Close-up of a modern building facade with repetitive grid pattern and \" — names too little of headquarters",
-    "[09:04:46] image: dropped \"A modern office building beautifully illuminated against the twilight \" — names too little of headquarters",
-    "[09:04:46] image: dropped \"Exterior view of a modern office building with illuminated glass windo\" — names too little of headquarters",
-    "[09:04:46] image: dropped \"Low angle view of modern skyscraper with reflective glass facade showc\" — names too little of headquarters",
-    "[09:04:46] image: dropped \"The European Commission building features a REPowerEU banner with EU f\" — names too little of headquarters",
-    "[09:04:46] image: dropped \"Low angle view of a modern brick building facade with windows in Austi\" — names too little of headquarters",
-    "[09:04:46] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:04:49] commons \"Food and Agriculture Organization headquarters 2026\": 23 usable of 24",
-    "[09:04:50] commons \"Food and Agriculture Organization headquarters\": 22 usable of 24",
-    "[09:04:50] image: dropped \"Future Farmers of America (FFA) President and Vice-Presidents Visit Th\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Future Farmers of America (FFA) President and Vice-Presidents Visit Th\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Future Farmers of America (FFA) President and Vice-Presidents Visit Th\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Future Farmers of America (FFA) President and Vice-Presidents Visit Th\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Future Farmers of America (FFA) President and Vice-Presidents Visit Th\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Agriculture Future of America (AFA) Policy Institute visit the Departm\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Agriculture Future of America (AFA) Policy Institute visit the Departm\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Agriculture Future of America (AFA) Policy Institute visit the Departm\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"Agriculture Future of America (AFA) Policy Institute visit the Departm\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1179 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1041 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1099 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1124 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1254 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20250324-USDA-OSEC-CDP-1213 Hawaii Delegation Visit To the United Stat\" — an event's photograph, people and banners",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0190\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"View of the United Nations Office in Geneva adorned with flags of vari\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0333\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0345\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Fresh ripe watermelon in a garden setting, showcasing natural patterns\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0263\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Close-up of the Department of Agriculture building's architectural fac\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0200\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Close-up of the Department of Agriculture building facade under a clea\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0313\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Close-up of a hand holding a green apple surrounded by red apples at a\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0220\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Fresh strawberry with sunlight highlighting its texture, creating a vi\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0348\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Modern office building with palm trees under a clear sky.\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"20111031-FNS-LSC-0214\" — names too little of headquarters",
-    "[09:04:50] image: dropped \"Tanzania Pandemic Disaster Response Exercise, March 2011\" — names too little of headquarters",
-    "[09:04:50] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:04:52] commons \"FAO building Rome 2026\": 0 usable of 0",
-    "[09:04:52] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:04:55] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:05:01] commons \"FAO building Rome\": not answered (cirrussearch-too-busy-error)",
-    "[09:05:01] image: dropped \"Scenic view of historic architecture with Italian flags in Rome, Italy\" — names too little of building",
-    "[09:05:01] image: dropped \"Low angle view of iconic modernist architecture in Rome, showcasing sy\" — names too little of building",
-    "[09:05:01] image: dropped \"Capture of historic Roman architecture with golden light casting shado\" — names too little of building",
-    "[09:05:01] commons Category:Food and Agriculture Organization: 0 usable of 0",
-    "[09:05:01] image: 12 file(s) dropped for not naming Food and Agriculture Organization or FAO",
-    "[09:05:06] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=313 in=10277 read=0 out=438 attempt=1 ms=5045",
-    "[09:05:06] image: vision rejected all candidates (Photo 1 includes Muhammad Yunus, who has nothing to do with this story, beside FAO's Qu Dongyu, so it would mislead readers. Photo 2 is a distant 2008 snapshot of the FAO building front with no legible sign. Neither shows food or sugar prices.)",
-    "[09:05:06] image: the story's people first: Qu Dongyu 2026 | Qu Dongyu | شو دونيو",
-    "[09:05:07] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:05:09] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:05:15] commons \"Qu Dongyu 2026\": not answered (cirrussearch-too-busy-error)",
-    "[09:05:16] commons \"Qu Dongyu\": 18 usable of 20",
-    "[09:05:16] image: dropped \"QU Dongyu (00210117) (51813476067).jpg\" — shows general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] image: dropped \"QU Dongyu, DG FAO and Rafael Mariano Grossi, IAEA Director General and\" — shows general, general, not the story's people",
-    "[09:05:16] commons \"Qu Dongyu\": 18 usable of 20",
-    "[09:05:16] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:05:18] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[09:05:24] commons \"شو دونيو\": 0 usable of 0",
-    "[09:05:24] image: people shortlist: 2025 UN AI for Good Summit 2025 - Qu Dongyu 03.jpg | 2025 UN AI for Good Summit 2025 - Qu Dongyu 01.jpg",
-    "[09:05:28] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=185 in=9975 read=0 out=379 attempt=1 ms=3950",
-    "[09:05:28] image: vision rejected all candidates (Both photos show FAO chief Qu Dongyu on stage at the unrelated 2025 AI for Good Summit. The story is FAO's November food price index (sugar and grains down, rice up), not about him personally, and he is not named in it. Photo 1 also shows another identifiable official, Doreen Bogdan-Martin, and screen text. Photo 2 is a dark stage frame. Neither says anything about food prices, so choose none and let the fallback find a sugar, grain or market scene.)",
-    "[09:05:37] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=437 in=12649 read=0 out=664 attempt=1 ms=9025",
-    "[09:05:37] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Sugarcane harvest Piracicaba 05 2009 5783.JPG\"",
-    "[09:05:38] published \"مؤشر فاو لأسعار الغذاء يتراجع 1.3% في نوفمبر مع هبوط السكر\" -> fao-food-price-index-falls-november-sugar-7b8eae"
+    "[11:16:16] newsroom start mode=news limit=4 dry-run=false",
+    "[11:16:16] lessons: version 74, 10 active, read by the desk notes and the writer",
+    "[11:16:50] candidates: 9 price-service items left out (gold, dollar and share price tables)",
+    "[11:16:50] candidates: 1334 fresh unseen items",
+    "[11:16:50] rotation: quiet مصر (24d), المغرب العربي (24d), الخليج (23d), السودان والقرن الأفريقي (never), الأمريكتان (43d), روسيا وأوروبا الشرقية والبلقان (36d), أفريقيا جنوب الصحراء (32d), آسيا الوسطى والقوقاز (32d), جنوب آسيا (28d), شرق آسيا (25d), أوروبا الغربية والشمالية (24d), جنوب شرق آسيا وأستراليا (23d)",
+    "[11:16:51] llm fail role=editor provider=claude model=claude-opus-5-5 attempt=1: claude cli: API Error: This organization can't receive replies from Claude right now. An Admin of this organization can find the next step in the Anthropic Verification Portal: https://portal.anthropi",
+    "[11:16:55] llm fail role=editor provider=claude model=claude-opus-5-5 attempt=2: claude cli: API Error: This organization can't receive replies from Claude right now. An Admin of this organization can find the next step in the Anthropic Verification Portal: https://portal.anthropi",
+    "[11:16:59] llm fail role=editor provider=claude model=claude-opus-5-5 attempt=3: claude cli: API Error: This organization can't receive replies from Claude right now. An Admin of this organization can find the next step in the Anthropic Verification Portal: https://portal.anthropi",
+    "[11:16:59] news failed: Model (claude/claude-opus-5-5) failed for role editor:"
   ]
 }
