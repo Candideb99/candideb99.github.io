@@ -510,21 +510,31 @@
       "read": 3,
       "confirmedPerStory": 0,
       "photosPending": 1
+    },
+    {
+      "date": "2026-12-18",
+      "published": 14,
+      "news": 11,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 5,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-17T14:33:47.416Z",
+  "updatedAt": "2026-12-18T14:00:51.358Z",
   "week": {
-    "published": 5,
-    "news": 4,
+    "published": 19,
+    "news": 15,
     "revisedShare": 1,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.25,
+    "styleWarningsPerStory": 0.53,
     "corrections": 0,
     "usefulness": {
       "withLessons": {
-        "stories": 3,
-        "words": 597,
-        "keyFacts": 5.7
+        "stories": 14,
+        "words": 498,
+        "keyFacts": 4.3
       },
       "control": {
         "stories": 0,
@@ -533,24 +543,24 @@
       }
     },
     "precheck": {
-      "checked": 4,
-      "clean": 4,
-      "repaired": 0,
+      "checked": 17,
+      "clean": 15,
+      "repaired": 2,
       "held": 0,
-      "errorsFound": 0,
-      "unsourcedCut": 0,
+      "errorsFound": 3,
+      "unsourcedCut": 1,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 0,
+      "repairedBeforePublication": 3,
       "correctionsVerifiedClean": 0,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 3,
-      "clean": 0,
+      "read": 6,
+      "clean": 5,
       "corrected": 0,
       "stands": 0,
       "refused": 0,
@@ -558,21 +568,21 @@
       "unverifiable": 0,
       "confirmedPerStory": 0,
       "withLessons": {
-        "read": 1,
+        "read": 5,
         "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 0,
-        "confirmedPerStory": null
+        "read": 1,
+        "confirmedPerStory": 0
       }
     },
     "runs": {
-      "count": 4,
-      "written": 5,
-      "refused": 0,
-      "callsPerStory": 21.2,
-      "tokensPerStory": 448469,
-      "costPerStory": 2.87,
+      "count": 12,
+      "written": 19,
+      "refused": 1,
+      "callsPerStory": 25.7,
+      "tokensPerStory": 527423,
+      "costPerStory": 3.37,
       "note": "from the run reports kept (the newest 24)"
     },
     "recurring": []
@@ -642,9 +652,9 @@
     "recurring": []
   },
   "lessons": {
-    "version": 74,
+    "version": 76,
     "active": 10,
-    "learnedFrom": 273,
+    "learnedFrom": 277,
     "kept": null,
     "lastTest": {
       "at": "2026-11-23T11:20:24.033Z",
@@ -697,7 +707,7 @@
     }
   },
   "evidence": {
-    "pairs": 73,
+    "pairs": 76,
     "vsKept": {
       "n": 0,
       "better": 0,
