@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-18T16:07:39.976Z",
+  "updatedAt": "2026-12-18T23:10:40.290Z",
   "sources": [
     {
       "id": "fed",
       "name": "الاحتياطي الفيدرالي الأمريكي",
       "what": "جدول اجتماعات لجنة السوق المفتوحة",
       "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-11-17"
     },
     {
@@ -14,7 +14,7 @@
       "name": "الاحتياطي الفيدرالي الأمريكي",
       "what": "مواعيد نشر محاضر الاجتماعات",
       "url": "https://www.federalreserve.gov/newsevents/calendar.htm",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2026-12-30"
     },
     {
@@ -22,7 +22,7 @@
       "name": "البنك المركزي الأوروبي",
       "what": "جدول اجتماعات مجلس المحافظين",
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2028-12-07"
     },
     {
@@ -30,7 +30,7 @@
       "name": "بنك إنجلترا",
       "what": "مواعيد لجنة السياسة النقدية",
       "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2028-12-14"
     },
     {
@@ -38,7 +38,7 @@
       "name": "بنك اليابان",
       "what": "جدول اجتماعات السياسة النقدية",
       "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-12-17"
     },
     {
@@ -46,15 +46,15 @@
       "name": "البنك المركزي التركي",
       "what": "تقويم لجنة السياسة النقدية",
       "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
-      "readAt": "2026-12-18T15:45:21.162Z",
-      "until": "2027-06-10"
+      "readAt": "2026-12-18T23:10:40.290Z",
+      "until": "2028-06-15"
     },
     {
       "id": "bls-cpi",
       "name": "مكتب إحصاءات العمل الأمريكي",
       "what": "مواعيد إصدار مؤشر أسعار المستهلكين",
       "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-12-10"
     },
     {
@@ -62,7 +62,7 @@
       "name": "مكتب إحصاءات العمل الأمريكي",
       "what": "مواعيد إصدار تقرير الوظائف",
       "url": "https://www.bls.gov/schedule/news_release/empsit.htm",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-12-03"
     },
     {
@@ -70,7 +70,7 @@
       "name": "مكتب التحليل الاقتصادي الأمريكي",
       "what": "جدول إصدار الناتج المحلي ونفقات الاستهلاك الشخصي",
       "url": "https://www.bea.gov/news/schedule",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-12-22"
     },
     {
@@ -78,7 +78,7 @@
       "name": "مكتب الإحصاء الأوروبي (يوروستات)",
       "what": "تقويم الإصدارات: التقديرات الأولية للتضخم والناتج المحلي",
       "url": "https://ec.europa.eu/eurostat/news/release-calendar",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-12-01"
     },
     {
@@ -86,7 +86,7 @@
       "name": "المكتب الوطني للإحصاء في الصين",
       "what": "تقويم الإصدارات الدورية",
       "url": "https://www.stats.gov.cn/english/PressRelease/ReleaseCalendar/",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": null
     },
     {
@@ -94,7 +94,7 @@
       "name": "المعهد الوطني للإحصاء في تونس",
       "what": "رزنامة النشر: مؤشر الأسعار عند الاستهلاك العائلي",
       "url": "https://ins.tn/ar/calendar",
-      "readAt": "2026-12-18T16:07:39.976Z",
+      "readAt": "2026-12-18T23:10:40.290Z",
       "until": "2027-03-05"
     }
   ],
@@ -734,6 +734,15 @@
     },
     {
       "date": "2027-07-22",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
+    },
+    {
+      "date": "2027-07-22",
       "title": "قرار الفائدة: البنك المركزي الأوروبي",
       "short": "المركزي الأوروبي: قرار الفائدة",
       "org": "البنك المركزي الأوروبي",
@@ -900,6 +909,15 @@
     },
     {
       "date": "2027-09-16",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
+    },
+    {
+      "date": "2027-09-16",
       "title": "قرار الفائدة: بنك إنجلترا",
       "short": "بنك إنجلترا: قرار الفائدة",
       "org": "بنك إنجلترا",
@@ -967,6 +985,15 @@
       "time": "12:30 UTC",
       "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
       "source": "bls-cpi"
+    },
+    {
+      "date": "2027-10-21",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
     },
     {
       "date": "2027-10-27",
@@ -1134,6 +1161,15 @@
     },
     {
       "date": "2027-12-16",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
+    },
+    {
+      "date": "2027-12-16",
       "title": "قرار الفائدة: بنك إنجلترا",
       "short": "بنك إنجلترا: قرار الفائدة",
       "org": "بنك إنجلترا",
@@ -1184,6 +1220,15 @@
       "source": "bea"
     },
     {
+      "date": "2028-01-20",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
+    },
+    {
       "date": "2028-02-03",
       "title": "قرار الفائدة: بنك إنجلترا",
       "short": "بنك إنجلترا: قرار الفائدة",
@@ -1215,6 +1260,15 @@
       "source": "boe"
     },
     {
+      "date": "2028-03-16",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
+    },
+    {
       "date": "2028-03-23",
       "title": "قرار الفائدة: البنك المركزي الأوروبي",
       "short": "المركزي الأوروبي: قرار الفائدة",
@@ -1224,6 +1278,15 @@
       "time": "13:15 UTC",
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "source": "ecb"
+    },
+    {
+      "date": "2028-04-27",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
     },
     {
       "date": "2028-04-27",
@@ -1256,6 +1319,15 @@
       "time": "12:15 UTC",
       "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
       "source": "ecb"
+    },
+    {
+      "date": "2028-06-15",
+      "title": "قرار الفائدة: البنك المركزي التركي",
+      "short": "المركزي التركي: قرار الفائدة",
+      "org": "البنك المركزي التركي",
+      "kind": "rates",
+      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Calendar",
+      "source": "cbrt"
     },
     {
       "date": "2028-06-15",

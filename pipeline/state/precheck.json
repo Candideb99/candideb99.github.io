@@ -20369,6 +20369,148 @@
           }
         }
       ]
+    },
+    "houthis-claim-attacks-saudi-refineries-jazan-71c5ba": {
+      "at": "2026-12-18T22:38:43.148Z",
+      "title": "الحوثيون يعلنون استهداف خمس منشآت طاقة سعودية بينها مصفاتان",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 13,
+            "checked": 13,
+            "supported": 13,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "fitch-gulf-recovery-oil-output-2027-e61ef3": {
+      "at": "2026-12-18T22:48:07.871Z",
+      "title": "فيتش: زيادة إنتاج النفط والغاز لا أسعارهما تقود تعافي الخليج في 2027",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 28,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "libya-imports-squeezed-fed-suspends-central-bank-91c2f4": {
+      "at": "2026-12-18T22:58:26.176Z",
+      "title": "تمويل واردات ليبيا يتعرض لضغوط بعد تعليق الفيدرالي الأمريكي معاملات مصرفها المركزي",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 27,
+            "weak": 0,
+            "noEvidence": 3,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 3,
+            "kept": [
+              {
+                "sentence": "وقال مسؤول ليبي ثانٍ إن المصرف لن يستطيع تغطية الاعتمادات التي يسعى إلى فتحها، لعجزه عن تحويل أمواله المودعة لدى الفيدرالي، الذي يحتفظ بنحو ثلثي الاحتياطيات الأجنبية الليبية المتاحة.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "وتنقسم ليبيا بين إدارتين متنافستين في الشرق والغرب منذ الحرب الأهلية التي اندلعت عام 2014، ويشكّل الخلاف على الإنفاق والسيطرة على عائدات الطاقة جوهر هذا الصراع المجمّد.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "وسعت واشنطن حثيثاً إلى تسوية هذا الخلاف ضمن مساعيها لدفع الفصائل نحو اتفاق سياسي، وتراجعت حدة التوتر في السنوات الأخيرة إذ اتفق الطرفان على موازنة مشتركة بدعم أمريكي وعلى خريطة طريق نحو الانتخابات.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "us-blacklists-47-entities-ai-chip-diversion-85434d": {
+      "at": "2026-12-18T23:10:32.748Z",
+      "title": "واشنطن تضيف 47 جهة إلى قائمة الكيانات لمنع تحويل رقائق الذكاء الاصطناعي إلى الصين",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 30,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 22,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكادت الفضيحة تطيح بجنسن هوانغ من رئاسة إنفيديا.",
+              "quote": "وكانت شركة \"ميغاسبيد\"، المشغّلة لمراكز بيانات ومقرها سنغافورة، قد أُدرجت على القائمة السوداء الأميركية الشهر الماضي، في أعقاب الفضيحة التي تسبّبت لفترة وجيزة في خسارة جنسن هوانغ منصبه رئيساً تنفيذياً لشركة \"إنفيديا\".",
+              "source": "Asharq Business",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ]
+        }
+      ]
     }
   },
   "held": [
