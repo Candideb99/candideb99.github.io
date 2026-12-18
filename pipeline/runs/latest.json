@@ -1,82 +1,23 @@
 {
-  "mode": "news",
-  "run": 50279477011,
-  "startedAt": "2026-12-18T10:49:05.567Z",
-  "durationSec": 2208,
-  "published": 3,
+  "mode": "analysis",
+  "run": 50315219787,
+  "startedAt": "2026-12-18T14:26:48.650Z",
+  "durationSec": 958,
+  "published": 1,
   "refreshed": 0,
   "report": [
     {
-      "headline": "ناسداك يقفز 4% بقيادة إنفيديا مع عودة المستثمرين إلى أسهم الذكاء الاصطناعي",
-      "section": "markets",
-      "importance": 7,
-      "sources": [
-        "https://www.ft.com/content/ad0b0a5c-df5c-404d-94d9-3af2a0d99584?syn-25a6b1a6=1",
-        "https://www.elfinanciero.com.mx/mercados/2026/12/17/bmv-wall-street-hoy-17-de-diciembre-de-2026/",
-        "https://news.rthk.hk/rthk/en/component/k2/1881969-20261218.htm",
-        "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82/%D8%B5%D8%B9%D9%88%D8%AF-%D8%A3%D8%B3%D9%87%D9%85-%D8%A3%D9%85%D8%B1%D9%8A%D9%83%D8%A7-%D9%88%D9%86%D8%A7%D8%B3%D8%AF%D8%A7%D9%83-%D9%8A%D9%82%D9%81%D8%B2-%D8%A8%D9%86%D8%AD%D9%88-4-%D9%85%D8%B9-%D8%AA%D8%B9%D8%A7%D9%81%D9%8A-%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-17722"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "يقول العنوان والعنوان الفرعي ما تغيّر: قفز ناسداك وسهم إنفيديا. ويذكران القيد الأساسي، وهو أن السهم ما زال أدنى من ذروته في أكتوبر بنسبة 42.4%. وناسداك وإنفيديا اسمان معروفان لقارئ الاقتصاد.",
-              "repair": "صياغة أوضح للعنوان الفرعي: «سهم إنفيديا يصعد 11.9% في جلسة واحدة لكنه يبقى أدنى 42.4% من ذروته القياسية في أكتوبر»، ويمكن أن يُكتب في العنوان «ناسداك الأمريكي» لقارئ البطاقة."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المصادر تقدم سبباً للانهيار، هو التدقيق في ضوابط التصدير بعد الكشف عن شؤون هوانغ (المصدر 3)، ومحركاً للصعود، هو تمويل أنثروبيك وصفقات الذكاء الاصطناعي (المصدر 2)، ونفياً لصلة الصعود بجلسة لوتنيك (المصدر 3). التقرير يذكر هذه الأمور كلها لكنه يفصل السبب عن النتيجة، فلا يعرف القارئ لماذا هبط السهم 50% إلا في آخر التقرير. وصندوق «لماذا يهمّ» يعيد خلاصة المتن ويجعل رأي ساجليمبيني سبباً ثابتاً.",
-              "repair": "يُنقل سبب الانهيار إلى جوار رقم الـ50%، ويُكتب الصندوق بالاستنتاج المقترح في القائمة، بلا تكرار لنسبة 42.4%."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "ما يقول العنوان إنه جديد هو «بقيادة إنفيديا». المتن يبدأ به، ثم ينتقل إلى القطاعات، ثم إلى ميكرون والفيدرالي، ثم يعود في الآخر إلى جلسة لوتنيك والتدقيق. وتجمع فقرة واحدة ميكرون وتصريحات الفيدرالي، وهما موضوعان لا رابط بينهما.",
-              "repair": "الترتيب المقترح: المقدمة، ثم كتلة إنفيديا (الصعود، ثم سبب الهبوط السابق، ثم ما ربطته المصادر بالصعود وما نفته، ثم قيد H200)، ثم قول ساجليمبيني، ثم قسم القطاعات والمؤشرات مع ميكرون، مع حذف تصريحات الفيدرالي أو اختصارها إلى جملة."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "عبارة «ومقرها ولاية ميشيغان» تحرّف ما يقوله المصدر عن مكان المحلل، وقيم الرسم البياني مكتوبة بدقة متفاوتة (4.14 مقابل 3.2 و2.2). أما بقية الأرقام والتواريخ فمطابقة: 137.77 دولار مقابل 239.24 دولار تعني تراجعاً بنسبة 42.4%، و15.7% في يومين، و8.2% منذ 9 و10 أبريل 2025.",
-              "repair": "يُحذف المقر أو يُنقل كما في المصدر، وتُوحَّد دقة القيم في الرسم."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان والعنوان الفرعي يقولان ما تغير: صعد ناسداك 4.1% وقفز سهم إنفيديا 11.9%. ويذكران ما لم يتغير: السهم لا يزال أدنى 42.4% من ذروة أكتوبر. ناسداك وإنفيديا اسمان معروفان لقارئ البطاقة.",
-              "repair": "يمكن أن يُكتب العنوان «ناسداك الأمريكي يقفز 4.1% بقيادة إنفيديا مع عودة المستثمرين إلى أسهم الذكاء الاصطناعي» لتحديد السوق لقارئ البطاقة."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المتن يحمل التفسيرات التي تقدمها المصادر. يذكر تقرير أنثروبيك وصفقات الذكاء الاصطناعي (المصدر 2) منسوبين إلى مصدرهما. ويذكر نفي المحللين أي صلة للصعود بجلسة لوتنيك، وتفسير ساجليمبيني بمستويات البيع المفرط (المصدر 3). ويضع التدقيق في ضوابط التصدير في سياق تزامن لا سببية، كما يقول المصدر 3. أما الصندوق فيضع مقدمتين: تمويل أنثروبيك وسقف H200، ولا يستنتج إلا من الأولى، ويقدّم التتابع الزمني كأنه سبب.",
-              "repair": "يُعاد بناء الصندوق كما في الملاحظة الأولى: «رافق» بدل «يقوم على»، وإحالة صريحة إلى مفاوضات أنثروبيك، واستنتاج خاص بقيد H200."
-            },
-            "flow": {
-              "status": "clear",
-              "evidence": "العنصر الجديد في العنوان «بقيادة إنفيديا» يتطور مباشرة بعد المقدمة. تأتي أولاً حجم الصعود، ثم الهبوط 50% حتى الثلاثاء والتدقيق المرافق له، ثم الفارق عن الذروة، ثم تقرير بلومبرغ. يليها قسم ضوابط التصدير بفقرتين، ثم قسم القطاعات بثلاث فقرات. لم تعد ميكرون والفيدرالي في فقرة واحدة.",
-              "repair": "الفقرة الأخيرة عن السوق كلها ومؤشر التقلبات تقع تحت عنوان «التكنولوجيا في صدارة القطاعات». الأنسب أن يصير العنوان الفرعي «التكنولوجيا تقود صعوداً شمل القطاعات كلها»."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام مطابقة للمصادر. نسبة 42.4% تساوي ما يعطيه الفرق بين 137.77 و239.24 دولار (المصدر 2). أرقام 11.9% و15.7% و5.5% و8.2% ومؤشر التقلبات عند 20.38 من المصدر 3. قيم الرسم موحدة الدقة (4.1، 3.2، 2.2) ومنسوبة إلى رويترز. وقيد H200 منسوب إلى بيسنت.",
-              "repair": ""
-            }
-          }
-        }
-      ],
-      "mendedAfterReview": 5,
+      "headline": "بقاء تكاليف الشحن البحري مرتفعة وأثره في حسابات التضخم لدى المركزي المصري",
+      "section": "analysis",
+      "outcome": "published",
+      "mendedAfterReview": 6,
       "mendIssues": [
-        "صندوق «لماذا يهمّ» مفكك وإحالته غامضة. نصه: «وفي الصين يحدّ سقف H200 الذي وضعه بيسنت مما تستطيع الشركة بيعه هناك، فإذا تعثرت تلك المفاوضات خسر السهم...». الجملة الأولى من هذا المقطع تتحدث عن الصين، فيبدو أن «تلك المفاوضات» تعود إليها، مع أن المقصود مفاوضات أنثروبيك مع البنوك. ومقدمة H200 تبقى بلا استنتاج. وفي الصندوق أيضاً «يقوم جزء من موجة الشراء على طلب...»، وهذه العبارة تجعل تقرير بلومبرغ سبباً للصعود، والمصدر 2 لا يقول سوى إن الصعود جاء بعده («llega después de»). التصحيح: «رافق ارتدادَ إنفيديا طلبٌ لم يتحول بعد إلى عقود، فأنثروبيك لا تزال تتفاوض مع البنوك على نحو 17 مليار دولار لشراء رقائقها، فإذا تعثر هذا التمويل فقد السهم أحد مصادر الطلب التي رافقت صعوده. أما في الصين فسقف H200 الذي حدده بيسنت يحصر ما تستطيع الشركة بيعه هناك في رقائق أقل تقدماً».",
-        "ركاكة: «دفع المستثمرين إلى شراء الأسهم التي هبطت أسعارها ودفعها إلى الارتفاع». الفعل «دفع» يتكرر مرتين في جملة واحدة. الأفصح: «دفع المستثمرين إلى شراء الأسهم التي هبطت أسعارها فارتفعت»، أو «...إلى الإقبال على الأسهم التي هبطت أسعارها ورفعها».",
-        "المتن يحمل التفسيرات التي تقدمها المصادر. يذكر تقرير أنثروبيك وصفقات الذكاء الاصطناعي (المصدر 2) منسوبين إلى مصدرهما. ويذكر نفي المحللين أي صلة للصعود بجلسة لوتنيك، وتفسير ساجليمبيني بمستويات البيع المفرط (المصدر 3). ويضع التدقيق في ضوابط التصدير في سياق تزامن لا سببية، كما يقول المصدر 3. أما الصندوق فيضع مقدمتين: تمويل أنثروبيك وسقف H200، ولا يستنتج إلا من الأولى، ويقدّم التتابع الزمني كأنه سبب. — يُعاد بناء الصندوق كما في الملاحظة الأولى: «رافق» بدل «يقوم على»، وإحالة صريحة إلى مفاوضات أنثروبيك، واستنتاج خاص بقيد H200.",
-        "يمكن أن يُكتب العنوان «ناسداك الأمريكي يقفز 4.1% بقيادة إنفيديا مع عودة المستثمرين إلى أسهم الذكاء الاصطناعي» لتحديد السوق لقارئ البطاقة.",
-        "الفقرة الأخيرة عن السوق كلها ومؤشر التقلبات تقع تحت عنوان «التكنولوجيا في صدارة القطاعات». الأنسب أن يصير العنوان الفرعي «التكنولوجيا تقود صعوداً شمل القطاعات كلها»."
+        "المشكلة 1 من المراجعة السابقة باقية جزئياً: أصبح الربط محوطاً بـ«قد»، لكنه لا يزال يساوي بين كلفة الشحن وخطر الطاقة الذي سمّاه المركزي، وهذا يقول أكثر مما تقوله القصص. العنوان «خطر الطاقة الذي حذّر منه المركزي المصري قد يطول مع حرب الشرق الأوسط»، والمقدمة الصغرى «ما قد يُبقي غلاء الطاقة... قائماً حتى يقترب موعد هدفه في 2027»، والمتن «قد يبقى غلاء الطاقة عالمياً قائماً حتى مع تعافي الإمدادات»، والصندوق «والخطر نفسه قائم» كلها تفترض هذه المساواة. لكن غولدمان ساكس (المصدر 1) تتحدث عن أجور الناقلات وكلفة الشحن، لا عن أسعار الطاقة. والمركزي (المصدر 2) سمّى «ارتفاع أسعار الطاقة والسلع الزراعية عالمياً». وساركار (المصدر 3) يرجّح أن تتجه أسعار النفط إلى الانخفاض لاحقاً خلال العام. ولا تربط أي قصة كلفة الشحن في الخليج بفاتورة الطاقة في مصر. ثم إن غولدمان نفسها تتوقع أن تتراجع أسعار الشحن تدريجياً في 2027 مع تكيّف الأسطول، فقولها «حتى انتهاء الحرب» لا يسند «حتى يقترب موعد هدفه». الإصلاح: يُبنى العنوان والصندوق على ما تقوله القصص، أي كلفة نقل البرميل الخليجي ومخاطر الحرب عليه (المصدر 3: «فسيدفع المشترون كلفة نقل ومخاطر حرب أعلى على البرميل الخليجي»). ويُقدَّم أي امتداد إلى خطر الطاقة في مصر على أنه سؤال مفتوح، لا مساواة. ويكون فاعل العنوان المركزي أو التضخم أو كلفة الشحن، لا «الخطر».",
+        "قراءة مقرَّرة بصيغة الواقع في المتن: «وظهر الخطران الأولان معاً في الخليج خلال أسبوع القرار». تحدد هذه الجملة أن مخاطر المركزي، ومنها «ارتفاع أسعار الطاقة عالمياً»، قد تحققت. لكن المصدر 3 يذكر أن برنت سجّل «أدنى مستوياته في أربعة أشهر» في الأسبوع نفسه قبل أن يرتد. ولم يقل المركزي ولا غيره إن هذه الهجمات هي الخطر الذي سمّاه. الإصلاح: «وفي أسبوع القرار نفسه، ضربت إيران...»، من دون إسناد الأحداث إلى قائمة مخاطر المركزي.",
+        "الصندوق يبني على المساواة نفسها: «ويبقى الرفع الذي توقعه بعض الاقتصاديين قبل اجتماع ديسمبر خياراً مطروحاً أمامها». جعل امتداد الحرب، عبر كلفة الشحن، سبباً لإبقاء الرفع مطروحاً قفزة لا تحملها المقدمات. فالمصدر 2 يربط اتجاه الفائدة في 2027 بـ«مسار التضخم... وانتقال زيادات الوقود وتحركات سعر الصرف إلى الأسعار». الإصلاح: يُبنى الشرط على ما يثبته المصدر 2، وهو أثر زيادة 10 ديسمبر غير الظاهر بعد في أرقام نوفمبر، أو يُقصر الصندوق على أثر الحرب في كلفة البرميل الخليجي على المشترين.",
+        "إسقاط مصدر التصريح: «وقالت كارلا سليم... إن الفائدة الحقيقية ما زالت موجبة...» بلا ذكر أن «الشرق» أوردت تصريحاتها، مع أن المصدر 2 ينص على «في تصريحات أوردتها «الشرق» أيضاً»، والمسودة نفسها تذكرها مع شفيع. الإصلاح: «وقالت كارلا سليم...، في تصريحات أوردتها «الشرق» أيضاً، إن...».",
+        "مرجع ملتبس وبناء متقطع: «واستُهدفت اثنتان من الناقلات قرب أنشط مركزين للتحميل بين السفن» تفتتح فقرة داخل قسم تقرير غولدمان، بعيداً عن الفقرة التي ذكرت الناقلات الثماني. فلا يعرف القارئ إلى أي ناقلات تعود «اثنتان»، وتبدو الجملة برقية حادثة منفصلة. الإصلاح: نقلها إلى فقرة الهجمات في القسم الأول: «...ست منها محملة بالخام، استُهدفت اثنتان منها قرب أنشط مركزين للتحميل بين الناقلات قبالة الإمارات وعُمان»، ثم تبدأ فقرة كيسلر بقوله.",
+        "المقدمة الصغرى سلسلة من فكرتين متتاليتين يصعب حملهما في نَفَس واحد: «غولدمان ساكس تربط نهاية غلاء الشحن بنهاية الحرب، ما قد يُبقي غلاء الطاقة، أحد أبرز مخاطر التضخم التي سمّاها البنك، قائماً حتى يقترب موعد هدفه في 2027». الإصلاح: تُكتب حول قيد واحد واضح بعد تصحيح الحجة، مثل: «غولدمان ساكس ترجّح بقاء كلفة الشحن مرتفعة ما دامت الحرب، والمركزي المصري يراقب أثر الطاقة على تضخم عاد إلى التسارع»."
       ],
       "precheck": {
         "ok": true,
@@ -85,465 +26,230 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "writer",
-        "s": 132,
-        "calls": 9,
+        "end": "subject",
+        "s": 165,
+        "calls": 12,
         "tiers": [
-          "handout got 10 0s: rights 10",
-          "plan 16s 1c",
-          "place got 48 new 24 1s: file 3 subject 24",
-          "sources got 97 new 50 fit 5 saw 5 22s 2c: unread 4 file 27 quality 4 subject 12 front 6 rights 2 used 7 abroad 8 judge 1",
-          "writer got 60 new 21 fit 5 saw 5 34s 2c: file 32 quality 3 subject 2 abroad 2",
-          "subject got 175 new 75 fit 16 saw 12 41s 2c: unread 6 file 63 subject 49 used 3 front 3 abroad 2 judge 1",
-          "compare nothing 11s 1c",
-          "rested fit 1 saw 1 7s 1c: judge 1"
+          "plan 26s 1c",
+          "place got 195 new 72 fit 4 saw 4 9s 1c: file 38 quality 2 used 8 subject 35 rights 1 abroad 14 judge 1",
+          "writer got 48 new 20 fit 4 saw 4 13s 1c: file 11 rights 1 used 3 subject 11 front 1 quality 2 abroad 2 judge 1",
+          "subject got 198 new 112 fit 17 saw 7 88s 5c: rights 4 file 46 front 5 subject 52 used 15 quality 8 abroad 1",
+          "people got 42 new 11 fit 3 saw 3 15s 2c: file 26 used 1 subject 7 quality 2 judge 2",
+          "last got 72 new 15 fit 3 saw 3 13s 2c: file 49 quality 11 used 1 subject 1 front 1 judge 1"
         ]
       },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "أفادت بلومبرغ بأن أنثروبيك تتفاوض مع عدة بنوك للحصول على نحو 17 مليار دولار لشراء رقائق إنفيديا، وجاء صعود الخميس بعد هذا التقرير",
-          "source": 2
-        },
-        {
-          "fact": "استبعد وزير الخزانة سكوت بيسنت بيع رقائق ذكاء اصطناعي أكثر تقدماً من رقاقة H200 إلى الصين",
-          "source": 3
-        },
-        {
-          "fact": "أغلق سهم إنفيديا عند 137.77 دولار مقابل ذروة 239.24 دولار في 6 أكتوبر",
-          "source": 2
-        }
-      ],
-      "slug": "nasdaq-jumps-nvidia-ai-stocks-rebound-de0370",
-      "title": "ناسداك يقفز 4.1% بقيادة إنفيديا مع عودة المستثمرين إلى أسهم الذكاء الاصطناعي",
-      "score": 8,
-      "image": "photo"
-    },
-    {
-      "headline": "بنك فرنسا يخفض توقعات النمو إلى 0.5% في 2027 بفعل الطاقة وغموض المالية العامة",
-      "section": "economy",
-      "importance": 7,
-      "sources": [
-        "https://aawsat.com/node/5354073",
-        "https://www.bloomberg.com/news/articles/2026-12-18/bank-of-france-slashes-growth-forecast-as-uncertainty-weighs",
-        "https://www.europapress.es/economia/finanzas-00340/noticia-banco-francia-rebaja-previsiones-2026-2027-energia-incertidumbre-politica-20261218110020.html",
-        "https://www.snabusiness.com/article/1912168-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D9%81%D8%B1%D9%86%D8%B3%D9%8A-%D9%8A%D8%AE%D9%81%D8%B6-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%85%D9%88"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان يسمّي «بنك فرنسا» والرقم الحاسم (0.5% لعام 2027) والسببين. والعنوان الفرعي يوضح ما تغيّر: التعافي مؤجل إلى 2028 والتضخم المتوقع 2.9%. والافتتاحية تكمل الصورة بأرقام 2026 ومقارنتها بتوقعات سبتمبر. لا تناقض بينها، والبلد والجهة واضحان لقارئ البطاقة.",
-              "repair": "يمكن أن يذكر العنوان خفض العامين معاً إن اتسع: «بنك فرنسا يخفض توقعاته للنمو إلى 0.2% هذا العام و0.5% في 2027 بفعل الطاقة والغموض السياسي»."
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "المسودة تحمل التفسيرات الثلاثة التي توفرها المصادر. السبب: الطاقة وتكاليف التمويل والغموض السياسي، مع آلية كبح الطلب الداخلي (SOURCE 1 وSOURCE 3). المقارنة: توقعات سبتمبر، والمواءمة مع تقديرات الحكومة. ردود الفعل والسياق: تصريح ديبرون، وتقدير «إنسي»، والعجز والدين. و«لماذا يهمّ» يستنتج قناة انتقال من غموض الموازنة إلى كلفة اقتراض الشركات في فترة التعافي المنتظر، وهو استنتاج محدود ومشروط بـ«إذا لم يتبدد غموض الموازنة».",
-              "repair": ""
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "عنصر العنوان، أي خفض توقع 2027 وسببه، يُطوَّر مباشرة بعد الافتتاحية في ثلاث فقرات: الآلية، ثم التضخم، ثم كلفة التمويل. هذا بناء سليم. لكن الفقرة الأولى من المتن تعيد أسباب الافتتاحية، وقسم «تعافٍ مؤجل إلى 2028» يفتتح بتكرار المواءمة مع تقديرات الحكومة.",
-              "repair": "تُحذف «ويتماشى تقدير البنك لنمو العام المقبل مع تقديرات الحكومة» من القسم الثاني. وتبدأ الفقرة الأولى من المتن بالآلية («وأوضح البنك أن غلاء الطاقة وتشدد شروط التمويل…») بدل إعادة سرد الأسباب."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام كلها مطابقة للمصادر: 0.2% و0.5% و1% و1.2% للنمو، و2.5% و2.9% و2.1% و1.8% للتضخم، و1.5% و2.6% للتضخم الأساسي، و8.4% للبطالة، و5.5% و5.4% للعجز، و0.2% للربع الرابع، و0.1% لـ«إنسي». وتحافظ المسودة على طابع التوقع والشروط، ومنها افتراض استمرار السياسات الحالية لعامي 2028 و2029. والرسم البياني مطابق لكل خلية.",
-              "repair": "تفسير علاوة المخاطر أدق بصيغة «الفارق بين عائد السندات الفرنسية وعائد نظيرتها الألمانية»."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "publish",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "يسمّي العنوان البلد والمؤسسة ورقمي العامين (0.2% في 2026 و0.5% في 2027)، والمقارنة بتوقعات سبتمبر (0.4% و0.9%) في الافتتاحية. ويضيف السطر الثاني التضخم (2.9%) وتأجيل التعافي إلى 2028. ويميّز النص بين ما خُفّض (2026–2028) وتوقع 2029 الذي يصدر لأول مرة. أما المقدمة فقد صارت 44 كلمة.",
-              "repair": ""
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "يحمل التقرير الأسباب: غلاء الطاقة وتشدد شروط التمويل يكبحان الطلب الداخلي، وعلاوة المخاطر والغموض الانتخابي (SOURCE 3 وSOURCE 1). ويحمل ردَّ كبير الخبراء الاقتصاديين ديبرون منسوباً إلى «بلومبرغ» (SOURCE 4 نقلاً عنها). والخلفية حاضرة: نجاة الاقتصاد بصعوبة من الركود، وتوقع «إنسي»، والمسح، والعجز والدين. وصندوق «لماذا يهمّ» يقرن ثلاث صلات مسندة (أعباء الفوائد والعجز، والغموض وعلاوة المخاطر، والفائدة طويلة الأجل والاستثمار) باستنتاج مشروط بتبدد غموض الموازنة، ويربطه بتعويل البنك على استثمار الشركات في تعافي 2028. هذا استنتاج متناسب.",
-              "repair": ""
-            },
-            "flow": {
-              "status": "clear",
-              "evidence": "يطوّر المتن عنصر العنوان، أي الخفض وأسبابه، مباشرة بعد الافتتاحية في ثلاث فقرات: الآلية، ثم التضخم، ثم كلفة التمويل. يلي ذلك قسم التعافي المؤجل، ويفتتحه ديبرون بعد حذف تكرار المواءمة مع الحكومة. ثم الخلفية، ثم المالية العامة. والعناوين الفرعية ثلاثة، تحت كل منها فقرتان.",
-              "repair": "يُذكر الغموض الانتخابي في جملتين متتاليتين في فقرة كلفة التمويل، بعد ذكره في الافتتاحية. يمكن دمجهما: «ويرى أن الضبابية المحيطة بالانتخابات الرئاسية المقررة في 2027، وهي ارتفاع يعدّه مؤقتاً في عدم اليقين السياسي، قد تزيد الإنفاق ضعفاً»."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام مطابقة للمصادر وكلها منسوبة إلى البنك بأفعال التوقع: 2.5% ثم 2.9% للتضخم بزيادة نقطة عن سبتمبر، والتضخم الأساسي 1.5% ثم 2.6%، ثم 2.1% في 2028 بزيادة نصف نقطة و1.8% في 2029. والبطالة تبلغ ذروتها عند 8.4% في 2027، والعجز 5.5% ثم 5.4%، والتقديرات مبنية على مشروعي قانون الموازنة وتمويل الضمان الاجتماعي الأوليين، والسياسات الحالية مفترضة لعامي 2028 و2029. وخلايا الرسم البياني صحيحة، والجمعة يوافق 18 ديسمبر.",
-              "repair": ""
-            }
-          }
-        }
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "place",
-        "s": 132,
-        "calls": 11,
-        "tiers": [
-          "handout got 7 0s: rights 7",
-          "plan 19s 1c",
-          "place got 210 new 71 fit 24 saw 18 36s 4c: unread 2 file 35 subject 1 quality 19 front 1 abroad 3 judge 1",
-          "sources nothing 7s 1c",
-          "writer got 41 new 22 fit 9 saw 6 18s 1c: file 5 subject 2 used 2",
-          "subject got 175 new 86 fit 16 saw 12 27s 2c: unread 6 file 42 subject 20 quality 15 used 5 rights 1 front 2 abroad 7",
-          "compare got 128 new 67 fit 22 saw 6 24s 2c: unread 4 file 31 quality 9 used 8 rights 1 front 1 subject 6"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "يتوقع البنك أن يتدهور العجز العام إلى 5.5% من الناتج المحلي في 2026 بفعل زيادة أعباء الفوائد وضعف الاقتصاد.",
-          "source": 3
-        },
-        {
-          "fact": "يتوقع البنك أن يضغط ارتفاع أسعار الفائدة طويلة الأجل على الاستثمار، مع بقاء علاوة المخاطر على السندات الفرنسية مقابل الألمانية مرتفعة، جزئياً بسبب الغموض بشأن الموازنة.",
-          "source": 1
-        },
-        {
-          "fact": "يرى البنك أن التعافي سيتأجل إلى 2028، مدعوماً بانتعاش استهلاك الأسر واستثمار الشركات مع تراجع أسعار الطاقة وانحسار الغموض.",
-          "source": 3
-        }
-      ],
-      "slug": "bank-of-france-cuts-growth-forecast-2027-8cfdd6",
-      "title": "بنك فرنسا يخفض توقعاته للنمو إلى 0.2% في 2026 و0.5% في 2027",
-      "score": 9,
-      "image": "photo"
-    },
-    {
-      "headline": "بنك أبوظبي الأول يصدر أول سندات «باندا» مقوّمة باليوان في الصين",
-      "section": "companies",
-      "importance": 6,
-      "sources": [
-        "https://www.albayan.ae/economy/1572790"
-      ],
-      "outcome": "skipped: a single independent non-official reporting origin (needs a second independently reported outlet, or an official primary source)"
-    },
-    {
-      "headline": "غولدمان ساكس: تكاليف الشحن البحري تبقى مرتفعة حتى انتهاء حرب الشرق الأوسط",
-      "section": "economy",
-      "importance": 6,
-      "sources": [
-        "https://oilprice.com/Latest-Energy-News/World-News/Goldman-Sachs-Warns-of-Prolonged-Pain-for-Oil-Shippers.html",
-        "https://www.annahar.com/economy/376318/%D8%AC%D9%88%D9%84%D8%AF%D9%85%D8%A7%D9%86-%D8%B3%D8%A7%D9%83%D8%B3-%D8%AA%D9%83%D8%A7%D9%84%D9%8A%D9%81-%D8%A7%D9%84%D8%B4%D8%AD%D9%86-%D8%B3%D8%AA%D8%B8%D9%84-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A9-%D8%AD%D8%AA%D9%89-%D8%A7%D9%86%D8%AA%D9%87%D8%A7-%D8%AD%D8%B1%D8%A8-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7",
-        "https://www.aljarida.com/article/153873"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "يبيّن العنوان والعنوان الفرعي معاً ما تغيّر: تكاليف الشحن مرتفعة حتى انتهاء الحرب، مع قيد واضح هو عودة جزئية إلى الطبيعي في 2027. وغولدمان ساكس اسم معروف للقارئ.",
-              "repair": "يمكن أن يحفظ العنوان صيغة الترجيح الواردة في المصادر: «غولدمان ساكس ترجّح بقاء تكاليف الشحن مرتفعة حتى انتهاء حرب الشرق الأوسط»."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "تحمل المسودة السبب كما يراه المصرف (تقلص المعروض من الناقلات والحاجة إلى سفن في خليج عمان)، وتحمل المقارنة بمستويات ما قبل الحرب (80%). لكنها تُسقط ثلاثة عناصر تقدمها المصادر: الحصار على الناقلات الإيرانية ومخاطر هرمز (SOURCE 2 وSOURCE 3)، ورد فعل الأسعار مع مكسب أسبوعي بنحو 5% (SOURCE 2 وSOURCE 3)، وتوقع شحن الخليج الأميركي إلى أوروبا (SOURCE 1 وSOURCE 2 وSOURCE 3). أما مربع «لماذا يهمّ» فجملته الأولى تعيد خلاصة الفقرة الأولى («فالطلب على السفن يزيد في المنطقة بينما يتقلّص عددها المتاح»). وجملته الثانية تعمم بعبارة «كل شحنة خليجية» وتقول «أجور نقل أعلى» من دون أن تحدد أعلى من ماذا.",
-              "repair": "تضاف العناصر الثلاثة الناقصة. ويُختصر المربع إلى استنتاج واحد محدد، مثل: «ما دامت الهجمات تطال مراكز النقل بين السفن قبالة الإمارات وعُمان، فإن تعافي صادرات الخليج نفسه يستهلك ناقلات أكثر من أسطول تقلّص، فتبقى كلفة الشحن فوق مستويات ما قبل الحرب حتى لو اقتربت الكميات منها»."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "يُطوَّر عنصر العنوان مباشرة بعد المقدمة، وهذا جيد. لكن الفقرة الثالثة تفتتح بمرجع غائب («وكان بين السفن المستهدفة») وتنتهي بربط متكلف («أي في العمليات نفسها…»). كما يتكرر توقع 2027 في الفقرتين الرابعة والخامسة بعد أن ورد في العنوان الفرعي.",
-              "repair": "تُجمع الهجمات في فقرة واحدة تبدأ بثماني ناقلات يوم الخميس، ثم تفصيل الناقلات الست، ثم رد فعل الأسعار. ويُدمج توقع 2027 في فقرة واحدة تضاف إليها كلفة الشحن من الخليج الأميركي إلى أوروبا."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "نسبة 80% منسوبة إلى تقديرات المصرف وفق SOURCE 1، والفارق 7 دولارات محدد بالعام المقبل، وصيغة «على الأرجح» محفوظة في المقدمة. أما SOURCE 2 فيورد «أكثر من 80%» من بيانات تتبع أولية، وهو مصدر مختلف لا يناقض المسودة.",
-              "repair": "يمكن وصف التراجع عن أكتوبر بأنه «طفيف» كما يرد في SOURCE 2 وSOURCE 3، بدل «تعثّر هذا التعافي» التي توحي بتراجع أكبر."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "revise",
-              "evidence": "العنوان يحدد الفاعل والتوقع وشرطه الزمني (حتى انتهاء الحرب)، وغولدمان ساكس اسم معروف. لكن العنوان الفرعي يقول «تعافت إلى 80%» من دون ذكر الشهر، مع أن رقم نوفمبر كان تراجعاً عن أكتوبر (SOURCE 1 وSOURCE 2 وSOURCE 3).",
-              "repair": "«المصرف يقدّر صادرات نفط الشرق الأوسط في نوفمبر بنحو 80% من مستواها قبل الحرب، وتعافيها يحتاج ناقلات أكثر من أسطول قلّصه الصراع»."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المسودة تحمل السبب الذي ذكره المصرف كاملاً الآن: تقلص المعروض من الناقلات، والحاجة إلى ناقلات في خليج عمان، والحصار، ومخاطر هرمز. وتحمل المقارنة بمستويات ما قبل الحرب وتوقع 2027. لكنها تُسقط رد فعل السوق: تراجع الأسعار صباح الجمعة واتجاهها إلى مكسب أسبوعي بنحو 5% (SOURCE 2 وSOURCE 3). أما مربع «لماذا يهمّ» فينسب الحاجة إلى ناقلات إضافية إلى الهجمات بدل التحميل من ناقلة لأخرى، ويعيد عبارة العنوان الفرعي.",
-              "repair": "تضاف جملة رد فعل الأسعار إلى فقرة الهجمات. ويُعاد بناء المربع حول التوازن بين الطلب على الناقلات الذي يولده التحميل من ناقلة لأخرى والمعروض الذي تضيفه السفن الجديدة في 2027."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "عنصر العنوان (بقاء التكاليف مرتفعة وأسبابه) يُطوَّر مباشرة بعد المقدمة، وفقرة الهجمات تبدأ الآن بالحدث نفسه. لكن الفقرة الرابعة ما زالت تقول التراجع الجزئي والتدريجي مرتين، والقصة تنتهي على فارق برنت وغرب تكساس («وفي أسعار الخام نفسها…»)، وهو رقم لا يربطه أي مصدر بالشحن.",
-              "repair": "تُدمج صيغتا التوقع في الفقرة الرابعة في صيغة واحدة. ويُلحق فارق برنت وغرب تكساس بفقرة توقعات 2027 بجملة واحدة بدل أن يكون فقرة ختامية مستقلة."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "«بلغت في المتوسط 80% من مستوياتها قبل الحرب» في المتن بلا شهر. ويرد الرقم في SOURCE 2 وSOURCE 3 «أكثر من 80%» منسوباً إلى بيانات أولية لتتبع الناقلات، وفي SOURCE 1 متوسطاً قدّره غولدمان ساكس لنوفمبر. اعتماد صيغة المصرف مقبول بشرط ذكر الشهر. أما «صباح الجمعة» فيوافق توقيت نشر SOURCE 1.",
-              "repair": "«وقدّر المصرف أن صادرات النفط من الشرق الأوسط بلغت في المتوسط في نوفمبر 80% من مستوياتها قبل الحرب…»."
-            }
-          }
-        }
-      ],
-      "lastCut": 1,
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "writer",
-        "s": 195,
-        "calls": 14,
-        "tiers": [
-          "handout got 8 0s: rights 8",
-          "plan 18s 1c",
-          "place got 192 new 73 fit 13 saw 13 21s 3c: unread 3 file 33 quality 2 used 6 subject 43 front 2 abroad 3 judge 3",
-          "sources got 87 new 32 fit 11 saw 7 55s 4c: unread 4 file 9 subject 17 used 18 front 1 quality 4 rights 1 judge 1",
-          "writer got 54 new 8 fit 4 saw 4 25s 2c: file 17 used 7 quality 1 rights 2 subject 8",
-          "subject got 159 new 31 fit 13 saw 12 57s 2c: unread 6 file 33 subject 29 used 22 front 2 rights 6 quality 8",
-          "people got 100 new 18 fit 2 saw 2 9s 1c: file 67 subject 16 judge 1",
-          "compare nothing 9s 1c"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "قالت غولدمان ساكس إن الصراع قلّص فعلياً المعروض من ناقلات الخام، فيما يتطلب تعافي صادرات الخليج مزيداً من الناقلات في خليج عمان لعمليات التحميل من ناقلة لأخرى",
-          "source": 2
-        },
-        {
-          "fact": "استُهدفت ناقلتان قرب أنشط مركزين للتحميل من ناقلة لأخرى قبالة سواحل الإمارات وعُمان، وفق رويترز",
-          "source": 1
-        },
-        {
-          "fact": "قدّرت غولدمان ساكس أن صادرات النفط من الشرق الأوسط بلغت في المتوسط 80% من مستويات ما قبل الحرب في نوفمبر",
-          "source": 1
-        }
-      ],
-      "slug": "goldman-sachs-freight-costs-high-mideast-war-e2d74a",
-      "title": "غولدمان ساكس ترجّح بقاء تكاليف الشحن مرتفعة حتى انتهاء حرب الشرق الأوسط",
+      "slug": "egypt-central-bank-energy-risk-shipping-01e8ad",
+      "title": "المركزي المصري يتريث بين تضخم متسارع وحرب يُرجَّح أن تبقي الشحن مكلفاً",
       "score": 8,
       "image": "photo"
     }
   ],
   "llm": {
-    "calls": 66,
-    "failures": 1,
+    "calls": 25,
+    "failures": 0,
     "refused": 0,
-    "promptTokens": 1222831,
-    "completionTokens": 246383,
-    "cacheReadTokens": 191490,
-    "costUsd": 9.3711,
+    "promptTokens": 416650,
+    "completionTokens": 112689,
+    "cacheReadTokens": 105089,
+    "costUsd": 3.64,
     "byModel": {
-      "claude-cli/claude-opus-5-5": 66
+      "claude-cli/claude-opus-5-5": 25
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 161134,
+        "in": 7850,
         "read": 0,
-        "out": 4236,
-        "usd": 0.7293
-      },
-      "desk": {
-        "calls": 12,
-        "in": 124641,
-        "read": 82002,
-        "out": 57291,
-        "usd": 1.7526
+        "out": 1543,
+        "usd": 0.0623
       },
       "writer": {
-        "calls": 12,
-        "in": 224936,
-        "read": 109488,
-        "out": 89777,
-        "usd": 2.9048
+        "calls": 5,
+        "in": 74425,
+        "read": 36754,
+        "out": 30131,
+        "usd": 0.9677
+      },
+      "desk": {
+        "calls": 6,
+        "in": 58681,
+        "read": 68335,
+        "out": 43773,
+        "usd": 1.1825
       },
       "critic": {
-        "calls": 10,
-        "in": 179342,
+        "calls": 5,
+        "in": 75187,
         "read": 0,
-        "out": 44763,
-        "usd": 1.6127
+        "out": 19755,
+        "usd": 0.6959
       },
       "checker": {
-        "calls": 4,
-        "in": 31407,
+        "calls": 1,
+        "in": 13150,
         "read": 0,
-        "out": 22717,
-        "usd": 0.58
+        "out": 12148,
+        "usd": 0.2956
       },
       "vision": {
-        "calls": 27,
-        "in": 309881,
+        "calls": 7,
+        "in": 82268,
         "read": 0,
-        "out": 27599,
-        "usd": 1.7917
+        "out": 5339,
+        "usd": 0.436
       }
     }
   },
   "log": [
-    "[11:23:27] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
-    "[11:23:27] image: set aside \"Crude Oil Tanker in Port Arthur, Texas.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: set aside \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: dropped \"Aerial shot of a large tanker ship in calm ocean waters, showcasing it\" — names too little of oil, tanker, deck, pipelines",
-    "[11:23:27] image: dropped \"Red cargo ship docked at oil refinery during sunset, showcasing indust\" — names too little of oil, tanker, deck, pipelines",
-    "[11:23:27] image: dropped \"Aerial view of a ship docking at an industrial port with storage tanks\" — names too little of oil, tanker, deck, pipelines",
-    "[11:23:27] image: \"Oil refinery facility with tanker wagons in Trzebinia, Lesser Poland V\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
-    "[11:23:27] image: set aside \"Huge oil tanker equipped with cranes docked at sea. Industrial maritim\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] commons \"oil tanker at sea\": 15 usable of 20",
-    "[11:23:27] image: set aside \"Solomon Sea (oil tanker), in the Solent, England.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: set aside \"Oil Tanker Koala. Saint Petersburg. 2026.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: set aside \"Oil tanker approaching FPSO.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: dropped \"BARC carrying a fuel tanker approaches an oiler.jpg\" — dated 1967, an archival picture",
-    "[11:23:27] image: dropped \"Grootste tanker in Europoort, de Sea Spray aan de loskade, Bestanddeel\" — dated 1967, an archival picture",
-    "[11:23:27] image: set aside \"A large LNG tanker ship on the ocean at sunset, capturing the tranquil\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:27] image: set aside \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:23:48] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1687 in=11592 read=0 out=1942 attempt=1 ms=19369",
-    "[11:23:48] image: \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" names the story's topic without saying its point (This is closest to the sources' photo: an elevated view of a laden tanker's red cargo deck and pipelines, with the ship whole, large and moving in daylight. It ); checked now and kept in reserve while the desk looks further",
-    "[11:23:53] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=295 in=8775 read=0 out=430 attempt=1 ms=5476",
-    "[11:23:53] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\": The frame shows a Yasa Shipping tanker in winter Halifax, Canada, with «YASA» painted large on its hull, and the caption",
-    "[11:24:13] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1684 in=11622 read=0 out=1921 attempt=1 ms=19209",
-    "[11:24:13] image: vision rejected all candidates (No candidate matches the source's laden crude tanker at sea cleanly enough to run. #1 is a docked chemical tanker whose most legible feature is the 'ODFJELL TANKERS' lettering, so it would read as that firm's picture in a Gulf-attack story. #2 is an inland barge in a river lock. #3 is a barge at an Indian container port. #4 is a distant LNG carrier at a Croatian terminal, the wrong kind of ship. #5 is a tanker under way but carries the photographer's © credit stamped in the corner. #6 is a Sharjah skyline. Leave it to later searches.)",
-    "[11:24:13] image: tier 3, the writer's own subjects: oil tanker | ship-to-ship transfer tanker | Gulf of Oman tanker",
-    "[11:24:13] commons \"oil tanker 2026\": 11 usable of 12",
-    "[11:24:13] commons \"oil tanker\": 8 usable of 12",
-    "[11:24:13] image: set aside \"ISABELLA (IMO 1014096), Crude Oil Tanker pic2.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:13] image: set aside \"Advantage Smooth, Crude Oil Tanker, IMO 9999620, Calandkanaal pic2.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:13] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
-    "[11:24:14] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:14] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:15] commons \"ship-to-ship transfer tanker 2026\": 1 usable of 6",
-    "[11:24:16] commons \"ship-to-ship transfer tanker\": 5 usable of 12",
-    "[11:24:16] image: dropped \"A matter a scale.jpg\" — names too little of ship-to-ship, transfer, tanker",
-    "[11:24:16] image: dropped \"Ship on lower Mississippi.jpeg\" — names too little of ship-to-ship, transfer, tanker",
-    "[11:24:16] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:17] commons \"Gulf of Oman tanker 2026\": 0 usable of 0",
-    "[11:24:17] commons \"Gulf of Oman tanker\": 10 usable of 12",
-    "[11:24:17] image: dropped \"German oiler Spessart (A1442) underway in the Gulf of Oman on 4 Octobe\" — names too little of tanker",
-    "[11:24:17] image: dropped \"Khalig-fars-Persian-Gulf 01.jpg\" — names too little of tanker",
-    "[11:24:17] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of tanker",
-    "[11:24:17] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of tanker",
-    "[11:24:17] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of tanker",
-    "[11:24:17] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of tanker",
-    "[11:24:32] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1168 in=12589 read=0 out=1390 attempt=1 ms=14253",
-    "[11:24:32] image: \"STS operations on suezmax oil tanker.jpg\" names the story's topic without saying its point (This is the only candidate that shows the ship-to-ship transfer of crude the story turns on: two tankers side by side in open sea, in daylight, sharp, and the m); checked now and kept in reserve while the desk looks further",
-    "[11:24:38] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=452 in=9627 read=0 out=539 attempt=1 ms=6327",
-    "[11:24:38] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"STS operations on suezmax oil tanker.jpg\": A clear, sharp, unwatermarked view of two oil tankers alongside each other in a ship-to-ship transfer at open sea, the v",
-    "[11:24:38] image: tier 4, the story's point and its subject: oil tankers Strait of Hormuz | ship-to-ship oil transfer | tankers anchored Fujairah | oil tanker | oil tanker at sea | ship-to-ship transfer tankers",
-    "[11:24:39] pexels \"ship-to-ship oil transfer\": 8 usable",
-    "[11:24:39] pexels \"oil tanker at sea\": 8 usable",
-    "[11:24:39] pexels \"oil tanker\": 8 usable",
-    "[11:24:39] pexels \"tankers anchored Fujairah\": 8 usable",
-    "[11:24:39] pexels \"ship-to-ship transfer tankers\": 8 usable",
-    "[11:24:39] pexels \"oil tankers Strait of Hormuz\": 8 usable",
-    "[11:24:39] commons \"oil tankers Strait of Hormuz\": 13 usable of 14",
-    "[11:24:39] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-116 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-093 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-314 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-152 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-114 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"120812-N-XO436-025 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
-    "[11:24:39] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Top-down view of cargo ship and tugboats in turquoise waters near Butt\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Aerial shot of a red cargo ship navigating the Bosphorus Strait near I\" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"Cargo ship navigating through Bosphorus Strait, Istanbul under cloudy \" — names too little of oil, tankers",
-    "[11:24:39] image: dropped \"A large oil tanker navigates the Bosphorus Strait with Istanbul's skyl\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[11:24:39] image: set aside \"Large industrial tanker ships navigating the open sea under a clear sk\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:39] image: dropped \"Oil tanker navigating the Bosphorus Strait with the Istanbul cityscape\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[11:24:39] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:40] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:41] commons \"ship-to-ship oil transfer\": 14 usable of 24",
-    "[11:24:41] image: dropped \"Oil spills ship wreck.jpg\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: dropped \"Ship «Empress Maria» in storm.jpg\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: dropped \"Henry Robins - Her Majesty’s Ship Clio.jpg\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: dropped \"Ship werck oil spills aerial view.jpg\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: dropped \"Ship on lower Mississippi.jpeg\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
-    "[11:24:41] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
-    "[11:24:41] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
-    "[11:24:41] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of ship-to-ship, oil, transfer",
-    "[11:24:41] image: set aside \"Aerial shot of oil tankers and storage facility in North Jakarta, Indo\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:41] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:41] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:42] commons \"tankers anchored Fujairah\": 0 usable of 0",
-    "[11:24:42] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:24:43] commons \"anchored Fujairah\": 1 usable of 1",
-    "[11:24:43] image: set aside \"A fleet of cargo ships anchored offshore against a serene ocean backdr\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:43] image: \"Aerial shot of a tanker ship anchored in the vibrant blue Ligurian Sea\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
-    "[11:24:43] image: dropped \"Cargo ships navigate a foggy ocean, highlighting global logistics and \" — names too little of tankers, anchored",
-    "[11:24:43] image: dropped \"Aerial view of a ship docking at an industrial port with storage tanks\" — names too little of tankers, anchored",
-    "[11:24:43] commons \"oil tanker\": 19 usable of 24",
-    "[11:24:43] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
-    "[11:24:43] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
-    "[11:24:43] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:43] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[11:24:44] commons \"oil tanker at sea\": 17 usable of 24",
-    "[11:24:44] image: dropped \"BARC carrying a fuel tanker approaches an oiler.jpg\" — dated 1967, an archival picture",
-    "[11:24:44] image: dropped \"Grootste tanker in Europoort, de Sea Spray aan de loskade, Bestanddeel\" — dated 1967, an archival picture",
-    "[11:24:44] image: dropped \"Grootste tanker in Europoort, de 116.000 ton metende Zweed Sea Spray, \" — dated 1967, an archival picture",
-    "[11:24:45] commons \"ship-to-ship transfer tankers\": 8 usable of 24",
-    "[11:24:45] image: dropped \"Ship on lower Mississippi.jpeg\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"Tankers in Scapa Flow - Mainland Orkney - kingsley - 29-JUN-09.JPG\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"Small tankers unload in Newtown Creek jeh.jpg\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"RuncornTanker.jpg\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"Aerial view of a ship docking at an industrial port with storage tanks\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"Cargo ships and a tugboat navigating blue seas under a cloudy sky, hig\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"Aerial view of a large cargo ship docked in an industrial harbor, show\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:24:45] image: dropped \"A cargo ship sails into the sunlit sea, passing other vessels in a ser\" — names too little of ship-to-ship, transfer, tankers",
-    "[11:25:06] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1787 in=12765 read=0 out=2013 attempt=1 ms=20519",
-    "[11:25:06] image: \"FAIRCHEM KISO. Tanker. (51757452236).jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[11:25:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=2604 in=13592 read=0 out=2855 attempt=1 ms=29151",
-    "[11:25:35] image: \"Hanne Knutsen and Loch Rannoch alongside at Jetty 4 for ship\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[11:25:35] image: the story's people first: David M. Solomon 2026 | David M. Solomon | ديفيد سولومون",
-    "[11:25:37] commons \"David M. Solomon 2026\": 0 usable of 20",
-    "[11:25:37] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:25:38] commons \"David M Solomon 2026\": 0 usable of 20",
-    "[11:25:39] commons \"David M Solomon\": 9 usable of 20",
-    "[11:25:39] image: dropped \"191111-D-BN624-0871.jpg\" — shows mark, not the story's people",
-    "[11:25:39] image: dropped \"Abner's Messenger before David (?); The Queen of Sheba Bringing Gifts \" — shows bringing, not the story's people",
-    "[11:25:39] image: dropped \"Abner's Messenger before David (?); The Queen of Sheba Bringing Gifts \" — shows bringing, not the story's people",
-    "[11:25:39] image: dropped \"David Colijns - Judgement of Solomon (1 Kings 3-16–28) - M.Ob.1571 MNW\" — names none of the story's people",
-    "[11:25:39] image: dropped \"Salomons dom.jpg\" — names none of the story's people",
-    "[11:25:39] image: dropped \"CMC Attends Solomon Islands Veteran's Day Memorial Service 170807-M-EL\" — soldiers or a patrol, and the story is not about the military",
-    "[11:25:39] image: dropped \"Lorenzo Veglia 2015 TCR Int Malaysia.jpg\" — names too little of david, solomon",
-    "[11:25:39] commons \"David M. Solomon\": 9 usable of 20",
-    "[11:25:39] image: dropped \"Lorenzo Veglia 2015 TCR Int Malaysia.jpg\" — names too little of david, solomon",
-    "[11:25:40] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:25:40] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[11:25:41] commons \"ديفيد سولومون\": 15 usable of 20",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: dropped \"Goldman Sachs Bloomberg Philanthropies Small Business Graduation (5290\" — shows moore, not the story's people",
-    "[11:25:41] image: people shortlist: ? Michelangelo, lunetta, Jesse - David - Solomon 01. | ? Jesse - David - Solomon.jpg",
-    "[11:25:44] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=0 in=11647 read=0 out=164 attempt=1 ms=2489",
-    "[11:25:44] image: vision rejected all candidates (Both candidates are the same Michelangelo fresco of the biblical figures Jesse, David and Solomon in the Sistine Chapel. They are paintings and a historical artwork, not news photographs, and they have nothing to do with Goldman Sachs, David M. Solomon, tankers or shipping costs. They matched only on the name in the search. A fallback should find a crude tanker under way in the Gulf in daylight.)",
-    "[11:25:54] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=638 in=12532 read=0 out=903 attempt=1 ms=9464",
-    "[11:25:54] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"STS operations on suezmax oil tanker.jpg\"",
-    "[11:25:54] published \"غولدمان ساكس ترجّح بقاء تكاليف الشحن مرتفعة حتى انتهاء حرب الشرق الأوسط\" -> goldman-sachs-freight-costs-high-mideast-war-e2d74a"
+    "[14:40:51] image: dropped \"Hostel near Marea (X)\" — names too little of central, bank",
+    "[14:40:51] image: dropped \"Modern office building with palm trees under a clear sky.\" — names too little of central, bank",
+    "[14:40:51] image: dropped \"Abu Simbel Temples, Abu Simbel, AG, EGY\" — names too little of central, bank",
+    "[14:40:51] image: dropped \"Stunning night view of illuminated skyscrapers and a bridge reflecting\" — names too little of central, bank",
+    "[14:40:51] image: dropped \"6th of October Bridge and Cairo Tower on the left\" — names too little of central, bank",
+    "[14:40:51] image: dropped \"Hieroglyphic Carvings, Temple of Hathor and Nefertari, Abu Simbel, AG,\" — names too little of central, bank",
+    "[14:40:51] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:40:51] openverse \"oil tanker at sea\": 10 usable of 20",
+    "[14:40:51] openverse \"Egyptian pounds\": 10 usable of 20",
+    "[14:40:51] pexels \"counting Egyptian pounds\": 8 usable",
+    "[14:40:52] openverse \"fuel station Egypt\": 1 usable of 1",
+    "[14:40:52] openverse \"pounds Egyptian\": 10 usable of 20",
+    "[14:40:52] commons \"oil tanker Strait of Hormuz\": 13 usable of 14",
+    "[14:40:52] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-116 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-093 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-314 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-152 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-114 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"120812-N-XO436-025 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"Oliver Hazzard Perry Class Frigate - from an 'Island AIr' De Havilland\" — names too little of oil, tanker",
+    "[14:40:52] image: set aside \"Cargo ships and oil tankers on the Bosporus strait, capturing global t\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:52] image: dropped \"USS Porter damaged in collision with oil tanker [Image 1 of 3]\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"Top-down view of cargo ship and tugboats in turquoise waters near Butt\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"USS Porter damaged in collision with oil tanker [Image 2 of 3]\" — a warship or weapon, and the story is not about the military",
+    "[14:40:52] image: dropped \"Aerial shot of a red cargo ship navigating the Bosphorus Strait near I\" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"Cargo ship navigating through Bosphorus Strait, Istanbul under cloudy \" — names too little of oil, tanker",
+    "[14:40:52] image: dropped \"A large oil tanker navigates the Bosphorus Strait with Istanbul's skyl\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[14:40:52] image: dropped \"Aerial view of a cargo ship navigating the Bosphorus in Istanbul, Türk\" — names too little of oil, tanker",
+    "[14:40:52] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:40:53] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:40:54] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:40:55] commons \"counting Egyptian pounds\": 5 usable of 8",
+    "[14:40:55] image: dropped \"American bee journal (1918) (17928763999).jpg\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Allen's catalogue for 1906 - choice strawberry plants and hundreds of \" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"A collection of voyages and travels- consisting of authentic writers i\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Spring 1897 (1897) (20525382086).jpg\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Historical buildings Kfar Hadar Hod Hasharon Avney Moreshet 3acf0126.j\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Journalist wearing a gas mask on Mansour Street.\" — names too little of counting, pounds",
+    "[14:40:55] image: set aside \"A detailed view of British £5 and £10 pound sterling notes with coins,\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:55] image: dropped \"King Tut Burial Mask\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Cairo cab\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Close-up of British coins and banknotes, showcasing different denomina\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Good News for the Photographers\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Egyptian National Railway - エジプト国鉄\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"ربع جنيه .. ثمن الروح المصرية\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Mercancías / Merchandise\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"A close-up view of various British coins and banknotes, representing c\" — names too little of counting, pounds",
+    "[14:40:55] image: set aside \"Egyptian pounds\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:55] image: dropped \"Lot 182\" — names too little of counting, pounds",
+    "[14:40:55] image: dropped \"Lot 182\" — names too little of counting, pounds",
+    "[14:40:56] commons \"Egyptian pounds\": 5 usable of 24",
+    "[14:40:56] image: dropped \"Obverse of Egyptian 20 piastres.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:40:56] image: dropped \"EGP 100 Pounds 2009 (Back).jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:40:56] image: dropped \"One Egyptian pound note.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:40:56] image: dropped \"1 Egyptian Pound Backside.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:40:56] image: dropped \"Close-up of British coins and banknotes, showcasing different denomina\" — names too little of pounds",
+    "[14:40:56] image: dropped \"A close-up view of various British coins and banknotes, representing c\" — names too little of pounds",
+    "[14:40:56] image: dropped \"Journalist wearing a gas mask on Mansour Street.\" — names too little of pounds",
+    "[14:40:56] image: dropped \"Close-up of various British pound coins and banknotes displaying Queen\" — shows elizabeth, elizabeth, not the story's people",
+    "[14:40:56] image: dropped \"King Tut Burial Mask\" — names too little of pounds",
+    "[14:40:56] image: dropped \"Colorful assortment of international paper currencies from various cou\" — names too little of pounds",
+    "[14:40:56] image: dropped \"Cairo cab\" — names too little of pounds",
+    "[14:40:56] image: dropped \"Good News for the Photographers\" — names too little of pounds",
+    "[14:40:56] commons \"oil tanker at sea\": 17 usable of 24",
+    "[14:40:56] image: set aside \"Oil tanker approaching FPSO.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:56] image: dropped \"BARC carrying a fuel tanker approaches an oiler.jpg\" — dated 1967, an archival picture",
+    "[14:40:56] image: dropped \"Grootste tanker in Europoort, de Sea Spray aan de loskade, Bestanddeel\" — dated 1967, an archival picture",
+    "[14:40:56] image: dropped \"Grootste tanker in Europoort, de 116.000 ton metende Zweed Sea Spray, \" — dated 1967, an archival picture",
+    "[14:40:56] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:56] image: dropped \"Show me the energy sources!\" — names too little of oil, tanker, sea",
+    "[14:40:56] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:56] image: set aside \"Large oil tanker on the ocean near the coast, sailing under a vibrant \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:56] image: set aside \"A large LNG tanker ship on the ocean at sunset, capturing the tranquil\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:56] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:57] commons \"fuel station Egypt\": 6 usable of 12",
+    "[14:40:57] image: dropped \"CairoHorseDrawnFuelTransport.jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[14:40:57] image: dropped \"SAM S-75 Dvina. ЗРК С-75 \"Двина\" (7322067464).jpg\" — names too little of fuel, station",
+    "[14:40:57] image: dropped \"A modern petrol station with a clear blue sky backdrop, showcasing fue\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[14:40:57] image: set aside \"Nighttime view of an illuminated Shell gas station with cars parked an\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:40:57] image: dropped \"Close-up of a vintage gasoline pump with 'Gasoil Optimum' label in blu\" — names too little of fuel, station",
+    "[14:40:57] image: dropped \"Oil tanker, gas tanker in the high sea Refinery Industry cargo ship (5\" — taken in Croatia, which the story does not name",
+    "[14:41:17] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1657 in=11839 read=0 out=1881 attempt=1 ms=19048",
+    "[14:41:17] image: \"A large red oil tanker named Bow Excellence docked at a harb\" names the story's topic without saying its point (None of the candidates shows the central bank, its governor or Egyptian notes. The coins are flat archival scans. The Kom Ombo railcars and the windshield shot ); checked now and kept in reserve while the desk looks further",
+    "[14:41:21] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=247 in=9285 read=0 out=331 attempt=1 ms=4219",
+    "[14:41:21] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"A large red oil tanker named Bow Excellence docked at a harb\": «ODFJELL TANKERS», a company the story never names, is painted large across the hull and is among the most legible thing",
+    "[14:41:31] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=781 in=11809 read=0 out=977 attempt=1 ms=9879",
+    "[14:41:31] image: \"Fueling workers in egypt.jpg\" names the story's topic without saying its point (This is the only candidate that fits: a working Egyptian filling station (Egyptian plates) pictures the 10 December fuel price rise at the heart of the inflatio); checked now and kept in reserve while the desk looks further",
+    "[14:41:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1362 in=9215 read=0 out=1477 attempt=1 ms=16095",
+    "[14:41:47] image: second check (claude-cli/claude-opus-5-5) AMATEUR — refused \"Fueling workers in egypt.jpg\": A casual phone snapshot of an Egyptian filling station at night: storefront glare, a cut-off 'Emarat Misr' sign, a clutt",
+    "[14:42:18] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=2918 in=9085 read=0 out=3025 attempt=1 ms=30458",
+    "[14:42:18] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"Fueling workers in egypt.jpg\": A clearly lit Egyptian filling station, with a worker pumping fuel into an Egyptian-plated car, illustrates the 10 Decem",
+    "[14:42:18] image: \"Fueling workers in egypt.jpg\" held back as the last resort, should no professional photograph be found (taken in the story's own country)",
+    "[14:42:18] image: the story's people first: Hassan Abdalla 2026 | Hassan Abdalla | حسن عبد الله",
+    "[14:42:18] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:42:19] commons \"Hassan Abdalla 2026\": 0 usable of 2",
+    "[14:42:20] commons \"Hassan Abdalla\": 4 usable of 10",
+    "[14:42:20] image: dropped \"5. Islamic Solidarity Games 2021 Konya Athletics Men 20220810 2.jpg\" — names too little of hassan, abdalla",
+    "[14:42:20] image: dropped \"History for ready reference, from the best historians, biographers, an\" — names too little of hassan, abdalla",
+    "[14:42:20] commons \"Hassan Abdalla\": 4 usable of 10",
+    "[14:42:20] image: dropped \"5. Islamic Solidarity Games 2021 Konya Athletics Men 20220810 2.jpg\" — names too little of hassan, abdalla",
+    "[14:42:20] image: dropped \"History for ready reference, from the best historians, biographers, an\" — names too little of hassan, abdalla",
+    "[14:42:21] commons \"حسن عبد الله\": 8 usable of 20",
+    "[14:42:21] image: dropped \"عبد الجبار عبد الله الصحفي وفيلسوف الاجتماع بقلم شهاب احمد حسن الحميد.\" — names none of the story's people",
+    "[14:42:21] image: dropped \"حسن الهويمل ظافر العمري عبد الله الحيدري أيمن ذو الغنى.jpg\" — names none of the story's people",
+    "[14:42:21] image: dropped \"Sayyid Mohammed Statue in Jigjiga.jpg\" — names too little of حسن, عبد, الله",
+    "[14:42:21] image: dropped \"Nimieri and Turabi 1982.jpg\" — names too little of حسن, عبد, الله",
+    "[14:42:21] image: dropped \"HassanAlTurabi RomanDeckert Feb2015.jpg\" — names too little of حسن, عبد, الله",
+    "[14:42:21] image: set aside \"حسن عبد الله.jpg\" — a 2016 photograph of a person, older than 2018",
+    "[14:42:21] image: set aside \"HassanAbdallaProfPic.jpg\" — a 2011 photograph of a person, older than 2018",
+    "[14:42:21] image: people shortlist: 2021 ملك شحاذين في تعليقات.jpg",
+    "[14:42:25] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=201 in=11644 read=0 out=339 attempt=1 ms=4546",
+    "[14:42:25] image: vision rejected all candidates (The only candidate is not Egypt's central bank governor Hassan Abdalla. It is an amateur, square-format selfie of an Iraqi teenager who shares the name, with a demeaning self-published label. Running it would be misleading and would expose a private individual, a minor. No candidate fits, so the fallback should find a suitable scene instead.)",
+    "[14:42:25] image: nothing of them since 2018 fits; their newest older photographs, run as file photos: 2016 حسن عبد الله.jpg | 2011 HassanAbdallaProfPic.jpg",
+    "[14:42:33] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=481 in=10148 read=0 out=680 attempt=1 ms=7024",
+    "[14:42:33] image: vision rejected all candidates (Both photos show Hassan Abdalla, but neither shows him as central bank governor or at a rate decision. No. 1 is from a 2015 IIF conference, when he was a commercial banker, and shows him speaking at an unrelated event. The story is about the bank's rate hold and inflation, not about him personally, and the text does not name him. No. 2 is a 2011 office studio portrait, almost square rather than landscape, and older still. Choose none so a fallback can find a picture of the Central Bank of Egypt or the sector.)",
+    "[14:42:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=85 in=3065 read=0 out=140 attempt=1 ms=2192",
+    "[14:42:35] image: last resort: the headline is not Central Bank of Egypt's own decision on rates or its currency, so its building is not searched",
+    "[14:42:35] image: last resort: Egyptian pound banknotes Egypt | Egyptian pound banknotes | Egyptian pound banknotes industrial",
+    "[14:42:36] commons \"Egyptian pound banknotes Egypt\": 5 usable of 24",
+    "[14:42:36] image: dropped \"1 Egyptian Pound Backside.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:42:36] image: dropped \"One Egyptian pound note.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:42:36] image: dropped \"Egypt 1 pound obverse.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:42:36] image: set aside \"EgyptianPounds.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:42:36] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:42:37] commons \"Egyptian pound banknotes\": 4 usable of 24",
+    "[14:42:37] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:42:38] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:42:38] commons \"Egyptian pound banknotes industrial\": 0 usable of 0",
+    "[14:42:39] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[14:42:40] commons \"industrial Egyptian\": 14 usable of 24",
+    "[14:42:40] image: dropped \"All Gizah Pyramids.jpg\" — names too little of industrial",
+    "[14:42:40] image: dropped \"Egypt '3973' Luxor station 1006 03.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt '2411' Luxor station 1006 01.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt '3973' Luxor station 1006 01.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt Luxor station clerestory coach 1006.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt '2130' Luxor station 1006 01.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt Aswan - Kom Ombo train to Luxor 1006 02.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Industrial Devlopment Bank.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[14:42:40] image: dropped \"Egypt Luxor sugar cane railway on West Bank 1006 02.jpg\" — dated 2004, an archival picture",
+    "[14:42:40] image: dropped \"Egypt Luxor sugar cane railway on West Bank 1006 01.jpg\" — dated 2004, an archival picture",
+    "[14:42:46] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=324 in=11059 read=0 out=472 attempt=1 ms=5494",
+    "[14:42:46] image: vision rejected all candidates (fallback pass) (None fits. Photo 1 is a wide panorama of an industrial zone that shows rooftops rather than shipping, rates or inflation. Photo 2 is a tourist snapshot of a Nile phosphate quay with bystanders, which is off-topic and folkloric. Photo 3 is a flat scan of a banknote's face, which the rules explicitly refuse.)",
+    "[14:42:46] image: the snapshot held back was taken in the story's own country and reads at a glance; it runs before any illustration from elsewhere: \"Fueling workers in egypt.jpg\"",
+    "[14:42:46] published analysis \"المركزي المصري يتريث بين تضخم متسارع وحرب يُرجَّح أن تبقي الشحن مكلفاً\" -> egypt-central-bank-energy-risk-shipping-01e8ad"
   ]
 }

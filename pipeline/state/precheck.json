@@ -20275,6 +20275,34 @@
           ]
         }
       ]
+    },
+    "egypt-central-bank-energy-risk-shipping-01e8ad": {
+      "at": "2026-12-18T14:40:01.315Z",
+      "title": "المركزي المصري يتريث بين تضخم متسارع وحرب يُرجَّح أن تبقي الشحن مكلفاً",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 41,
+            "checked": 41,
+            "supported": 35,
+            "weak": 4,
+            "noEvidence": 1,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
