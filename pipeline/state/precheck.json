@@ -19794,6 +19794,235 @@
           "noted": []
         }
       ]
+    },
+    "ecb-raises-rates-energy-shock-inflation-02961b": {
+      "at": "2026-12-18T00:09:57.832Z",
+      "title": "المركزي الأوروبي يرفع الفائدة إلى 2.75% مع استمرار صدمة الطاقة",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v75",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 22,
+            "weak": 4,
+            "noEvidence": 4,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 3,
+            "kept": [
+              {
+                "sentence": "وتسري الأسعار الجديدة اعتباراً من 23 ديسمبر، لتكون الأعلى منذ فبراير 2025.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "وأشار البنك إلى أن الاقتصاد واصل النمو بوتيرة أبطأ، بدعم من التوسع العالمي في البنية التحتية للذكاء الاصطناعي والإنفاق الحكومي على البنية التحتية والدفاع، وحذّر من أن الآفاق لا تزال شديدة الغموض، وأن مخاطر النمو تميل إلى الهبوط، لا سيما على المدى القريب.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "ولم يلتزم مجلس المحافظين مسبقاً بمسار محدد للفائدة، وقال إنه سيتخذ قراراته اجتماعاً باجتماع، بناءً على البيانات الواردة وتقييمه لآفاق التضخم ومخاطرها.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "micron-shares-fall-despite-record-revenue-a0548d": {
+      "at": "2026-12-18T00:26:56.362Z",
+      "title": "سهم «مايكرون» الأمريكية لرقائق الذاكرة يهبط بأكثر من 6% رغم إيرادات قياسية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v75",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 28,
+            "weak": 3,
+            "noEvidence": 1,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 4,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 1,
+              "field": "title",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "سهم «مايكرون» الأمريكية لرقائق الذاكرة يهبط بأكثر من 6% رغم إيرادات قياسية",
+              "quote": "Com um ganho de cerca de 200% no ano até o fim da sessão desta quinta-feira, 17, as ações da Micron não resistiam a uma realização e caíam 5% no after hours de Nova York, por volta de 18h18 (de Brasília).",
+              "source": "InfoMoney",
+              "sourceN": 4,
+              "correction": ""
+            },
+            {
+              "id": 3,
+              "field": "lede",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "هبط سهم «مايكرون تكنولوجي» الأمريكية لرقائق الذاكرة بأكثر من 6% في التداولات الممتدة الخميس، بعدما توقعت إيرادات بنحو 68 مليار دولار في الربع الثاني من سنتها المالية، أعلى من متوسط تقديرات المحللين لكن دون بعضها.",
+              "quote": "Com um ganho de cerca de 200% no ano até o fim da sessão desta quinta-feira, 17, as ações da Micron não resistiam a uma realização e caíam 5% no after hours de Nova York, por volta de 18h18 (de Brasília).",
+              "source": "InfoMoney",
+              "sourceN": 4,
+              "correction": ""
+            },
+            {
+              "id": 5,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "هبوط السهم في التداولات الممتدة الخميس: أكثر من 6%",
+              "quote": "Com um ganho de cerca de 200% no ano até o fim da sessão desta quinta-feira, 17, as ações da Micron não resistiam a uma realização e caíam 5% no after hours de Nova York, por volta de 18h18 (de Brasília).",
+              "source": "InfoMoney",
+              "sourceN": 4,
+              "correction": ""
+            },
+            {
+              "id": 35,
+              "field": "table",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "المقياس: ربحية السهم المتوقعة للربع الثاني (دولار) · الشركة: نحو 43.50 · تقديرات المحللين: 42.03 · مصدر التقديرات: الشرق بلومبرغ",
+              "quote": "For the fiscal second quarter, Micron forecast revenue of about $68 billion and earnings per share of $43.15. Analysts polled by LSEG had expected $67.64 billion in revenue and earnings of $42.33 per share.",
+              "source": "CNBC",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "oil-extends-gains-iran-hits-eight-tankers-484f85": {
+      "at": "2026-12-18T00:43:03.335Z",
+      "title": "النفط يواصل صعوده مع أعلى عدد يومي للناقلات المستهدفة منذ بدء الحرب",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v75",
+      "ok": true,
+      "repairs": 2,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 28,
+            "checked": 28,
+            "supported": 24,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 10,
+              "field": "body",
+              "class": "attribution",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وتوزعت الضربات الأربعاء بين محيط ميناء البصرة العراقي وشرق رأس الخفجي السعودية وقرب الفجيرة الإماراتية، قبل أن تبلغ مضيق هرمز صباح الخميس، بحسب تحليل للحوادث يستند إلى بيانات المصادر الأمنية البحرية، وأظهر التحليل أن ست ناقلات من الثماني المستهدفة كانت محملة بالنفط الخام.",
+              "quote": "وأظهر تحليل للحوادث، استناداً إلى بيانات مصادر أمنية بحرية تتابع الهجمات مباشرة، أن 6 من الناقلات الثماني المستهدفة في الهجمات الأخيرة كانت تحمل النفط الخام.",
+              "source": "Asharq Al-Awsat",
+              "sourceN": 3,
+              "correction": "The analysis of maritime security source data is cited only for six of the eight tankers carrying crude; the locations and timing of the strikes come from the Iraqi army, UKMTO, port officials and the outlets' own reporting, not from that analysis."
+            }
+          ],
+          "noted": [
+            {
+              "id": 19,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "ثم قال الحرس الثوري الإيراني ليلاً إن ناقلتين أخريين انفجرتا واحترقتا بعد ارتطامهما بألغام بحرية شمال ميناء خصب العُماني، ليرتفع عدد الناقلات المصابة منذ صباح الخميس إلى أربع بحسب روايته.",
+              "quote": "وقالت بحرية الحرس الثوري الإيراني يوم الأربعاء إن أربع ناقلات نفط اشتعلت فيها النيران في مضيق هرمز، معلنة دخول مرحلة جديدة من «إدارة» هذا الممر المائي ذي الأهمية الاستراتيجية.",
+              "source": "Asharq Al-Awsat",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 26,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 10,
+              "field": "body",
+              "class": "period",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وتوزعت الضربات الأربعاء بين محيط ميناء البصرة العراقي وشرق رأس الخفجي السعودية وقرب الفجيرة الإماراتية، قبل أن تبلغ مضيق هرمز صباح الخميس.",
+              "quote": "وقالت بحرية الحرس الثوري الإيراني يوم الأربعاء إن أربع ناقلات نفط اشتعلت فيها النيران في مضيق هرمز، معلنة دخول مرحلة جديدة من «إدارة» هذا الممر المائي ذي الأهمية الاستراتيجية.",
+              "source": "Asharq Al-Awsat",
+              "sourceN": 3,
+              "correction": "The IRGC navy said on Wednesday that four tankers had caught fire in the Strait of Hormuz, so the sources do not show the strikes reaching Hormuz only on Thursday morning."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 2,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 27,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
