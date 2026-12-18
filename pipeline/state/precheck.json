@@ -20141,6 +20141,34 @@
           "noted": []
         }
       ]
+    },
+    "students-shift-away-from-ai-exposed-careers-43939d": {
+      "at": "2026-12-18T10:14:02.568Z",
+      "title": "باحثون في «جوجل ديب مايند»: الطلاب يبتعدون عن المهن المعرّضة للذكاء الاصطناعي",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 29,
+            "supported": 28,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
