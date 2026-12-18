@@ -20023,6 +20023,124 @@
           "noted": []
         }
       ]
+    },
+    "bank-of-japan-raises-rates-31-year-high-5da60c": {
+      "at": "2026-12-18T06:16:19.161Z",
+      "title": "بنك اليابان يرفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 26,
+            "weak": 4,
+            "noEvidence": 4,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 36,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وفي تعاملات الجمعة، تراجع الدولار 0.40% إلى 160.85 ين، وارتفع مؤشر نيكاي 225 بنسبة 1.12% إلى 60434.01 نقطة.",
+              "quote": "قلّص الين الياباني مكاسبه أمام الدولار إلى 0.1% عقب قرار رفع الفائدة، بعدما ارتفع بما يصل إلى 0.3% مسجلاً 161 يناً للدولار.",
+              "source": "Asharq Business",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "unsourced": {
+            "asked": 4,
+            "kept": [
+              {
+                "sentence": "رفع بنك اليابان سعر فائدته الرئيسي 25 نقطة أساس إلى 1.5% الجمعة، وهو أعلى مستوى منذ 1995، بعد ساعات من بيانات حكومية أظهرت تسارع التضخم الأساسي إلى 2.6% في نوفمبر، وسط ضعف الين.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "وقال إن ضغوط الأسعار في التعاملات بين الشركات تنتقل بوضوح إلى المستهلكين، وإن وتيرة ارتفاع أسعار المنتجين على أساس سنوي ظلت مرتفعة بفعل الطلب المرتبط بالذكاء الاصطناعي وارتفاع أسعار النفط الخام وتراجع الين.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "ويرجّح البنك أن يتسارع مؤشر الأسعار باستثناء الأغذية الطازجة إلى مستوى أعلى بوضوح من 2%، وأن يواصل الاقتصاد نمواً معتدلاً، وإن كان يتوقع أن يضغط على النشاط ارتفاعُ أسعار الطاقة والمواد الخام منذ مطلع الربيع بسبب الوضع في الشرق الأوسط.",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "ولا تزال أسعار الفائدة الحقيقية في تقديره منخفضة والأوضاع المالية تيسيرية، ويتوقع أن تبقى كذلك بعد الرفع.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "humain-mobile-power-stations-data-centers-721ad6": {
+      "at": "2026-12-18T06:31:48.340Z",
+      "title": "«هيوماين» السعودية تتعاقد على ست محطات كهرباء متنقلة لتشغيل مراكز بياناتها",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 25,
+            "checked": 25,
+            "supported": 23,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "egypt-jordan-extend-fsru-lng-agreement-55df37": {
+      "at": "2026-12-18T06:43:00.310Z",
+      "title": "مصر والأردن تمددان عاماً إضافياً اتفاق استخدام وحدات التغويز المصرية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 16,
+            "checked": 16,
+            "supported": 16,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

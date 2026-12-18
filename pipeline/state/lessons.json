@@ -274,10 +274,12 @@
     "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:57dcfbb2",
     "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:9badf1e2",
     "egypt-central-bank-holds-rates-fuel-hike-63196f:6251eb2b",
-    "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701"
+    "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701",
+    "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
+    "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82"
   ],
-  "version": 75,
-  "updatedAt": "2026-12-17T23:57:45.184Z",
+  "version": 76,
+  "updatedAt": "2026-12-18T05:58:46.920Z",
   "lessons": [
     {
       "id": "L1",
@@ -416,11 +418,12 @@
         "irgc-hormuz-closed-three-tankers-mines-92bbd3:450cc6e2",
         "saudi-arabia-saudisation-financial-professions-50-percent-bf921a:e983025c",
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:127f0b3c",
-        "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:57dcfbb2"
+        "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:57dcfbb2",
+        "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce"
       ],
-      "seen": 65,
+      "seen": 66,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-11-23T23:00:08.305Z",
+      "lastSeen": "2026-12-18T05:58:46.920Z",
       "status": "active",
       "previous": [
         "Credit each sentence to whom the source credits it. An outlet's background, inference or own tally is not the official's statement; a data firm cited for one figure owns only that figure; a quoted analyst's forecast is not the outlet's view. Add no conclusion nobody drew.",
@@ -619,11 +622,12 @@
         "gulf-states-sign-railway-link-agreement-36de9b:069419b4",
         "china-extends-us-tariff-suspension-two-months-ec7ccf:96e1b26c",
         "germany-trade-surplus-shrinks-september-imports-271dbf:162901e2",
-        "saudi-banks-lead-tasi-below-10000-wall-street-selloff-492040:1a1953de"
+        "saudi-banks-lead-tasi-below-10000-wall-street-selloff-492040:1a1953de",
+        "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82"
       ],
-      "seen": 36,
+      "seen": 37,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-11-22T22:49:27.481Z",
+      "lastSeen": "2026-12-18T05:58:46.920Z",
       "status": "active",
       "previous": [
         "Take each event's day from the source's sentence about that event: 'this weekend' is not 'this week', and the event's day is not the report's publication date. Convert a weekday by counting back from publication. Keep announcements, remarks and replies on their own days.",
@@ -840,16 +844,6 @@
   ],
   "model": "claude-cli/claude-opus-5-5",
   "history": [
-    {
-      "at": "2026-09-27T05:31:23.592Z",
-      "mistakes": 5,
-      "applied": [
-        "reinforce L1 (+2; reworded at most once a week)",
-        "reinforce L8 (+3; reworded at most once a week)",
-        "reinforce L7 (+1)",
-        "reinforce L10 (+1)"
-      ]
-    },
     {
       "at": "2026-09-27T12:16:58.318Z",
       "mistakes": 5,
@@ -1309,6 +1303,14 @@
       "mistakes": 2,
       "applied": [
         "sharpen L12 (+2)"
+      ]
+    },
+    {
+      "at": "2026-12-18T05:58:46.920Z",
+      "mistakes": 2,
+      "applied": [
+        "reinforce L2 (+1; reworded at most once a week)",
+        "reinforce L6 (+1; reworded at most once a week)"
       ]
     }
   ],

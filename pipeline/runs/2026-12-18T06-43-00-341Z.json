@@ -1,0 +1,563 @@
+{
+  "mode": "news",
+  "run": 50236090521,
+  "startedAt": "2026-12-18T05:59:06.574Z",
+  "durationSec": 2634,
+  "published": 3,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "بنك اليابان يرفع الفائدة إلى 1.5% في أعلى مستوى منذ 31 عاماً",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://www.bloomberg.com/news/videos/2026-12-18/boj-raises-rates-ending-2026-with-third-hike-video",
+        "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+        "https://asharqbusiness.com/economics/160942/%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%A5%D9%84%D9%89-%D8%A3%D8%B9%D9%84%D9%89-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D9%81%D9%8A-31-%D8%B9%D8%A7%D9%85%D8%A7/",
+        "https://www.aa.com.tr/en/economy/japan-s-central-bank-raises-interest-rates-to-31-year-high-as-core-inflation-accelerates/4163306"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والسطر الثاني يحددان البلد (بنك اليابان) والقرار (رفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً). ويستعمل السطر الثاني فعل نية («يعتزم مواصلة رفع الفائدة») مسنداً إلى بيان البنك (SOURCE 2)، ويربط القرار بتسارع التضخم إلى 2.6%.",
+              "repair": "يمكن أن يحمل السطر الثاني المقارنة الأقوى: «ثالث رفع هذا العام، وهو الأكثر منذ 1989، بعد تسارع التضخم الأساسي إلى 2.6% مع ارتفاع كلفة الطاقة»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "الدافع الأول، أي التضخم والطاقة وانتهاء الدعم، موجود. لكن التقرير يُسقط ثلاثة تفسيرات توفرها المصادر: (1) ضعف الين فوق 160 والتأهب لتدخل السلطات بوصفه دافعاً للقرار (SOURCE 3، SOURCE 4). (2) أن قراءة 2.6% طابقت توقعات الاقتصاديين (SOURCE 3). (3) رد تاكيدا من معهد «إيتوتشو للأبحاث» وتقديره للفائدة المحايدة عند 2% (SOURCE 3). أما مربع «لماذا يهمّ» فمقدماته مسندة: ثبات المؤشر المستبعد للطاقة عند 2.2%، وتمرير الشركات للتكاليف والأجور في تقدير البنك. واستنتاجه المشروط باستمرار ارتفاع النفط وضعف الين متناسب ويضيف معنى، هو المفاضلة مع النمو.",
+              "repair": "إضافة فقرة عن الين تشمل تجاوزه 160، ومعيار التدخل لدى المسؤولين، وأثر التدخل المشترك السابق، إلى جانب فجوة الفائدة مع الفيدرالي. ثم ذكر مطابقة القراءة لوسيط التوقعات، ونقل رأي تاكيدا بصفته ومؤسسته."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يُطوَّر عنصر العنوان (الرفع إلى 1.5%) بعد المقدمة مباشرة، لكن بآلية إدارية (تسهيل الإيداع، سعر الإقراض الأساسي) تسبق الدافع. ويبقى التصويت في المقدمة منفصلاً عن شرح المعارضَين الذي يرد بعد فقرة التوقعات. والقسم الأخير «الين وتوقعات الاقتصاديين» يجمع وقائع سابقة للقرار مع السوق والمؤتمر الصحفي.",
+              "repair": "يأتي القرار وآليته أولاً، ثم المعارضان، ثم الدافع (التضخم والطاقة وما توقعه الاقتصاديون وتقرير كيودو)، ثم توجيه البنك المستقبلي ورأي تاكيدا، ثم الين وفجوة الفائدة والسوق، ويُختم بالمؤتمر الصحفي."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "يُستشهد بـ«المؤشر العام ... 2.5%» على ضعف الضغوط خارج الطاقة، مع أنه يشمل الطاقة. وترد «أسعار المنتجين ظلت مرتفعة» بدل وتيرة ارتفاعها السنوية. وترد «فوق الاحتياطي الإلزامي» بدل «باستثناء». أما فقرة السوق فتلتزم بقياس واحد لكل أداة، وتؤطرها بـ«في تعاملات الجمعة» من دون نسبة الحركة إلى القرار، وهذا سليم.",
+              "repair": "فصل المؤشر العام عن المقياس المستبعد للطاقة، و«وتيرة ارتفاع أسعار المنتجين على أساس سنوي ظلت مرتفعة»، و«باستثناء الاحتياطي الإلزامي»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يسمّي العنوان البلد والمؤسسة والرقم: «بنك اليابان يرفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً». ويضيف السطر الثاني المقارنة الأقوى من SOURCE 1، وهي أن 2026 العام الأكثر رفعاً منذ 1989، مع الدافع. ولا تناقض بين العنوان والسطر الثاني والمقدمة.",
+              "repair": "يمكن ذكر تاريخ السريان في فقرة القرار: «ويسري السعر الجديد من 21 ديسمبر» (SOURCE 2)."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل التقرير التفسيرات الثلاث التي توفرها المصادر. الدافع: الطاقة وانتهاء الدعم وضعف الين (SOURCE 3، SOURCE 4). التوقع الذي تحقق: 53 من 54 اقتصادياً، ومطابقة القراءة لوسيط التوقعات (SOURCE 3). ردود الفعل والعواقب: تاكيدا بصفته ومؤسسته، و«تيكوكو داتا بنك»، وتوجيه البنك، والين (SOURCE 2، SOURCE 3). مقدمات مربع «لماذا يهمّ» مسندة: ثبات المؤشر المستبعد للطاقة عند 2.2%، وتمرير الشركات للتكاليف والأجور في تقدير البنك. واستنتاجه المشروط باستمرار ارتفاع النفط وضعف الين متناسب ويضيف المفاضلة مع النمو.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يُطوَّر القرار بعد المقدمة مباشرة: موعد الزيادتين السابقتين، ثم المعارضان وحجتاهما، ثم التوقعات وتقرير كيودو. يليها قسم الدافع (التضخم والطاقة وتمرير الشركات)، ثم توجيه البنك، ثم الين وفجوة الفائدة والسوق. ورأيا تاكيدا مفصولان، لكن كلاً منهما يقع عند ما يفسّره: تمرير التكاليف في قسم التضخم، والفائدة المحايدة في قسم المسار.",
+              "repair": "الجملة القصيرة المنفردة «وسبق هذه الزيادة رفعان في يونيو وسبتمبر» يمكن ضمها إلى فقرة التصويت: «واتخذ مجلس السياسة القرار، وهو الثالث بعد رفعَي يونيو وسبتمبر، بأغلبية 7 أصوات مقابل صوتين…». ويمكن نقل جملة المؤتمر الصحفي إلى قسم «البنك يتجه إلى مزيد من الرفع» لأنها تتعلق بمسار الفائدة في 2027."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "عبارة «وجاء التضخم الأساسي… بعد 2.2% في أكتوبر» لا تقول إنه تسارع من 2.2%. ونُقلت «uncertainties» في حجة ساتو إلى «مخاطر» (SOURCE 2). أما ما سواهما فدقيق: فقرة السوق تعطي لكل أداة قياساً واحداً مقابل الإغلاق السابق، تحت «في تعاملات الجمعة»، من دون نسبة الحركة إلى القرار. وعبارة «ارتفاع أسعار المنتجين على أساس سنوي ظل سريعاً» صُححت.",
+              "repair": "«وتسارع التضخم الأساسي… من 2.2% في أكتوبر». «رأت أن عدم اليقين بشأن النشاط والأسعار ازداد مؤخراً في الاتجاهين». «ارتفاع أسعار النفط الخام» بدل «ارتفاع النفط الخام»."
+            }
+          }
+        }
+      ],
+      "sentenceCut": 1,
+      "mendedAfterReview": 6,
+      "mendIssues": [
+        "صياغة ناقصة تغيّر المعنى: «وجاء التضخم الأساسي، أي أسعار المستهلكين باستثناء الأغذية الطازجة، بعد 2.2% في أكتوبر». الجملة تقول إن التضخم «جاء بعد» 2.2%، ولا تذكر أنه تسارع منها. الإصلاح: «وتسارع التضخم الأساسي، أي أسعار المستهلكين باستثناء الأغذية الطازجة، من 2.2% في أكتوبر إلى أسرع وتيرة منذ نوفمبر 2025، بحسب وزارة الشؤون الداخلية والاتصالات اليابانية» (SOURCE 3، SOURCE 4). لا حاجة إلى إعادة رقم 2.6% لأن المقدمة ذكرته.",
+        "دقة حجة المعارضة: يقول التقرير عن ساتو أيانو «رأت أن مخاطر الصعود والهبوط في النشاط والأسعار زادت مؤخراً». البيان يتحدث عن «uncertainties» أي حالات عدم اليقين، لا عن المخاطر (SOURCE 2). الإصلاح: «رأت أن عدم اليقين بشأن النشاط والأسعار ازداد مؤخراً في الاتجاهين». ويقول التقرير عن أسادا «أن يتعمق البنك في دراسة الآثار التراكمية»، والبيان يقول «a little more». الأدق: «أن يتمهل البنك قليلاً لدراسة الآثار التراكمية للزيادات السابقة».",
+        "مربع «الأرقام»: يعرض «سعر الإقراض الأساسي الجديد: 1.75%» مع أن النص لم يعد يذكر هذا السعر، فيقرأ القارئ رقماً بلا تفسير. الإصلاح: إما إضافة جملة في فقرة القرار، مثل «ورفع البنك سعر الإقراض الأساسي إلى 1.75%، ويسري السعران الجديدان من 21 ديسمبر» (SOURCE 2)، وإما حذفه من المربع. ويعرض المربع أيضاً «التضخم الأساسي في أكتوبر: 2.2%» و«ارتفاع أسعار الكهرباء 10.2%»، وهما خلفية لبيانات التضخم لا رقمان من القرار نفسه. يبقيان في النص ويخرجان من المربع.",
+        "عبارة «وجاء التضخم الأساسي… بعد 2.2% في أكتوبر» لا تقول إنه تسارع من 2.2%. ونُقلت «uncertainties» في حجة ساتو إلى «مخاطر» (SOURCE 2). أما ما سواهما فدقيق: فقرة السوق تعطي لكل أداة قياساً واحداً مقابل الإغلاق السابق، تحت «في تعاملات الجمعة»، من دون نسبة الحركة إلى القرار. وعبارة «ارتفاع أسعار المنتجين على أساس سنوي ظل سريعاً» صُححت. — «وتسارع التضخم الأساسي… من 2.2% في أكتوبر». «رأت أن عدم اليقين بشأن النشاط والأسعار ازداد مؤخراً في الاتجاهين». «ارتفاع أسعار النفط الخام» بدل «ارتفاع النفط الخام».",
+        "يمكن ذكر تاريخ السريان في فقرة القرار: «ويسري السعر الجديد من 21 ديسمبر» (SOURCE 2).",
+        "الجملة القصيرة المنفردة «وسبق هذه الزيادة رفعان في يونيو وسبتمبر» يمكن ضمها إلى فقرة التصويت: «واتخذ مجلس السياسة القرار، وهو الثالث بعد رفعَي يونيو وسبتمبر، بأغلبية 7 أصوات مقابل صوتين…». ويمكن نقل جملة المؤتمر الصحفي إلى قسم «البنك يتجه إلى مزيد من الرفع» لأنها تتعلق بمسار الفائدة في 2027."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 137,
+        "calls": 15,
+        "tiers": [
+          "handout got 9 0s: rights 9",
+          "plan 13s 1c",
+          "place got 57 new 29 fit 4 saw 4 14s 1c: file 7 front 20 quality 4 used 1 judge 1",
+          "sources nothing 6s 1c",
+          "writer got 37 new 19 fit 8 saw 6 13s 1c: file 14 front 2 quality 2 subject 1 judge 1",
+          "subject got 183 new 108 fit 17 saw 12 38s 4c: front 18 subject 37 file 36 quality 8 used 2 judge 1",
+          "people got 25 new 4 fit 12 saw 12 16s 2c: file 4 subject 1 quality 1 judge 2",
+          "last got 120 new 37 fit 13 saw 7 36s 5c: file 50 quality 8 used 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "أسعار الكهرباء ارتفعت 10.2% وغاز المدن 11.7% في نوفمبر، والمؤشر باستثناء الأغذية الطازجة والطاقة استقر عند 2.2%",
+          "source": 3
+        },
+        {
+          "fact": "البنك قال إن ضغوط أسعار التعاملات بين الشركات تنتقل إلى المستهلكين وإن الشركات تمرر زيادات الأجور إلى أسعار البيع",
+          "source": 2
+        },
+        {
+          "fact": "وتيرة ارتفاع أسعار المنتجين مرتفعة بفعل النفط الخام وتراجع الين والطلب على الذكاء الاصطناعي، والبنك سيواصل رفع الفائدة",
+          "source": 2
+        },
+        {
+          "fact": "البنك يتوقع أن يضغط ارتفاع أسعار الطاقة والمواد الخام منذ الربيع على النشاط الاقتصادي",
+          "source": 2
+        }
+      ],
+      "slug": "bank-of-japan-raises-rates-31-year-high-5da60c",
+      "title": "بنك اليابان يرفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "هيوماين توقّع عقدين لست محطات كهرباء متنقلة لتسريع تشغيل مراكز بياناتها",
+      "section": "technology",
+      "importance": 6,
+      "sources": [
+        "https://asharqbusiness.com/technology/160932/%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D9%85%D8%AA%D9%86%D9%82%D9%84%D8%A9-%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%8A%D9%86-%D8%A8%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/",
+        "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D8%B9%D9%82%D8%AF%D9%8A%D9%86-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D8%A8%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AA%D8%AD%D8%AA%D9%8A%D8%A9-%D8%A7%D9%84%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D9%85%D8%B1%D8%A7%D9%83%D8%B2-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%87%D9%8A%D9%88%D9%85%D8%A7%D9%8A%D9%86-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-17718"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "العنوان والموجز يعرّفان الشركة وبلدها ونشاطها: «هيوماين» السعودية، و«شركة الذكاء الاصطناعي». لكن الموجز ينتقل إلى جدول تجهيز الأراضي، وهو تصريح من مقابلة منفصلة، ويصوغه بـ«ملتزمة» بدل «تسير وفق الجدول». أما مقصد العقدين، أي التشغيل قبل اكتمال المحطات الدائمة، فيظهر في الاستهلال وحده.",
+              "repair": "موجز مقترح: «المحطات تتيح تشغيل مراكز البيانات قبل اكتمال المحطات الدائمة، مع استعداد الشركة لافتتاح أول مجمّع لها في الربع الأول من 2027»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يحمل التقرير الآلية من المصدر 2، أي سد حاجة المرحلة الأولى قبل اكتمال المحطات الدائمة، ويحمل مقارنة الـ250 ميغاواط بهدف السعد. لكنه يُسقط ما يذكره المصدر 1 عن الانتقال إلى التشغيل التجاري وافتتاح أول مجمّع من سبعة في الربع الأول من 2027. ويترك «صفقة أرامكو» إحالة بلا مضمون. وصندوق «لماذا يهمّ» يستند إلى شرط توقيع العملاء، وهو مقدّمة لا يذكرها أي مصدر.",
+              "repair": "تضاف بعد الفقرة الأولى جملة الانتقال إلى التشغيل التجاري وموعد الربع الأول من 2027 (المصدر 1)، ويُشرح استحواذ «أرامكو» ومقابله. ويُكتب الصندوق دون الشرط، مثلاً: «تفصل المحطات المتنقلة موعد التشغيل التجاري عن موعد اكتمال المحطات الدائمة، فيصبح افتتاح الربع الأول من 2027 ممكناً قبلها. لكنها تغطي المرحلة الأولى وحدها، والوصول إلى غيغاواط السعد يحتاج إلى المحطات الدائمة»."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يطوّر المتن عنصر العنوان، أي المحطات الست، مباشرة بعد الاستهلال، ويجمع نطاق العقدين في فقرة واحدة، وهذا جيد. لكن العنوان الفرعي «250 ميغاواط في المرحلة الأولى» لا يطابق مضمون فقرته. والفقرة الثالثة تعيد ما قاله الموجز. وعبارة «تعادل هذه القدرة ربع الغيغاواط الواحد» ثقيلة. والاقتباس يبدأ بـ«فنحن» بعد «قائلاً:»، وهذه الفاء مقتطعة من سياقها.",
+              "repair": "يُصلح العنوان الفرعي. وتصاغ المقارنة هكذا: «وهي ربع قدرة الغيغاواط الواحد التي حدّدها أمين في أغسطس هدفاً لمجمع السعد خلال 2027». ويبدأ الاقتباس من «نريد أن تصبح السعودية…»، أو تُذكر جملة أمين عن «أرامكو» كاملة ضمن الاقتباس."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«ملتزمة بجدولها» تحل محل «تسير وفق الجدول الزمني». و«المرحلة الأولى» تُلصق بالـ250 ميغاواط دون سند. و«العملاء المرتقبين» تضعف وصف المصدر لهم بأنهم «العملاء» الذين تتجهز البنية لاستقبالهم. وعبارة «80 كيلومتراً مربعاً» لا تذكر أنها أراضٍ. أما بقية الأرقام والأسماء والنسب، أي 6 محطات و51/49% و3 و6 غيغاواط و14 يوماً مقابل 14-18 شهراً، فمطابقة للمصادر.",
+              "repair": "تصحَّح العبارات الأربع كما ورد في قائمة المشكلات."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "العنوان يعرّف الشركة وبلدها، والموجز يصفها بـ«شركة الذكاء الاصطناعي». لكن الموجز يقول «تبدأ التشغيل قبل اكتمال المحطات الدائمة»، فيقرأ القارئ أن التشغيل بدأ. والمصدران يجعلان ذلك غاية العقدين، والبنية ما زالت في مرحلة الاختبار (المصدر 1).",
+              "repair": "«المحطات تتيح لشركة الذكاء الاصطناعي تشغيل مراكز بياناتها قبل اكتمال المحطات الدائمة، فيما تستعد لافتتاح أول مجمّع لها في الربع الأول من 2027»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل التقرير الآلية من المصدر 2، أي تغطية حاجة المرحلة الأولى قبل اكتمال المحطات الدائمة. ويحمل الدافع من المصدر 1، أي الانتقال إلى التشغيل التجاري وأول مجمّع من سبعة. ويضع الـ250 ميغاواط في مقارنة مع هدف السعد، ويشرح صفقة «أرامكو» ومقابلها، ويعرّف «الرموز». ويقدّم بروخ بصفته الرئيس التنفيذي لـ«سيمنز للطاقة» مع نسبة التصريح إلى «الشرق بلومبرغ». أما الصندوق فيستند إلى مقدّمات مسندة: التشغيل قبل المحطات الدائمة وتغطية المرحلة الأولى (المصدر 2)، وموعد الربع الأول من 2027 (المصدر 1). ويستنتج منها أن التشغيل التجاري لم يعد مرتبطاً بموعد المحطات الدائمة، وأن الحجم المستهدف يحتاج إليها. وهو استنتاج محدود ومعقول.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "عنصر العنوان، أي المحطات الست ونطاق العقدين، يأتي مباشرة بعد الاستهلال، وهذا جيد. لكن الفقرة الثانية تلصق الدافع بجملة الموقّع: «ووقّع العقدين… طارق أمين، فيما تستعد الشركة». وفقرة الملكية وصفقة «أرامكو» تقع تحت العنوان الفرعي «من 250 ميغاواط إلى أهداف بالغيغاواط»، ولا يربطها به إلا جملة الـ3 غيغاواط.",
+              "repair": "يُبدأ الدافع بـ«ويأتي العقدان فيما تستعد «هيوماين»…». وتُختم فقرة الملكية بربط صريح بالقدرة: «وتدعم الصفقة خطط الشركة لإنشاء مراكز بيانات تصل قدرتها إلى 3 غيغاواط بحلول 2030»، أو يُوسَّع العنوان الفرعي ليشمل الملكية، مثلاً «القدرة والملكية»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "صُحّحت عبارة «تسير وفق الجدول الزمني»، وصار «على مراحل» وصفاً للـ250 ميغاواط، وحُذف شرط توقيع العملاء، وأُضيفت الوحدات إلى أرقام السواحة. بقي فعل «تبدأ» في الموجز، وهو يحوّل الغاية إلى نتيجة متحققة. وبقي في صندوق الأرقام «7 مجمعات» و«1 غيغاواط» من الخلفية.",
+              "repair": "يُصاغ الموجز بفعل غاية («تتيح… تشغيل»). ويُقصر صندوق الأرقام على أرقام الحدث: 6 محطات والربع الأول من 2027، والـ250 ميغاواط إن رُبطت بالتشغيل التجاري."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 7,
+      "mendIssues": [
+        "الموجز «شركة الذكاء الاصطناعي تبدأ التشغيل قبل اكتمال المحطات الدائمة» يقدّم الغاية على أنها أمر واقع. في المصدر 2 يهدف العقدان إلى «توفير حلول كهربائية مرنة وموثوقة تتيح بدء تشغيله قبل اكتمال إنشاء المحطات الكهربائية الدائمة». وفي المصدر 1 لا تزال البنية التحتية «في مرحلة الاختبارات والتجهيز»، أي أن التشغيل لم يبدأ بعد. يُصاغ الموجز بفعل غاية، مثلاً: «المحطات تتيح لشركة الذكاء الاصطناعي تشغيل مراكز بياناتها قبل اكتمال المحطات الدائمة، فيما تستعد لافتتاح أول مجمّع لها في الربع الأول من 2027».",
+        "صندوق الأرقام ما زال يضم أرقاماً من الخلفية لا من حدث العقدين، وهي «المجمعات التي تبنيها الشركة في المملكة: 7 مجمعات» و«هدف مجمع السعد خلال 2027: 1 غيغاواط» (المصدر 1). الأول وصف ثابت لخطط الشركة، والثاني هدف قديم حُدّد في أغسطس. يُخرجان من الصندوق ويحتفظ بهما المتن. المشكلة السادسة السابقة عولجت جزئياً: خرجت 51% و14 يوماً و3 غيغاواط، ودخل بدلها رقمان من النوع نفسه.",
+        "المشكلة التاسعة السابقة باقية. عبارة «وتعادل هذه القدرة ربع الغيغاواط الواحد الذي حدّده أمين في أغسطس هدفاً لمجمع السعد» ما زالت ثقيلة. تُكتب: «وهي ربع قدرة الغيغاواط الواحد التي حدّدها أمين في أغسطس هدفاً لمجمع السعد خلال 2027» (المصدر 1).",
+        "الفقرة الثانية تربط واقعتين بلا علاقة في جملة واحدة: «ووقّع العقدين عن «هيوماين» رئيسها التنفيذي طارق أمين، فيما تستعد الشركة للانتقال…». هوية الموقّع لا صلة لها بسبب التوقيت. يُفصل الدافع بصيغة المصدر 1: «ويأتي العقدان فيما تستعد «هيوماين» للانتقال من بناء البنية التحتية إلى التشغيل التجاري، بافتتاح أول مجمّع ضخم لها من 7 مجمعات تبنيها في المملكة». ويُترك ذكر أمين موقّعاً حيث يقدَّم قبل تصريحه.",
+        "العنوان يعرّف الشركة وبلدها، والموجز يصفها بـ«شركة الذكاء الاصطناعي». لكن الموجز يقول «تبدأ التشغيل قبل اكتمال المحطات الدائمة»، فيقرأ القارئ أن التشغيل بدأ. والمصدران يجعلان ذلك غاية العقدين، والبنية ما زالت في مرحلة الاختبار (المصدر 1). — «المحطات تتيح لشركة الذكاء الاصطناعي تشغيل مراكز بياناتها قبل اكتمال المحطات الدائمة، فيما تستعد لافتتاح أول مجمّع لها في الربع الأول من 2027».",
+        "عنصر العنوان، أي المحطات الست ونطاق العقدين، يأتي مباشرة بعد الاستهلال، وهذا جيد. لكن الفقرة الثانية تلصق الدافع بجملة الموقّع: «ووقّع العقدين… طارق أمين، فيما تستعد الشركة». وفقرة الملكية وصفقة «أرامكو» تقع تحت العنوان الفرعي «من 250 ميغاواط إلى أهداف بالغيغاواط»، ولا يربطها به إلا جملة الـ3 غيغاواط. — يُبدأ الدافع بـ«ويأتي العقدان فيما تستعد «هيوماين»…». وتُختم فقرة الملكية بربط صريح بالقدرة: «وتدعم الصفقة خطط الشركة لإنشاء مراكز بيانات تصل قدرتها إلى 3 غيغاواط بحلول 2030»، أو يُوسَّع العنوان الفرعي ليشمل الملكية، مثلاً «القدرة والملكية».",
+        "صُحّحت عبارة «تسير وفق الجدول الزمني»، وصار «على مراحل» وصفاً للـ250 ميغاواط، وحُذف شرط توقيع العملاء، وأُضيفت الوحدات إلى أرقام السواحة. بقي فعل «تبدأ» في الموجز، وهو يحوّل الغاية إلى نتيجة متحققة. وبقي في صندوق الأرقام «7 مجمعات» و«1 غيغاواط» من الخلفية. — يُصاغ الموجز بفعل غاية («تتيح… تشغيل»). ويُقصر صندوق الأرقام على أرقام الحدث: 6 محطات والربع الأول من 2027، والـ250 ميغاواط إن رُبطت بالتشغيل التجاري."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "neutral",
+        "s": 170,
+        "calls": 17,
+        "tiers": [
+          "handout got 9 saw 2 15s 2c: rights 6 judge 2",
+          "plan 13s 1c",
+          "place got 53 new 22 1s: file 23 subject 1 abroad 8",
+          "sources nothing 10s 1c",
+          "writer got 66 new 28 fit 4 saw 4 13s 1c: file 24 quality 1 subject 3 used 2 abroad 5 judge 1",
+          "subject got 194 new 90 fit 13 saw 7 51s 4c: unread 5 file 34 quality 3 front 2 subject 32 used 5 abroad 7",
+          "brand got 107 new 65 7s: unread 4 file 38 subject 57 quality 1 used 3",
+          "people got 40 new 10 2s: file 12 subject 10",
+          "last got 63 new 16 fit 9 saw 9 30s 4c: file 14 quality 1 subject 4 abroad 3 judge 1",
+          "rested fit 1 saw 1 3s 1c: judge 1",
+          "neutral got 192 new 13 fit 20 saw 6 27s 3c: unread 6 file 30 quality 2 front 3 subject 14 used 10"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "صُمّمت المحطات المتنقلة لتتيح تشغيل مراكز البيانات قبل اكتمال المحطات الدائمة ولتغطي حاجتها في المرحلة الأولى من التشغيل",
+          "source": 2
+        },
+        {
+          "fact": "تستعد هيوماين للانتقال إلى التشغيل التجاري وتستهدف افتتاح أول مجمّع ضخم لها في الربع الأول من 2027",
+          "source": 1
+        },
+        {
+          "fact": "حدّد أمين غيغاواط واحداً هدفاً لمجمع السعد خلال 2027",
+          "source": 1
+        }
+      ],
+      "slug": "humain-mobile-power-stations-data-centers-721ad6",
+      "title": "«هيوماين» السعودية تتعاقد على ست محطات كهرباء متنقلة لتشغيل مراكز بياناتها",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "مصر والأردن تمددان عاماً اتفاقية استخدام وحدات التغويز لاستقبال الغاز المسال",
+      "section": "energy",
+      "importance": 6,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/17/3095608/%D9%85%D8%B5%D8%B1-%D9%88%D8%A7%D9%84%D8%A3%D8%B1%D8%AF%D9%86-%D8%AA%D9%85%D8%AF%D8%AF%D8%A7%D9%86-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88%D8%AD%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%BA%D9%88%D9%8A%D8%B2-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%A8%D8%A7%D9%84-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84",
+        "https://alborsaanews.com/2026/12/17/2014398"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يقول العنوان والعنوان الفرعي إن الاتفاقية مُددت عاماً، وإن الأردن يستخدم السعات غير المستغلة في الوحدات المصرية، وهذا واضح للقارئ. لكن العنوان وحده لا يحدد مستخدم الوحدات. وفي المتن تقول عبارة «يضمن الملحق» أكثر مما تقوله المصادر عن ترتيب مشروط بالسعات الشاغرة.",
+              "repair": "يُذكر الأردن مستخدماً في العنوان، وتُستبدل «يتيح» بـ«يضمن»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يوفر المصدران الغرض المعلن (كفاءة استغلال البنية التحتية ومرونة للأردن)، والآلية (السعات غير المستغلة وإعادة التغييز والنقل)، والدافع (الاستعداد لاحتياجات العام المقبل)، والمسودة تحملها كلها. وفي «لماذا يهمّ» استنتاج مقبول ومشروط: حصة الأردن تتسع أو تضيق بقدر ما تتركه احتياجات مصر. لكن عبارة «أصولاً معطلة» تبالغ، فالمصادر تتحدث عن سعات غير مستغلة لا عن أصول معطلة. والجملة الثانية في الصندوق تعيد ادعاء الوزارة عن المركز الإقليمي الوارد في الفقرة الثانية من دون إضافة.",
+              "repair": "تُستبدل «أصولاً معطلة» بـ«سعات شاغرة في وحداتها»، وتُدمج الجملة الثانية في الصندوق بالأولى أو تُحذف لأنها صدى لمتن المقال."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "العنوان يقول إن الاتفاقية مُددت، والفقرات الثلاث الأولى بعد المقدمة تطوّر ذلك بالآلية والغرض وحديث بدوي، وهذا جيد. لكن الجملة الثانية في المقدمة تكرر الأولى. والقسم الأخير يجمع إنجاز الشركات المصرية وخط الريشة ومحور التعدين ثم ثناء الخرابشة، وهذا الثناء لا ينتمي إلى عنوانه الفرعي.",
+              "repair": "تُحذف الجملة المكررة في المقدمة وجملة الثناء. ويُستكمل محور التعدين بتفصيل الفوسفات والخامات وبقول بدوي عن القيمة المضافة، من المصدرين 1 و2."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "عبارة «مباحثات جمعت وزيري الطاقة في البلدين» غير دقيقة، فبدوي وزير البترول والثروة المعدنية لا وزير الطاقة. وعبارة «وتخدم هدف مصر المعلن بأن تصبح مركزاً إقليمياً» تعيد صياغة قول المصدر 2 «تعزيز دور مصر كمركز إقليمي لتداول وتجارة الغاز». أما «خلال 2027» فاستنتاج سليم من «العام المقبل» في بيان صادر في 17 ديسمبر 2026.",
+              "repair": "«خلال مباحثات جمعت وزير البترول المصري ووزير الطاقة الأردني»، و«وتعزز، بحسب الوزارة، دور مصر مركزاً إقليمياً لتداول الغاز الطبيعي وتجارته»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي معاً يقولان ما تغير: تمديد عام إضافي خلال 2027، وأن ما يحصل عليه الأردن هو السعات غير المستغلة في الوحدات المصرية (المصدران 1 و2)، والمقدمة تحدد صفة الوزيرين بدقة. غير أن العنوان وحده، «مصر والأردن تمددان عاماً إضافياً اتفاق استخدام وحدات التغويز المصرية»، لا يقول من يستخدم الوحدات. وسلسلة الإضافة فيه تترك صفة «المصرية» محتملة للاتفاق أو للوحدات. والعنوان الفرعي يكتفي بـ«المملكة» بدل تسمية الأردن.",
+              "repair": "نصيحة: «مصر تمدد للأردن عاماً إضافياً استخدام وحداتها العائمة لتغويز الغاز المسال»، وفي العنوان الفرعي «يتيح للأردن» بدل «يتيح للمملكة»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل التقرير ما يوفره المصدران: الآلية (السعات غير المستغلة، وإعادة التغييز، ثم النقل إلى الأردن)، والغرض المعلن منسوباً إلى الوزارة بفعل «يستهدف» لا بصيغة النتيجة المحققة، والدافع (الاستعداد لاحتياجات العام المقبل)، وطرفي الاتفاقية مع صفة كل منهما. صندوق «لماذا يهمّ» يستند إلى مقدمات ثابتة: السعات الشاغرة، والتمديد خلال العام المقبل، والمساندة في ذروة الصيف والطوارئ. ويستنتج منها استنتاجاً محدوداً، هو أن حصة الأردن تتسع أو تضيق بقدر ما تتركه احتياجات مصر، وأن الذروة هي الفترات التي تختبر هذه السعات. هذا استنتاج متناسب لا يدعي رقماً ولا نتيجة.",
+              "repair": "نصيحة: تُبنى الجملة الأولى في الصندوق على ما يقرر حصة الأردن بدل النفي «لا يحصل… على سعة ثابتة، بل…»، مثلاً: «حصة الأردن خلال 2027 هي ما يبقى شاغراً في الوحدات المصرية، فتتسع أو تضيق بقدر ما تتركه احتياجات مصر»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "العنوان يقول إن الاتفاق مُدد، والفقرات الأربع بعد المقدمة تطور ذلك بالترتيب: الآلية، ثم الغرض، ثم حديث بدوي عن المساندة والاستعداد للعام المقبل، ثم التوقيع وطرفاه. بعدها قسم من فقرتين عن الشركات المصرية في مشروعات الغاز والتعدين، ومحتواه مطابق لعنوانه الفرعي. لكن الجملة الأولى في المتن، «وتُعرف هذه الوحدات اختصاراً بـ«FSRU»»، معلومة هامشية تفتتح المتن، كما أن نص الاقتباس الذي يليها يعيد «السعات غير المستغلة» الواردة في العنوان الفرعي.",
+              "repair": "نصيحة: يُدمج الاختصار في الجملة نفسها ويُعاد بناؤها على ما تضيفه، أي إعادة التغييز والنقل: «وبحسب البيان، يتيح الملحق للأردن استخدام السعات غير المستغلة في وحدات التغويز والتخزين العائمة (FSRU) لاستقبال شحنات الغاز المسال وإعادة تغييزها، ثم نقل الغاز إلى المملكة»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "«يتيح» حلت محل «يضمن». و«خلال 2027» استنتاج سليم من عبارة «العام المقبل» في بيان صدر في 17 ديسمبر 2026. وطول خط الريشة–الخناصري، نحو 570 كيلومتراً، منسوب إلى رغبة الوزير الأردني لا إلى مشروع منفذ. والاقتباسان مطابقان حرفياً لنصوص عربية في المصدرين. غير أن المصدرين ينقلان فقرة الملحق بصيغتين مختلفتين: «الأردن… إلى المملكة» في المصدر 1، و«الجانب الأردني… إلى الأردن» في المصدر 2. لذلك تنسب عبارة «ونصّ البيان على» إلى البيان نصاً حرفياً لا يمكن الجزم به.",
+              "repair": "نصيحة: «وبحسب البيان، يتيح الملحق…» مع إعادة صياغة الفقرة بلا علامتي تنصيص، بدل «ونصّ البيان على أن…» مع الاقتباس الحرفي."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 288,
+        "calls": 24,
+        "tiers": [
+          "handout got 4 0s: rights 4",
+          "plan 26s 1c",
+          "place got 112 new 50 fit 6 saw 6 61s 4c: unread 3 file 14 subject 14 used 6 abroad 8",
+          "sources nothing 9s 1c",
+          "writer got 57 new 25 fit 5 saw 5 26s 2c: file 18 subject 4 abroad 3",
+          "subject got 142 new 61 fit 10 saw 7 52s 4c: unread 6 subject 24 used 7 file 28 quality 3 front 1 abroad 3",
+          "last got 20 new 4 fit 5 saw 5 47s 5c: file 4 abroad 2 subject 2",
+          "neutral got 137 new 64 fit 24 saw 18 46s 5c: unread 5 subject 33 file 22 quality 2 used 1 front 1 judge 2",
+          "rested fit 7 saw 6 20s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يستخدم الأردن السعات المتاحة وغير المستغلة في وحدات التغويز والتخزين العائمة المصرية لاستقبال شحنات الغاز المسال",
+          "source": 2
+        },
+        {
+          "fact": "يمدد الملحق العمل بالاتفاقية لعام إضافي خلال العام المقبل",
+          "source": 2
+        },
+        {
+          "fact": "قال بدوي إن البلدين يتشاركان البنية التحتية المصرية ويتساندان في تأمين الغاز خاصة خلال ذروة الاستهلاك الصيفي وحالات الطوارئ",
+          "source": 2
+        }
+      ],
+      "slug": "egypt-jordan-extend-fsru-lng-agreement-55df37",
+      "title": "مصر والأردن تمددان عاماً إضافياً اتفاق استخدام وحدات التغويز المصرية",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "الجزائر ترفع سقف القرض المصغر إلى مليوني دينار في أول تعديل منذ 2011",
+      "section": "economy",
+      "importance": 6,
+      "outcome": "deferred: run budget spent"
+    }
+  ],
+  "llm": {
+    "calls": 95,
+    "failures": 1,
+    "refused": 0,
+    "promptTokens": 1483625,
+    "completionTokens": 297434,
+    "cacheReadTokens": 214243,
+    "costUsd": 11.3923,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 95
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 160076,
+        "read": 0,
+        "out": 4512,
+        "usd": 0.7305
+      },
+      "desk": {
+        "calls": 17,
+        "in": 173253,
+        "read": 123003,
+        "out": 83857,
+        "usd": 2.5088
+      },
+      "writer": {
+        "calls": 17,
+        "in": 256170,
+        "read": 91240,
+        "out": 80363,
+        "usd": 2.8593
+      },
+      "critic": {
+        "calls": 23,
+        "in": 298576,
+        "read": 0,
+        "out": 57599,
+        "usd": 2.3463
+      },
+      "checker": {
+        "calls": 6,
+        "in": 61962,
+        "read": 0,
+        "out": 40507,
+        "usd": 1.058
+      },
+      "vision": {
+        "calls": 31,
+        "in": 319345,
+        "read": 0,
+        "out": 30596,
+        "usd": 1.8894
+      }
+    }
+  },
+  "log": [
+    "[06:39:51] commons \"natural gas pipeline 2026\": 8 usable of 12",
+    "[06:39:52] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:39:52] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:39:53] commons \"natural gas pipeline\": 2 usable of 12",
+    "[06:39:53] image: dropped \"Part for gas distribution replacement in Newton Massachusetts June 202\" — taken in United States, which the story does not name",
+    "[06:39:53] image: dropped \"Supplies and equipment for gas distribution replacement in Newton Mass\" — taken in United States, which the story does not name",
+    "[06:39:53] image: dropped \"Columbia Gas Transmission electrical box on the Columbia Rail Trail, N\" — taken in United States, which the story does not name",
+    "[06:40:10] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1278 in=10778 read=0 out=1555 attempt=1 ms=15543",
+    "[06:40:10] image: \"FSRU-Schiff \"Höegh Esperanza\" in Wilhelmshaven (2024).jpg\" names the story's topic without saying its point (This is the only candidate that shows the story's actual subject, an FSRU, whole and in daylight at its jetty. It is a sharp professional frame and the most rec); checked now and kept in reserve while the desk looks further",
+    "[06:40:14] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=230 in=8727 read=0 out=341 attempt=1 ms=4451",
+    "[06:40:14] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"FSRU-Schiff \"Höegh Esperanza\" in Wilhelmshaven (2024).jpg\": The FSRU is the Höegh Esperanza at Wilhelmshaven, Germany, as the caption, file name and categories state, but the story",
+    "[06:40:14] image: tier 4, the story's point and its subject: FSRU moored LNG carrier | LNG carrier unloading terminal | natural gas pipeline Jordan | LNG carrier ship | FSRU regasification vessel | LNG tanker",
+    "[06:40:14] pexels \"LNG carrier ship\": 8 usable",
+    "[06:40:14] pexels \"LNG tanker\": 8 usable",
+    "[06:40:15] pexels \"FSRU moored LNG carrier\": 8 usable",
+    "[06:40:15] commons \"FSRU moored LNG carrier\": 0 usable of 0",
+    "[06:40:15] pexels \"natural gas pipeline Jordan\": 8 usable",
+    "[06:40:15] pexels \"LNG carrier unloading terminal\": 8 usable",
+    "[06:40:15] pexels \"FSRU regasification vessel\": 8 usable",
+    "[06:40:15] commons \"carrier FSRU LNG\": 3 usable of 3",
+    "[06:40:15] image: dropped \"Exemplar Inkoo 1.JPG\" — names too little of carrier",
+    "[06:40:15] image: dropped \"Exemplar Inkoo 2.JPG\" — names too little of carrier",
+    "[06:40:15] image: dropped \"Vibrant night view of a cargo port with ships and cranes under bright \" — names too little of moored, carrier",
+    "[06:40:15] image: dropped \"Industrial facility by the coast with a docked LNG tanker, set against\" — names too little of moored, carrier",
+    "[06:40:15] image: dropped \"LNG tanker at an industrial port with lush mountains in the background\" — names too little of moored, carrier",
+    "[06:40:15] image: dropped \"Scenic view of industrial facility and large ship against mountainous \" — names too little of moored, carrier",
+    "[06:40:15] commons \"LNG carrier unloading terminal\": 0 usable of 0",
+    "[06:40:16] commons \"terminal LNG\": 12 usable of 24",
+    "[06:40:16] image: dropped \"A vibrant view of Málaga's container port bustling with cranes and car\" — names too little of carrier, unloading, terminal",
+    "[06:40:16] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of carrier, unloading, terminal",
+    "[06:40:16] image: dropped \"Aerial view of a massive red cargo ship docked at a coastal port under\" — names too little of carrier, unloading, terminal",
+    "[06:40:16] image: dropped \"Close-up view of a large red cargo ship named Berge Phan Xi Pang docke\" — names too little of carrier, unloading, terminal",
+    "[06:40:17] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:40:17] commons \"natural gas pipeline Jordan\": 0 usable of 1",
+    "[06:40:18] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:40:18] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:40:20] commons \"pipeline Jordan\": 7 usable of 12",
+    "[06:40:20] image: dropped \"Pipes at Jordan Valley.jpg\" — dated 2001, an archival picture",
+    "[06:40:20] image: dropped \"DIAMETER WATER PIPELINE.jpg\" — dated 1959, an archival picture",
+    "[06:40:20] image: dropped \"PikiWiki Israel 3827 Drinking Water.jpg\" — dated 1947, an archival picture",
+    "[06:40:20] image: dropped \"Day In The Life- Boom Operator Simulation (9476119).jpg\" — names too little of pipeline",
+    "[06:40:20] image: dropped \"USMC-110117-M-2481S-104.jpg\" — names too little of pipeline",
+    "[06:40:20] image: dropped \"New Gaia image of Omega Centauri ESA25118988.jpg\" — names too little of pipeline",
+    "[06:40:20] image: dropped \"Detailed view of an industrial plumbing system featuring multiple pres\" — names too little of natural, gas, pipeline",
+    "[06:40:20] commons \"LNG carrier ship\": 17 usable of 24",
+    "[06:40:20] image: set aside \"LNG Carrier Fuji Lng.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:40:20] image: set aside \"Vibrant night view of a cargo port with ships and cranes under bright \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:40:20] commons \"FSRU regasification vessel\": 4 usable of 6",
+    "[06:40:20] image: dropped \"Golar Winter.jpg\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Aerial view of a cargo ship sailing in the open sea under clear skies,\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"A massive cargo ship navigates the open sea, showcasing maritime trans\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Dramatic ocean sunset with silhouetted ships creates a serene seascape\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Two large cargo ships moored in a peaceful harbor under a clear blue s\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Cargo ships at a bustling port under cloudy skies, cranes ready for lo\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Wide ocean view with calm waters and cargo ships under a blue sky.\" — names too little of regasification, vessel",
+    "[06:40:20] image: dropped \"Colorful cargo vessels docked in calm waters in Banten, Indonesia with\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:40:20] image: dropped \"Calm ocean waves on a sandy beach with ships in the distance under a c\" — names too little of regasification, vessel",
+    "[06:40:21] commons \"LNG tanker\": 23 usable of 24",
+    "[06:40:21] image: dropped \"2023-05-20 01 LNG tanker, GULF ENERGY - IMO 7390143.jpg\" — taken in Norway, which the story does not name",
+    "[06:40:21] image: dropped \"FSRU Independence in the port of Klaipėda, Lithuania.jpg\" — taken in Lithuania, which the story does not name",
+    "[06:40:21] image: dropped \"Shahamah LNG carrier.jpg\" — taken in Japan, which the story does not name",
+    "[06:40:32] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=623 in=11476 read=0 out=875 attempt=1 ms=9117",
+    "[06:40:32] image: \"Coastal industrial facility with a tanker ship against a mou\" names the story's topic without saying its point (Fallback pass. Photo 1 is the only fitting candidate: an LNG carrier berthed at a coastal gas terminal, shown in daylight with no faces, stamps or place clues. ); checked now and kept in reserve while the desk looks further",
+    "[06:40:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=688 in=8696 read=0 out=790 attempt=1 ms=9436",
+    "[06:40:41] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Coastal industrial facility with a tanker ship against a mou\": The frame shows a distant onshore LNG terminal with land storage tanks below lush, tropical green mountains, which is pl",
+    "[06:41:01] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1610 in=11492 read=0 out=1882 attempt=1 ms=18892",
+    "[06:41:01] image: \"LNG tanker seen from Sellin Südstrand 2023-05-28 21.jpg\" names the story's topic without saying its point (Only usable fallback: LNG tankers under way at sea in daylight, a generic scene of the LNG trade for a story spanning two countries, with nothing in the frame n); checked now and kept in reserve while the desk looks further",
+    "[06:41:06] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=385 in=8739 read=0 out=477 attempt=1 ms=5817",
+    "[06:41:06] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"LNG tanker seen from Sellin Südstrand 2023-05-28 21.jpg\": The story is about Egypt's floating regasification units serving Jordan, but the file and caption place these distant LN",
+    "[06:41:11] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=340 in=2633 read=0 out=377 attempt=1 ms=4339",
+    "[06:41:11] image: last resort: FSRU floating LNG terminal | FSRU floating LNG terminal industrial",
+    "[06:41:11] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:41:12] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:41:12] commons \"FSRU floating LNG terminal\": 7 usable of 9",
+    "[06:41:13] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:41:13] commons \"FSRU floating LNG terminal industrial\": 0 usable of 0",
+    "[06:41:14] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:41:14] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:41:15] commons \"industrial FSRU LNG\": 0 usable of 0",
+    "[06:41:15] commons \"FSRU floating\": 9 usable of 11",
+    "[06:41:15] image: dropped \"FSRU Independence in the port of Klaipėda, Lithuania.jpg\" — taken in Lithuania, which the story does not name",
+    "[06:41:15] image: dropped \"Golar Winter.jpg\" — taken in Brazil, which the story does not name",
+    "[06:41:33] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1471 in=12311 read=0 out=1706 attempt=1 ms=17036",
+    "[06:41:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=155 in=8750 read=0 out=245 attempt=1 ms=3727",
+    "[06:41:37] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Ship Transgas Force.jpg\": The FSRU shown is the named Transgas Force at a German shipyard in Bremerhaven, as the caption and file say, not one of ",
+    "[06:41:50] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=940 in=11957 read=0 out=1224 attempt=1 ms=12313",
+    "[06:41:53] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=180 in=8789 read=0 out=290 attempt=1 ms=3370",
+    "[06:41:53] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"HOEGH ESPERANZA 3750.jpg\": The frame is a German FSRU, the Höegh Esperanza, at Wilhelmshaven, as its caption, description and categories all say, s",
+    "[06:41:53] image: last pass, a neutral illustration: moored carrier | carrier unloading terminal | natural gas pipeline | carrier ship | regasification vessel",
+    "[06:41:54] pexels \"carrier ship\": 8 usable",
+    "[06:41:54] pexels \"natural gas pipeline\": 8 usable",
+    "[06:41:54] pexels \"carrier unloading terminal\": 8 usable",
+    "[06:41:54] pexels \"moored carrier\": 8 usable",
+    "[06:41:54] pexels \"regasification vessel\": 8 usable",
+    "[06:41:55] commons \"moored carrier\": 24 usable of 24",
+    "[06:41:55] image: dropped \"Mooring of the bulk carrier Balboa at Alcoa Jetty, August 2020 03.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] image: dropped \"Mooring of the bulk carrier Balboa at Alcoa Jetty, August 2020 01.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] image: dropped \"Mooring of the bulk carrier Balboa at Alcoa Jetty, August 2020 04.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] image: dropped \"Mooring of the bulk carrier Balboa at Alcoa Jetty, August 2020 02.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] image: dropped \"Mooring of the bulk carrier Balboa at Alcoa Jetty, August 2020 09.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] image: dropped \"An aerial view of a cargo ship docked at an industrial loading facilit\" — names too little of moored, carrier",
+    "[06:41:55] image: dropped \"A docked warship at the harbor during a dramatic twilight sky, showcas\" — names too little of moored, carrier",
+    "[06:41:55] image: dropped \"Monochrome photo of a large container ship docked at a bustling indust\" — names too little of moored, carrier",
+    "[06:41:55] image: dropped \"Cargo ship docked at harbor under dramatic twilight sky, showcasing ma\" — names too little of moored, carrier",
+    "[06:41:55] image: dropped \"A US Navy aircraft carrier anchored in San Diego Bay with people silho\" — a warship or weapon, and the story is not about the military",
+    "[06:41:55] commons \"carrier unloading terminal\": 21 usable of 24",
+    "[06:41:55] image: dropped \"The port of Philadelphia, its facilities and advantages (1914) (147807\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"66167 Dollands Moor to Margam 6V13 (13007251533).jpg\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"San Francisco, the financial, commercial and industrial metropolis of \" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"66003 Margam to Dollands Moor 6O32 (to Maubeuge France or Rotterdam) (\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"Fractions of a second before passing a 319 66117 Margam to Dollands Mo\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"66117 Margam to Dollands Moor 6O32 (then to Broekman Group in Rotterda\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"66117 Margam to Dollands Moor 6O32 (then to Broekman Group in Rotterda\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"Cargo cranes lifting shipping containers at a bustling industrial port\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"A vibrant view of Málaga's container port bustling with cranes and car\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"A large cargo ship docked at Acajutla Harbor in El Salvador, showcasin\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"Cargo ship docked at an industrial port with large warehouses.\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"High angle view of a bustling shipping port with moored cargo ships an\" — names too little of carrier, unloading, terminal",
+    "[06:41:55] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of carrier, unloading, terminal",
+    "[06:41:56] commons \"natural gas pipeline\": 5 usable of 24",
+    "[06:41:56] image: dropped \"Gas pipeline odourant injection facility.JPG\" — dated 2004, an archival picture",
+    "[06:41:56] image: dropped \"A series of large industrial pipes under a dramatic cloudy sky in New \" — names too little of natural, gas, pipeline",
+    "[06:41:57] commons \"carrier ship\": 24 usable of 24",
+    "[06:41:57] image: dropped \"Attack on carrier USS Franklin 19 March 1945.jpg\" — dated 1945, an archival picture",
+    "[06:41:57] image: dropped \"A large oil tanker sailing on the ocean with a sunset view.\" — names too little of carrier, ship",
+    "[06:41:57] image: dropped \"A powerful aircraft carrier navigates through the open sea, showcasing\" — a warship or weapon, and the story is not about the military",
+    "[06:41:57] commons \"regasification vessel\": 1 usable of 1",
+    "[06:41:57] image: dropped \"A coastal industrial petrochemical plant with storage tanks and factor\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Aerial view of a cargo ship sailing in the open sea under clear skies,\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Cargo ships at a bustling port under cloudy skies, cranes ready for lo\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Two large cargo ships moored in a peaceful harbor under a clear blue s\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Stunning aerial view of a vibrant offshore oil rig with crane and heli\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Vivid red ships moored at an industrial harbor with a rugged backdrop.\" — names too little of regasification, vessel",
+    "[06:41:57] image: dropped \"Colorful cargo vessels docked in calm waters in Banten, Indonesia with\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:42:04] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=201 in=10929 read=0 out=412 attempt=1 ms=4748",
+    "[06:42:04] image: vision rejected all candidates (fallback pass) (The story is about LNG received through Egypt's floating regasification units (FSRUs). Every candidate shows dry-bulk shipping instead: a grab unloading bulk cargo, bulk carriers at twilight, a ship being broken up for scrap, a snowy Canadian bulk port and a workboat beside a hull. Each would tell readers the story is about bulk freight, scrapping or somewhere else. Photos 2 and 3 are also dusk scenes where lights dominate, and 5 shows snow that contradicts the region. Better to run without a photograph.)",
+    "[06:42:14] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=553 in=10864 read=0 out=776 attempt=1 ms=8427",
+    "[06:42:14] image: vision rejected all candidates (fallback pass) (No candidate shows an LNG carrier or a floating regasification unit (FSRU). Photo 1 is a dim moored bulk ship against a green forested shore, which contradicts the setting. Photo 2 is a picturesque English warning sign in lavender. Photo 3 is mainly a heavy-lift ship carrying offshore-wind foundations, with a distant tanker. Photo 4 is a partial close-up of a tug, photo 5 a small work boat, and photo 6 a ro-ro cargo ship. Each would show a different kind of vessel than the LNG terminals the story is about.)",
+    "[06:42:30] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1112 in=10862 read=0 out=1384 attempt=1 ms=13890",
+    "[06:42:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=337 in=1174 read=0 out=365 attempt=1 ms=4316",
+    "[06:42:40] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=423 in=8209 read=0 out=517 attempt=1 ms=5595",
+    "[06:42:40] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"A detailed view of industrial pipelines in a Saudi Arabian f\": The frame shows yellow factory pipework and valves beside a silo, generic industrial plumbing rather than an FSRU, LNG t",
+    "[06:42:40] image: nothing new was found; 7 photograph(s) other stories ran 30 days or more ago may run again: A large LNG tanker at sea during a serene sunset,  | LNG Carrier Fuji Lng.jpg | Aerial shot of a gas terminal featuring LNG storag | A red LNG carrier sailing on calm seas under a clo | A large LNG tanker ship on the ocean at sunset, ca | Bright orange LNG carrier ship cruising through ca | Vibrant night view of a cargo port with ships and ",
+    "[06:42:52] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=803 in=10999 read=0 out=1098 attempt=1 ms=12085",
+    "[06:43:00] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=601 in=8707 read=0 out=683 attempt=1 ms=7485",
+    "[06:43:00] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"A large LNG tanker at sea during a serene sunset, depicting \": A sharp, well-composed LNG carrier at sea shows the story's own sector, LNG cargoes bound for regasification, with nothi",
+    "[06:43:00] image: \"A large LNG tanker at sea during a serene sunset, depicting \" stands in: its record places it in none of the story's countries; captioned «صورة تعبيرية»",
+    "[06:43:00] image: a photograph another story ran 30 days or more ago runs again: \"A large LNG tanker at sea during a serene sunset, depicting \"",
+    "[06:43:00] published \"مصر والأردن تمددان عاماً إضافياً اتفاق استخدام وحدات التغويز المصرية\" -> egypt-jordan-extend-fsru-lng-agreement-55df37",
+    "[06:43:00] run budget of 35 minutes spent; \"الجزائر ترفع سقف القرض المصغر إلى مليوني دينار في أول تعديل منذ 2011\" waits for the next run"
+  ]
+}

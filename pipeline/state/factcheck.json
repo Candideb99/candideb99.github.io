@@ -13367,6 +13367,44 @@
         }
       ],
       "outcome": "clean"
+    },
+    "oil-extends-gains-iran-hits-eight-tankers-484f85": {
+      "at": "2026-12-18T05:57:29.676Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v75",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T00:43:03.324Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 29,
+        "checked": 29,
+        "supported": 27,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا أبقت الهجمات تكاليف الشحن مرتفعة، فسيدفع المشترون كلفة نقل ومخاطر حرب أعلى على البرميل الخليجي، حتى من دون خفض جديد في الكميات المصدّرة."
+      ],
+      "weak": [
+        {
+          "sentence": "وكان الخامان قد ربحا نحو 3% الأربعاء، متعافيين من أدنى مستوياتهما في أربعة أشهر التي سجلاها في وقت سابق من الأسبوع، ليحقق النفط أكبر مكسب له في يومين منذ أكثر من ثلاثة أشهر، بحسب بلومبرغ.",
+          "quote": "Oil held its biggest two-day gain in more than three months, as attacks in the Middle East threaten flows out of the region."
+        }
+      ],
+      "outcome": "clean"
     }
   }
 }

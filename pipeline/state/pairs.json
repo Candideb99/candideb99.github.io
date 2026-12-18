@@ -3407,6 +3407,54 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-18T06:16:19.185Z",
+      "slug": "bank-of-japan-raises-rates-31-year-high-5da60c",
+      "checker": "63ea2c3866.2",
+      "lessons": "v76",
+      "lessonsHash": "c2d0c82a28",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 28,
+        "notFound": 0,
+        "checked": 34,
+        "words": 558,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 1,
+        "drift": 0,
+        "severity": 2,
+        "supported": 33,
+        "notFound": 1,
+        "checked": 38,
+        "words": 550,
+        "keyFacts": 6,
+        "classes": [
+          "hedge"
+        ],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 1,
+        "drift": 0,
+        "severity": 2,
+        "supported": 33,
+        "notFound": 1,
+        "checked": 38,
+        "words": 550,
+        "keyFacts": 6,
+        "classes": [
+          "hedge"
+        ],
+        "programmatic": 0
+      }
     }
   ]
 }
