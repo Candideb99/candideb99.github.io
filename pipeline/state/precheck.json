@@ -20303,6 +20303,72 @@
           "noted": []
         }
       ]
+    },
+    "ny-fed-williams-ai-demand-higher-rates-cdbe1f": {
+      "at": "2026-12-18T15:33:51.817Z",
+      "title": "رئيس فيدرالي نيويورك يرجّح رفعاً إضافياً للفائدة بفعل طلب الذكاء الاصطناعي",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 22,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "bundesbank-raises-german-growth-forecast-sticky-inflation-70c8b9": {
+      "at": "2026-12-18T15:44:52.487Z",
+      "title": "المركزي الألماني يرفع توقعه لنمو 2027 إلى 1.1% بدعم الإنفاق الحكومي",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 38,
+            "checked": 38,
+            "supported": 28,
+            "weak": 9,
+            "noEvidence": 1,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "وأظهرت بيانات مكتب الإحصاء الاتحادي (ديستاتيس) صدرت الجمعة أن أسعار المنتجين الصناعيين في ألمانيا قفزت 8.5% في نوفمبر على أساس سنوي، في أقوى زيادة منذ فبراير 2023، مدفوعة أساساً بارتفاع أسعار الطاقة 19.5%.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
     }
   },
   "held": [

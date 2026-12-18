@@ -13368,6 +13368,51 @@
         }
       ],
       "outcome": "clean"
+    },
+    "goldman-sachs-freight-costs-high-mideast-war-e2d74a": {
+      "at": "2026-12-18T15:22:14.677Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T11:25:54.025Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 18,
+        "checked": 18,
+        "supported": 15,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "وكانت إيران قد ضربت ما لا يقل عن ثماني ناقلات في أنحاء الشرق الأوسط الخميس، في أكبر عدد من الهجمات في يوم واحد منذ بداية الحرب.",
+          "quote": "Earlier this week, media reported that Iran had hit at least eight oil tankers over a 24-hour period spanning Wednesday and Thursday..",
+          "source": "OilPrice.com"
+        }
+      ],
+      "notFound": [
+        "لذلك قد تبقى كلفة الشحن فوق مستويات ما قبل الحرب حتى إذا اقتربت الكميات المصدّرة منها."
+      ],
+      "weak": [
+        {
+          "sentence": "المصرف يقدّر أن صادرات نفط الشرق الأوسط تعافت إلى 80% من مستواها قبل الحرب، لكن هذا التعافي يحتاج ناقلات أكثر من أسطول قلّصه الصراع",
+          "quote": "“Freight rates remain high because the Mideast conflict has effectively curtailed the supply of crude oil tankers, with more vessels needed in the Gulf of Oman to enable the recovery in crude oil exports out of the Persian Gulf through ship-to-ship (STS) transfers,” the bank said in a report cited by Reuters today.Still, the bank’s analysts said they expected tanker rates to normalize partially next year, citing the adaptability of the industry, which earlier this year saw sanctioned tankers join non-sanctioned ones to get oil out of the Persian Gulf."
+        }
+      ],
+      "outcome": "listed"
     }
   }
 }
