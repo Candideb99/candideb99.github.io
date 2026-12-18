@@ -20169,6 +20169,112 @@
           "noted": []
         }
       ]
+    },
+    "nasdaq-jumps-nvidia-ai-stocks-rebound-de0370": {
+      "at": "2026-12-18T11:01:36.084Z",
+      "title": "ناسداك يقفز 4.1% بقيادة إنفيديا مع عودة المستثمرين إلى أسهم الذكاء الاصطناعي",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 24,
+            "weak": 3,
+            "noEvidence": 1,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "وسيُطلب من رئيس مجلس إدارة إنفيديا ومسؤولين تنفيذيين آخرين في الشركة الإدلاء بشهاداتهم أيضاً، وقال محللون نقلت عنهم رويترز إن مثول لوتنيك لا صلة له بصعود السهم.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "bank-of-france-cuts-growth-forecast-2027-8cfdd6": {
+      "at": "2026-12-18T11:11:04.840Z",
+      "title": "بنك فرنسا يخفض توقعاته للنمو إلى 0.2% في 2026 و0.5% في 2027",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 26,
+            "weak": 4,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "goldman-sachs-freight-costs-high-mideast-war-e2d74a": {
+      "at": "2026-12-18T11:25:54.033Z",
+      "title": "غولدمان ساكس ترجّح بقاء تكاليف الشحن مرتفعة حتى انتهاء حرب الشرق الأوسط",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 18,
+            "checked": 18,
+            "supported": 14,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 12,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكانت إيران قد ضربت ما لا يقل عن ثماني ناقلات في أنحاء الشرق الأوسط الخميس، في أكبر عدد من الهجمات في يوم واحد منذ بداية الحرب.",
+              "quote": "Earlier this week, media reported that Iran had hit at least eight oil tankers over a 24-hour period spanning Wednesday and Thursday..",
+              "source": "OilPrice.com",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ]
+        }
+      ]
     }
   },
   "held": [
