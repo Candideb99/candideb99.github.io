@@ -392,16 +392,16 @@
       "title": "New York Fed President Williams says AI-driven inflation likely will require higher interest rates"
     },
     "fcd3b66ff7895ebf": {
-      "at": "2026-12-18T15:33:53.913Z",
-      "decision": "rejected",
-      "title": "شركة تجارة إلكترونية سعودية تدرس طرح أسهمها للاكتتاب متحدية الحرب",
-      "strikes": 1
+      "at": "2026-12-19T11:42:10.211Z",
+      "decision": "published",
+      "slug": "saudi-salla-weighs-riyadh-ipo-2027-82ba72",
+      "title": "شركة تجارة إلكترونية سعودية تدرس طرح أسهمها للاكتتاب متحدية الحرب"
     },
     "59c953889c1d1085": {
-      "at": "2026-12-18T15:33:53.913Z",
-      "decision": "rejected",
-      "title": "شركة تجارة إلكترونية سعودية تدرس طرح أسهمها للاكتتاب في 2027",
-      "strikes": 1
+      "at": "2026-12-19T11:42:10.211Z",
+      "decision": "published",
+      "slug": "saudi-salla-weighs-riyadh-ipo-2027-82ba72",
+      "title": "شركة تجارة إلكترونية سعودية تدرس طرح أسهمها للاكتتاب في 2027"
     },
     "01314ca467283079": {
       "at": "2026-12-18T15:44:52.510Z",
@@ -606,6 +606,48 @@
       "decision": "published",
       "slug": "tunisia-eu-olive-oil-quota-talks-c54373",
       "title": "Mohamed Ali Nafti : « L’huile d’olive et les dattes, des piliers de la croissance tunisienne »"
+    },
+    "e4c8b1412ebaa91f": {
+      "at": "2026-12-19T11:13:01.678Z",
+      "decision": "published",
+      "slug": "saudi-confiscated-money-laundering-assets-treasury-2a6468",
+      "title": "السعودية تعتمد آليات لإدارة الأصول المصادرة واستثمارها وتوريد عوائدها للخزينة"
+    },
+    "37a74c2d3400e33e": {
+      "at": "2026-12-19T11:13:01.678Z",
+      "decision": "published",
+      "slug": "saudi-confiscated-money-laundering-assets-treasury-2a6468",
+      "title": "تُقدّر بمليارات الريالات.. السعودية تتجه لاستثمار أصول غسل الأموال المصادرة"
+    },
+    "944d3bb11b5e13c6": {
+      "at": "2026-12-19T11:13:01.678Z",
+      "decision": "published",
+      "slug": "saudi-confiscated-money-laundering-assets-treasury-2a6468",
+      "title": "المالية السعودية تجيز خصم 10% من عوائد الأموال المصادرة لتغطية تكاليف إدارتها"
+    },
+    "1b5a69f93e22a6e9": {
+      "at": "2026-12-19T11:19:59.366Z",
+      "decision": "published",
+      "slug": "qatarenergy-extends-force-majeure-edison-lng-5c5a28",
+      "title": "شركة إيطالية: \"قطر للطاقة\" تمدد القوة القاهرة على إمدادات الغاز حتى مايو 2027"
+    },
+    "ba2567e7bb4b13f4": {
+      "at": "2026-12-19T11:19:59.366Z",
+      "decision": "published",
+      "slug": "qatarenergy-extends-force-majeure-edison-lng-5c5a28",
+      "title": "Brent futures top $90 as Middle East tanker attacks lift energy markets"
+    },
+    "449ec46373d524f9": {
+      "at": "2026-12-19T11:30:18.982Z",
+      "decision": "published",
+      "slug": "casablanca-brvm-rwanda-dual-listing-pact-d5644d",
+      "title": "بورصة المغرب تفتح الباب لإدراجات مزدوجة في 9 أسواق إفريقية"
+    },
+    "be672bb753cf4e8c": {
+      "at": "2026-12-19T11:30:18.982Z",
+      "decision": "published",
+      "slug": "casablanca-brvm-rwanda-dual-listing-pact-d5644d",
+      "title": "Marchés financiers : Casablanca, Abidjan et Kigali lancent l’initiative « African Markets 30 »"
     }
   }
 }

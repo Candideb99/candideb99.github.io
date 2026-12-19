@@ -1,0 +1,57 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-19T11:02:03.727Z",
+  "durationSec": 60,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "syria-limits-pricing-cash-trading-to-pound-13a941",
+      "title": "سوريا تحصر التسعير والتداول النقدي في الأسواق بالليرة وحدها",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 26,
+        "checked": 26,
+        "supported": 26,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 11005,
+    "completionTokens": 7890,
+    "cacheReadTokens": 0,
+    "costUsd": 0.2018,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 11005,
+        "read": 0,
+        "out": 7890,
+        "usd": 0.2018
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[11:02:04] second look: 1 to read now (1 published pieces not yet read; 323 read clean before publication and left out of the audit sample)",
+    "[11:03:03] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1524 in=11005 read=0 out=7890 attempt=1 ms=56535",
+    "[11:03:03] syria-limits-pricing-cash-trading-to-pound-13a941: 26 of 26 sentences checked · 26 supported · 0 without a source · 0 confirmed error(s)"
+  ]
+}

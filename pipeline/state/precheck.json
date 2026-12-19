@@ -20651,6 +20651,132 @@
           "noted": []
         }
       ]
+    },
+    "saudi-confiscated-money-laundering-assets-treasury-2a6468": {
+      "at": "2026-12-19T11:13:01.643Z",
+      "title": "السعودية تعتمد آليات لاستثمار الأصول المصادرة في جرائم غسل الأموال",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v77",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 13,
+            "checked": 13,
+            "supported": 13,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "qatarenergy-extends-force-majeure-edison-lng-5c5a28": {
+      "at": "2026-12-19T11:19:59.351Z",
+      "title": "«قطر للطاقة» تمدد القوة القاهرة على 13 شحنة غاز مسال لـ«إيديسون» الإيطالية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v77",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 9,
+            "checked": 9,
+            "supported": 8,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "casablanca-brvm-rwanda-dual-listing-pact-d5644d": {
+      "at": "2026-12-19T11:30:18.967Z",
+      "title": "بورصة الدار البيضاء توقّع ميثاقاً للإدراج المزدوج مع بورصتي رواندا وغرب أفريقيا",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v77",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 25,
+            "checked": 25,
+            "supported": 25,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "saudi-salla-weighs-riyadh-ipo-2027-82ba72": {
+      "at": "2026-12-19T11:42:10.192Z",
+      "title": "«سلة» السعودية للتجارة الإلكترونية تدرس طرح أسهمها في الرياض ربما في 2027",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v77",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 22,
+            "checked": 22,
+            "supported": 18,
+            "weak": 0,
+            "noEvidence": 3,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 2,
+            "kept": [
+              {
+                "sentence": "لم تحسم الشركة قرار الطرح ولا موعده، والجهة التنظيمية لم توافق على أي طرح أولي جديد في السوق الرئيسية منذ أبريل",
+                "reason": "sourced"
+              },
+              {
+                "sentence": "وقال بعض هؤلاء الأشخاص إن الشركة تقيّم كيف تطبّق عملياً آلية تصريف الأسهم غير المبيعة، ورفض ممثلوها التعليق.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
     }
   },
   "held": [

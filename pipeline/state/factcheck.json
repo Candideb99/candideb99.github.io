@@ -8705,9 +8705,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [],
       "outcome": "clean"
     },
     "asian-tech-stocks-fall-democrats-midterms-726409": {
@@ -13537,6 +13534,36 @@
         "remaining": [],
         "newFound": []
       }
+    },
+    "syria-limits-pricing-cash-trading-to-pound-13a941": {
+      "at": "2026-12-19T11:02:04.865Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v77",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-19T06:16:57.225Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 26,
+        "checked": 26,
+        "supported": 26,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }
