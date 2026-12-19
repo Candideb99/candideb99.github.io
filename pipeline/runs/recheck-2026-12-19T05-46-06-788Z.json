@@ -1,0 +1,144 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-19T05:46:06.788Z",
+  "durationSec": 171,
+  "read": 4,
+  "corrected": 1,
+  "report": [
+    {
+      "slug": "libya-imports-squeezed-fed-suspends-central-bank-91c2f4",
+      "title": "تمويل واردات ليبيا يتعرض لضغوط بعد تعليق الفيدرالي الأمريكي معاملات مصرفها المركزي",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 28,
+        "weak": 0,
+        "noEvidence": 1,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "us-blacklists-47-entities-ai-chip-diversion-85434d",
+      "title": "واشنطن تضيف 47 جهة إلى قائمة الكيانات لمنع تحويل رقائق الذكاء الاصطناعي إلى الصين",
+      "kind": "news",
+      "outcome": "listed",
+      "counts": {
+        "sentences": 32,
+        "checked": 32,
+        "supported": 29,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "fitch-gulf-recovery-oil-output-2027-e61ef3",
+      "title": "فيتش: زيادة إنتاج النفط والغاز لا أسعارهما تقود تعافي الخليج في 2027",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 29,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "houthis-claim-attacks-saudi-refineries-jazan-71c5ba",
+      "title": "الحوثيون يعلنون استهداف خمس منشآت طاقة سعودية بينها مصفاتان",
+      "kind": "news",
+      "outcome": "corrected",
+      "counts": {
+        "sentences": 13,
+        "checked": 13,
+        "supported": 11,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "class": "attribution",
+          "sentence": "وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة كهرباء الإمدادات عن بعض المشتركين.",
+          "quote": "أعادت السعودية الخدمة الكهربائية إلى جميع المشتركين المتأثرين باستهداف محطة لتوزيع الأحمال الكهربائية في منطقة جازان، اليوم الجمعة، في ثاني اعتداء على منشآت الكهرباء بالمنطقة خلال ثلاثة أيام.",
+          "source": "Asharq Business",
+          "correction": "The count of a second attack within three days is Asharq Business's own framing, not a statement by Saudi authorities, and it refers to the Jazan region rather than the city."
+        }
+      ]
+    }
+  ],
+  "llm": {
+    "calls": 5,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 49144,
+    "completionTokens": 36297,
+    "cacheReadTokens": 0,
+    "costUsd": 0.9226,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 5
+    },
+    "byRole": {
+      "checker": {
+        "calls": 5,
+        "in": 49144,
+        "read": 0,
+        "out": 36297,
+        "usd": 0.9226
+      }
+    },
+    "correctionsEditorCalls": 1
+  },
+  "log": [
+    "[05:46:07] second look: 4 to read now (4 published pieces not yet read; 319 read clean before publication and left out of the audit sample)",
+    "[05:47:10] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3967 in=9950 read=0 out=8753 attempt=1 ms=62557",
+    "[05:47:10] libya-imports-squeezed-fed-suspends-central-bank-91c2f4: 30 of 30 sentences checked · 28 supported · 2 without a source · 0 confirmed error(s)",
+    "[05:47:29] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=4313 in=11537 read=0 out=11110 attempt=1 ms=79740",
+    "[05:47:29] us-blacklists-47-entities-ai-chip-diversion-85434d: 32 of 32 sentences checked · 29 supported · 1 without a source · 0 confirmed error(s) · 1 listed for a person",
+    "[05:48:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1898 in=8279 read=0 out=7532 attempt=1 ms=52995",
+    "[05:48:09] fitch-gulf-recovery-oil-output-2027-e61ef3: 30 of 30 sentences checked · 29 supported · 1 without a source · 0 confirmed error(s)",
+    "[05:48:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2635 in=9739 read=0 out=4926 attempt=1 ms=37237",
+    "[05:48:09] houthis-claim-attacks-saudi-refineries-jazan-71c5ba: 13 of 13 sentences checked · 11 supported · 0 without a source · 1 confirmed error(s)",
+    "[05:48:09]   ✗ [attribution] وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء  — The count of a second attack within three days is Asharq Business's own framing, not a statement by Saudi authorities, and it refers to the Jazan region rather ",
+    "[05:48:09] corrections: 1 story to the corrections editor",
+    "[05:48:09] [correct] houthis-claim-attacks-saudi-refineries-jazan-71c5ba: fetching 4 source(s)",
+    "[05:48:27] [correct] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=745 in=27130 read=0 out=2113 attempt=1 ms=15772",
+    "[05:48:27] [correct] houthis-claim-attacks-saudi-refineries-jazan-71c5ba: corrected; fields body",
+    "[05:48:27]     note: ذكرت نسخة سابقة من هذا الخبر أن السلطات السعودية وصفت هجوم الجمعة بأنه ثاني اعتداء على منشآت الكهرباء في مدينة جازان خلال ثلاثة أيام، والصحيح أن الهجومين وقعا في منطقة جازان، وأن ما أعلنته السلطات السعودية هو تعطل الإمدادات عن بعض المشتركين جراء هجوم الأربعاء.",
+    "[05:48:27] [correct] done: 1 corrected, 0 stand, 0 refused or failed; report pipeline/runs/corrections-2026-12-19T05-48-09-405Z.json",
+    "[05:48:28] houthis-claim-attacks-saudi-refineries-jazan-71c5ba:   source https://asharqbusiness.com/politics/161037/%D8%A5%D8%B9%D8%A7%D8%AF%D8%A9-%D8%A7: thin; read from the copy saved at publication (fetched 2026-12-18T22:30:26.013Z)",
+    "[05:48:57] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1746 in=9639 read=0 out=3976 attempt=1 ms=28310",
+    "[05:48:57] houthis-claim-attacks-saudi-refineries-jazan-71c5ba: the correction reads clean where it wrote"
+  ]
+}

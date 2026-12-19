@@ -8678,34 +8678,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "وهذا المتوسط هو ما باعت به الشركة خامها، أما ما تحصّله الخزانة من النفط فهو ما يرصده تقرير وزارة المالية.",
-        "ومن المرجح أن تضغط هوامش أضيق لدى هذه الشركات على ما يمكن للخزانة أن تحصّله منها.",
-        "وإذا استمر هذا النزول مع عودة الصادرات، فستتعافى الإيرادات النفطية بأقل مما توحي به البراميل."
-      ],
-      "weak": [
-        {
-          "sentence": "رفعت السعودية تقديرات إنفاقها لهذا العام إلى 1.435 تريليون ريال، في حين لم تنمُ إيراداتها في تسعة أشهر سوى 3%، فصار الاقتراض يسدّ الفارق.",
-          "quote": "تسدّ الحكومة بالاقتراض الفارق بين إنفاق رفعت تقديراته فوق المعتمد وإيرادات تنمو أبطأ منه، وكلفة ذلك ظاهرة في قفزة نفقات التمويل 38% خلال تسعة أشهر."
-        },
-        {
-          "sentence": "نزل إنتاج المملكة إلى 7.5 مليون برميل يومياً في الربع الثالث، أقل 22% من 9.7 مليون قبل عام وفق بيانات «أوبك»، وتراجعت الأنشطة النفطية في الناتج 20.4% على أساس سنوي بحسب تقديرات الهيئة العامة للإحصاء.",
-          "quote": "ارتفع إنتاج المملكة إلى 7.5 مليون برميل يومياً في الربع الثالث من 7.2 مليون في الربع الثاني، لكنه بقي أقل 22% من مستواه قبل عام البالغ 9.7 مليون برميل يومياً، بحسب بيانات «أوبك»."
-        },
-        {
-          "sentence": "وحققت الشركة مكسباً قدره 25.9 مليار ريال من بيع حصتها في «بريفكيم» إلى «بتروناس»، فبلغت أرباحها المعلنة 137.4 مليار ريال، وهي الأعلى في ربع واحد منذ الربع الثالث من 2022.",
-          "quote": "بلغت الأرباح المعلنة 137.4 مليار ريال بحسب إفصاح الشركة، متجاوزة توقعات المحللين البالغة 110.8 مليار ريال. وهي أعلى أرباح لأرامكو في ربع واحد منذ الربع الثالث من 2022، والمرة الثالثة على التوالي التي تتفوق فيها نتائجها على التوقعات."
-        },
-        {
-          "sentence": "فقد بلغت إصدارات الدين الجديدة 298.3 مليار ريال حتى نهاية الربع الثالث، ووصل إجمالي الدين العام إلى نحو 1.774 تريليون ريال، منها 637.6 مليار ريال ديون خارجية، وبلغ رصيد الاحتياطي العام نحو 399.5 مليار ريال.",
-          "quote": "ووصل إجمالي الدين العام إلى نحو 1.774 تريليون ريال، منها 1.136 تريليون ريال ديون محلية و637.6 مليار ريال ديون خارجية. وبلغ رصيد الاحتياطي العام للدولة نحو 399.5 مليار ريال."
-        },
-        {
-          "sentence": "بلغت الإيرادات غير النفطية 142.6 مليار ريال في الربع الثالث، متجاوزة الإيرادات النفطية لأول مرة منذ 2020.",
-          "quote": "الإيرادات غير النفطية تصعد 20% وتتجاوز النفطية لأول مرة منذ 2020"
-        }
-      ],
       "outcome": "clean"
     },
     "egypt-halts-red-sea-sinai-investment-land-sales-dd7f70": {
@@ -13398,6 +13370,173 @@
         }
       ],
       "outcome": "clean"
+    },
+    "libya-imports-squeezed-fed-suspends-central-bank-91c2f4": {
+      "at": "2026-12-19T05:46:07.432Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T22:58:26.168Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 28,
+        "weak": 0,
+        "noEvidence": 1,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا استمر الخلاف على قيادة المصرف، فستبقى الاعتمادات المستندية التي يُستورد بها الغذاء بلا غطاء، ويدفع الليبيون الثمن في الأسعار وسعر الدينار.",
+        "وسعت واشنطن حثيثاً إلى تسوية هذا الخلاف ضمن مساعيها لدفع الفصائل نحو اتفاق سياسي، وتراجعت حدة التوتر في السنوات الأخيرة إذ اتفق الطرفان على موازنة مشتركة بدعم أمريكي وعلى خريطة طريق نحو الانتخابات."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "us-blacklists-47-entities-ai-chip-diversion-85434d": {
+      "at": "2026-12-19T05:46:07.426Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T23:10:32.739Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 32,
+        "checked": 32,
+        "supported": 29,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "وكادت الفضيحة تطيح بجنسن هوانغ من رئاسة إنفيديا.",
+          "quote": "Huang resigned last month after reports that he had an affair with Alice Huang.",
+          "source": "CNBC"
+        }
+      ],
+      "notFound": [
+        "ولأن الخطر الذي تلاحقه الوزارة يمر في جانب منه عبر بيع قدرات حوسبة عن بعد، يصبح مشغلو مراكز البيانات في جنوب شرق آسيا عرضة لفقدان الرقائق الأمريكية إذا رأت واشنطن أنهم يخدمون عملاء صينيين."
+      ],
+      "weak": [
+        {
+          "sentence": "أضافت وزارة التجارة الأمريكية الجمعة 47 جهة إلى قائمة الكيانات، بينها الوحدة الإندونيسية لشركة «ميغاسبيد» السنغافورية لمراكز البيانات، قائلة إنها تنطوي على خطر تحويل رقائق الذكاء الاصطناعي المتقدمة إلى الصين.",
+          "quote": "قالت إدارة الصناعة والأمن الأميركية (BIS)، في اللائحة المنظمة لقائمة الكيانات، إن \"هذه الكيانات تمثل خطراً غير مقبول يتمثل في تحويل مسار منتجات الحوسبة المتقدمة لاستخدامها في أنشطة البحث والتطوير الصينية لقدرات الذكاء الاصطناعي\"."
+        }
+      ],
+      "outcome": "listed"
+    },
+    "fitch-gulf-recovery-oil-output-2027-e61ef3": {
+      "at": "2026-12-19T05:47:10.546Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T22:48:07.862Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 29,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "ولأن فيتش تبني تعافي الخليج في 2027 على زيادة إنتاج النفط والغاز وتصديره عبر مضيق هرمز، يصبح انتظام مرور الشحنات أشد تأثيراً في المالية العامة من مستوى برنت نفسه."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "houthis-claim-attacks-saudi-refineries-jazan-71c5ba": {
+      "at": "2026-12-19T05:47:29.184Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v76",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-18T22:38:43.137Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 13,
+        "checked": 13,
+        "supported": 11,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "id": 9,
+          "field": "body",
+          "sentence": "وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة كهرباء الإمدادات عن بعض المشتركين.",
+          "claim": "Saudi authorities say this was the second attack on electricity facilities in the city within three days; Wednesday's attack on a power station disrupted supplies to some subscribers.",
+          "verdict": "contradicted",
+          "status": "confirmed",
+          "source": 1,
+          "sourceName": "Asharq Business",
+          "sourceDate": "2026-12-18",
+          "quote": "أعادت السعودية الخدمة الكهربائية إلى جميع المشتركين المتأثرين باستهداف محطة لتوزيع الأحمال الكهربائية في منطقة جازان، اليوم الجمعة، في ثاني اعتداء على منشآت الكهرباء بالمنطقة خلال ثلاثة أيام.",
+          "correction": "The count of a second attack within three days is Asharq Business's own framing, not a statement by Saudi authorities, and it refers to the Jazan region rather than the city.",
+          "class": "attribution"
+        }
+      ],
+      "listed": [],
+      "notFound": [],
+      "weak": [
+        {
+          "sentence": "وتبلغ الطاقة التصميمية لمصفاة جازان 400 ألف برميل يومياً، وكانت أرامكو قد أغلقتها في يوليو بعد هجوم حوثي أصاب مجمع توليد الطاقة فيها وصهاريج التخزين، ثم أسفرت ضربة في نوفمبر عن مقتل عامل وتوقف بعض العمليات مؤقتاً.",
+          "quote": "Saudi Aramco shut the facility in July after a Houthi attack damaged its power generation complex and tank farm. Another strike in November killed a worker and temporarily halted some operations."
+        }
+      ],
+      "outcome": "corrected",
+      "note": "ذكرت نسخة سابقة من هذا الخبر أن السلطات السعودية وصفت هجوم الجمعة بأنه ثاني اعتداء على منشآت الكهرباء في مدينة جازان خلال ثلاثة أيام، والصحيح أن الهجومين وقعا في منطقة جازان، وأن ما أعلنته السلطات السعودية هو تعطل الإمدادات عن بعض المشتركين جراء هجوم الأربعاء.",
+      "verified": {
+        "at": "2026-12-19T05:48:57.425Z",
+        "resolved": true,
+        "remaining": [],
+        "newFound": []
+      }
     }
   }
 }

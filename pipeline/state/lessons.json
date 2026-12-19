@@ -276,10 +276,11 @@
     "egypt-central-bank-holds-rates-fuel-hike-63196f:6251eb2b",
     "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701",
     "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
-    "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82"
+    "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82",
+    "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
   ],
-  "version": 76,
-  "updatedAt": "2026-12-18T05:58:46.920Z",
+  "version": 77,
+  "updatedAt": "2026-12-19T05:48:57.575Z",
   "lessons": [
     {
       "id": "L1",
@@ -419,11 +420,12 @@
         "saudi-arabia-saudisation-financial-professions-50-percent-bf921a:e983025c",
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:127f0b3c",
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:57dcfbb2",
-        "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce"
+        "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
+        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
       ],
-      "seen": 66,
+      "seen": 67,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-12-18T05:58:46.920Z",
+      "lastSeen": "2026-12-19T05:48:57.575Z",
       "status": "active",
       "previous": [
         "Credit each sentence to whom the source credits it. An outlet's background, inference or own tally is not the official's statement; a data firm cited for one figure owns only that figure; a quoted analyst's forecast is not the outlet's view. Add no conclusion nobody drew.",
@@ -529,11 +531,12 @@
         "telecom-egypt-nine-month-profit-rises-44-96d0b5:4c4512e8",
         "india-inflation-breaches-rbi-ceiling-october-4e4475:553f18bf",
         "fitch-affirms-uae-rating-despite-iran-war-8c5e5a:4ead2592",
-        "uae-rating-oil-surplus-abu-dhabi-assets-c24abd:73f32d6c"
+        "uae-rating-oil-surplus-abu-dhabi-assets-c24abd:73f32d6c",
+        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
       ],
-      "seen": 42,
+      "seen": 43,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-11-14T22:33:10.826Z",
+      "lastSeen": "2026-12-19T05:48:57.575Z",
       "status": "active",
       "previous": [
         "Tie each figure to the exact item, place, day and instrument the source's sentence attaches it to. Flows from the broader Middle East are not Hormuz flows, one day's flow is not a daily rate, and diesel is not all fuel.",
@@ -844,16 +847,6 @@
   ],
   "model": "claude-cli/claude-opus-5-5",
   "history": [
-    {
-      "at": "2026-09-27T12:16:58.318Z",
-      "mistakes": 5,
-      "applied": [
-        "reinforce L4 (+3; reworded at most once a week)",
-        "reinforce L9 (+1; reworded at most once a week)",
-        "reinforce L1 (+1)",
-        "reinforce L3 (+1; reworded at most once a week)"
-      ]
-    },
     {
       "at": "2026-09-27T21:33:40.475Z",
       "mistakes": 5,
@@ -1311,6 +1304,14 @@
       "applied": [
         "reinforce L2 (+1; reworded at most once a week)",
         "reinforce L6 (+1; reworded at most once a week)"
+      ]
+    },
+    {
+      "at": "2026-12-19T05:48:57.575Z",
+      "mistakes": 1,
+      "applied": [
+        "reinforce L2 (+1; reworded at most once a week)",
+        "reinforce L4 (+1)"
       ]
     }
   ],

@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-19T05:48:09.528Z",
+  "dryRun": false,
+  "items": [
+    {
+      "slug": "houthis-claim-attacks-saudi-refineries-jazan-71c5ba",
+      "issue": "The body says «وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة كهرباء الإمدادات عن بعض المشتركين.» (Saudi authorities say this was the second attack on electricity facilities in the city within three days; Wednesday's attack on a power station disrupted supplies to some subscribers.). Source Asharq Business says: \"أعادت السعودية الخدمة الكهربائية إلى جميع المشتركين المتأثرين باستهداف محطة لتوزيع الأحمال الكهربائية في منطقة جازان، اليوم الجمعة، في ثاني اعتداء على منشآت الكهرباء بالمنطقة خلال ثلاثة أيام.\". The count of a second attack within three days is Asharq Business's own framing, not a statement by Saudi authorities, and it refers to the Jazan region rather than the city.",
+      "outcome": "corrected",
+      "problems": [],
+      "fields": [
+        "body"
+      ],
+      "note": "ذكرت نسخة سابقة من هذا الخبر أن السلطات السعودية وصفت هجوم الجمعة بأنه ثاني اعتداء على منشآت الكهرباء في مدينة جازان خلال ثلاثة أيام، والصحيح أن الهجومين وقعا في منطقة جازان، وأن ما أعلنته السلطات السعودية هو تعطل الإمدادات عن بعض المشتركين جراء هجوم الأربعاء.",
+      "model": "claude-cli/claude-opus-5-5",
+      "before": {},
+      "after": {},
+      "changedSentences": [
+        "وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة كهرباء الإمدادات عن بعض المشتركين."
+      ],
+      "newSentences": [
+        "وهذا ثاني اعتداء على منشآت الكهرباء في منطقة جازان خلال ثلاثة أيام؛ فقد عطّل هجوم الأربعاء على محطة كهرباء الإمدادات عن بعض المشتركين، بحسب السلطات السعودية."
+      ]
+    }
+  ]
+}

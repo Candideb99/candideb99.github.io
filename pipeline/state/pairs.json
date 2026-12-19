@@ -3455,6 +3455,98 @@
         ],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-19T06:02:00.015Z",
+      "slug": "anthropic-market-value-tops-two-trillion-5f47f6",
+      "checker": "63ea2c3866.2",
+      "lessons": "v77",
+      "lessonsHash": "c2d0c82a28",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 16,
+        "notFound": 4,
+        "checked": 23,
+        "words": 317,
+        "keyFacts": 4,
+        "classes": [],
+        "programmatic": 2
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 15,
+        "notFound": 7,
+        "checked": 24,
+        "words": 367,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 2
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 15,
+        "notFound": 7,
+        "checked": 24,
+        "words": 367,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 2
+      }
+    },
+    {
+      "at": "2026-12-19T06:26:08.501Z",
+      "slug": "tunisia-eu-olive-oil-quota-talks-c54373",
+      "checker": "63ea2c3866.2",
+      "lessons": "v77",
+      "lessonsHash": "c2d0c82a28",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 1,
+        "checked": 29,
+        "words": 514,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 1
+      },
+      "kept": {
+        "errors": 1,
+        "drift": 0,
+        "severity": 2,
+        "supported": 24,
+        "notFound": 0,
+        "checked": 28,
+        "words": 485,
+        "keyFacts": 5,
+        "classes": [
+          "hedge"
+        ],
+        "programmatic": 1
+      },
+      "none": {
+        "errors": 1,
+        "drift": 0,
+        "severity": 2,
+        "supported": 24,
+        "notFound": 0,
+        "checked": 28,
+        "words": 485,
+        "keyFacts": 5,
+        "classes": [
+          "hedge"
+        ],
+        "programmatic": 1
+      }
     }
   ]
 }
