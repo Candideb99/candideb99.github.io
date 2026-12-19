@@ -20777,6 +20777,69 @@
           }
         }
       ]
+    },
+    "gulf-2027-growth-hinges-on-hormuz-exports-597179": {
+      "at": "2026-12-19T14:53:22.082Z",
+      "title": "فيتش تربط نمو الخليج في 2027 بعودة صادراته عبر هرمز",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 37,
+            "checked": 37,
+            "supported": 30,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 14,
+              "field": "body",
+              "class": "scope",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "ولهذا تبدو أرقام النمو المرتفعة رهاناً على حجم الصادرات أكثر منها توقعاً لأداء الاقتصاد كله، خصوصاً أن فيتش ترى الأنشطة غير النفطية باقية دون مستويات ما قبل الحرب رغم انتعاشها.",
+              "quote": "أما الأنشطة غير النفطية في دول مجلس التعاون الخليجي، فتتوقع فيتش أن ينتعش نموها، لكنه سيبقى دون مستويات ما قبل الحرب رغم الدعم الحكومي.",
+              "source": "Khazendar",
+              "sourceN": 1,
+              "correction": "Fitch says non-oil growth will recover but stay below pre-war levels; the source is about the growth rate, not about non-oil activity itself being below pre-war levels."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 37,
+            "checked": 37,
+            "supported": 29,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 6,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
