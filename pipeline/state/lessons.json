@@ -277,10 +277,11 @@
     "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701",
     "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
     "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82",
-    "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
+    "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
+    "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266"
   ],
-  "version": 77,
-  "updatedAt": "2026-12-19T05:48:57.575Z",
+  "version": 78,
+  "updatedAt": "2026-12-19T15:38:23.797Z",
   "lessons": [
     {
       "id": "L1",
@@ -532,11 +533,12 @@
         "india-inflation-breaches-rbi-ceiling-october-4e4475:553f18bf",
         "fitch-affirms-uae-rating-despite-iran-war-8c5e5a:4ead2592",
         "uae-rating-oil-surplus-abu-dhabi-assets-c24abd:73f32d6c",
-        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
+        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
+        "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266"
       ],
-      "seen": 43,
+      "seen": 44,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-12-19T05:48:57.575Z",
+      "lastSeen": "2026-12-19T15:38:23.797Z",
       "status": "active",
       "previous": [
         "Tie each figure to the exact item, place, day and instrument the source's sentence attaches it to. Flows from the broader Middle East are not Hormuz flows, one day's flow is not a daily rate, and diesel is not all fuel.",
@@ -847,17 +849,6 @@
   ],
   "model": "claude-cli/claude-opus-5-5",
   "history": [
-    {
-      "at": "2026-09-27T21:33:40.475Z",
-      "mistakes": 5,
-      "applied": [
-        "reinforce L1 (+1; reworded at most once a week)",
-        "reinforce L4 (+2; reworded at most once a week)",
-        "reinforce L3 (+1; reworded at most once a week)",
-        "reinforce L7 (+1)",
-        "reinforce L9 (+1)"
-      ]
-    },
     {
       "at": "2026-09-28T05:38:42.473Z",
       "mistakes": 1,
@@ -1312,6 +1303,13 @@
       "applied": [
         "reinforce L2 (+1; reworded at most once a week)",
         "reinforce L4 (+1)"
+      ]
+    },
+    {
+      "at": "2026-12-19T15:38:23.797Z",
+      "mistakes": 1,
+      "applied": [
+        "reinforce L4 (+1; reworded at most once a week)"
       ]
     }
   ],

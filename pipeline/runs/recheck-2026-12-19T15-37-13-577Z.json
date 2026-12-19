@@ -1,0 +1,103 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-19T15:37:13.577Z",
+  "durationSec": 70,
+  "read": 3,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "saudi-salla-weighs-riyadh-ipo-2027-82ba72",
+      "title": "«سلة» السعودية للتجارة الإلكترونية تدرس طرح أسهمها في الرياض ربما في 2027",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 22,
+        "checked": 22,
+        "supported": 21,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "casablanca-brvm-rwanda-dual-listing-pact-d5644d",
+      "title": "بورصة الدار البيضاء توقّع ميثاقاً للإدراج المزدوج مع بورصتي رواندا وغرب أفريقيا",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 25,
+        "checked": 25,
+        "supported": 24,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "qatarenergy-extends-force-majeure-edison-lng-5c5a28",
+      "title": "«قطر للطاقة» تمدد القوة القاهرة على 13 شحنة غاز مسال لـ«إيديسون» الإيطالية",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 9,
+        "checked": 9,
+        "supported": 8,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 3,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 19724,
+    "completionTokens": 14738,
+    "cacheReadTokens": 0,
+    "costUsd": 0.3737,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 3
+    },
+    "byRole": {
+      "checker": {
+        "calls": 3,
+        "in": 19724,
+        "read": 0,
+        "out": 14738,
+        "usd": 0.3737
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[15:37:14] second look: 3 to read now (4 published pieces not yet read; 324 read clean before publication and left out of the audit sample)",
+    "[15:37:56] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1524 in=7241 read=0 out=5515 attempt=1 ms=39790",
+    "[15:37:56] saudi-salla-weighs-riyadh-ipo-2027-82ba72: 22 of 22 sentences checked · 21 supported · 1 without a source · 0 confirmed error(s)",
+    "[15:38:01] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1902 in=7331 read=0 out=6232 attempt=1 ms=45345",
+    "[15:38:01] casablanca-brvm-rwanda-dual-listing-pact-d5644d: 25 of 25 sentences checked · 24 supported · 1 without a source · 0 confirmed error(s)",
+    "[15:38:23] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=922 in=5152 read=0 out=2991 attempt=1 ms=22325",
+    "[15:38:23] qatarenergy-extends-force-majeure-edison-lng-5c5a28: 9 of 9 sentences checked · 8 supported · 0 without a source · 0 confirmed error(s)"
+  ]
+}

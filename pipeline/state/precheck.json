@@ -20840,6 +20840,62 @@
           "noted": []
         }
       ]
+    },
+    "houthis-claim-strikes-jazan-power-plants-b8adb5": {
+      "at": "2026-12-19T16:00:18.312Z",
+      "title": "الحوثيون يعلنون ضرب ثلاث محطات كهرباء في جازان السعودية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v78",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 18,
+            "checked": 18,
+            "supported": 17,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "dib-shareholders-approve-emirates-islamic-acquisition-353070": {
+      "at": "2026-12-19T16:08:56.917Z",
+      "title": "مساهمو «دبي الإسلامي» يقرّون الاستحواذ على «الإمارات الإسلامي» مقابل أسهم جديدة",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 22,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
