@@ -1,564 +1,127 @@
 {
-  "mode": "news",
-  "run": 50450575308,
-  "startedAt": "2026-12-19T05:49:09.285Z",
-  "durationSec": 2502,
-  "published": 3,
+  "mode": "explainer",
+  "run": 50457361546,
+  "startedAt": "2026-12-19T07:00:50.725Z",
+  "durationSec": 755,
+  "published": 1,
   "refreshed": 0,
   "report": [
     {
-      "headline": "قيمة أنثروبيك السوقية تتجاوز تريليوني دولار لأول مرة متخطية ميتا وTSMC",
-      "section": "companies",
-      "importance": 7,
-      "sources": [
-        "https://www.bloomberg.com/news/videos/2026-12-18/anthropic-surges-13-to-record-high-closing-bell-video",
-        "https://www.dunya.com/ekonomi/anthropicin-piyasa-degeri-2-trilyon-dolari-asti-meta-ve-tsmcyi-geride-birakti-haberi-851534",
-        "https://www.ekonomim.com/kuresel-ekonomi/dunyanin-en-degerli-sirketleri-siralamasi-degisti-anthropicin-piyasa-degeri-2-trilyon-dolari-asti-meta-ve-tsmcyi-geride-birakti-haberi-938518",
-        "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "revise",
-              "evidence": "العنوان يحدد التغيير بدقة: أول تجاوز للتريليوني دولار. لكن قارئ البطاقة لا يعرف مجال الشركة، فالسطر التالي يقول «مطوّرة نماذج «Claude»» بحروف لاتينية دون ذكر الذكاء الاصطناعي.",
-              "repair": "«مطوّرة نماذج الذكاء الاصطناعي «كلود» تصبح سابع أكبر شركة مدرجة في العالم من حيث القيمة السوقية، متجاوزة ميتا وTSMC وبرودكوم»."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المصادر تقدم ثلاثة تفسيرات. الأول السبب، وهو الانضمام المتوقع إلى ناسداك-100 وتفاؤل المستثمرين بسوق الشركات والأمن السيبراني (SOURCE 4)، والمسودة تحمله لكن متأخراً. الثاني ردّ فعل المحللين، أي توصية «بايبر ساندلر» وسعرها المستهدف، والمسودة تحمله. الثالث الخلفية، أي التعثر بعد الإدراج ثم عودة الثقة، والمسودة تحمله لكنها تُسقط أن الطرح كان قياسياً. أما «لماذا يهمّ» فيستند إلى مقدمات صحيحة: ست سنوات من عمر الشركة، والقيمة السوقية، وتوقع المحللين أن معظم العوائد لا يزال مقبلاً، والتعثر المرتبط بجدوى إنفاق القطاع. ويستنتج منها أن السهم صار مقياساً لثقة المستثمرين في ذلك الإنفاق، وهو استنتاج محدود ومعقول، وإن كانت كلمة «مباشراً» تزيد على ما تحمله المقدمات.",
-              "repair": "يُضاف «قياسي» إلى وصف الطرح العام الأولي. ويُفضَّل حذف «مباشراً» من «مقياساً مباشراً» في «لماذا يهمّ»، وكتابة «يتوقع محللو «بايبر ساندلر»» بدلاً من «يتوقع محللون» حتى لا يُعمَّم رأي جهة واحدة."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "الجديد في العنوان هو تجاوز التريليوني دولار. الفقرة الأولى من المتن تطوره بالمكاسب الأسبوعية وتجاوز ثلاث شركات، ثم ينقطع الخط بتاريخ الإدراج وفقرة التأسيس وثروة دانييلا أمودي، قبل أن تعود الأسباب تحت العنوان الفرعي. وكلام المحللين موزع على فقرتين بجمل «وقالوا… وأضاف المحللون… وكتبوا» متتالية.",
-              "repair": "الترتيب المقترح: المقدمة، ثم المكاسب الأسبوعية والترتيب العالمي، ثم الأسباب (ناسداك-100 وسوق الشركات والأمن السيبراني)، ثم «بايبر ساندلر» في فقرة واحدة تجمع التوصية والسعر المستهدف وأقوى ما في المذكرة، ثم الخلفية (الطرح القياسي والتعثر وعودة الثقة). وتُحذف جملة الثروة."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "أرقام المسودة مطابقة للمصادر: 12.78% و2.07 تريليون دولار (SOURCE 3)، و27.48% أسبوعياً (SOURCE 2)، و19 نوفمبر والرمز ANT و25 نوفمبر و170 دولاراً والأربعاء و32 ملياراً (SOURCE 4). وترجيح أثر ناسداك-100 منسوب إلى CNBC بصيغة الاحتمال كما ورد في المصدر.",
-              "repair": "«وتجاوزت بذلك حاجز التريليوني دولار للمرة الأولى» بدلاً من «للمرة الأولى منذ إدراجها في ناسداك في نوفمبر»، و«أغلق مرتفعاً 12.78%» بدلاً من «صعد… في تعاملات الجمعة»."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "publish",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان يحدد التغيير: أول تجاوز للقيمة السوقية حاجز التريليوني دولار. والدك يقول ما تفعله الشركة (مطوّرة نماذج الذكاء الاصطناعي «كلود») وما تغيّر في ترتيبها: سابع أكبر شركة مدرجة، متجاوزة ميتا وTSMC وبرودكوم (SOURCE 2 وSOURCE 3). وتصف المقدمة النسبة بأنها نسبة إغلاق، وتقول «للمرة الأولى» دون الربط الخاطئ بالإدراج.",
-              "repair": ""
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "تقدم المصادر ثلاثة تفسيرات، والمسودة تحملها كلها. السبب: الانضمام المرتقب إلى ناسداك-100 الاثنين وتفاؤل المستثمرين بسوق الشركات وبالأمن السيبراني، منسوباً إلى «سي إن بي سي» (SOURCE 4). ورد فعل المحللين: توصية «بايبر ساندلر» وسعرها المستهدف وأقوى ما في مذكرتها. والخلفية: طرح قياسي ثم تعثر ثم عودة الثقة. ويبني «لماذا يهمّ» على مقدمات مسندة (عمر يقارب ست سنوات، قيمة تتجاوز تريليوني دولار، توقع أن معظم العوائد مقبل، تعثر مرتبط بالقلق من جدوى الإنفاق)، ويستنتج منها استنتاجاً محدوداً: السهم مقياس لثقة المستثمرين في إنفاق القطاع على البنية التحتية.",
-              "repair": "يمكن اختصار جملة التأسيس إلى عبارة واحدة تُبقي سند «ست سنوات» في «لماذا يهمّ»، من غير أن ينزل التقرير عن حد الطول، مثل: «والشركة التي أسسها داريو أمودي مع باحثين بينهم شقيقته دانييلا، رئيستها الحالية، عام 2021»."
-            },
-            "flow": {
-              "status": "clear",
-              "evidence": "يسير الترتيب على هذا النحو: المقدمة، ثم المكاسب الأسبوعية والترتيب العالمي، ثم الدافع (ناسداك-100 وسوق الشركات)، ثم مذكرة «بايبر ساندلر» في فقرة واحدة، ثم الخلفية تحت عنوان فرعي واحد يغطي فقرتين. بذلك يعود المتن إلى عنصر العنوان مباشرة بعد المقدمة ويجمع ما يفسره. وفي المسودة صدى خفيف: المستوى القياسي يُذكر في المقدمة ثم في آخر سطر من المتن («قبل أن يبلغ مستواه القياسي الجمعة»).",
-              "repair": "في المقدمة: «وتجاوزت الشركة بذلك حاجز التريليوني دولار للمرة الأولى، وأغلق السهم عند مستوى قياسي، بحسب بلومبرغ، في جلسة مدّدت فيها وول ستريت موجة صعودها»، لأن «بعد أن» توحي بتتابع بين أمرين هما في الحقيقة الحركة نفسها. وتُختم الفقرة الأخيرة عند «سوى يومي تراجع» حتى لا يتكرر خبر المستوى القياسي."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام مطابقة لمصادرها: الإغلاق مرتفعاً 12.78% والقيمة السوقية 2.07 تريليون دولار (SOURCE 3)، والمكاسب الأسبوعية 27.48% (SOURCE 2)، وتوصية «زيادة الوزن» بسعر مستهدف 170 دولاراً يوم الأربعاء، والإدراج في 19 نوفمبر تحت الرمز ANT، ويوما التراجع منذ 25 نوفمبر (SOURCE 4). والمسودة تُبقي تقدير «سي إن بي سي» لأثر ناسداك-100 في صيغة الترجيح («رجّحت… أن يكون… قد أسهم»)، وتنسب توقع العوائد إلى محللي «بايبر ساندلر» تحديداً.",
-              "repair": ""
-            }
-          }
-        }
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "neutral",
-        "s": 223,
-        "calls": 18,
-        "tiers": [
-          "handout got 1 0s: rights 1",
-          "plan 18s 1c",
-          "sources nothing 8s 1c",
-          "writer got 34 new 10 fit 4 saw 4 27s 2c: rights 8 file 15 used 3 quality 2 subject 2",
-          "subject got 216 new 138 fit 16 saw 12 25s 2c: subject 62 used 13 file 52 rights 1 quality 6 abroad 2 judge 2",
-          "brand got 110 new 45 fit 3 saw 3 9s 1c: unread 3 file 59 subject 37 used 1 judge 1",
-          "people got 61 new 1 fit 4 saw 4 52s 3c: rights 4 file 19 used 3 subject 4 judge 1",
-          "last got 46 new 22 fit 7 saw 7 43s 4c: file 21 subject 13 front 1 abroad 2 judge 1",
-          "neutral got 128 new 23 fit 12 saw 12 40s 4c: unread 4 file 55 quality 3 used 15 subject 13 front 1 abroad 2 judge 1"
-        ]
-      },
+      "headline": "رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟",
+      "section": "explainers",
       "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "بلغت القيمة السوقية لأنثروبيك 2.07 تريليون دولار بعد صعود سهمها 12.78% الجمعة",
-          "source": 3
-        },
-        {
-          "fact": "يرى محللو «بايبر ساندلر» أن الجزء الأكبر من تحقيق العوائد المالية لأنثروبيك لا يزال في المستقبل",
-          "source": 4
-        },
-        {
-          "fact": "تعثّر تداول السهم بعد الإدراج مع تزايد قلق وول ستريت من جدوى إنفاق القطاع على البنية التحتية المقدّر بتريليونات الدولارات، قبل أن تعود الثقة إلى رهانات الذكاء الاصطناعي",
-          "source": 4
-        },
-        {
-          "fact": "أسس داريو أمودي الشركة عام 2021 ويقترب عمرها من ست سنوات",
-          "source": 4
-        }
-      ],
-      "slug": "anthropic-market-value-tops-two-trillion-5f47f6",
-      "title": "القيمة السوقية لـ«أنثروبيك» الأمريكية للذكاء الاصطناعي تتخطى تريليوني دولار لأول مرة",
-      "score": 9,
-      "image": "photo"
-    },
-    {
-      "headline": "سوريا تحصر التسعير والتداول النقدي بالليرة لتعزيز الثقة بها",
-      "section": "economy",
-      "importance": 6,
-      "sources": [
-        "https://alwatan.sy/%d8%a8%d8%a7%d8%ad%d8%ab-%d9%84%d9%80%d8%a7%d9%84%d9%88%d8%b7%d9%86-%d8%ad%d8%b5%d8%b1-%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%84-%d8%a8%d8%a7%d9%84%d9%84%d9%8a%d8%b1%d8%a9-%d8%ae%d8%b7%d9%88/",
-        "https://www.annahar.com/syria/economy/376510/%D8%AD%D8%A7%D9%83%D9%85-%D9%85%D8%B5%D8%B1%D9%81-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%82%D8%B1%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D8%A8%D8%A7%D9%84%D9%84%D9%8A%D8%B1%D8%A9-%D8%AA%D9%87%D8%AF%D9%81-%D8%A5%D9%84%D9%89-%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AB%D9%82%D8%A9-%D8%A8%D9%87%D8%A7",
-        "https://alwatan.sy/%d8%aa%d9%86%d8%b8%d9%8a%d9%85-%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a8%d8%a7%d9%84%d9%84%d9%8a%d8%b1%d8%a9-%d8%b1%d8%b3%d9%84%d8%a7%d9%86-%d9%8a%d9%88%d8%b6%d8%ad-%d8%a3%d9%87/"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "revise",
-              "evidence": "العنوان والعنوان الفرعي يحددان البلد والجهة: سوريا وحاكم المصرف المركزي. لكن المتن يوحي بأن قرار الأسواق امتداد لتعميم المالية («ينقل القاعدة نفسها»)، والمصادر لا تقول ذلك. الفرق الصحيح أن التعميم يخص مدفوعات الجهات الحكومية، والقرار يخص الفعاليات التجارية والخدمية.",
-              "repair": "عرض الإجراءين متجاورين دون ربط سببي أو زمني: تعميم المالية يحصر مدفوعات الجهات العامة بالليرة، وقرار الأسواق يلزم الفعاليات التجارية والخدمية بالتسعير والتداول بها."
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "المصادر تقدم ثلاثة تفسيرات. الأول هدف القرار وآليته عند رسلان (تخفيف الضغوط على القطع الأجنبي)، وقد سقط. الثاني الفئة المتأثرة (اعتماد إدلب على الليرة التركية)، وقد سقطت. الثالث حدود الإجراء عند الخبيرين، ولم يبق منها إلا رأي الشبيب. أما رد فعل الحاكم على المخاوف فحاضر.",
-              "repair": "إضافة آلية رسلان في فقرته، وخلفية إدلب قبل مثال الموز، وحدود قوشجي بشأن التضخم والعجز والإصدار النقدي إلى فقرة الشروط."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "العنوان عن حصر التسعير بالليرة، وما يليه يذهب إلى تعميم المالية ثم إلى رسلان، وهذا مقبول. لكن رأيي الخبيرين في عدم كفاية الإجراء موزعان: رأي الشبيب في فقرة، ورأي قوشجي غائب. و«لماذا يهمّ» يكرر الفقرة الأخيرة عن القنوات غير الرسمية.",
-              "repair": "جمع شروط النجاح عند الخبيرين في فقرة واحدة تحت «الأثر المتوقع وشروطه»، وجعل الصندوق يستنتج أثر نقص السيولة على الرقابة دون إعادة نص دعوة قوشجي."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "«يمنح المصرف المركزي قدرة أكبر» بلا شرط «ضمن إطار تنظيمي واضح وقابل للتطبيق». و«يخضع أحياناً لمزاجية بعض التجار» بلا «قد» الواردة في المصدر 1. و«الخبير… السوري» صفة لا يذكرها المصدر 3. و«ووجّهت دوريات حماية المستهلك» تجعل السلطات فاعلاً، بينما المصدر 1 يقول «توجه دوريات حماية المستهلك بمباشرة الرقابة».",
-              "repair": "إعادة الشرط إلى رأي قوشجي، و«قد يخضع أحياناً»، وحذف «السوري»، وكتابة «على أن تباشر دوريات حماية المستهلك الرقابة ومحاسبة المخالفين»."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان يحدد البلد (سوريا) والتغيير: حصر التسعير والتداول النقدي في الأسواق بالليرة. العنوان الفرعي يعرّف المتحدث بصفته، حاكم المصرف المركزي، والمتن يسميه في أول فقرة. تعميم المالية (14 ديسمبر) يرد الآن مجاوراً لقرار الأسواق من دون ربط سببي أو زمني، مع تمييز نطاقيهما: مدفوعات الجهات العامة من جهة، والتجار ومقدمو الخدمات من جهة أخرى. وهذا يزيل التناقض الذي أُشير إليه في المراجعة السابقة.",
-              "repair": ""
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "التفسيرات الثلاثة التي تقدمها المصادر حاضرة كلها. الأول هدف الإجراءات وآليتها عند رسلان، أي تخفيف الضغوط على القطع الأجنبي (المصدران 2 و3). الثاني الفئة المتأثرة، أي اعتماد إدلب على الليرة التركية قبل مثال الموز (المصدر 1). الثالث حدود الإجراء عند الخبيرين، بما فيها شروط قوشجي لخفض التضخم (المصدر 3). والخبيران معرّفان بصفتيهما ومؤسستيهما. «لماذا يهمّ» يربط قدرة إدارة السيولة المشروطة بالإطار التنظيمي بقيد توافر الأوراق النقدية وبأثر الرقابة، وهذا استنتاج محدود من مقدمات مسندة ويضيف إلى خاتمة المتن ولا يكررها.",
-              "repair": ""
-            },
-            "flow": {
-              "status": "clear",
-              "evidence": "العنوان عن حصر التسعير بالليرة، ويتبعه مباشرة مسوّغ القرار كما أعلنه الحاكم، ثم رده على المخاوف، ثم تعميم المالية بوصفه إجراءً مجاوراً. بعد ذلك يأتي قسم «كلفة تعدد العملات» بثلاث فقرات تشرح المشكلة التي يعالجها القرار، ثم قسم «الأثر المتوقع وشروطه» بثلاث فقرات تجمع المنافع والحدود والمطالب التنفيذية للخبيرين معاً. كل عنوان فرعي يرأس قسماً من فقرات عدة، وكل فقرة تؤدي وظيفة واحدة.",
-              "repair": "يمكن تسهيل وصل جملتي الصندوق الأولى: «حين تُجمع المعاملات اليومية في الليرة وحدها، قد تتسع قدرة المصرف المركزي على إدارة سيولة كانت تتوزع على عملات عدة، إذا طُبق القرار ضمن إطار واضح»، بدلاً من «يجمع… فقد تتسع» التي يضعف فيها الربط بالفاء."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "عادت إلى المتن الشروط والتحوطات التي نُبه إليها: «إذا جرى ضمن إطار تنظيمي واضح وقابل للتطبيق»، و«قد يخضع أحياناً»، و«مثلاً حسابياً توضيحياً»، و«على أن تباشر دوريات حماية المستهلك». بقي أمران. الأول أن صندوق الأرقام يقدم المثال الافتراضي بلا هذا التحوط. الثاني أن «محافظات… مثل إدلب» في «لماذا يهمّ» توسع ما يقوله المصدر 1 عن مدينة إدلب وحدها.",
-              "repair": "جعل key_facts قيمة null. وفي الصندوق: «إلى مناطق كإدلب التي تداولت بالليرة التركية سنوات»."
-            }
-          }
-        }
-      ],
-      "mendedAfterReview": 4,
-      "mendIssues": [
-        "صندوق «الأرقام» (key_facts) يطبع أربعة أرقام كلها من مثال افتراضي ضربه الشبيب: «130 ليرة سورية»، «50 ليرة تركية»، «150 ليرة سورية»، «أكثر من 15%». الشبيب نفسه يصفه بأنه «مثال حسابي توضيحي» (المصدر 1)، فهذه ليست أرقام الحدث ولا أسعاراً فعلية في السوق. الصندوق يقرأ الصف الحسابي صفاً صفاً، وقارئ البطاقة الذي يرى «ما يدفعه المستهلك: 150 ليرة سورية» يأخذها سعراً قائماً. الإصلاح: إخراج الأرقام الأربعة من الصندوق وجعله null، فالمصادر لا تقدم رقماً للحدث يصلح له، ويبقى المثال في المتن كما هو.",
-        "دقة طفيفة في «لماذا يهمّ»: «محافظات تداولت بالليرة التركية سنوات، مثل إدلب». المصدر 1 يذكر «مدينة إدلب» وحدها، ولا يذكر محافظات أخرى تداولت بالليرة التركية، وصيغة الجمع مع «مثل» توحي بفئة لا تثبتها المصادر. الإصلاح: «وإذا لم تصل أوراق الليرة بفئاتها إلى مناطق كإدلب التي تداولت بالليرة التركية سنوات، فقد يُبعد تشديد الدوريات المعاملات عن المتاجر الخاضعة للرقابة بدل أن يعيدها إلى الليرة».",
-        "عادت إلى المتن الشروط والتحوطات التي نُبه إليها: «إذا جرى ضمن إطار تنظيمي واضح وقابل للتطبيق»، و«قد يخضع أحياناً»، و«مثلاً حسابياً توضيحياً»، و«على أن تباشر دوريات حماية المستهلك». بقي أمران. الأول أن صندوق الأرقام يقدم المثال الافتراضي بلا هذا التحوط. الثاني أن «محافظات… مثل إدلب» في «لماذا يهمّ» توسع ما يقوله المصدر 1 عن مدينة إدلب وحدها. — جعل key_facts قيمة null. وفي الصندوق: «إلى مناطق كإدلب التي تداولت بالليرة التركية سنوات».",
-        "يمكن تسهيل وصل جملتي الصندوق الأولى: «حين تُجمع المعاملات اليومية في الليرة وحدها، قد تتسع قدرة المصرف المركزي على إدارة سيولة كانت تتوزع على عملات عدة، إذا طُبق القرار ضمن إطار واضح»، بدلاً من «يجمع… فقد تتسع» التي يضعف فيها الربط بالفاء."
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "place",
-        "s": 226,
-        "calls": 12,
-        "tiers": [
-          "handout got 4 0s: rights 4",
-          "plan 22s 1c",
-          "place got 129 new 64 fit 22 saw 18 70s 4c: unread 3 subject 10 file 35 quality 5 abroad 6",
-          "sources got 132 new 44 fit 4 saw 4 30s 2c: unread 4 file 76 quality 7 subject 14 used 2 abroad 9 judge 1",
-          "writer got 61 new 11 fit 6 saw 6 15s 1c: file 42 quality 1 subject 4",
-          "subject got 148 new 47 fit 13 saw 12 62s 2c: unread 6 file 54 quality 6 subject 22 used 3 abroad 4",
-          "compare got 138 new 19 fit 20 saw 6 27s 2c: unread 5 file 55 quality 4 subject 13 used 3 front 1 abroad 4"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "قال قوشجي إن تعدد العملات يقيّد قدرة السلطات على إدارة السيولة والتأثير في الأسعار وسعر الصرف.",
-          "source": 3
-        },
-        {
-          "fact": "يرى قوشجي أن حصر التعاملات المحلية بالليرة، ضمن إطار تنظيمي واضح وقابل للتطبيق، يمنح المصرف المركزي قدرة أكبر على إدارة السيولة.",
-          "source": 3
-        },
-        {
-          "fact": "قال الشبيب إن مدينة إدلب اعتمدت على الليرة التركية في التداول خلال السنوات الماضية، وطالب بتوفير السيولة بالليرة بمختلف الفئات في كل المحافظات.",
-          "source": 1
-        },
-        {
-          "fact": "تباشر دوريات حماية المستهلك الرقابة على الأسواق ومحاسبة المخالفين.",
-          "source": 1
-        }
-      ],
-      "slug": "syria-limits-pricing-cash-trading-to-pound-13a941",
-      "title": "سوريا تحصر التسعير والتداول النقدي في الأسواق بالليرة وحدها",
+      "slug": "why-yen-stays-weak-after-bank-of-japan-rate-hike-3b0cf7",
+      "title": "رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟",
       "score": 8,
-      "image": "photo"
-    },
-    {
-      "headline": "تونس تسعى لرفع حصة صادرات زيت الزيتون إلى الاتحاد الأوروبي",
-      "section": "economy",
-      "importance": 6,
-      "sources": [
-        "https://www.arabnews.com/middle-east/tunisia-to-seek-larger-higher-value-olive-oil-export-quotas-with-eu-3017026",
-        "https://www.leconomistemaghrebin.com/2026/12/18/huile-dolive-et-dattes-tunis-mise-sur-le-conditionnement-et-loffensive-diplomatique/",
-        "https://www.leconomistemaghrebin.com/2026/12/18/la-tunisie-vise-de-nouveaux-quotas-dhuile-dolive-sur-le-marche-europeen/",
-        "https://www.leconomistemaghrebin.com/2026/12/18/huile-dolive-dattes-pilier-essentiel-croissance/"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "revise",
-              "evidence": "العنوان والدك يحددان البلد والطرف المفاوض والغاية: رفع الحصص الحالية واستحداث حصص للمعلّب. ويذكر الدك رفض مارس سياقاً، فلا تناقض. والوزير مُعرَّف بلقبه واسمه في المقدمة. لكن «تطلب» في الدك تعرض خطة لم تبدأ مفاوضاتها بعد كأنها طلب مقدَّم.",
-              "repair": "استبدال «تطلب حصصاً جديدة» بـ«وتسعى إلى حصص جديدة» حفاظاً على صيغة النية."
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "يقدّم التقرير السبب المعلن، وهو انتقال الصادرات من الزيت السائب الأدنى قيمة إلى المعلّب (المصدران 1 و3)، والإطار التعاقدي، أي اتفاق الشراكة الذي يعود إلى أواخر التسعينيات، وسابقة رفض بروكسل في مارس (المصدر 1). ويقارن الأرقام بأرقام الموسم السابق: المعلّب ارتفع من 42 إلى 65 ألف طن (المصدر 2). ولا تقدّم المصادر ردّ فعل أوروبياً على إعلان الجمعة ولا موعداً للمحادثات.",
-              "repair": ""
-            },
-            "flow": {
-              "status": "clear",
-              "evidence": "العنوان يقول إن تونس تستعد لمفاوضات لرفع الحصص، والفقرات الثلاث بعد المقدمة تشرح ذلك مباشرة: لماذا المعلّب، وما الغاية المعلنة، وما السابقة الأوروبية. يلي ذلك أداء الموسم ثم هدف 2030 والأسواق البديلة، والقسمان مرتبطان بالخيط نفسه، أي الزيت المعلّب ومنافذه، والعنوانان الفرعيان يطابقان فقراتهما. أما «لماذا يهمّ» فيحتاج إلى ضبط مقدّمته الثانية، كما في القائمة.",
-              "repair": ""
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "الأرقام مطابقة للمصدر 2: 47% كمية، و39% قيمة، و53.7%، و65 ألف طن، وهدف 100 ألف طن بحلول 2030. واختار التقرير رقم 47% المفصّل بدل الـ50% التقريبية في المصدر 1، وهو اختيار سليم. لكن «فتحت منافذ جديدة» تحوّل «الاستكشاف» إلى نتيجة متحققة، و«وتتوقع المجلة» تنسب التوقع إلى غير صاحبه.",
-              "repair": "«وساهمت... في استكشاف منافذ جديدة» و«ويُتوقع أن يتراجع الإنتاج... وفق ما أوردته المجلة»."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "يحدد العنوان والدك البلد (تونس) والطرف المفاوض (الاتحاد الأوروبي) والغاية: رفع الحصص الحالية واستحداث حصص للزيت المعلّب. ويبقي الدك الخطة في صيغة النية («تستعد»، «تسعى»)، ويذكر رفض بروكسل في مارس أي تنازلات إضافية، فيعرف القارئ ما لم يتغير بعد. والوزير مُعرَّف بلقبه واسمه في المقدمة، ويذكر المتن أنه لم يكشف مستوى الحصص ولا موعد المحادثات (المصدر 1).",
-              "repair": "يمكن أن يُفتتح الدك بفعل غير معطوف ليُقرأ مستقلاً عن العنوان: «تسعى أيضاً إلى حصص جديدة للزيت المعلّب الأعلى قيمة، بعد رفض بروكسل في مارس أي تنازلات إضافية لمنتجاتها الزراعية»."
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "يحمل التقرير الآلية التي يوردها المصدر 1: يُصدَّر معظم الزيت سائباً بقيمة أدنى ثم يُعاد تعليبه في الخارج. ويحمل الغاية كما يوردها المصدر 3: نفاذ أفضل وحصة أكبر من القيمة المضافة. ويحمل الخلفية: اتفاق الشراكة ورفض مارس. ويحمل المقارنة: نتائج موسم 2025-2026 مقابل التراجع المتوقع في 2026-2027 (المصدر 2). وفي «لماذا يهمّ» مقدمات مسندة: تراجع المحصول، وأكثر من نصف الشحنات إلى أوروبا، وموقف مارس. واستنتاجه محدود: تصبح زيادة حصة المعلّب الرافعة الأقرب. وشرطه صريح: إذا تمسكت بروكسل بموقفها.",
-              "repair": ""
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "يطوّر المتن عنصر العنوان، أي مفاوضات الحصص، مباشرة بعد المقدمة: آلية الزيت المعلّب، ثم الغاية وحدود الإعلان، ثم موقف مارس. لكن العنوان الفرعي الثاني «وأسواق خارج أوروبا» يعلو فقرة عن مراجعة البروتوكول مع المملكة المتحدة، وهي سوق أوروبية.",
-              "repair": "استبدل العنوان الفرعي بـ«هدف 100 ألف طن وأسواق خارج الاتحاد الأوروبي»."
-            },
-            "precision": {
-              "status": "clear",
-              "evidence": "الأرقام مطابقة للمصدر 2: 47% كمية و39% قيمة، و53.7% من نحو 42 ألف طن إلى 65 ألف طن، وهدف 100 ألف طن بحلول 2030. والتوقع منسوب بصيغة «يُتوقع... وفق ما أوردته». ودور الترويج الدبلوماسي في «استكشاف» المنافذ مسند إلى المجلة.",
-              "repair": "المصدر 1 يقول إن الزيت المعلّب «can provide higher value». الأدق: «في حين يمكن أن يحقق الزيت المعلّب الحامل للعلامة والجاهز للبيع قيمة أعلى للمصدّرين»."
-            }
-          }
-        }
-      ],
-      "mendedAfterReview": 5,
-      "mendIssues": [
-        "صندوق «الأرقام» يخرج عن حدث العنوان، وهو الاستعداد لمفاوضات رفع الحصص مع الاتحاد الأوروبي. أربعة من بنوده نتائج الموسم السابق 2025-2026، وهي خلفية: «نمو كمية صادرات الزيت 2025-2026: 47%» و«نمو قيمة صادرات الزيت 2025-2026: 39%» و«صادرات الزيت المعلّب 2025-2026: 65 ألف طن» و«نمو صادرات الزيت المعلّب 2025-2026: 53.7%» (المصدر 2). أخرِجها من الصندوق ويبقى المتن حاملاً لها. ويبقى في الصندوق «هدف صادرات المعلّب بحلول 2030: 100 ألف طن» لأنه أُعلن في المناسبة نفسها ضمن دفع التعليب الذي تخدمه الحصص الجديدة (المصدر 2). وإن لم يبقَ رقم يخص الحدث فاجعل الصندوق null.",
-        "العنوان الفرعي «هدف 100 ألف طن وأسواق خارج أوروبا» يخالف ما تحته. فالقسم يتناول مراجعة البروتوكول الزراعي مع المملكة المتحدة لتحرير صادرات الزيت إلى السوق البريطانية (المصدر 3)، ويذكر المملكة المتحدة بين الأسواق المستهدفة (المصدر 2)، وبريطانيا في أوروبا. التصحيح: «هدف 100 ألف طن وأسواق خارج الاتحاد الأوروبي».",
-        "يطوّر المتن عنصر العنوان، أي مفاوضات الحصص، مباشرة بعد المقدمة: آلية الزيت المعلّب، ثم الغاية وحدود الإعلان، ثم موقف مارس. لكن العنوان الفرعي الثاني «وأسواق خارج أوروبا» يعلو فقرة عن مراجعة البروتوكول مع المملكة المتحدة، وهي سوق أوروبية. — استبدل العنوان الفرعي بـ«هدف 100 ألف طن وأسواق خارج الاتحاد الأوروبي».",
-        "يمكن أن يُفتتح الدك بفعل غير معطوف ليُقرأ مستقلاً عن العنوان: «تسعى أيضاً إلى حصص جديدة للزيت المعلّب الأعلى قيمة، بعد رفض بروكسل في مارس أي تنازلات إضافية لمنتجاتها الزراعية».",
-        "المصدر 1 يقول إن الزيت المعلّب «can provide higher value». الأدق: «في حين يمكن أن يحقق الزيت المعلّب الحامل للعلامة والجاهز للبيع قيمة أعلى للمصدّرين»."
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "compare",
-        "s": 114,
-        "calls": 11,
-        "tiers": [
-          "handout got 4 0s: rights 4",
-          "plan 12s 1c",
-          "place got 185 new 80 fit 28 saw 18 37s 4c: unread 3 file 56 quality 15 front 9 rights 1 abroad 3 judge 1",
-          "sources nothing 9s 1c",
-          "writer got 29 new 12 fit 7 saw 6 11s 1c: file 12 front 1",
-          "subject got 151 new 55 fit 17 saw 12 32s 2c: unread 6 file 41 front 10 subject 11 quality 1",
-          "compare nothing 13s 2c"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "يتوقع أن يتراجع الإنتاج التونسي من زيت الزيتون في موسم 2026-2027 مع ارتفاع الإنتاج العالمي",
-          "source": 2
-        },
-        {
-          "fact": "تستوعب أوروبا أكثر من نصف شحنات زيت الزيتون التونسي",
-          "source": 2
-        },
-        {
-          "fact": "قالت بروكسل في مارس إنها لا تدرس تنازلات تجارية إضافية للمنتجات الزراعية التونسية بما فيها زيت الزيتون",
-          "source": 1
-        },
-        {
-          "fact": "تسعى تونس إلى رفع الحصص الحالية واستحداث حصص جديدة للزيت المعلّب",
-          "source": 1
-        }
-      ],
-      "slug": "tunisia-eu-olive-oil-quota-talks-c54373",
-      "title": "تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون",
-      "score": 9,
-      "image": "photo"
-    },
-    {
-      "headline": "أدنوك توسع برنامج تمويل الموردين الإماراتيين بالشراكة مع كوميرا",
-      "section": "companies",
-      "importance": 6,
-      "outcome": "deferred: run budget spent"
+      "image": "none"
     }
   ],
   "llm": {
-    "calls": 81,
-    "failures": 1,
+    "calls": 16,
+    "failures": 2,
     "refused": 0,
-    "promptTokens": 1354129,
-    "completionTokens": 277558,
-    "cacheReadTokens": 205157,
-    "costUsd": 10.4972,
+    "promptTokens": 414386,
+    "completionTokens": 87503,
+    "cacheReadTokens": 159575,
+    "costUsd": 2.9935,
     "byModel": {
-      "claude-cli/claude-opus-5-5": 81
+      "claude-cli/claude-opus-5-5": 16
     },
     "byRole": {
       "editor": {
-        "calls": 1,
-        "in": 160519,
+        "calls": 2,
+        "in": 11220,
         "read": 0,
-        "out": 3944,
-        "usd": 0.721
+        "out": 1849,
+        "usd": 0.0819
       },
-      "desk": {
-        "calls": 16,
-        "in": 151770,
-        "read": 95669,
-        "out": 61565,
-        "usd": 1.9528
+      "planner": {
+        "calls": 1,
+        "in": 28178,
+        "read": 0,
+        "out": 10435,
+        "usd": 0.3496
       },
       "writer": {
-        "calls": 15,
-        "in": 253425,
-        "read": 109488,
-        "out": 87132,
-        "usd": 2.992
+        "calls": 5,
+        "in": 107559,
+        "read": 91240,
+        "out": 40239,
+        "usd": 1.3608
+      },
+      "desk": {
+        "calls": 6,
+        "in": 56408,
+        "read": 68335,
+        "out": 26173,
+        "usd": 0.8192
       },
       "critic": {
-        "calls": 13,
-        "in": 207252,
+        "calls": 2,
+        "in": 51446,
         "read": 0,
-        "out": 51968,
-        "usd": 1.8685
-      },
-      "checker": {
-        "calls": 7,
-        "in": 50745,
-        "read": 0,
-        "out": 41349,
-        "usd": 1.0299
-      },
-      "vision": {
-        "calls": 29,
-        "in": 325261,
-        "read": 0,
-        "out": 31600,
-        "usd": 1.933
+        "out": 8807,
+        "usd": 0.382
       }
     }
   },
   "log": [
-    "[06:17:47] desk notes: 25 facts (? 1, news 4, driver 3, background 6, numbers 4, remark 2, next 5), 0 quotes (claude-cli/claude-opus-5-5)",
-    "[06:19:16] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=7977 in=32759 read=0 out=11118 attempt=1 ms=89147",
-    "[06:19:42] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=660 in=19882 read=0 out=3464 attempt=1 ms=25480",
-    "[06:19:42] desk model=claude-cli/claude-opus-5-5 applied=[lede,body] rejected=[]",
-    "[06:19:42] desk \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": rewrote lede, body",
-    "[06:20:39] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3730 in=23108 read=0 out=6228 attempt=1 ms=56750",
-    "[06:20:39] critic \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": revise score=7 issues=6",
-    "[06:20:39]   · كلام مترجم بين علامتي تنصيص («يوم الدبلوماسية التونسية لزيت الزيتون والتمور»): لا يرد بنصه في أي مصدر عربي. انقله بصيغة «قال إن…» بلا علامات تنصيص؛ «» للاقتباس ",
-    "[06:20:39]   · تحريف لمعنى المصدر: «وتقول «ليكونوميست ماغريبان» إن أنشطة الترويج الدبلوماسية فتحت منافذ جديدة للزيت التونسي في الأردن ومصر وكينيا وكوريا الجنوبية والصين والبرا",
-    "[06:20:39]   · خطأ في الإسناد: «وتتوقع المجلة أن يتراجع إنتاج تونس من زيت الزيتون في موسم 2026-2027». المصدر 2 ينقل «تراجعاً متوقعاً» للإنتاج (baisse prévue)، ولا يقدّم المجلة",
-    "[06:20:39]   · «لماذا يهمّ» يجزم بما لا تحمله المقدمات: «وإذا تمسكت بروكسل بموقفها في مارس، فسيقع عبء بلوغ 100 ألف طن من الزيت المعلّب بحلول 2030 على الأسواق خارج أوروبا». موق",
-    "[06:21:11] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1175 in=16931 read=18248 out=4491 attempt=1 ms=31970",
-    "[06:21:35] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=748 in=6231 read=13667 out=3384 attempt=1 ms=24714",
-    "[06:21:35] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
-    "[06:21:35] desk \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": rewrote body",
-    "[06:22:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=5011 in=25017 read=0 out=7075 attempt=1 ms=61653",
-    "[06:22:37] critic (second pass) \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": revise score=9 issues=5",
-    "[06:23:03] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=605 in=17720 read=18248 out=3671 attempt=1 ms=25790",
-    "[06:23:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=633 in=6140 read=13667 out=3216 attempt=1 ms=22726",
-    "[06:23:26] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
-    "[06:23:26] desk \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": rewrote body",
-    "[06:23:26] mended \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": the second pass's 5 finding(s) sent back once more",
-    "[06:24:14] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2139 in=8619 read=0 out=6593 attempt=1 ms=48007",
-    "[06:24:14] precheck \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": clean",
-    "[06:24:14] image: handout passed over (Arab News): credited to «@MohamedAliNafti», not an official body or a company",
-    "[06:24:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1021 in=12156 read=0 out=1355 attempt=1 ms=11711",
-    "[06:24:25] image: the picture should say: Tunisia wants to sell Europe more of its olive oil, bottled under its own brands rather than shipped in bulk.",
-    "[06:24:25] image: tier 1, the story's own place (Sfax): Sfax | Sfax olive groves | olive trees Sfax; categories: Sfax | Olive oil in Tunisia | Olea europaea in Tunisia | Olive groves in Tunisia | Agriculture in Tunisia",
-    "[06:24:26] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:24:26] pexels \"Sfax olive groves\": 8 usable",
-    "[06:24:26] pexels \"Sfax\": 8 usable",
-    "[06:24:26] pexels \"olive trees Sfax\": 8 usable",
-    "[06:24:27] commons \"Sfax\": 12 usable of 24",
-    "[06:24:27] image: dropped \"French cruiser Sfax.jpg\" — dated 1910, an archival picture",
-    "[06:24:27] image: dropped \"Murailles de sfax vue casbah sfax avenue ali balhaouane.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Bf Sfax, 060 D 151.jpg\" — dated 1995, an archival picture",
-    "[06:24:27] image: dropped \"Sfax - Les Quais.jpg\" — dated 1900, an archival picture",
-    "[06:24:27] image: dropped \"Sfax - Rue des Teinturiers.jpg\" — dated 1900, an archival picture",
-    "[06:24:27] image: dropped \"Photo An outdoor café in the European Quarter of Sfax 1956 - Touring C\" — dated 1956, an archival picture",
-    "[06:24:27] image: dropped \"Photo Melons for sale at the open air market in Sfax 1957 - Touring Cl\" — dated 1957, an archival picture",
-    "[06:24:27] image: dropped \"Bf Sfax, Ganz-Schnellzugwagen.jpg\" — dated 1995, an archival picture",
-    "[06:24:27] image: dropped \"Aerial view showcasing the cityscape of Fès, Morocco, with clear skies\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Scenic view of Tangeri harbor with boats, city buildings, and cranes u\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] commons \"Sfax olive groves\": 0 usable of 1",
-    "[06:24:27] image: dropped \"Close-up of hands picking olives from a tree branch in an olive grove.\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Detailed branch of an olive tree with fresh green olives, showcasing n\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] commons \"olive trees Sfax\": 1 usable of 3",
-    "[06:24:27] image: dropped \"Dry-land olive culture in northern Africa (1908) (14577143739).jpg\" — dated 1908, an archival picture",
-    "[06:24:27] image: dropped \"Close-up of green olives on a tree branch with lush leaves, emphasizin\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Sunlit close-up of olive tree branches with green leaves and ripe oliv\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Beautiful olive branches with black olives in natural Mediterranean su\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:27] image: dropped \"Vibrant olive tree branches with ripening olives captured in natural s\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:24:28] commons Category:Sfax: 9 usable of 37",
-    "[06:24:28] commons Category:Olive oil in Tunisia: 0 usable of 0",
-    "[06:24:29] commons Category:Olea europaea in Tunisia: 29 usable of 48",
-    "[06:24:29] image: dropped \"Photo View of an expanse of olive trees near Sousse 1959 - Touring Clu\" — dated 1959, an archival picture",
-    "[06:24:29] image: dropped \"Dougga 1992 11.jpg\" — dated 1992, an archival picture",
-    "[06:24:29] image: dropped \"Dougga 1992 09.jpg\" — dated 1992, an archival picture",
-    "[06:24:29] image: dropped \"Vieux oliviers dans une plantation (culture arabe) - A65516S.jpg\" — dated 1931, an archival picture",
-    "[06:24:29] image: dropped \"Oliviers de 8 à 9 ans - A65524S.jpg\" — dated 1931, an archival picture",
-    "[06:24:29] image: dropped \"Taille d'un olivier en Tunisie (début du XXe siècle) - btv1b10111811g.\" — dated 1910, an archival picture",
-    "[06:24:29] commons category \"Olive groves in Tunisia\": none carries its name",
-    "[06:24:30] commons Category:Agriculture in Tunisia: 14 usable of 48",
-    "[06:24:30] image: dropped \"Túnez, panorámicas (1992) 07.jpg\" — dated 1992, an archival picture",
-    "[06:24:30] image: dropped \"Lush olive groves beneath dramatic clouds in rural Morocco landscape.\" — taken in Morocco, which the story does not name",
-    "[06:24:30] image: 2 file(s) dropped for naming none of Sfax",
-    "[06:24:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=129 in=12017 read=0 out=286 attempt=1 ms=4028",
-    "[06:24:35] image: vision rejected all candidates (None of the photographs shows olive oil, olive groves or bottling, which is what the story is about. 1 and 2 are general Sfax markets (shoes, street stalls) and do not concern olive oil exports. 3 is a bird. 4 and 5 are the old city gate, a building front. 6 is an amateur close-up of tomatoes held in a hand, a different product, with olive trees only in the background.)",
-    "[06:24:46] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=476 in=12194 read=0 out=679 attempt=1 ms=7407",
-    "[06:24:46] image: \"Les vieux oliviers de Kesra.jpg\" names the story's topic without saying its point (This olive grove in Tunisia is the most recent fitting frame (2026-10-25) and shows olive cultivation, the story's sector, in its own country. It is sharp and t); checked now and kept in reserve while the desk looks further",
-    "[06:24:54] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=678 in=8771 read=0 out=754 attempt=1 ms=7455",
-    "[06:24:54] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"Les vieux oliviers de Kesra.jpg\": A sharp, well-composed frame of olive groves in Tunisia shows the source of the olive oil exports the story covers, and ",
-    "[06:25:03] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=578 in=12312 read=0 out=755 attempt=1 ms=7733",
-    "[06:25:03] image: \"Olive tree Testour.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[06:25:12] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=402 in=7058 read=0 out=618 attempt=1 ms=7132",
-    "[06:25:12] image: the sources' photographs give no brief (1: not a news photo; 2: A Tunisian official in a dark suit speaks at a wooden lecter; 3: not a news photo)",
-    "[06:25:12] image: tier 3, the writer's own subjects: olive oil bottling Tunisia | olive harvest Tunisia | olive oil bottles",
-    "[06:25:12] commons \"olive oil bottling Tunisia 2026\": 0 usable of 0",
-    "[06:25:12] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:13] commons \"olive oil bottling Tunisia\": 1 usable of 3",
-    "[06:25:13] commons \"olive harvest Tunisia 2026\": 1 usable of 1",
-    "[06:25:14] commons \"olive harvest Tunisia\": 11 usable of 12",
-    "[06:25:14] image: dropped \"Olives branch.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:14] commons \"olive oil bottles 2026\": 1 usable of 1",
-    "[06:25:14] commons \"olive oil bottles\": 3 usable of 12",
-    "[06:25:23] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=546 in=11742 read=0 out=743 attempt=1 ms=8212",
-    "[06:25:23] image: \"Champs d'oliviers jour de cueillette.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[06:25:23] image: tier 4, the story's point and its subject: Tunisian olive oil bottles | olive oil bottling line | olive oil mill Tunisia | olive oil Tunisia | olive harvest Tunisia | olive oil bottling (home: Tunisia, Tunisian, Sfax, Tunis, Sousse)",
-    "[06:25:23] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:23] pexels \"olive harvest Tunisia\": 8 usable",
-    "[06:25:23] pexels \"olive oil bottling\": 8 usable",
-    "[06:25:23] pexels \"olive oil bottling line\": 8 usable",
-    "[06:25:24] pexels \"Tunisian olive oil bottles\": 8 usable",
-    "[06:25:24] pexels \"olive oil mill Tunisia\": 8 usable",
-    "[06:25:24] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:24] pexels \"olive oil Tunisia\": 8 usable",
-    "[06:25:24] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:25] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:27] commons \"Tunisian olive oil bottles\": 1 usable of 3",
-    "[06:25:27] image: dropped \"Close-up of olive branches with ripe olives in a sunny olive grove in \" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:27] image: dropped \"Close-up of ripe green olives hanging from a branch in Jendouba, Tunis\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:27] image: dropped \"Close-up of green olives hanging from an olive tree branch in Jendouba\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:27] image: dropped \"A vibrant display of Italian wines, spirits, and gourmet products in a\" — names too little of olive, oil, bottles",
-    "[06:25:27] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:27] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:28] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:29] commons \"olive oil bottling line\": 11 usable of 15",
-    "[06:25:29] image: dropped \"Terracotta aryballos (oil flask) in the form of three cockleshells MET\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"Terracotta aryballos (oil flask) in the form of three cockleshells MET\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"Terracotta aryballos (oil flask) in the form of three cockleshells MET\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"Terracotta aryballos (oil flask) in the form of three cockleshells MET\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"American homes and gardens (1907) (18154064545).jpg\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"Cockleshells aryballos Met 23.160.33.jpg\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"An encyclopedia of plants; - comprising the specific culture, history,\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"... Annual report of the Presbyterian Hospital in the city of Chicago,\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"A vibrant display of Italian wines, spirits, and gourmet products in a\" — names too little of olive, oil, bottling, line",
-    "[06:25:29] image: dropped \"A collection of glass bottles with condiments and spices in a wicker b\" — names too little of olive, oil, bottling, line",
-    "[06:25:30] commons \"olive oil mill Tunisia\": 16 usable of 24",
-    "[06:25:30] image: dropped \"Close-up of fresh green olives on a branch in Jendouba, Tunisia.\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:30] image: dropped \"Fresh green olives on an olive tree branch under sunlight in Jendouba,\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:31] commons \"olive oil Tunisia\": 16 usable of 24",
-    "[06:25:31] image: dropped \"Olives branch.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:31] image: dropped \"Close-up of olive tree branches with ripe olives under a clear sky in \" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:31] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:32] commons \"olive harvest Tunisia\": 12 usable of 13",
-    "[06:25:32] image: dropped \"Detailed view of olives on a branch in Jendouba, Tunisia, showcasing g\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:32] image: dropped \"Beautiful green olives on a tree branch in Jendouba, Tunisia.\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:32] image: dropped \"Close-up of green olives on a branch, captured in Jendouba, Tunisia.\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[06:25:32] commons is busy (cirrussearch-too-busy-error); asked again",
-    "[06:25:33] commons \"olive oil bottling\": 6 usable of 24",
-    "[06:25:33] image: dropped \"Workers bottling olive oil, San Fernando Valley, Los Angeles, ca.1900 \" — dated 1895, an archival picture",
-    "[06:25:33] image: dropped \"A vibrant display of Italian wines, spirits, and gourmet products in a\" — names too little of olive, oil, bottling",
-    "[06:25:33] image: dropped \"A collection of glass bottles with condiments and spices in a wicker b\" — names too little of olive, oil, bottling",
-    "[06:25:33] image: dropped \"Assorted kitchen ingredients in glass jars on a wooden countertop.\" — names too little of olive, oil, bottling",
-    "[06:25:43] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=664 in=11834 read=0 out=850 attempt=1 ms=9430",
-    "[06:25:43] image: \"Champs d'oliviers jour de cueillette.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[06:25:55] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=849 in=11986 read=0 out=1078 attempt=1 ms=11369",
-    "[06:25:55] image: \"Old woman cleaning olives.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[06:26:01] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=274 in=10977 read=0 out=481 attempt=1 ms=6029",
-    "[06:26:01] image: of 4 photographs of the story's topic, \"Champs d'oliviers jour de cueillette.jpg\" is chosen over the one held",
-    "[06:26:08] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=639 in=8778 read=0 out=727 attempt=1 ms=7308",
-    "[06:26:08] image: second check (claude-cli/claude-opus-5-5) GENERIC_OK \"Champs d'oliviers jour de cueillette.jpg\": A sharp, professional frame of an olive harvest in a Tunisian grove, which the categories confirm, shows the story's own",
-    "[06:26:08] published \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\" -> tunisia-eu-olive-oil-quota-talks-c54373",
-    "[06:26:59] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2091 in=8161 read=0 out=6782 attempt=1 ms=50972",
-    "[06:27:39] llm fail role=desk provider=claude model=claude-opus-5-5 attempt=1: 25 of 26 facts carry no job; tag every fact with one of news|driver|numbers|reaction|background|next|remark|earlier",
-    "[06:28:24] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2390 in=8674 read=0 out=5097 attempt=2 ms=42058",
-    "[06:30:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=9024 in=30005 read=0 out=12140 attempt=1 ms=100448",
-    "[06:30:51] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1569 in=8111 read=0 out=6268 attempt=1 ms=46776",
-    "[06:30:51] evidence pair \"تونس تستعد لمفاوضات مع الاتحاد الأوروبي لرفع حصص تصدير زيت الزيتون\": 0 proved error(s) live (v77), 1 with the kept lessons (v0); the private drafts are not published",
-    "[06:30:51] run budget of 35 minutes spent; \"أدنوك توسع برنامج تمويل الموردين الإماراتيين بالشراكة مع كوميرا\" waits for the next run"
+    "[07:00:50] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:01:06] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1016 in=7994 read=0 out=1470 attempt=1 ms=14902",
+    "[07:01:06] explainer question: رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟ (Real interest rate, interest rate differential and capital flows); opens on \"بنك اليابان يرفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً\"",
+    "[07:02:45] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=4152 in=28178 read=0 out=10435 attempt=1 ms=98872",
+    "[07:02:45] explainer plan: سعر العملة يتحدد بفائدتها مقارنةً بفائدة العملة المنافسة، لا بفائدتها وحدها. والفيدرالي رفع فائدته ربع نقطة قبل أسبوع من رفع بنك اليابان فائدته بالقدر نفسه، فبق",
+    "[07:02:45]   plan step 1: يحمل العنوان مفارقة: فائدة لم تبلغها اليابان منذ 1995، وعملة لا تزال ضعيفة. فأول ما يسأله القارئ هو هل 1.5% فائدة مرتفعة → هل 1.5% فائدة مرتفعة حقاً؟",
+    "[07:02:45]   plan step 2: الفائدة الحقيقية السالبة تشرح لماذا لا يغري الين المدخر الياباني، لكن سعر الين سعر أمام عملة أخرى، فلا بد أن يسأل القارئ → بماذا يقارن المستثمر حين يختار بين الين والدولار؟",
+    "[07:02:45]   plan step 3: إذا كان الفارق قائماً منذ زمن، فلماذا يواصل الين التراجع ولا يكتفي بالبقاء عند مستوى ضعيف؟ والجواب في ما تتوقعه الأسواق  → لماذا لم يدعم رفعٌ للفائدة الين، بل واصل الدولار صعوده؟",
+    "[07:02:45]   plan leaves out: مؤشر نيكاي 225 وارتفاعه 1.12% إلى 60434.01 نقطة",
+    "[07:02:45]   plan leaves out: سعر الإقراض الأساسي الجديد 1.75%، وتصويت 7 مقابل 2، وحجج العضوين المعارضين أسادا توئيتشيرو وساتو أيانو",
+    "[07:02:45]   plan leaves out: أسعار الكهرباء (+10.2%) وغاز المدن (+11.7%) وأسعار الخدمات (+1.4%)",
+    "[07:02:45]   plan leaves out: توقع «تيكوكو داتا بنك» رفع أسعار 4144 منتجاً، وخفض ضريبة المبيعات على الأغذية",
+    "[07:02:45]   plan leaves out: تقدير تاكيدا للفائدة المحايدة عند 2%، فهو رأي اقتصادي واحد وخطوة جانبية عن الفارق مع الدولار",
+    "[07:02:45]   plan leaves out: رواية «كيودو» عن إبلاغ البنك الحكومة بعزمه، ومؤتمر أويدا الصحفي",
+    "[07:02:45]   plan leaves out: خلاف ويليامز مع البيت الأبيض، وكلام هاسيت عن منحنى فيليبس والتضخم لستة أشهر (1.9%)",
+    "[07:02:45]   plan leaves out: تكهنات تقاعد ويليامز وولايته",
+    "[07:02:45]   plan leaves out: عائد سندات الخزانة لأجل 10 سنوات عند 4.91%، إذ لا تعطي المواد عائد السندات اليابانية المقابل للمقارنة",
+    "[07:02:45]   plan leaves out: تفاصيل اليورو والإسترليني وقراري المركزي الأوروبي وبنك إنجلترا واحتمال 74%، ويُكتفى بالإشارة إلى قوة الدولار العامة في ج",
+    "[07:02:45]   plan leaves out: مبيعات التجزئة الأمريكية وأسعار المنتجين الأمريكية، وآراء رودا وويستون",
+    "[07:04:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=7781 in=20347 read=18248 out=11765 attempt=1 ms=98826",
+    "[07:04:29] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=286 in=3226 read=0 out=379 attempt=1 ms=4536",
+    "[07:05:14] data chart: fetch failed (HTTP 503); none drawn",
+    "[07:05:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1140 in=20839 read=0 out=4710 attempt=1 ms=33886",
+    "[07:05:48] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:05:48] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote body",
+    "[07:05:48] checks explainer \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": 729 words, 0 issues, 4 warnings",
+    "[07:05:48]   · worked example dropped: ungrounded values 0.25. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.",
+    "[07:06:23] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2583 in=24950 read=0 out=3888 attempt=1 ms=34788",
+    "[07:06:23] critic explainer: revise score=9 issues=5",
+    "[07:06:23]   · خطأ في الاتجاه: تقول المقدمة «لكن السوق لم تكافئ الين»، ويقول المتن «فلماذا لم يمنح الرفع الين دفعة واضحة؟». لكن الخبر الأول يذكر أن الدولار «تراجع 0.40% إلى 16",
+    "[07:06:23]   · لا يوجد مثال محسوب (worked)، والمقال لا يذكر حجم فارق الفائدة الذي يقوم عليه جوابه. يكتفي بقول «أدنى كثيراً» و«بقي الفارق حيث كان». السؤال يحتاج إلى فارق الفائد",
+    "[07:06:23]   · يُفهم خطأً: يقول السطر التمهيدي «قيمة الين تتحدد بفائدته مقارنة بفائدة الدولار» بصيغة قاعدة مطلقة، والمتن نفسه يذكر عوامل أخرى: التدخل الرسمي، وتوقعات الفائدة ا",
+    "[07:06:23]   · خارج الخيط: جملة «والين ليس وحده الضعيف، فقد صعد مؤشر الدولار إلى نحو 106.65 نقطة» تنقل القارئ إلى عملات أخرى يغلب عليها اليورو، ولا تضيف خطوة إلى جواب سؤال الي",
+    "[07:07:27] llm fail role=writer provider=claude model=claude-opus-5-5 attempt=1: \"worked\" was refused by the calculator («» ليست من العمليات المذكورة في op)",
+    "[07:08:20] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2579 in=21185 read=18248 out=6657 attempt=2 ms=50332",
+    "[07:09:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1811 in=7253 read=13667 out=5494 attempt=1 ms=41659",
+    "[07:09:02] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:09:02] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote body",
+    "[07:09:02]   · after the revision: worked example dropped: «subtract» ليست من العمليات المذكورة في op. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يق",
+    "[07:09:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3758 in=26496 read=0 out=4919 attempt=1 ms=44487",
+    "[07:09:47] critic (second pass) explainer: revise score=8",
+    "[07:10:47] llm fail role=writer provider=claude model=claude-opus-5-5 attempt=1: \"worked\" was refused by the calculator («» ليست من العمليات المذكورة في op)",
+    "[07:11:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1583 in=22513 read=18248 out=5803 attempt=2 ms=44279",
+    "[07:12:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1057 in=7378 read=13667 out=4749 attempt=1 ms=34088",
+    "[07:12:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=505 in=6782 read=13667 out=3378 attempt=1 ms=23489",
+    "[07:12:31] desk: body refused again (numbers changed (قرارين))",
+    "[07:12:31] desk model=claude-cli/claude-opus-5-5 applied=[subtitle] rejected=[body:numbers changed (قرارين)]",
+    "[07:12:31] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote subtitle; refused body (numbers changed (قرارين))",
+    "[07:12:31] last desk pass for 1 fault(s): جمل طويلة جداً (1): «وقد عوّض رفع بنك اليابان رفعاً أمريكياً",
+    "[07:13:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=831 in=7379 read=13667 out=4340 attempt=1 ms=29899",
+    "[07:13:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=629 in=6777 read=13667 out=3502 attempt=1 ms=24236",
+    "[07:13:26] desk: body refused again (numbers changed (قرارين))",
+    "[07:13:26] desk model=claude-cli/claude-opus-5-5 applied=[] rejected=[body:numbers changed (قرارين)]",
+    "[07:13:26] last desk pass: still 1 fault(s)",
+    "[07:13:26] mend refused by the checks (جمل طويلة جداً (1): «وقد عوّض رفع بنك اليابان رفعاً أمريكياً); the reviewed draft goes on",
+    "[07:13:26] the calculation asked for is not there («subtract» ليست من العمليات المذكورة في op); no result rests on it",
+    "[07:13:26] published explainer \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\" -> why-yen-stays-weak-after-bank-of-japan-rate-hike-3b0cf7"
   ]
 }

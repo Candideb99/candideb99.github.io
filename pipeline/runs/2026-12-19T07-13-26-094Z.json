@@ -1,0 +1,127 @@
+{
+  "mode": "explainer",
+  "run": 50457361546,
+  "startedAt": "2026-12-19T07:00:50.725Z",
+  "durationSec": 755,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟",
+      "section": "explainers",
+      "outcome": "published",
+      "slug": "why-yen-stays-weak-after-bank-of-japan-rate-hike-3b0cf7",
+      "title": "رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟",
+      "score": 8,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 16,
+    "failures": 2,
+    "refused": 0,
+    "promptTokens": 414386,
+    "completionTokens": 87503,
+    "cacheReadTokens": 159575,
+    "costUsd": 2.9935,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 16
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 11220,
+        "read": 0,
+        "out": 1849,
+        "usd": 0.0819
+      },
+      "planner": {
+        "calls": 1,
+        "in": 28178,
+        "read": 0,
+        "out": 10435,
+        "usd": 0.3496
+      },
+      "writer": {
+        "calls": 5,
+        "in": 107559,
+        "read": 91240,
+        "out": 40239,
+        "usd": 1.3608
+      },
+      "desk": {
+        "calls": 6,
+        "in": 56408,
+        "read": 68335,
+        "out": 26173,
+        "usd": 0.8192
+      },
+      "critic": {
+        "calls": 2,
+        "in": 51446,
+        "read": 0,
+        "out": 8807,
+        "usd": 0.382
+      }
+    }
+  },
+  "log": [
+    "[07:00:50] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:01:06] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1016 in=7994 read=0 out=1470 attempt=1 ms=14902",
+    "[07:01:06] explainer question: رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟ (Real interest rate, interest rate differential and capital flows); opens on \"بنك اليابان يرفع الفائدة إلى 1.5%، أعلى مستوى منذ 31 عاماً\"",
+    "[07:02:45] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=4152 in=28178 read=0 out=10435 attempt=1 ms=98872",
+    "[07:02:45] explainer plan: سعر العملة يتحدد بفائدتها مقارنةً بفائدة العملة المنافسة، لا بفائدتها وحدها. والفيدرالي رفع فائدته ربع نقطة قبل أسبوع من رفع بنك اليابان فائدته بالقدر نفسه، فبق",
+    "[07:02:45]   plan step 1: يحمل العنوان مفارقة: فائدة لم تبلغها اليابان منذ 1995، وعملة لا تزال ضعيفة. فأول ما يسأله القارئ هو هل 1.5% فائدة مرتفعة → هل 1.5% فائدة مرتفعة حقاً؟",
+    "[07:02:45]   plan step 2: الفائدة الحقيقية السالبة تشرح لماذا لا يغري الين المدخر الياباني، لكن سعر الين سعر أمام عملة أخرى، فلا بد أن يسأل القارئ → بماذا يقارن المستثمر حين يختار بين الين والدولار؟",
+    "[07:02:45]   plan step 3: إذا كان الفارق قائماً منذ زمن، فلماذا يواصل الين التراجع ولا يكتفي بالبقاء عند مستوى ضعيف؟ والجواب في ما تتوقعه الأسواق  → لماذا لم يدعم رفعٌ للفائدة الين، بل واصل الدولار صعوده؟",
+    "[07:02:45]   plan leaves out: مؤشر نيكاي 225 وارتفاعه 1.12% إلى 60434.01 نقطة",
+    "[07:02:45]   plan leaves out: سعر الإقراض الأساسي الجديد 1.75%، وتصويت 7 مقابل 2، وحجج العضوين المعارضين أسادا توئيتشيرو وساتو أيانو",
+    "[07:02:45]   plan leaves out: أسعار الكهرباء (+10.2%) وغاز المدن (+11.7%) وأسعار الخدمات (+1.4%)",
+    "[07:02:45]   plan leaves out: توقع «تيكوكو داتا بنك» رفع أسعار 4144 منتجاً، وخفض ضريبة المبيعات على الأغذية",
+    "[07:02:45]   plan leaves out: تقدير تاكيدا للفائدة المحايدة عند 2%، فهو رأي اقتصادي واحد وخطوة جانبية عن الفارق مع الدولار",
+    "[07:02:45]   plan leaves out: رواية «كيودو» عن إبلاغ البنك الحكومة بعزمه، ومؤتمر أويدا الصحفي",
+    "[07:02:45]   plan leaves out: خلاف ويليامز مع البيت الأبيض، وكلام هاسيت عن منحنى فيليبس والتضخم لستة أشهر (1.9%)",
+    "[07:02:45]   plan leaves out: تكهنات تقاعد ويليامز وولايته",
+    "[07:02:45]   plan leaves out: عائد سندات الخزانة لأجل 10 سنوات عند 4.91%، إذ لا تعطي المواد عائد السندات اليابانية المقابل للمقارنة",
+    "[07:02:45]   plan leaves out: تفاصيل اليورو والإسترليني وقراري المركزي الأوروبي وبنك إنجلترا واحتمال 74%، ويُكتفى بالإشارة إلى قوة الدولار العامة في ج",
+    "[07:02:45]   plan leaves out: مبيعات التجزئة الأمريكية وأسعار المنتجين الأمريكية، وآراء رودا وويستون",
+    "[07:04:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=7781 in=20347 read=18248 out=11765 attempt=1 ms=98826",
+    "[07:04:29] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=286 in=3226 read=0 out=379 attempt=1 ms=4536",
+    "[07:05:14] data chart: fetch failed (HTTP 503); none drawn",
+    "[07:05:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1140 in=20839 read=0 out=4710 attempt=1 ms=33886",
+    "[07:05:48] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:05:48] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote body",
+    "[07:05:48] checks explainer \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": 729 words, 0 issues, 4 warnings",
+    "[07:05:48]   · worked example dropped: ungrounded values 0.25. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.",
+    "[07:06:23] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2583 in=24950 read=0 out=3888 attempt=1 ms=34788",
+    "[07:06:23] critic explainer: revise score=9 issues=5",
+    "[07:06:23]   · خطأ في الاتجاه: تقول المقدمة «لكن السوق لم تكافئ الين»، ويقول المتن «فلماذا لم يمنح الرفع الين دفعة واضحة؟». لكن الخبر الأول يذكر أن الدولار «تراجع 0.40% إلى 16",
+    "[07:06:23]   · لا يوجد مثال محسوب (worked)، والمقال لا يذكر حجم فارق الفائدة الذي يقوم عليه جوابه. يكتفي بقول «أدنى كثيراً» و«بقي الفارق حيث كان». السؤال يحتاج إلى فارق الفائد",
+    "[07:06:23]   · يُفهم خطأً: يقول السطر التمهيدي «قيمة الين تتحدد بفائدته مقارنة بفائدة الدولار» بصيغة قاعدة مطلقة، والمتن نفسه يذكر عوامل أخرى: التدخل الرسمي، وتوقعات الفائدة ا",
+    "[07:06:23]   · خارج الخيط: جملة «والين ليس وحده الضعيف، فقد صعد مؤشر الدولار إلى نحو 106.65 نقطة» تنقل القارئ إلى عملات أخرى يغلب عليها اليورو، ولا تضيف خطوة إلى جواب سؤال الي",
+    "[07:07:27] llm fail role=writer provider=claude model=claude-opus-5-5 attempt=1: \"worked\" was refused by the calculator («» ليست من العمليات المذكورة في op)",
+    "[07:08:20] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2579 in=21185 read=18248 out=6657 attempt=2 ms=50332",
+    "[07:09:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1811 in=7253 read=13667 out=5494 attempt=1 ms=41659",
+    "[07:09:02] desk model=claude-cli/claude-opus-5-5 applied=[body] rejected=[]",
+    "[07:09:02] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote body",
+    "[07:09:02]   · after the revision: worked example dropped: «subtract» ليست من العمليات المذكورة في op. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يق",
+    "[07:09:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3758 in=26496 read=0 out=4919 attempt=1 ms=44487",
+    "[07:09:47] critic (second pass) explainer: revise score=8",
+    "[07:10:47] llm fail role=writer provider=claude model=claude-opus-5-5 attempt=1: \"worked\" was refused by the calculator («» ليست من العمليات المذكورة في op)",
+    "[07:11:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1583 in=22513 read=18248 out=5803 attempt=2 ms=44279",
+    "[07:12:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1057 in=7378 read=13667 out=4749 attempt=1 ms=34088",
+    "[07:12:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=505 in=6782 read=13667 out=3378 attempt=1 ms=23489",
+    "[07:12:31] desk: body refused again (numbers changed (قرارين))",
+    "[07:12:31] desk model=claude-cli/claude-opus-5-5 applied=[subtitle] rejected=[body:numbers changed (قرارين)]",
+    "[07:12:31] desk \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\": rewrote subtitle; refused body (numbers changed (قرارين))",
+    "[07:12:31] last desk pass for 1 fault(s): جمل طويلة جداً (1): «وقد عوّض رفع بنك اليابان رفعاً أمريكياً",
+    "[07:13:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=831 in=7379 read=13667 out=4340 attempt=1 ms=29899",
+    "[07:13:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=629 in=6777 read=13667 out=3502 attempt=1 ms=24236",
+    "[07:13:26] desk: body refused again (numbers changed (قرارين))",
+    "[07:13:26] desk model=claude-cli/claude-opus-5-5 applied=[] rejected=[body:numbers changed (قرارين)]",
+    "[07:13:26] last desk pass: still 1 fault(s)",
+    "[07:13:26] mend refused by the checks (جمل طويلة جداً (1): «وقد عوّض رفع بنك اليابان رفعاً أمريكياً); the reviewed draft goes on",
+    "[07:13:26] the calculation asked for is not there («subtract» ليست من العمليات المذكورة في op); no result rests on it",
+    "[07:13:26] published explainer \"رفعت اليابان فائدتها إلى أعلى مستوى منذ 31 عاماً، فلماذا يبقى الين ضعيفاً؟\" -> why-yen-stays-weak-after-bank-of-japan-rate-hike-3b0cf7"
+  ]
+}
