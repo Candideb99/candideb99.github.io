@@ -20595,6 +20595,62 @@
           "noted": []
         }
       ]
+    },
+    "banque-de-france-raises-2027-inflation-forecast-b26b06": {
+      "at": "2026-12-19T08:53:46.509Z",
+      "title": "بنك فرنسا يرفع توقع التضخم في 2027 إلى 2.9% بفعل أسعار الطاقة",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 40,
+            "checked": 40,
+            "supported": 32,
+            "weak": 8,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "saudi-inflation-steady-november-2026-f58939": {
+      "at": "2026-12-19T08:57:23.726Z",
+      "title": "التضخم في السعودية يستقر عند 1.7% في نوفمبر",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 4,
+            "weak": 6,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
