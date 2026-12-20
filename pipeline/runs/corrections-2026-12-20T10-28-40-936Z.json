@@ -1,0 +1,13 @@
+{
+  "startedAt": "2026-12-20T10:28:41.059Z",
+  "dryRun": false,
+  "items": [
+    {
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "issue": "The body says «ظل إنتاج العراق عند نحو 4.5 مليون برميل يومياً خلال العقد الماضي، باستثناء تراجعه أثناء جائحة كوفيد-19، رغم احتياطيات تبلغ 145 مليار برميل تكفي للإنتاج بالمعدل الحالي 85 عاماً.» (Iraq's production held at about 4.5 million barrels per day over the past decade, except for a Covid-19 drop, despite reserves of 145 billion barrels, which the story says are enough for 85 years at the current rate.). The story itself says elsewhere: «ظل إنتاج العراق عند نحو 4.5 مليون برميل يومياً خلال العقد الماضي، باستثناء تراجعه أثناء جائحة كوفيد-19، رغم احتياطيات تبلغ 145 مليار برميل تكفي للإنتاج بالمعدل الحالي 85 عاماً.». At the 4.5 million barrels a day the sentence itself gives as the current rate, 145 billion barrels last about 88 years (145bn / (4.5m × 365)), not 85.",
+      "outcome": "stands",
+      "reason": "The 85-year figure is Bloomberg's own («enough to sustain current production for 85 years»), and the story reports it faithfully; the 4.5 million barrels a day is an approximate level over the past decade («نحو»), not an exact current rate, so dividing by it cannot overturn the source's figure.",
+      "model": "claude-cli/claude-opus-5-5"
+    }
+  ]
+}

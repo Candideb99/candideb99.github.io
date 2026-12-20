@@ -8842,24 +8842,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "فإذا لم تتحول هذه التوقعات إلى تهدئة تقررها الإدارة فعلاً، يفقد هبوط برنت دون 100 دولار سنده، ومعه جانب من الدعم الذي نالته الأسهم والسندات من نتيجة الانتخابات."
-      ],
-      "weak": [
-        {
-          "sentence": "قفز مؤشر داو جونز الصناعي 3.03% يوم الأربعاء إلى 53356.12 نقطة، مسجلاً أفضل أداء يومي له منذ أكثر من عام، بعدما فاز الحزب الديمقراطي بالسيطرة على مجلسي الشيوخ والنواب في انتخابات التجديد النصفي.",
-          "quote": "The Dow Jones rose close to 3%, its best day in over a year, while the tech-heavy Nasdaq and the benchmark S&P 500 gained about 1.5% each when markets closed on Wednesday afternoon, turning around overnight falls in US stock futures after the news that the Democratic party won control of the Senate and the House of Representatives."
-        },
-        {
-          "sentence": "واتسع الصعود إلى بقية السوق، فارتفع مؤشر «إس آند بي 500» 1.6% في أكبر مكسب له منذ أغسطس، وصعد مؤشر ناسداك المثقل بأسهم التكنولوجيا نحو 1.5% عند الإغلاق.",
-          "quote": "وارتفع مؤشر \"إس آند بي 500\" بنسبة 1.6%، في أكبر صعود له منذ أغسطس."
-        },
-        {
-          "sentence": "وهبط خام برنت نحو 10% إلى ما دون 100 دولار للبرميل للمرة الأولى منذ مطلع أكتوبر، مع تقييم المتعاملين أثر فوز الديمقراطيين على الحرب في إيران.",
-          "quote": "The price of oil dropped sharply as traders assessed the impact of the Democrats’ win on the war in Iran. Brent crude, the global oil benchmark, fell below $100 a barrel for the first time since early October."
-        }
-      ],
       "outcome": "clean"
     },
     "emirates-airline-half-year-profit-falls-66-851a38": {
@@ -13770,6 +13752,149 @@
       "notFound": [],
       "weak": [],
       "outcome": "clean"
+    },
+    "us-treasury-delists-tankers-iranian-oil-network-11f347": {
+      "at": "2026-12-20T10:25:19.263Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-20T06:22:11.444Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 8,
+        "checked": 8,
+        "supported": 7,
+        "weak": 0,
+        "noEvidence": 1,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "ولم يذكر المكتب في الإخطار الذي أصدره سبباً لرفع العقوبات عن الشركات، كما لم تقدم الوزارة تفاصيل إضافية عن أسباب شطب الناقلات."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "syria-dollar-parallel-market-falls-below-150-6a3538": {
+      "at": "2026-12-20T10:25:19.267Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v78",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-20T06:13:43.866Z",
+      "sourcesRead": 3,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 33,
+        "checked": 33,
+        "supported": 31,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "فقد بقي سعر مبيع الدولار في سوق دمشق الموازية قرب 158.50 ليرة نحو ثلاثة أيام بعد تعميم وزارة الصناعة والتجارة الداخلية وحماية المستهلك، الذي اعتمد الليرة عملة وحيدة للتسعير والبيع والشراء، قبل أن يتراجع إلى نحو 148 ليرة.",
+          "quote": "ويأتي هذا التراجع الكبير في سعر الدولار بالتزامن مع حزمة قرارات حكومية حاسمة صدرت خلال الساعات الماضية لدعم العملة الوطنية، حيث أصدرت وزارة الصناعة والتجارة الداخلية وحماية المستهلك تعميماً صارماً لمديرياتها في جميع المحافظات، يقضي باعتماد الليرة السورية عملة وحيدة للتسعير والبيع والشراء وكافة التعاملات التجارية",
+          "source": "An-Nahar"
+        }
+      ],
+      "notFound": [
+        "إذا وجد المستوردون الدولار في المصارف بكلفة واضحة، يضعف مبرر هوامش الأمان؛ وإذا عادوا إلى السوق الموازية، يدفع المستهلك فارق السعرين عبر الأسعار."
+      ],
+      "weak": [],
+      "outcome": "listed"
+    },
+    "iraq-profit-sharing-exxon-chevron-oil-75193c": {
+      "at": "2026-12-20T10:25:38.007Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "checker": "63ea2c3866",
+      "publishedAt": "2026-12-20T05:59:35.239Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-5",
+      "counts": {
+        "sentences": 41,
+        "checked": 41,
+        "supported": 38,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "id": 33,
+          "field": "body",
+          "sentence": "يضع هدف 10 ملايين برميل العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منسقة.",
+          "claim": "The story states as present fact that the 10m bpd target puts Iraq in confrontation with OPEC, which seeks to influence global supply through coordinated quotas.",
+          "verdict": "contradicted",
+          "status": "confirmed",
+          "source": 2,
+          "sourceName": "Moneycontrol",
+          "sourceDate": "2026-12-20",
+          "quote": "It’s a lofty target that would put the country on a collision course with the Organization of Petroleum Exporting Countries, which seeks to influence global supply through coordinated production limits.",
+          "correction": "The source says the target would put Iraq on a collision course with OPEC, a potential clash, not that Iraq is already in confrontation with it.",
+          "class": "hedge"
+        }
+      ],
+      "listed": [],
+      "notFound": [],
+      "weak": [
+        {
+          "sentence": "لكن معظم تلك الكميات لم يتحقق؛ فقد تخلّت «شل» عن السيطرة على حقل مجنون عام 2018، وبقي إنتاج البلاد دون هدف 12 مليون برميل يومياً الذي تضمنته العقود.",
+          "quote": "These volumes mostly never arrived. Shell Plc handed back control of Majnoon in 2018."
+        },
+        {
+          "sentence": "وقال رعد القادري، الشريك الإداري في «3TEN32 Associates»، وهي شركة استشارات في المخاطر السياسية تقدم المشورة لشركات النفط، إن عائد البرميل في العراق بات أفضل بكثير مما كان عليه في بعض العقود السابقة.",
+          "quote": "“The returns on each barrel now in Iraq look significantly better than they did on some of those earlier contracts.”"
+        }
+      ],
+      "outcome": "corrected",
+      "note": "ذكرت نسخة سابقة من هذا الخبر أن هدف إنتاج 10 ملايين برميل يومياً يضع العراق في مواجهة مع «أوبك»، والصحيح أن من شأن هذا الهدف أن يضعه في مواجهة مع المنظمة، أي أن الصدام محتمل لا قائم.",
+      "verified": {
+        "at": "2026-12-20T10:28:40.936Z",
+        "resolved": true,
+        "remaining": [],
+        "newFound": [
+          {
+            "class": "internal",
+            "field": "body",
+            "sentence": "ظل إنتاج العراق عند نحو 4.5 مليون برميل يومياً خلال العقد الماضي، باستثناء تراجعه أثناء جائحة كوفيد-19، رغم احتياطيات تبلغ 145 مليار برميل تكفي للإنتاج بالمعدل الحالي 85 عاماً.",
+            "quote": "ظل إنتاج العراق عند نحو 4.5 مليون برميل يومياً خلال العقد الماضي، باستثناء تراجعه أثناء جائحة كوفيد-19، رغم احتياطيات تبلغ 145 مليار برميل تكفي للإنتاج بالمعدل الحالي 85 عاماً.",
+            "correction": "At the 4.5 million barrels a day the sentence itself gives as the current rate, 145 billion barrels last about 88 years (145bn / (4.5m × 365)), not 85."
+          }
+        ],
+        "secondCorrection": "stands"
+      }
     }
   }
 }

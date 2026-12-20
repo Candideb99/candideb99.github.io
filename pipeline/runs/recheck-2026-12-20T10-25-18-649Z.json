@@ -1,0 +1,129 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-20T10:25:18.649Z",
+  "durationSec": 209,
+  "read": 3,
+  "corrected": 1,
+  "report": [
+    {
+      "slug": "us-treasury-delists-tankers-iranian-oil-network-11f347",
+      "title": "واشنطن ترفع العقوبات عن 9 ناقلات و6 شركات اتهمتها بتهريب نفط إيراني",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 8,
+        "checked": 8,
+        "supported": 7,
+        "weak": 0,
+        "noEvidence": 1,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "syria-dollar-parallel-market-falls-below-150-6a3538",
+      "title": "الدولار يهبط دون 150 ليرة في السوق السورية الموازية",
+      "kind": "news",
+      "outcome": "listed",
+      "counts": {
+        "sentences": 33,
+        "checked": 33,
+        "supported": 31,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "title": "العراق يغري «إكسون» و«شيفرون» بعقود تقاسم أرباح سعياً إلى إنتاج 10 ملايين برميل يومياً",
+      "kind": "news",
+      "outcome": "corrected",
+      "counts": {
+        "sentences": 41,
+        "checked": 41,
+        "supported": 38,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "class": "hedge",
+          "sentence": "يضع هدف 10 ملايين برميل العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منسقة.",
+          "quote": "It’s a lofty target that would put the country on a collision course with the Organization of Petroleum Exporting Countries, which seeks to influence global supply through coordinated production limits.",
+          "source": "Moneycontrol",
+          "correction": "The source says the target would put Iraq on a collision course with OPEC, a potential clash, not that Iraq is already in confrontation with it."
+        }
+      ]
+    }
+  ],
+  "llm": {
+    "calls": 4,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 36070,
+    "completionTokens": 34509,
+    "cacheReadTokens": 0,
+    "costUsd": 0.8344,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 4
+    },
+    "byRole": {
+      "checker": {
+        "calls": 4,
+        "in": 36070,
+        "read": 0,
+        "out": 34509,
+        "usd": 0.8344
+      }
+    },
+    "correctionsEditorCalls": 2
+  },
+  "log": [
+    "[10:25:19] second look: 3 to read now (3 published pieces not yet read; 325 read clean before publication and left out of the audit sample)",
+    "[10:25:21] syria-dollar-parallel-market-falls-below-150-6a3538:   source https://finance.yahoo.com/quote/TRY%3DX/: a market quote of its moment, with no copy saved at publication",
+    "[10:25:37] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=658 in=3831 read=0 out=2296 attempt=1 ms=16933",
+    "[10:25:38] us-treasury-delists-tankers-iranian-oil-network-11f347: 8 of 8 sentences checked · 7 supported · 1 without a source · 0 confirmed error(s)",
+    "[10:25:38] iraq-profit-sharing-exxon-chevron-oil-75193c:   source https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with: http-403; read from the copy saved at publication (fetched then)",
+    "[10:26:44] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3506 in=12843 read=0 out=11632 attempt=1 ms=83581",
+    "[10:26:44] syria-dollar-parallel-market-falls-below-150-6a3538: 33 of 33 sentences checked · 31 supported · 1 without a source · 0 confirmed error(s) · 1 listed for a person",
+    "[10:26:52] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3602 in=9695 read=0 out=9683 attempt=1 ms=71911",
+    "[10:26:52] iraq-profit-sharing-exxon-chevron-oil-75193c: 41 of 41 sentences checked · 38 supported · 0 without a source · 1 confirmed error(s)",
+    "[10:26:52]   ✗ [hedge] يضع هدف 10 ملايين برميل العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منس — The source says the target would put Iraq on a collision course with OPEC, a potential clash, not that Iraq is already in confrontation with it.",
+    "[10:26:52] corrections: 1 story to the corrections editor",
+    "[10:26:52] [correct] iraq-profit-sharing-exxon-chevron-oil-75193c: fetching 3 source(s)",
+    "[10:26:52] [correct]   source https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with: http-403; read from the copy saved at publication (fetched then)",
+    "[10:27:19] [correct] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=219 in=26430 read=0 out=3867 attempt=1 ms=25726",
+    "[10:27:19] [correct] iraq-profit-sharing-exxon-chevron-oil-75193c: corrected; fields body",
+    "[10:27:19]     note: ذكرت نسخة سابقة من هذا الخبر أن هدف إنتاج 10 ملايين برميل يومياً يضع العراق في مواجهة مع «أوبك»، والصحيح أن من شأن هذا الهدف أن يضعه في مواجهة مع المنظمة، أي أن الصدام محتمل لا قائم.",
+    "[10:27:19] [correct] done: 1 corrected, 0 stand, 0 refused or failed; report pipeline/runs/corrections-2026-12-20T10-26-52-211Z.json",
+    "[10:27:20] iraq-profit-sharing-exxon-chevron-oil-75193c:   source https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with: http-403; read from the copy saved at publication (fetched then)",
+    "[10:28:40] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=4927 in=9701 read=0 out=10898 attempt=1 ms=80529",
+    "[10:28:40] iraq-profit-sharing-exxon-chevron-oil-75193c: the correction reads clean where it wrote; 1 other error(s) found, corrected once more",
+    "[10:28:41] [correct] iraq-profit-sharing-exxon-chevron-oil-75193c: fetching 3 source(s)",
+    "[10:28:41] [correct]   source https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with: http-403; read from the copy saved at publication (fetched then)",
+    "[10:28:47] [correct] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=237 in=26582 read=0 out=350 attempt=1 ms=4470",
+    "[10:28:47] [correct] iraq-profit-sharing-exxon-chevron-oil-75193c: the story stands (The 85-year figure is Bloomberg's own («enough to sustain current production for 85 years»), and the story reports it faithfully; the 4.5 million barrels a day is an approximate level over the past decade («نحو»), not an exact current rate, so dividing by it cannot overturn the source's figure.)",
+    "[10:28:47] [correct] done: 0 corrected, 1 stand, 0 refused or failed; report pipeline/runs/corrections-2026-12-20T10-28-40-936Z.json"
+  ]
+}

@@ -21179,6 +21179,260 @@
           }
         }
       ]
+    },
+    "houthi-drone-hits-khazeen-gas-jeddah-81a4a1": {
+      "at": "2026-12-20T10:39:03.142Z",
+      "title": "التحالف بقيادة السعودية: مسيّرة حوثية تصيب منشأة «خزين» للغاز في جدة",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v79",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 18,
+            "checked": 18,
+            "supported": 17,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64": {
+      "at": "2026-12-20T10:48:54.345Z",
+      "title": "«أكوا» السعودية تغلق تمويلاً بـ500 مليون دولار لمحطة تحلية في الشارقة الإماراتية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v79",
+      "ok": true,
+      "repairs": 3,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 9,
+            "checked": 9,
+            "supported": 5,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 5,
+              "field": "body",
+              "class": "attribution",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وكانت «أكوا» قد أوضحت في إعلانها الأولي عن المشروع أن المحطة صُممت لتحلية 410 آلاف متر مكعب من المياه يومياً بتقنية التناضح العكسي، وهي كمية تلبي عند تشغيلها بكامل طاقتها حاجة 1.4 مليون شخص من مياه الشرب.",
+              "quote": "The Hamriyah Independent Water Project will have a production capacity of 410,000 cubic meters per day when fully operational, according to the company’s disclosure to the Saudi Exchange.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": "According to Arab News, the 410,000 m3/day capacity comes from Acwa's current disclosure to the Saudi Exchange; the initial announcement is cited for reverse osmosis, an initial capacity of 272,000 m3/day and supplying 1.4 million people at full capacity in 2028."
+            }
+          ],
+          "noted": [
+            {
+              "id": 2,
+              "field": "subtitle",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "التمويل يمتد 28 عاماً من دون ضمانات لأول مشروع مستقل لتحلية المياه تابع لهيئة كهرباء ومياه وغاز الشارقة، والمقرر تشغيله تجارياً في 2030",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            },
+            {
+              "id": 7,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "ومن المقرر أن يبدأ التشغيل التجاري في 2030، لتدير «أكوا» المحطة بعده 30 عاماً، وتشتري الهيئة كامل إنتاجها من المياه.",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 6,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 10,
+              "field": "body",
+              "class": "scope",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وسبقه في نوفمبر مشروع باش 2 لطاقة الرياح في أوزبكستان بقيمة 847.5 مليون ريال، وفي أكتوبر توسعة رابغ الثانية في السعودية بقيمة 9.69 مليار ريال.",
+              "quote": "يعد هذا رابع إغلاق مالي تعلنه \"أكوا\" خلال الربع الرابع، بعد مشروع الزور الشمالية في الكويت بتمويل 13.74 مليار ريال هذا الشهر، ومشروع باش 2 لطاقة الرياح في أوزبكستان بتمويل 847.5 مليون ريال في نوفمبر، ومشروع توسعة رابغ الثانية في السعودية بتمويل 9.69 مليار ريال في أكتوبر.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": "SR847.5 million and SR9.69 billion are the financing amounts closed for Bash 2 and Rabigh 2 expansion, not the projects' values."
+            }
+          ],
+          "noted": [
+            {
+              "id": 2,
+              "field": "subtitle",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "التمويل يمتد 28 عاماً من دون ضمانات لأول مشروع مستقل لتحلية المياه تابع لهيئة كهرباء ومياه وغاز الشارقة، والمقرر تشغيله تجارياً في 2030",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            },
+            {
+              "id": 8,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "ومن المقرر أن يبدأ التشغيل التجاري في 2030، لتدير «أكوا» المحطة بعده 30 عاماً، وتشتري الهيئة كامل إنتاجها من المياه.",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "refused": [
+            "نسبة النقل الحرفي من مصدر عربي مرتفعة (14%). أعد صياغة كل جملة منقولة بكلماتك وبنيتك أنت، وبخاصة: «باش 2 لطاقة الرياح في أوزبكستان بتمويل 847.5 مليون ريال،»، «توسعة رابغ الثانية في السعودية بتمويل 9.69 مليار ريال.»، «500 مليون دولار (1.88 مليار ريال) لمشروع الحمرية»."
+          ],
+          "repaired": {
+            "attempt": 3,
+            "sentencesChanged": 2
+          }
+        },
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 7,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 2,
+              "field": "subtitle",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "التمويل يمتد 28 عاماً من دون ضمانات لأول مشروع مستقل لتحلية المياه تابع لهيئة كهرباء ومياه وغاز الشارقة، والمقرر تشغيله تجارياً في 2030",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            },
+            {
+              "id": 8,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "ومن المقرر أن يبدأ التشغيل التجاري في 2030، لتدير «أكوا» المحطة بعده 30 عاماً، وتشتري الهيئة كامل إنتاجها من المياه.",
+              "quote": "According to Acwa’s initial announcement, the facility will use seawater reverse osmosis technology, with an initial production capacity of 272,000 cubic meters per day expected in the second quarter of 2027. The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+              "source": "Arab News",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "nadec-buys-nada-dairy-herd-milk-supply-aa9088": {
+      "at": "2026-12-20T10:58:22.126Z",
+      "title": "«نادك» السعودية تشتري قطيع «ندى» بـ370 مليون ريال وتزودها بالحليب 20 عاماً",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 29,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "africa-global-logistics-offer-egytrans-nosco-bcff54": {
+      "at": "2026-12-20T11:06:42.639Z",
+      "title": "«أفريكا جلوبال» تعرض شراء «إيجيترانس» المصرية للنقل واللوجستيات بـ12.25 جنيه للسهم",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v79",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 7,
+            "checked": 7,
+            "supported": 5,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

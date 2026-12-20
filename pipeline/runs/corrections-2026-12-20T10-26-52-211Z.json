@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-20T10:26:52.328Z",
+  "dryRun": false,
+  "items": [
+    {
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "issue": "The body says «يضع هدف 10 ملايين برميل العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منسقة.» (The story states as present fact that the 10m bpd target puts Iraq in confrontation with OPEC, which seeks to influence global supply through coordinated quotas.). Source Moneycontrol says: \"It’s a lofty target that would put the country on a collision course with the Organization of Petroleum Exporting Countries, which seeks to influence global supply through coordinated production limits.\". The source says the target would put Iraq on a collision course with OPEC, a potential clash, not that Iraq is already in confrontation with it.",
+      "outcome": "corrected",
+      "problems": [],
+      "fields": [
+        "body"
+      ],
+      "note": "ذكرت نسخة سابقة من هذا الخبر أن هدف إنتاج 10 ملايين برميل يومياً يضع العراق في مواجهة مع «أوبك»، والصحيح أن من شأن هذا الهدف أن يضعه في مواجهة مع المنظمة، أي أن الصدام محتمل لا قائم.",
+      "model": "claude-cli/claude-opus-5-5",
+      "before": {},
+      "after": {},
+      "changedSentences": [
+        "يضع هدف 10 ملايين برميل العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منسقة."
+      ],
+      "newSentences": [
+        "من شأن هدف 10 ملايين برميل أن يضع العراق في مواجهة مع «أوبك»، التي تسعى إلى التأثير في المعروض العالمي عبر حصص إنتاج منسقة."
+      ]
+    }
+  ]
+}

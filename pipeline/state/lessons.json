@@ -278,10 +278,14 @@
     "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
     "oil-extends-gains-iran-hits-eight-tankers-484f85:bb6fef82",
     "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
-    "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266"
+    "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266",
+    "iraq-profit-sharing-exxon-chevron-oil-75193c:39115df3",
+    "syria-dollar-parallel-market-falls-below-150-6a3538:306e2f61",
+    "us-treasury-delists-tankers-iranian-oil-network-11f347:0b436718",
+    "iraq-profit-sharing-exxon-chevron-oil-75193c:f748af85"
   ],
-  "version": 78,
-  "updatedAt": "2026-12-19T15:38:23.797Z",
+  "version": 79,
+  "updatedAt": "2026-12-20T10:28:47.330Z",
   "lessons": [
     {
       "id": "L1",
@@ -332,11 +336,12 @@
         "fed-waller-december-hike-half-point-3a01d9:2c946d3a",
         "fab-15-billion-dirham-rights-issue-7229cc:d8a5f2c2",
         "egypt-red-sea-land-debt-reduction-sukuk-4defe6:fffaf1f5",
-        "india-inflation-breaches-rbi-ceiling-october-4e4475:96a88620"
+        "india-inflation-breaches-rbi-ceiling-october-4e4475:96a88620",
+        "iraq-profit-sharing-exxon-chevron-oil-75193c:f748af85"
       ],
-      "seen": 39,
+      "seen": 40,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-11-13T09:29:06.436Z",
+      "lastSeen": "2026-12-20T10:28:47.330Z",
       "status": "active",
       "previous": [
         "Keep every qualifier in Arabic: could, possibly, expected, will, estimates, reportedly, if/should it go ahead. Name who claims or forecasts. Never turn a claim, conditional warning, forecast or promise ('no cost') into a stated fact, present result or bare headline.",
@@ -348,7 +353,7 @@
     {
       "id": "L2",
       "class": "attribution",
-      "rule": "Credit each claim to whom the source credits it: an outlet citing a wire for one figure still owns its other reporting, and an unattributed figure is never a ministry's. Keep each outlet's claims separate; an analyst's forecast is not the outlet's view; add no unstated conclusion.",
+      "rule": "Credit each claim only to whom the source credits it: when a quote or statement is followed by the outlet's own comparison, context or market data, keep those with the outlet, not the speaker. An unattributed figure is never a ministry's; add no unstated conclusion.",
       "example": {
         "wrong": "وذكر أنه كان لديه سابقاً 'قيصر للذكاء الاصطناعي' وهو ديفيد ساكس، الذي استقال وأصبح مستشاراً خارجياً للرئيس.",
         "quote": "Trump already had one “AI czar”, venture capitalist David Sacks. He resigned earlier this year and became an external adviser to the president.",
@@ -422,18 +427,20 @@
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:127f0b3c",
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:57dcfbb2",
         "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
-        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5"
+        "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
+        "iraq-profit-sharing-exxon-chevron-oil-75193c:39115df3",
+        "syria-dollar-parallel-market-falls-below-150-6a3538:306e2f61"
       ],
-      "seen": 67,
+      "seen": 69,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-12-19T05:48:57.575Z",
+      "lastSeen": "2026-12-20T10:28:47.330Z",
       "status": "active",
       "previous": [
-        "Credit each sentence to whom the source credits it. An outlet's background, inference or own tally is not the official's statement; a data firm cited for one figure owns only that figure; a quoted analyst's forecast is not the outlet's view. Add no conclusion nobody drew.",
         "Credit each sentence to whom the source credits it: an unattributed sentence is the outlet's own, never 'the sources said'; background is not an official's statement; a data firm owns only its figure; an analyst's forecast is not the outlet's view. Add no conclusion nobody drew.",
-        "Credit each claim to whom the source credits it: an unattributed figure is the outlet's own, never a ministry's statement. When outlets cite different sources, keep each claim with its own. An analyst's forecast is not the outlet's view; add no conclusion nobody drew."
+        "Credit each claim to whom the source credits it: an unattributed figure is the outlet's own, never a ministry's statement. When outlets cite different sources, keep each claim with its own. An analyst's forecast is not the outlet's view; add no conclusion nobody drew.",
+        "Credit each claim to whom the source credits it: an outlet citing a wire for one figure still owns its other reporting, and an unattributed figure is never a ministry's. Keep each outlet's claims separate; an analyst's forecast is not the outlet's view; add no unstated conclusion."
       ],
-      "sharpenedAt": "2026-11-23T23:00:08.305Z"
+      "sharpenedAt": "2026-12-20T10:28:47.330Z"
     },
     {
       "id": "L3",
@@ -469,11 +476,12 @@
         "google-finland-13-billion-ai-nuclear-54b058:60c19b40",
         "google-finland-13-billion-ai-nuclear-54b058:6bb512b5",
         "egypt-sisi-orders-strategic-stockpile-study-c53757:16a38807",
-        "brent-falls-ten-week-low-trump-iran-377a7a:afb98acf"
+        "brent-falls-ten-week-low-trump-iran-377a7a:afb98acf",
+        "us-treasury-delists-tankers-iranian-oil-network-11f347:0b436718"
       ],
-      "seen": 24,
+      "seen": 25,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-11-10T03:40:28.773Z",
+      "lastSeen": "2026-12-20T10:28:47.330Z",
       "status": "active",
       "previous": [
         "Translate financial terms and tenors exactly. The 10-year Treasury is سندات الخزانة لأجل 10 سنوات, not 'more than ten years'. A nominal yield is not 'actual'. Open interest is العقود/المراكز المفتوحة, not interest. Add no descriptor the source lacks."
@@ -849,13 +857,6 @@
   ],
   "model": "claude-cli/claude-opus-5-5",
   "history": [
-    {
-      "at": "2026-09-28T05:38:42.473Z",
-      "mistakes": 1,
-      "applied": [
-        "reinforce L1 (+1; reworded at most once a week)"
-      ]
-    },
     {
       "at": "2026-09-28T14:13:30.720Z",
       "mistakes": 1,
@@ -1310,6 +1311,15 @@
       "mistakes": 1,
       "applied": [
         "reinforce L4 (+1; reworded at most once a week)"
+      ]
+    },
+    {
+      "at": "2026-12-20T10:28:47.330Z",
+      "mistakes": 4,
+      "applied": [
+        "sharpen L2 (+2)",
+        "reinforce L1 (+1; reworded at most once a week)",
+        "reinforce L3 (+1; reworded at most once a week)"
       ]
     }
   ],
