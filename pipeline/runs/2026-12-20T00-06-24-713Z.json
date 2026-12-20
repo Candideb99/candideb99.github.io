@@ -1,0 +1,538 @@
+{
+  "mode": "news",
+  "run": 50554572517,
+  "startedAt": "2026-12-19T23:38:02.195Z",
+  "durationSec": 1703,
+  "published": 3,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "مصر تستهدف إصدار سندات دولية بما يصل إلى 3 مليارات دولار حتى يونيو بعد انتهاء برنامج صندوق النقد",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://asharqbusiness.com/financing-and-investment/161098/%D9%85%D8%B5%D8%B1-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%B3%D9%86%D8%AF%D8%A7%D8%AA-%D8%AF%D9%88%D9%84%D9%8A%D8%A9-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-3-%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%AD%D8%AA%D9%89-%D9%8A%D9%88%D9%86%D9%8A%D9%88/",
+        "https://alborsaanews.com/2026/12/19/2014723"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان يحدد البلد والمبلغ والأجل، والمقدمة تسمي الوزير وتربط الإعلان بانتهاء برنامج صندوق النقد قبل أربعة أيام. غير أن الدِّك يذكر «الصندوق» من دون اسمه، والعنوان لا يذكره.",
+              "repair": "في الدِّك: «…دون برنامج جديد مع صندوق النقد الدولي»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "المصدر 1 يقدم المقارنة بالرقم السابق (3-4 مليارات دولار هذه السنة المالية مقابل نحو 3 مليارات في خطة سبتمبر)، ويقدم ما يفسر عدم الحاجة إلى برنامج جديد (فجوة 2.1 مليار دولار قبل التمويلات الرسمية، وتصريح أمين ماطي). المسودة لا تحمل أياً منهما، وتنفق جملة على مراجعة إجرائية للاستراتيجية.",
+              "repair": "إضافة المقارنة بخطة سبتمبر (المصدر 1) في الفقرة الأولى من المتن، وإضافة الفجوة وتصريح ماطي مع صفته (المصدر 1) إلى فقرة الصندوق."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الجديد في العنوان هو الإصدار حتى يونيو، والفقرة الأولى تطوره لكنها تنتهي بمراجعة يناير التي لا تخصه. ثم تسرد فقرة الصندوق أرقام الاحتياجات والمصادر من دون أن تقول ما يترتب عليها، فلا يتحقق «الاختبار» الذي يعلنه الدِّك.",
+              "repair": "الفقرة الأولى: الإصدارات، والمليار المطروح سابقاً، والمقارنة بخطة سبتمبر. الفقرة الثانية: انتهاء البرنامج، والاحتياجات والمصادر والفجوة، وتصريح ماطي. الفقرة الثالثة: الاحتياطيات وعبء الفوائد كما هي."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«ستراجع هذه الخطة في يناير» تخص في المصدر 2 استراتيجية 2026-2030 لا خطة الاقتراض. كما أن تقدير 32.6 مليار دولار جاء بلا فترة («السنة المالية الجارية») وبلا اسم التقرير.",
+              "repair": "نسبة المراجعة إلى الاستراتيجية أو حذفها، وإضافة «في السنة المالية الجارية» و«تقرير المراجعة السابعة الصادر في أغسطس»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والدِّك يحددان البلد (مصر/القاهرة) والحجم (حتى 3 مليارات دولار) والأفق (حتى يونيو). والمتحدث معرَّف في الاستهلال باسمه وصفته وزيراً للمالية.",
+              "repair": "يمكن تخفيف الدِّك من تكرار ما يرد في المتن: «في اختبار مبكر لقدرة القاهرة على تمويل نفسها من الأسواق بعد انتهاء برنامجها مع صندوق النقد الدولي»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يقدم المصدر 1 المقارنة بالرقم السابق (3-4 مليارات هذه السنة المالية مقابل نحو 3 مليارات في خطة سبتمبر)، ويقدم ما يفسر الاستغناء عن برنامج جديد (فجوة 2.1 مليار دولار قبل التمويلات الرسمية، وتصريح أمين ماطي). المسودة لا تحمل أياً منهما. أما الغرض المعلن (تنويع مصادر الاقتراض وإطالة الآجال) فقد سقط من هذه النسخة كذلك.",
+              "repair": "إضافة مقارنة خطة سبتمبر (المصدر 1) إلى الفقرة الأولى من المتن مع جملة الغرض، وإضافة الفجوة وتصريح ماطي بصفته (المصدر 1) إلى فقرة الصندوق. وللبقاء دون 250 كلمة يُحذف تفصيل الاستثمارات المباشرة والمحافظ."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الجديد في العنوان هو الإصدار حتى يونيو، وتطوره الفقرة الأولى بلا مقارنة. ثم يعلن الدِّك «اختباراً مبكراً… دون برنامج جديد»، والمتن لا يعود إليه إلا بأرقام احتياجات ومصادر متجاورة لا تُستخلص منها نتيجة.",
+              "repair": "الفقرة الأولى: الطروحات، والمليار المطروح، ومقارنة خطة سبتمبر، والغرض. الفقرة الثانية: انتهاء البرنامج وحصيلته، والاحتياجات والمصادر والفجوة، وتصريح ماطي. الفقرة الثالثة: الاحتياطيات وعبء الفوائد كما هي."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "تقدير 32.6 مليار دولار جاء بلا فترة («السنة المالية الجارية») وبلا اسم التقرير («المراجعة السابعة» في أغسطس). وبقية الأرقام مطابقة: 9.5 و2.3 مليار دولار، و15 ديسمبر، و57.6 مليار دولار، و67% و90.4% منسوبة إلى «إس آند بي».",
+              "repair": "«ويقدّر الصندوق، في تقرير المراجعة السابعة الصادر في أغسطس، احتياجات مصر من التمويل الخارجي في السنة المالية الجارية بنحو 32.6 مليار دولار، مقابل مصادر بنحو 30.5 مليار، ما يترك فجوة بنحو 2.1 مليار دولار قبل احتساب التمويلات الرسمية الإضافية»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 8,
+      "mendIssues": [
+        "لا تزال المقارنة بالرقم السابق غائبة (البندان 2 و6 قائمان). يذكر المصدر 1 أن الإصدارات المستهدفة في السنة المالية الجارية ترتفع بهذه الطروحات إلى ما بين 3 و4 مليارات دولار، مقابل نحو 3 مليارات دولار في الخطة التي أقرها مجلس الوزراء في سبتمبر. والفقرة الأولى من المتن تقف عند «بعدما طرحت سندات بمليار دولار في النصف الأول». التصحيح: «وبذلك ترتفع الإصدارات الدولية المستهدفة في السنة المالية الجارية إلى ما بين 3 و4 مليارات دولار، مقابل نحو 3 مليارات في الخطة التي أقرها مجلس الوزراء في سبتمبر».",
+        "لا يزال المتن لا يطوّر «اختبار» الدِّك (البندان 3 و7 قائمان). تعرض فقرة الصندوق «32.6 مليار دولار» و«30.5 مليار دولار» ولا تقول ما يترتب عليهما. والمصدر 1 يذكر فجوة بنحو 2.1 مليار دولار قبل احتساب التمويلات الرسمية الإضافية، ويذكر أن أمين ماطي، رئيس بعثة الصندوق إلى مصر، استبعد حاجة البلاد إلى قرض جديد لعدم وجود فجوة في ميزان المدفوعات وفق السيناريو الأساسي. التصحيح: ضمّ الفجوة وتصريح ماطي بصفته إلى فقرة الصندوق، وحذف تفصيل 11.8 و7.1 مليار دولار إفساحاً لهما.",
+        "لا تزال الفترة والتقرير ساقطين (البندان 4 و8 قائمان) في «ويقدّر الصندوق احتياجات مصر من التمويل الخارجي بنحو 32.6 مليار دولار». التصحيح وفق المصدر 1: «ويقدّر الصندوق، في تقرير المراجعة السابعة الصادر في أغسطس، احتياجات مصر من التمويل الخارجي في السنة المالية الجارية بنحو 32.6 مليار دولار».",
+        "تكرار ما قاله الدِّك: الدِّك يقول «تُطرح على شريحتين أو ثلاث»، والمتن يعيده في «وقال كجوك إن السندات ستُطرح على شريحتين أو ثلاث في النصف الثاني من السنة المالية 2026/2027». يُختصر المتن إلى ما يضيفه، أي توزيع الطروحات حتى يونيو ضمن السنة المالية 2026/2027، ثم مباشرة المليار المطروح سابقاً ومقارنة خطة سبتمبر.",
+        "يقدم المصدر 1 المقارنة بالرقم السابق (3-4 مليارات هذه السنة المالية مقابل نحو 3 مليارات في خطة سبتمبر)، ويقدم ما يفسر الاستغناء عن برنامج جديد (فجوة 2.1 مليار دولار قبل التمويلات الرسمية، وتصريح أمين ماطي). المسودة لا تحمل أياً منهما. أما الغرض المعلن (تنويع مصادر الاقتراض وإطالة الآجال) فقد سقط من هذه النسخة كذلك. — إضافة مقارنة خطة سبتمبر (المصدر 1) إلى الفقرة الأولى من المتن مع جملة الغرض، وإضافة الفجوة وتصريح ماطي بصفته (المصدر 1) إلى فقرة الصندوق. وللبقاء دون 250 كلمة يُحذف تفصيل الاستثمارات المباشرة والمحافظ.",
+        "الجديد في العنوان هو الإصدار حتى يونيو، وتطوره الفقرة الأولى بلا مقارنة. ثم يعلن الدِّك «اختباراً مبكراً… دون برنامج جديد»، والمتن لا يعود إليه إلا بأرقام احتياجات ومصادر متجاورة لا تُستخلص منها نتيجة. — الفقرة الأولى: الطروحات، والمليار المطروح، ومقارنة خطة سبتمبر، والغرض. الفقرة الثانية: انتهاء البرنامج وحصيلته، والاحتياجات والمصادر والفجوة، وتصريح ماطي. الفقرة الثالثة: الاحتياطيات وعبء الفوائد كما هي.",
+        "تقدير 32.6 مليار دولار جاء بلا فترة («السنة المالية الجارية») وبلا اسم التقرير («المراجعة السابعة» في أغسطس). وبقية الأرقام مطابقة: 9.5 و2.3 مليار دولار، و15 ديسمبر، و57.6 مليار دولار، و67% و90.4% منسوبة إلى «إس آند بي». — «ويقدّر الصندوق، في تقرير المراجعة السابعة الصادر في أغسطس، احتياجات مصر من التمويل الخارجي في السنة المالية الجارية بنحو 32.6 مليار دولار، مقابل مصادر بنحو 30.5 مليار، ما يترك فجوة بنحو 2.1 مليار دولار قبل احتساب التمويلات الرسمية الإضافية».",
+        "يمكن تخفيف الدِّك من تكرار ما يرد في المتن: «في اختبار مبكر لقدرة القاهرة على تمويل نفسها من الأسواق بعد انتهاء برنامجها مع صندوق النقد الدولي»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 142,
+        "calls": 16,
+        "tiers": [
+          "handout got 12 0s: rights 12",
+          "plan 8s 1c",
+          "sources nothing 5s 1c",
+          "writer got 36 new 12 fit 4 saw 4 9s 1c: file 16 subject 1 quality 2 judge 1",
+          "subject got 188 new 95 fit 17 saw 12 23s 2c: file 67 quality 16 unread 1 used 7 rights 2 subject 22 front 1 abroad 1 judge 2",
+          "last got 72 new 14 fit 3 saw 3 11s 2c: file 49 quality 11 used 1 subject 1 front 1 judge 1",
+          "rested fit 7 saw 7 51s 6c: quality 2 judge 1",
+          "neutral got 161 fit 15 saw 15 34s 3c: unread 6 file 67 quality 17 used 6 rights 2 subject 14 front 1 abroad 1 judge 3"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "egypt-plans-international-bonds-after-imf-program-fa54c2",
+      "title": "مصر تعتزم إصدار سندات دولية بما يصل إلى 3 مليارات دولار حتى يونيو",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "العراق يعرض عقوداً مجزية على إكسون وشيفرون لرفع إنتاجه إلى 10 ملايين برميل يومياً",
+      "section": "energy",
+      "importance": 7,
+      "sources": [
+        "https://asharqbusiness.com/power/161090/%D8%A8%D9%84%D9%88%D9%85%D8%A8%D8%B1%D8%BA-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%8A%D8%BA%D8%B1%D9%8A-%D8%A5%D9%83%D8%B3%D9%88%D9%86-%D9%88%D8%B4%D9%8A%D9%81%D8%B1%D9%88%D9%86-%D8%A8%D8%B9%D9%82%D9%88%D8%AF-%D9%86%D9%81%D8%B7-%D9%85%D8%BA%D8%B1%D9%8A%D8%A9/",
+        "https://www.ekonomim.com/kuresel-ekonomi/irak-abdli-enerji-devlerini-geri-cagiriyor-yuklu-teklifler-masada-haberi-938632",
+        "https://www.dunya.com/ekonomi/iraktan-abdli-petrol-devlerine-cazip-teklif-hedef-gunluk-10-milyon-varil-haberi-851579"
+      ],
+      "outcome": "skipped: no source body could be fetched (1774 chars of feed summaries only)"
+    },
+    {
+      "headline": "احتراق أربع ناقلات نفط في هرمز منذ فجر السبت بحسب الحرس الثوري الإيراني",
+      "section": "energy",
+      "importance": 7,
+      "sources": [
+        "https://www.aljazeera.net/news/liveblog/2026/12/20/%d8%a5%d9%8a%d8%b1%d8%a7%d9%86-%d9%85%d8%a8%d8%a7%d8%b4%d8%b1-%d8%a7%d8%ad%d8%aa%d8%b1%d8%a7%d9%82-%d9%86%d8%a7%d9%82%d9%84%d8%aa%d9%8a-%d9%86%d9%81%d8%b7",
+        "https://tejaratnews.com/%d8%a7%d9%86%d9%81%d8%ac%d8%a7%d8%b1-%d8%af%d9%88-%d9%86%d9%81%d8%aa%da%a9%d8%b4-%d9%85%d8%aa%d8%ae%d9%84%d9%81-%d8%af%d8%b1-%d8%b4%d8%b1%d9%82-%d8%aa%d9%86%da%af%d9%87-%d9%87%d8%b1%d9%85%d8%b2-2"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والمقدمة يحددان البلد (إيران) والفاعل (بحرية الحرس الثوري). ويحددان العدد (أربع ناقلات) والزمن (منذ فجر السبت) والمكان (نطاق مضيق هرمز). ويُبقيان وصف «المخالفة» منسوباً إلى الحرس.",
+              "repair": "صيغة أقرب إلى أسلوب الدار: «الحرس الثوري: أربع ناقلات نفط «مخالفة» تنفجر في نطاق هرمز منذ فجر السبت»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "المصادر لا تذكر سبباً للانفجارات ولا رقماً سابقاً، لكن المصدر 1 يوفر الخلفية المباشرة: حرب أمريكية إيرانية مستمرة منذ 295 يوماً، وحصار بحري لهرمز يقول مسؤولون أمريكيون إنه يضغط على البحرية الأمريكية. الخبر لا يحمل أياً منهما، ويملأ مكانهما بجملة عمّا لم تكشفه البحرية.",
+              "repair": "حذف جملة «ولم تكشف البحرية…»، وإضافة جملة الحرب والحصار من المصدر 1 منسوبة، من دون ربط سببي."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "العنوان يعلن أن عدد الناقلات ارتفع إلى أربع، والفقرة الأولى تطوّره بتفاصيل الناقلتين الأخيرتين. لكن الفقرتين الثانية والثالثة تسردان بنود البيان بترتيبه: «وأضاف البيان…» ثم «وحذّرت البحرية… وقالت…».",
+              "repair": "دمج البنود في فقرة تحذير واحدة. ترتيب الخبر: المقدمة، ثم تفاصيل الناقلتين، ثم سياق الحرب والحصار من المصدر 1، ثم التحذير."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "عبارة «من إحداهما إلى الأخرى» تحدد طرفي عملية النقل، والمصدر 2 لا يحددهما. أما «قرب هرمز» في العنوان فأضعف من «في نطاق مضيق هرمز» في المصدرين.",
+              "repair": "«أثناء نقل النفط الخام بأسلوب سفينة إلى سفينة»، و«في نطاق هرمز» بدل «قرب هرمز»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يحددان الفاعل (بحرية الحرس الثوري)، والمكان (نطاق مضيق هرمز)، والرقم الحاسم (أربع ناقلات)، والتوقيت (منذ فجر السبت). ووصف «المخالفة» منسوب إلى الحرس بين علامتي تنصيص. لا تناقض بين العنوان والعنوان الفرعي، والحرس الثوري اسم معروف للقارئ العربي.",
+              "repair": "يمكن لزيادة الوضوح في بطاقة الواجهة: «الحرس الثوري الإيراني: انفجارات تصيب أربع ناقلات نفط «مخالفة» في نطاق هرمز منذ فجر السبت»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "لا يذكر المصدران سبباً للانفجارات ولا رقماً سابقاً. أما الخلفية المباشرة التي يوفرها المصدر 1، أي 295 يوماً من الحرب الأمريكية الإيرانية والحصار البحري لهرمز الذي يقول مسؤولون أمريكيون لـ«إن بي سي نيوز» إنه يضغط على البحرية الأمريكية، فقد دخلت الخبر منسوبة، بصيغة «ووقعت الانفجارات بعد…» التي لا تقيم صلة سببية. ولا حشو فيه.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يقول العنوان إن العدد بلغ أربع ناقلات. تقدم المقدمة الرقم وتفسر الزيادة بالناقلتين الأخيرتين، ثم تأتي فقرة تفاصيلهما (الحريق والنقل من سفينة إلى سفينة)، ثم سياق الحرب والحصار، ثم فقرة واحدة تجمع تحذير البحرية (الرقابة من غرب المضيق إلى شرقه والملاحقة بلا حدود جغرافية). أما بند العلم والمرافقة العسكرية فيحمله العنوان الفرعي مرة واحدة من دون تكرار. يقع الخبر في نحو 155 كلمة وأربع فقرات قصيرة، وهو شكل الخبر القصير.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "«خلال الساعات السابقة للبيان» تطابق «طی ساعات گذشته»، و«منذ فجر السبت» تطابق «از بامداد امروز» (19 ديسمبر 2026 يوم سبت). و«تحت إشرافها الاستخباري» و«بلا استثناء» و«بلا حدود جغرافية» ترجمة أمينة للمصدر 2. لم تُحدَّد الجهة التي تفرض الحصار، وهذا يطابق المصدر 1.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 207,
+        "calls": 18,
+        "tiers": [
+          "handout got 7 0s: rights 7",
+          "plan 17s 1c",
+          "place got 165 new 58 fit 12 saw 12 22s 2c: unread 2 file 29 quality 2 used 5 subject 13 abroad 8 judge 2",
+          "sources got 82 new 35 fit 10 saw 10 22s 3c: unread 4 file 12 quality 2 subject 14 used 6 front 5 abroad 3 judge 2",
+          "writer got 42 new 7 fit 6 saw 6 13s 1c: file 19 rights 3 used 1 subject 1 abroad 2 judge 1",
+          "subject got 182 new 72 fit 13 saw 7 43s 4c: unread 6 file 43 subject 33 used 18 front 1 rights 16 quality 6 abroad 4",
+          "last got 57 new 20 fit 5 saw 5 65s 5c: file 23 subject 13 rights 1 used 4 quality 4 abroad 3",
+          "rested fit 2 saw 2 25s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "irgc-four-oil-tankers-explosions-hormuz-592a6e",
+      "title": "الحرس الثوري: انفجارات تصيب أربع ناقلات نفط «مخالفة» في نطاق هرمز منذ فجر السبت",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "أنثروبيك تمنع أبحاث التدريب المسبق في نموذجها المقبل وتوسع قيود استخدام كلود",
+      "section": "technology",
+      "importance": 7,
+      "sources": [
+        "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+        "https://www.albayan.ae/economy/1573015",
+        "https://news.rthk.hk/rthk/en/component/k2/1882141-20261219.htm",
+        "https://www.gulf-times.com/article/740553/business/anthropic-expands-claude-safeguards-on-ai-research"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان والعنوان الفرعي ما تغيّر: حظر أبحاث التدريب المسبق في «أوبس» المقبل. ويعرّفان أنثروبيك بأنها مطورة «كلود». والفقرة الثانية تبين حدود الحظر: النماذج المالية وأدوات منع الاحتيال خارجه، ويمكن للمستخدم الانتقال إلى نموذج أقدم. ولا تذكر المصادر بلد الشركة.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يورد التقرير الدافع الذي تقدمه المصادر، وهو «مضاعِفات الحوسبة» وصعوبة ضبط انتشار الأفكار مقارنة بالرقائق. ويورد ردود الفعل: إحصاء كومار وسويني وساكس وبيرغستروم وكريستشمان. ويورد الخلفية: القيود السابقة على «كلود فيبل» واتهامات التخريب. ويورد الخطوات التالية: إرجاء التدريب ستة أسابيع على الأقل، واختبار انتظار 14 يوماً، وتفضيل قوانين بمهل 60 إلى 90 يوماً. ويستند صندوق «لماذا يهمّ» إلى مقدمات مسنودة: الأفكار التي تقلل الحاجة إلى الرقائق، واستثناء الاستخدام الداخلي، واقتراح التشريع. ويستنتج منها استنتاجاً محدوداً بشرط تبنّي الحكومات للمهل.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يُبسط الحظر ونطاقه بعد المقدمة مباشرة، وهذا جيد. لكن الفقرة الأخيرة عن تخريب عمل المستخدمين تقع تحت عنوان «اتهامات بإضعاف المنافسة»، ومكانها الطبيعي بجوار وعد إبلاغ المستخدمين في الفقرة الثانية. كما تكرر المقدمة ما قاله العنوان الفرعي.",
+              "repair": "تُنقل فقرة اتهامات التخريب وإقرار ماكاندليش إلى ما بعد الفقرة الثانية، وتُستبدل بالجملة الثانية في المقدمة معلومة جديدة، مثل سقف «كلود أوبس 5.5»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "حُذف من رأي بيرغستروم «أيضاً»، فصار الدافع التنافسي تفسيراً وحيداً. وجملة «هذه الخطوات طوعية» تبدو عائدة إلى الإرجاء الذي نقلته رويترز، لا إلى القيود التي أعلنها ماكاندليش. وعبارة «عند تقديمها» غامضة.",
+              "repair": "«مرجحاً أن التحذيرات هي أيضاً محاولة…»؛ و«إن الشركة تفرض هذه القيود طوعاً»؛ و«لا تُضعف إجابات «كلود»… لحظة تقديمها للمستخدمين»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يبيّن العنوان والعنوان الفرعي والمقدمة ما تغيّر: «كلود» سيرفض طلبات أبحاث التدريب المسبق في الإصدار المقبل من «أوبس»، والهدف ألا تتجاوز النماذج قدرات «أوبس 5.5» بفارق كبير. والفقرة الثانية تحدد ما لا يشمله الحظر: النماذج المالية وأنظمة التوصية وأدوات منع الاحتيال. ويعرّف العنوان الفرعي الشركة بأنها «مطورة كلود»، والمصادر لا تذكر بلدها.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "المصادر تقدم ثلاثة تفسيرات والمسودة تحملها كلها. الأول السبب المعلن، وهو «مضاعِفات الحوسبة» والفرق بين الرقائق والأفكار (SOURCE 3، SOURCE 1). الثاني ردود الفعل بأدوارها: سويني وساكس وبيرغستروم وكريستشمان وإحصاء كومار. الثالث الخطوة التالية: الإرجاء ستة أسابيع واختبار الانتظار 14 يوماً بنسبة صحيحة إلى رويترز، ومعها تفضيل الشركة للتشريع. ويقوم الصندوق على مقدمات مسندة تتعلق بمن يتحمل كلفة الحظر، لكن جملته الثانية تخلط بين إجراءين.",
+              "repair": "تُصوَّب جملتا «لماذا يهمّ» كما في الملاحظتين الثانية والثالثة."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يُبسط الحظر المعلن في العنوان ونطاقه وحدوده بعد المقدمة مباشرة، ثم تأتي آلية الإبلاغ وتاريخ الحماية الخفية، ثم القسمان المعنونان (الرقائق والأفكار، والاتهامات)، وكل قسم فقرتان أو أكثر. لكن السبب المعلن يتأخر إلى الفقرتين السادسة والسابعة، بعد تفضيل التشريع وخبر الإرجاء. كما تعود الفقرة الرابعة إلى سقف «أوبس 5.5» الذي قالته المقدمة، وإن أضافت قيود «كلود فيبل».",
+              "repair": "نصيحة: يُقدَّم قسم «الرقائق والأفكار» ليلي فقرة نطاق الحظر، فيعرف القارئ السبب قبل التفاصيل الإجرائية. وتُختصر الفقرة الرابعة إلى: «وتضاف هذه القيود إلى أخرى أُعلنت سابقاً على تدريب «كلود فيبل»، وستغير الشركة طريقة تدريب نماذجها المطروحة للجمهور كي يتحسن أداؤها في هذا العمل بوتيرة أبطأ»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأرقام والنسب صحيحة: 374 و291 وثمانية، و60 إلى 90 يوماً، وستة أسابيع على الأقل، و14 يوماً، والجمعة 18 ديسمبر. وتحفّظ ماكاندليش بأن الحجب لن يكون دقيقاً محفوظ. لكن الصندوق يقول «سيتحول القيد…» فيجعل حظر الأبحاث هو ما ستفرضه القوانين، والقانون المفضل يتعلق بفترات الانتظار وصلاحية الوقف. ويقول «يطال الحظر الأفكار» والحظر يقع على مساعدة «كلود» لا على الأفكار.",
+              "repair": "«يمنع الحظر «كلود» من المساعدة في البحث عن طرق تتيح تدريب النماذج بقدرة حاسوبية أقل…»، و«وإذا أقرت الحكومات ما تفضله أنثروبيك من فترات انتظار وصلاحية لوقف التدريب أو إصدار النماذج، فستقع هذه الكلفة على كل مطوري النماذج المتقدمة، وأنثروبيك منهم»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 6,
+      "mendIssues": [
+        "مشكلات المراجعة السابقة السبع كلها عولجت. أولاً، أُعيدت «أيضاً» إلى رأي بيرغستروم. ثانياً، حُذف التكرار من المقدمة وصارت تحمل سقف «كلود أوبس 5.5». ثالثاً، نُقلت فقرة اتهامات التخريب إلى جوار وعد إبلاغ المستخدمين. رابعاً، صارت العبارة «لحظة تقديمها للمستخدمين». خامساً، صارت جملة الطوعية «تفرض هذه القيود طوعاً» وتسبق خبر الإرجاء.",
+        "خلط في استدلال «لماذا يهمّ» (SOURCE 1): «وإذا تبنت الحكومات فترات الانتظار التي تقترحها، فسيتحول القيد من خيار طوعي لشركة واحدة إلى كلفة على كل مطوري النماذج المتقدمة». القانون الذي تفضله الشركة يفرض فترات انتظار ربما بين 60 و90 يوماً ويمنح الحكومة صلاحية وقف التدريب أو إصدار النماذج. أما القيد الذي يتحدث عنه الصندوق في جملته الأولى فهو حظر المساعدة في أبحاث التدريب المسبق، وهو إجراء آخر. الإصلاح: «وإذا أقرت الحكومات ما تفضله أنثروبيك من فترات انتظار وصلاحية لوقف التدريب أو إصدار النماذج، فستقع هذه الكلفة على كل مطوري النماذج المتقدمة، وأنثروبيك منهم».",
+        "دقة الجملة الأولى في الصندوق (SOURCE 3، SOURCE 1): «يطال الحظر الأفكار التي تتيح تدريب النماذج برقائق أقل». الحظر لا يطال الأفكار نفسها، بل يمنع «كلود» من المساعدة في الأبحاث التي قد تكشفها. الإصلاح: «يمنع الحظر «كلود» من المساعدة في البحث عن طرق تتيح تدريب النماذج بقدرة حاسوبية أقل، وهي طريق قد يسلكه مطورون لا يملكون قدرة حاسوبية واسعة…».",
+        "الأرقام والنسب صحيحة: 374 و291 وثمانية، و60 إلى 90 يوماً، وستة أسابيع على الأقل، و14 يوماً، والجمعة 18 ديسمبر. وتحفّظ ماكاندليش بأن الحجب لن يكون دقيقاً محفوظ. لكن الصندوق يقول «سيتحول القيد…» فيجعل حظر الأبحاث هو ما ستفرضه القوانين، والقانون المفضل يتعلق بفترات الانتظار وصلاحية الوقف. ويقول «يطال الحظر الأفكار» والحظر يقع على مساعدة «كلود» لا على الأفكار. — «يمنع الحظر «كلود» من المساعدة في البحث عن طرق تتيح تدريب النماذج بقدرة حاسوبية أقل…»، و«وإذا أقرت الحكومات ما تفضله أنثروبيك من فترات انتظار وصلاحية لوقف التدريب أو إصدار النماذج، فستقع هذه الكلفة على كل مطوري النماذج المتقدمة، وأنثروبيك منهم».",
+        "تُصوَّب جملتا «لماذا يهمّ» كما في الملاحظتين الثانية والثالثة.",
+        "نصيحة: يُقدَّم قسم «الرقائق والأفكار» ليلي فقرة نطاق الحظر، فيعرف القارئ السبب قبل التفاصيل الإجرائية. وتُختصر الفقرة الرابعة إلى: «وتضاف هذه القيود إلى أخرى أُعلنت سابقاً على تدريب «كلود فيبل»، وستغير الشركة طريقة تدريب نماذجها المطروحة للجمهور كي يتحسن أداؤها في هذا العمل بوتيرة أبطأ»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 223,
+        "calls": 22,
+        "tiers": [
+          "handout got 3 0s: rights 3",
+          "plan 19s 1c",
+          "sources nothing 5s 1c",
+          "writer got 72 new 21 fit 5 saw 5 18s 1c: file 47 subject 7 used 2 quality 1 abroad 1 judge 1",
+          "subject got 187 new 100 fit 12 saw 7 40s 4c: unread 6 file 66 subject 49 used 11 front 1 abroad 3 quality 1",
+          "brand got 69 new 38 fit 3 saw 3 11s 1c: unread 4 file 26 subject 32 judge 1",
+          "people got 61 new 10 fit 5 saw 5 42s 3c: rights 4 file 19 used 3 subject 4 judge 1",
+          "last got 54 new 9 fit 11 saw 11 31s 4c: file 22 used 8 front 1 abroad 1 judge 1 quality 1",
+          "neutral got 187 new 39 fit 15 saw 13 36s 5c: unread 6 file 54 quality 7 subject 40 front 3 used 10 abroad 3 judge 2",
+          "rested fit 12 saw 6 20s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "مضاعِفات الحوسبة تحسينات خوارزمية تتيح تدريب نموذج بقدرة حاسوبية أقل، وتقول أنثروبيك إنها تقيد قدرات كلود البحثية لمعالجتها، ويرفض كلود طلبات التدريب المسبق",
+          "source": 3
+        },
+        {
+          "fact": "ماكاندليش قال إن الشركة تستطيع حماية مضاعِف تكتشفه نماذجها داخلياً، ولا تملك ذلك حين يكتشفه آخرون بنموذج مطروح",
+          "source": 1
+        },
+        {
+          "fact": "الشركة تفضل قوانين تسري على كل مطوري النماذج المتقدمة، بمن فيهم أنثروبيك، بفترات انتظار ربما بين 60 و90 يوماً وصلاحية حكومية لوقف التدريب أو الإصدار",
+          "source": 1
+        }
+      ],
+      "slug": "anthropic-blocks-pretraining-research-next-opus-be6d3d",
+      "title": "«أنثروبيك» تمنع نموذجها «أوبس» المقبل من المساعدة في أبحاث التدريب المسبق",
+      "score": 8,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 86,
+    "failures": 1,
+    "refused": 0,
+    "promptTokens": 1285481,
+    "completionTokens": 180641,
+    "cacheReadTokens": 191490,
+    "costUsd": 8.2177,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 86
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 173259,
+        "read": 0,
+        "out": 4199,
+        "usd": 0.777
+      },
+      "desk": {
+        "calls": 12,
+        "in": 109606,
+        "read": 82002,
+        "out": 50265,
+        "usd": 1.5296
+      },
+      "writer": {
+        "calls": 15,
+        "in": 164004,
+        "read": 109488,
+        "out": 38463,
+        "usd": 1.5683
+      },
+      "critic": {
+        "calls": 20,
+        "in": 243211,
+        "read": 0,
+        "out": 38105,
+        "usd": 1.7351
+      },
+      "checker": {
+        "calls": 3,
+        "in": 20247,
+        "read": 0,
+        "out": 17579,
+        "usd": 0.4325
+      },
+      "vision": {
+        "calls": 35,
+        "in": 383664,
+        "read": 0,
+        "out": 32030,
+        "usd": 2.1752
+      }
+    }
+  },
+  "log": [
+    "[00:04:06] image: dropped \"Free stock photo of bay, bay area, bay bridge\" — names too little of office",
+    "[00:04:06] image: dropped \"A vibrant view of San Francisco's downtown skyline at dusk with illumi\" — names too little of office",
+    "[00:04:07] commons \"Anthropic headquarters 2026\": 0 usable of 0",
+    "[00:04:07] commons \"Anthropic headquarters\": 3 usable of 3",
+    "[00:04:07] image: dropped \"Secretary of State Peter Kyle visits Anthropic in San Francisco. (5409\" — shows peter, peter, not the story's people",
+    "[00:04:07] image: dropped \"Secretary of State Peter Kyle visits Anthropic in San Francisco. (5409\" — shows peter, peter, not the story's people",
+    "[00:04:07] image: dropped \"A modern glass-facade building against a blue sky, featuring innovativ\" — names too little of headquarters",
+    "[00:04:07] image: dropped \"Close-up of a modern office building with glass facade under a clear b\" — names too little of headquarters",
+    "[00:04:07] image: dropped \"Contemporary architectural office building exterior with sleek design \" — names too little of headquarters",
+    "[00:04:07] image: dropped \"Sleek modern building in China with stunning dusk reflections, showcas\" — names too little of headquarters",
+    "[00:04:07] image: dropped \"A modern office building with a striking glass facade reflecting a blu\" — names too little of headquarters",
+    "[00:04:07] image: dropped \"Dramatic angle shot of a modern glass office building with reflective \" — names too little of headquarters",
+    "[00:04:07] image: dropped \"A contemporary office building featuring a striking glass facade and l\" — names too little of headquarters",
+    "[00:04:07] image: dropped \"Aerial view of modern glass office building with urban backdrop under \" — names too little of headquarters",
+    "[00:04:07] commons Category:Anthropic: 0 usable of 11",
+    "[00:04:07] image: 5 file(s) dropped for not naming Anthropic",
+    "[00:04:14] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=233 in=11035 read=0 out=400 attempt=1 ms=4801",
+    "[00:04:14] image: vision rejected all candidates (Photos 1 and 2 show Guido Reichstadter, an identifiable private activist on hunger strike who is not one of the story's people (Dario Amodei, Sam McCandlish). His protest sign would also suggest a different story about AGI protests. Photo 3 is a 2020 street view of a building front labelled as Slack's offices, with no readable Anthropic name or logo, so it is a building front and out of date. None fits.)",
+    "[00:04:14] image: the story's people first: Dario Amodei 2026 | Dario Amodei | داريو أمودي",
+    "[00:04:15] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[00:04:15] commons \"Dario Amodei 2026\": 0 usable of 1",
+    "[00:04:16] commons \"Dario Amodei\": 12 usable of 20",
+    "[00:04:16] image: set aside \"Dario Amodei at TechCrunch Disrupt 2023 06.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:04:16] image: \"Dario Amodei at TechCrunch Disrupt 2023 05.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:04:16] image: \"Dario Amodei at TechCrunch Disrupt 2023 08.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:04:16] image: \"Dario Amodei at TechCrunch Disrupt 2023 04.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:04:16] image: set aside \"Dario Amodei at TechCrunch Disrupt 2023 03.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:04:16] image: set aside \"Dario Amodei at TechCrunch Disrupt 2023 01.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:04:16] image: \"Dario Amodei at TechCrunch Disrupt 2023 07.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:04:16] image: dropped \"The Prime Minister meets with AI developers - 52922965274.jpg\" — shows rishi, deepmind, anthropic, openai, not the story's people",
+    "[00:04:16] image: dropped \"V20230504LJ-0199-2.jpg\" — shows kamala, not the story's people",
+    "[00:04:16] commons \"Dario Amodei\": 12 usable of 20",
+    "[00:04:16] commons \"داريو أمودي\": 14 usable of 20",
+    "[00:04:16] image: dropped \"The Prime Minister meets with AI developers - 52923262183.jpg\" — shows rishi, deepmind, anthropic, openai, not the story's people",
+    "[00:04:16] image: people shortlist: 2025 Sanae Takaichi and Dario Amodei in 2025 (2).jpg | 2023 Dario Amodei at TechCrunch Disrupt 2023 05.jpg | 2023 Dario Amodei at TechCrunch Disrupt 2023 08.jpg | 2023 Dario Amodei at TechCrunch Disrupt 2023 04.jpg",
+    "[00:04:42] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=2430 in=11244 read=0 out=2745 attempt=1 ms=25202",
+    "[00:04:42] image: \"Dario Amodei at TechCrunch Disrupt 2023 07.jpg\" names the story's topic without saying its point (Photo 5 is the best of the candidates that show Amodei, Anthropic's CEO: his face is sharp and clear, he is speaking, and the frame is landscape and professiona); checked now and kept in reserve while the desk looks further",
+    "[00:04:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=480 in=9016 read=0 out=578 attempt=1 ms=5724",
+    "[00:04:48] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Dario Amodei at TechCrunch Disrupt 2023 07.jpg\": Although the subject is Dario Amodei, the backdrop behind him is covered in large, legible TechCrunch and Disrupt logos,",
+    "[00:04:57] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=621 in=10884 read=0 out=872 attempt=1 ms=8785",
+    "[00:04:57] image: vision rejected all candidates (None fits. Photo 1 shows Amodei at a courtesy call on Japan's prime minister in 2025, an unrelated occasion that also features Sanae Takaichi and other officials who are not in the story. Photos 2-4 show Amodei speaking at TechCrunch Disrupt in 2023, which is old and not an Anthropic event, and the TechCrunch/Disrupt branding on the backdrop is the most legible element. The story is Anthropic's policy, announced by co-founder Sam McCandlish, not about Amodei personally, so a speech at an unrelated conference says nothing of it. The desk should look for Anthropic's own brand or a better-fitting scene.)",
+    "[00:05:00] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=254 in=3166 read=0 out=286 attempt=1 ms=3490",
+    "[00:05:00] image: last resort: data center server racks United States | data center server racks | data center server racks industrial",
+    "[00:05:01] commons \"data center server racks United States\": 4 usable of 6",
+    "[00:05:01] commons \"data center server racks\": 14 usable of 24",
+    "[00:05:01] image: set aside \"Racks Amravati Data Center.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:01] image: set aside \"Datacenter Server Racks (22370909788).jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:01] image: \"Wikimedia Foundation Servers-8055 15.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:01] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[00:05:02] commons \"data center server racks industrial\": 0 usable of 0",
+    "[00:05:02] commons \"data center\": 14 usable of 24",
+    "[00:05:02] image: \"Microsoft Data Center Middenmeer, the Netherlands - 1.jpg\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:02] image: dropped \"Utah Data Center Panorama (cropped).jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[00:05:02] image: dropped \"Microsoft Data Center Middenmeer, the Netherlands - 1.jpg\" — taken in Netherlands, which the story does not name",
+    "[00:05:07] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=179 in=15168 read=0 out=372 attempt=1 ms=4629",
+    "[00:05:07] image: vision rejected all candidates (fallback pass) (None fits. 1 is a map/infographic. 2 is the outside of a building with a sign, at CERN in Europe rather than the US. 3, 4 and 5 come from the Epstein files (the 2019 FBI raid on his island), which would embarrass the story, and they are dark, cluttered close-ups of cables with Cisco/UniFi logos. 6 is a dark, abandoned Chernobyl-zone ruin. None shows AI model work at a glance or says Anthropic is curbing its model.)",
+    "[00:05:20] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=942 in=11991 read=0 out=1144 attempt=1 ms=11989",
+    "[00:05:28] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=551 in=9721 read=0 out=659 attempt=1 ms=7613",
+    "[00:05:28] image: second check (claude-cli/claude-opus-5-5) AMATEUR — refused \"Technician with laptop working on server rack at NERSC.jpg\": A cluttered, flash-lit 2011 snapshot of a man's plaid-shirted back crouching at cabled racks, with a dated laptop on the",
+    "[00:05:28] image: last pass, a neutral illustration: researchers computers | software engineers desks | machine learning researchers | data center server hall | data center | researchers work",
+    "[00:05:28] pexels \"software engineers desks\": 8 usable",
+    "[00:05:28] pexels \"data center\": 8 usable",
+    "[00:05:28] pexels \"machine learning researchers\": 8 usable",
+    "[00:05:28] pexels \"researchers computers\": 8 usable",
+    "[00:05:28] pexels \"data center server hall\": 8 usable",
+    "[00:05:29] commons \"researchers computers\": 15 usable of 24",
+    "[00:05:29] image: dropped \"Human computers - Dryden.jpg\" — dated 1949, an archival picture",
+    "[00:05:29] image: dropped \"Computers processing data from the 16 Foot Wind Tunnel at Ames Researc\" — dated 1943, an archival picture",
+    "[00:05:29] image: dropped \"Computers calculating data from the Ames 16 Foot Wind Tunnel (ARC-1943\" — dated 1943, an archival picture",
+    "[00:05:29] image: dropped \"Computers reading from the Manometer Board of the 16 Foot Wind Tunnel \" — dated 1943, an archival picture",
+    "[00:05:29] image: dropped \"Bodie September 2016 019.jpg\" — names too little of researchers, computers",
+    "[00:05:29] image: dropped \"Dean's building, Department of Computer Science and Engineering, Unive\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[00:05:29] image: dropped \"This console and its compliment of computers, monitors and commmunicat\" — dated 1997, an archival picture",
+    "[00:05:29] image: dropped \"BiodegradablePlasticUtensils1.jpg\" — names too little of researchers, computers",
+    "[00:05:29] image: dropped \"Early NACA Human Computers at Work (7538103290).jpg\" — dated 1949, an archival picture",
+    "[00:05:29] image: \"A scientist working diligently at a computer in a modern laboratory.\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:29] pexels \"researchers work\": 8 usable",
+    "[00:05:29] commons \"software engineers desks\": 16 usable of 24",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-113.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"Reserve engineer command launches Soldiers into combat environments fr\" — soldiers or a patrol, and the story is not about the military",
+    "[00:05:29] image: dropped \"LakeviewMuddyGrasFemaHelpDesk.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-318.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-065.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-281.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-219.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-216.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-220.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-straszburg-RalfR-305.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"14-02-02-vélo-à-Strasbourg-RalfR-02.jpg\" — names too little of software, engineers, desks",
+    "[00:05:29] image: \"A software developer working on code at a dual monitor setup in a mode\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:29] image: dropped \"Two men working in a modern office, one on a computer and the other on\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"A developer writes code on a laptop in front of multiple monitors in a\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"Focused young programmer coding on dual monitors in a modern office se\" — names too little of software, engineers, desks",
+    "[00:05:29] image: dropped \"Male programmer concentrating on coding at a computer in a contemporar\" — names too little of software, engineers, desks",
+    "[00:05:29] commons \"machine learning researchers\": 15 usable of 24",
+    "[00:05:29] image: dropped \"A senior man interacts with a robot while holding a book, symbolizing \" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"Two scientists wearing lab coats and goggles analyzing a robotic arm i\" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"Elderly man reads as a robotic arm holds a coffee cup, showcasing tech\" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"An elderly man receives a cup from a robotic arm in a modern office se\" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"Scientists in lab coats analyze advanced robotics technology, highligh\" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"A robot arm assists a professional with a book and coffee in a modern \" — names too little of machine, learning, researchers",
+    "[00:05:29] image: dropped \"Visual abstraction of neural networks in AI technology, featuring data\" — names too little of machine, learning, researchers",
+    "[00:05:29] commons \"data center server hall\": 8 usable of 19",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 12.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 07.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 05.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 03.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 10.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 04.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 02.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: dropped \"UPComputerCenterjf3807 06.JPG\" — names too little of data, center, server, hall",
+    "[00:05:29] image: \"Close-up of tower servers in a data center with blue and red lighting.\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:29] image: set aside \"Close-up of a modern server unit in a blue-lit data center environment\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: set aside \"Steel framework cabinets housing servers networking devices and cables\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: dropped \"Detailed image of illuminated server racks showcasing modern technolog\" — names too little of data, center, server, hall",
+    "[00:05:29] commons \"data center\": 14 usable of 24",
+    "[00:05:29] image: set aside \"Data center roof.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: set aside \"BalticServers data center.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: dropped \"Utah Data Center Panorama (cropped).jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[00:05:29] image: set aside \"Microsoft Data Center Middenmeer, the Netherlands - 2.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: set aside \"Data Center của CMC Telecom (2).jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: \"Close-up of a blue screen error shown on a data center control termina\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:29] image: \"Focused detail of a modern server rack with blue LED indicators in a d\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[00:05:29] image: set aside \"Detailed image of a server rack with glowing lights in a modern data c\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:05:29] image: dropped \"From below of fiber optic equipment with similar colorful rubber cable\" — names too little of data, center",
+    "[00:05:31] commons \"researchers work\": 17 usable of 24",
+    "[00:05:31] image: dropped \"NASA Researchers Analyze a Moon Dust Simulation.jpg\" — dated 1960, an archival picture",
+    "[00:05:31] image: dropped \"Research & Publication Office at University of Chittagong (02).jpg\" — names too little of researchers, work",
+    "[00:05:31] image: dropped \"Bangladesh Tea Research Institute (02).jpg\" — names too little of researchers, work",
+    "[00:05:31] image: dropped \"NYC Public Library Research Room Jan 2006-1- 3.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[00:05:31] image: dropped \"Close-up of a scientist examining samples using a microscope in a labo\" — names too little of researchers, work",
+    "[00:05:31] image: dropped \"A female scientist in a lab coat examines a sample under a microscope \" — names too little of researchers, work",
+    "[00:05:31] image: dropped \"A woman scientist using a microscope in a laboratory setting.\" — names too little of researchers, work",
+    "[00:05:31] image: dropped \"Ali Taha, machine learning researcher, portrait.jpg\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[00:05:31] image: dropped \"Focused woman working on a computer in a busy laboratory setting, show\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[00:05:40] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=712 in=11183 read=0 out=907 attempt=1 ms=8925",
+    "[00:05:40] image: vision rejected all candidates (fallback pass) (No candidate works. #1 is a blurred, odd-angle texture of server racks. #2 shows a developer from behind, but a sign reading '#WeAreData&Enterprise' with the old Twitter bird logo is legible, so the frame reads as another company's office and looks dated. #3 is a staged chemistry-lab stock photo with strangers' faces. #4 is a map. #5 shows a named Microsoft researcher. #6 is an amateur snapshot of an unrelated music archive with text on the glass.)",
+    "[00:05:47] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=377 in=11346 read=0 out=549 attempt=1 ms=6150",
+    "[00:05:54] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=589 in=1210 read=0 out=615 attempt=1 ms=6592",
+    "[00:05:59] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=355 in=9122 read=0 out=448 attempt=1 ms=5399",
+    "[00:05:59] image: second check (claude-cli/claude-opus-5-5) WRONG_SUBJECT — refused \"Virginia Tech - data center.jpg\": The server hall shows the right sector, but another company's logo, SGI's blue badge, sits legibly at the top centre of ",
+    "[00:06:04] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=241 in=11308 read=0 out=405 attempt=1 ms=4777",
+    "[00:06:04] image: vision rejected all candidates (fallback pass) (None fits. The story is about AI model pretraining research and Claude's restrictions. Candidates 1, 3 and 6 are chemistry or biology wet labs, which misread the sector. Candidate 2 is a staged stock pose with a robotic arm. Candidate 4 is a named climate project with a posed face. Candidate 5 is a dated, amateur help-desk snapshot. Most also show strangers' faces.)",
+    "[00:06:04] image: dropped \"Microsoft Data Center Middenmeer, the Netherlands - 2.jpg\" — taken in Netherlands, which the story does not name",
+    "[00:06:04] image: nothing new was found; 13 photograph(s) other stories ran 30 days or more ago may run again: Data center roof.jpg | Dario Amodei at TechCrunch Disrupt 2023 06.jpg | Dario Amodei at TechCrunch Disrupt 2023 03.jpg | Dario Amodei at TechCrunch Disrupt 2023 01.jpg | Racks Amravati Data Center.jpg | Data Center của CMC Telecom (2).jpg | Detailed image of a server rack with glowing light | Close-up of a modern server unit in a blue-lit dat | Steel framework cabinets housing servers networkin | BalticServers data center.jpg | Wikimedia Foundation Servers-8055 13.jpg | Datacenter Server Racks (22370909788).jpg | Software developer coding on dual monitors in a we",
+    "[00:06:15] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=791 in=11703 read=0 out=994 attempt=1 ms=10593",
+    "[00:06:24] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=697 in=9876 read=0 out=783 attempt=1 ms=8721",
+    "[00:06:24] image: second check (claude-cli/claude-opus-5-5) RIGHT \"Dario Amodei at TechCrunch Disrupt 2023 01.jpg\": A sharp, professional portrait of Dario Amodei, the story's own person, at an earlier occasion that the caption names wi",
+    "[00:06:24] image: a photograph another story ran 30 days or more ago runs again: \"Dario Amodei at TechCrunch Disrupt 2023 01.jpg\"",
+    "[00:06:24] published \"«أنثروبيك» تمنع نموذجها «أوبس» المقبل من المساعدة في أبحاث التدريب المسبق\" -> anthropic-blocks-pretraining-research-next-opus-be6d3d"
+  ]
+}

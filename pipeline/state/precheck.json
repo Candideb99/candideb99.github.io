@@ -20896,6 +20896,90 @@
           "noted": []
         }
       ]
+    },
+    "egypt-plans-international-bonds-after-imf-program-fa54c2": {
+      "at": "2026-12-19T23:46:26.659Z",
+      "title": "مصر تعتزم إصدار سندات دولية بما يصل إلى 3 مليارات دولار حتى يونيو",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 11,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "irgc-four-oil-tankers-explosions-hormuz-592a6e": {
+      "at": "2026-12-19T23:53:07.503Z",
+      "title": "الحرس الثوري: انفجارات تصيب أربع ناقلات نفط «مخالفة» في نطاق هرمز منذ فجر السبت",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v78",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 8,
+            "checked": 8,
+            "supported": 8,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "anthropic-blocks-pretraining-research-next-opus-be6d3d": {
+      "at": "2026-12-20T00:06:24.695Z",
+      "title": "«أنثروبيك» تمنع نموذجها «أوبس» المقبل من المساعدة في أبحاث التدريب المسبق",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v78",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 36,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

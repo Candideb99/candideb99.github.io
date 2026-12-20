@@ -1,0 +1,80 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-19T23:36:33.566Z",
+  "durationSec": 88,
+  "read": 2,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "houthis-claim-strikes-jazan-power-plants-b8adb5",
+      "title": "الحوثيون يعلنون ضرب ثلاث محطات كهرباء في جازان السعودية",
+      "kind": "news",
+      "outcome": "listed",
+      "counts": {
+        "sentences": 18,
+        "checked": 18,
+        "supported": 14,
+        "weak": 0,
+        "noEvidence": 1,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "gulf-2027-growth-hinges-on-hormuz-exports-597179",
+      "title": "فيتش تربط نمو الخليج في 2027 بعودة صادراته عبر هرمز",
+      "kind": "analysis",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 37,
+        "checked": 37,
+        "supported": 31,
+        "weak": 3,
+        "noEvidence": 0,
+        "notFound": 3,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 2,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 19991,
+    "completionTokens": 16779,
+    "cacheReadTokens": 0,
+    "costUsd": 0.4155,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 2
+    },
+    "byRole": {
+      "checker": {
+        "calls": 2,
+        "in": 19991,
+        "read": 0,
+        "out": 16779,
+        "usd": 0.4155
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[23:36:34] second look: 2 to read now (2 published pieces not yet read; 325 read clean before publication and left out of the audit sample)",
+    "[23:37:15] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=2291 in=6379 read=0 out=4821 attempt=1 ms=37302",
+    "[23:37:15] houthis-claim-strikes-jazan-power-plants-b8adb5: 18 of 18 sentences checked · 14 supported · 3 without a source · 0 confirmed error(s) · 1 listed for a person",
+    "[23:38:01] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=5138 in=13612 read=0 out=11958 attempt=1 ms=87229",
+    "[23:38:01] gulf-2027-growth-hinges-on-hormuz-exports-597179: 37 of 37 sentences checked · 31 supported · 3 without a source · 0 confirmed error(s)"
+  ]
+}
