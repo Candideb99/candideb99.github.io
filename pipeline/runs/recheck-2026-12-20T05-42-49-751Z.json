@@ -1,0 +1,103 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-20T05:42:49.751Z",
+  "durationSec": 70,
+  "read": 3,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "irgc-four-oil-tankers-explosions-hormuz-592a6e",
+      "title": "الحرس الثوري: انفجارات تصيب أربع ناقلات نفط «مخالفة» في نطاق هرمز منذ فجر السبت",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 8,
+        "checked": 8,
+        "supported": 8,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "egypt-plans-international-bonds-after-imf-program-fa54c2",
+      "title": "مصر تعتزم إصدار سندات دولية بما يصل إلى 3 مليارات دولار حتى يونيو",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 12,
+        "checked": 12,
+        "supported": 12,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "anthropic-blocks-pretraining-research-next-opus-be6d3d",
+      "title": "«أنثروبيك» تمنع نموذجها «أوبس» المقبل من المساعدة في أبحاث التدريب المسبق",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 36,
+        "checked": 36,
+        "supported": 36,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 3,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 23439,
+    "completionTokens": 16786,
+    "cacheReadTokens": 0,
+    "costUsd": 0.4295,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 3
+    },
+    "byRole": {
+      "checker": {
+        "calls": 3,
+        "in": 23439,
+        "read": 0,
+        "out": 16786,
+        "usd": 0.4295
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[05:42:50] second look: 3 to read now (3 published pieces not yet read; 325 read clean before publication and left out of the audit sample)",
+    "[05:43:15] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1122 in=7117 read=0 out=2682 attempt=1 ms=20415",
+    "[05:43:15] irgc-four-oil-tankers-explosions-hormuz-592a6e: 8 of 8 sentences checked · 8 supported · 0 without a source · 0 confirmed error(s)",
+    "[05:43:55] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=1953 in=6540 read=0 out=5192 attempt=1 ms=38343",
+    "[05:43:55] egypt-plans-international-bonds-after-imf-program-fa54c2: 12 of 12 sentences checked · 12 supported · 0 without a source · 0 confirmed error(s)",
+    "[05:43:59] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-5 effort=default thinking=3323 in=9782 read=0 out=8912 attempt=1 ms=65778",
+    "[05:43:59] anthropic-blocks-pretraining-research-next-opus-be6d3d: 36 of 36 sentences checked · 36 supported · 0 without a source · 0 confirmed error(s)"
+  ]
+}

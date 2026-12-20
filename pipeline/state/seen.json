@@ -680,16 +680,16 @@
       "title": "Gulf, Arab nations and organizations condemn Houthi strike on Saudi power station"
     },
     "771926697b863c42": {
-      "at": "2026-12-19T16:00:19.006Z",
-      "decision": "rejected",
-      "title": "Iraq Lures Exxon, Chevron With Oil Riches as OPEC Relations Sour",
-      "strikes": 1
+      "at": "2026-12-20T05:59:35.295Z",
+      "decision": "published",
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "title": "Iraq Lures Exxon, Chevron With Oil Riches as OPEC Relations Sour"
     },
     "9d002626bd2bfd65": {
-      "at": "2026-12-19T16:00:19.006Z",
-      "decision": "rejected",
-      "title": "Irak ABD'li petrol şirketlerine yeni sözleşmeler sunuyor",
-      "strikes": 1
+      "at": "2026-12-20T05:59:35.295Z",
+      "decision": "published",
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "title": "Irak ABD'li petrol şirketlerine yeni sözleşmeler sunuyor"
     },
     "587f5c74dfb601dc": {
       "at": "2026-12-19T16:08:56.951Z",
@@ -786,6 +786,42 @@
       "decision": "published",
       "slug": "anthropic-blocks-pretraining-research-next-opus-be6d3d",
       "title": "Anthropic expands Claude safeguards on AI research"
+    },
+    "e20cdc4116ee0f1b": {
+      "at": "2026-12-20T05:59:35.295Z",
+      "decision": "published",
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "title": "Iraq woos ExxonMobil, Chevron with sweeter oil deals, risks showdown with OPEC"
+    },
+    "70d93f006aa39ac2": {
+      "at": "2026-12-20T06:13:43.912Z",
+      "decision": "published",
+      "slug": "syria-dollar-parallel-market-falls-below-150-6a3538",
+      "title": "ثلاثية الدولار والليرة التركية والليرة السورية.. تحديات استعادة الاستقرار النقدي"
+    },
+    "37ecb8c2f6a86542": {
+      "at": "2026-12-20T06:13:43.912Z",
+      "decision": "published",
+      "slug": "syria-dollar-parallel-market-falls-below-150-6a3538",
+      "title": "تقارب سعري الصرف.. هل تصل مكاسب الليرة إلى جيوب المواطنين؟"
+    },
+    "236cf68f1b9d4862": {
+      "at": "2026-12-20T06:13:43.912Z",
+      "decision": "published",
+      "slug": "syria-dollar-parallel-market-falls-below-150-6a3538",
+      "title": "تحسّن لافت لليرة السورية أمام الدولار بالتزامن مع إجراءات حكومية جديدة"
+    },
+    "1e26acc637b65748": {
+      "at": "2026-12-20T06:22:11.469Z",
+      "decision": "published",
+      "slug": "us-treasury-delists-tankers-iranian-oil-network-11f347",
+      "title": "وزارة الخزانة الأميركية ترفع العقوبات عن 6 شركات و9 ناقلات"
+    },
+    "5ca969bb55c43a60": {
+      "at": "2026-12-20T06:22:11.469Z",
+      "decision": "published",
+      "slug": "us-treasury-delists-tankers-iranian-oil-network-11f347",
+      "title": "US removes some tankers, companies from sanctions list"
     }
   }
 }

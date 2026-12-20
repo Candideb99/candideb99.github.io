@@ -20980,6 +20980,205 @@
           "noted": []
         }
       ]
+    },
+    "iraq-profit-sharing-exxon-chevron-oil-75193c": {
+      "at": "2026-12-20T05:59:35.253Z",
+      "title": "العراق يغري «إكسون» و«شيفرون» بعقود تقاسم أرباح سعياً إلى إنتاج 10 ملايين برميل يومياً",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 40,
+            "checked": 40,
+            "supported": 35,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 17,
+              "field": "body",
+              "class": "attribution",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وقال مكتب رئيس الوزراء علي الزيدي في بيان في 16 ديسمبر إن الطاقة الإنتاجية المستهدفة للحقلين تقارب 1.8 مليون برميل يومياً، أي أكثر من ضعف إنتاجهما حالياً.",
+              "quote": "Together, West Qurna-2 and Majnoon have production capacity targets of almost 1.8 million barrels a day, Al-Zaidi’s office said in a statement Dec. 16. That’s more than double current output.",
+              "source": "Moneycontrol",
+              "sourceN": 2,
+              "correction": "The PM's office gave only the almost 1.8 million barrels per day target; the comparison with current output (more than double) is Bloomberg's own observation, not part of the office's statement."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 41,
+            "checked": 41,
+            "supported": 38,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "syria-dollar-parallel-market-falls-below-150-6a3538": {
+      "at": "2026-12-20T06:13:43.879Z",
+      "title": "الدولار يهبط دون 150 ليرة في السوق السورية الموازية",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "v78",
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 14,
+              "field": "body",
+              "class": "attribution",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وقال إن الدولار نزل لفترة وجيزة إلى 135 ليرة ثم ارتد إلى 148 ليرة، قبل أن يبلغ في تعاملات السبت 135 ليرة للشراء و138 للمبيع، قريباً من النشرة الرسمية.",
+              "quote": "ويلفت إلى أن حركة سعر الصرف عكست هذه التطورات، إذ تراجع الدولار إلى 135 ليرة سورية فترة وجيزة، قبل أن يرتد إلى مستوى 148 ليرة.",
+              "source": "Al-Watan (Syria)",
+              "sourceN": 1,
+              "correction": "Fattouh only said the dollar briefly fell to 135 and then rebounded to 148; the Saturday 135/138 quotes are An-Nahar's own market reporting, not his statement."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 32,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "us-treasury-delists-tankers-iranian-oil-network-11f347": {
+      "at": "2026-12-20T06:22:11.454Z",
+      "title": "واشنطن ترفع العقوبات عن 9 ناقلات و6 شركات اتهمتها بتهريب نفط إيراني",
+      "writer": "claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5 → claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 8,
+            "checked": 8,
+            "supported": 7,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 4,
+              "field": "body",
+              "class": "term",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وتعود الناقلات التسع جميعها إلى شركة «بابيلون نافيغيشن» (Babylon Navigation).",
+              "quote": "ورفعت وزارة الخزانة، مساء الجمعة، جميع الناقلات الـ9 المرتبطة بشركة «بابيلون» من قائمة العقوبات.",
+              "source": "Asharq Al-Awsat",
+              "sourceN": 1,
+              "correction": "The source says only that the nine tankers were linked to Babylon Navigation, not that they belong to or are owned by it."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 8,
+            "checked": 8,
+            "supported": 7,
+            "weak": 0,
+            "noEvidence": 1,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "ولم يذكر المكتب في الإخطار الذي أصدره سبباً لرفع العقوبات عن الشركات، كما لم تقدم الوزارة تفاصيل إضافية عن أسباب شطب الناقلات.",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
     }
   },
   "held": [

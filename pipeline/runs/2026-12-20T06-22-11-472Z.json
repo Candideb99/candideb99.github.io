@@ -1,0 +1,560 @@
+{
+  "mode": "news",
+  "run": 50587278459,
+  "startedAt": "2026-12-20T05:44:00.282Z",
+  "durationSec": 2291,
+  "published": 3,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "العراق يعرض عقوداً أكثر ربحية على «إكسون» و«شيفرون» لتمويل أنابيب تتجاوز هرمز",
+      "section": "energy",
+      "importance": 7,
+      "sources": [
+        "https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with-oil-riches-as-opec-relations-sour",
+        "https://www.moneycontrol.com/news/business/iraq-woos-exxonmobil-chevron-with-sweeter-oil-deals-risks-showdown-with-opec-14107719.html",
+        "https://www.bloomberght.com/irak-abdli-petrol-sirketlerine-yeni-sozlesmeler-sunuyor-3798321"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان يحدد البلد (العراق) والشركتين المعروفتين والأداة (تقاسم الأرباح) والهدف (10 ملايين برميل). الدفعة تضيف المستجد، وهو موافقة مجلس الوزراء على شروط أولية، وتوضح أن الشركتين أمريكيتان. الشروط وُصفت بأنها «أولية» فلم تتحول إلى عقود موقعة، والمقدمة تشرح الفرق بين النموذجين. لا تناقض بين العنوان والدفعة.",
+              "repair": "يمكن أن تحدد الدفعة الحقول لكل شركة: «…شروط أولية مع «شيفرون» لحقلي غرب القرنة 2 والناصرية ومع «إكسون موبيل» لحقل مجنون»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "المصادر تقدم ثلاثة تفسيرات. السبب: ركود الإنتاج عند 4.5 مليون برميل، وأزمة هرمز التي سرّعت المسعى، وهو حاضر في التقرير. ردّ الأطراف: الركابي والقادري والشاكري و«شيفرون» حاضرون، و«بي بي» كأول مستفيد من العقود الجديدة غائبة (SOURCE 2). العاقبة: خطر الاصطدام بـ«أوبك» وطرق التصدير، وهو حاضر. دافع الشركات كما يرويه التنفيذيون غائب. وفي «لماذا يهمّ» مقدمات مسندة: تنازل بغداد عن جزء من العائد، وتركّز الصادرات في هرمز، وخيار تحميل خفوضات «أوبك» على الإنتاج القائم. الاستنتاج الثالث مقيّد بشرطه وجيد، أما الأول فيقدّم زيادة الكميات كنتيجة مؤكدة.",
+              "repair": "إضافة توسّع «بي بي» في كركوك مع «كونوكو فيليبس» ودافع الشركات بعد تعثرها منذ 2003 (SOURCE 2)، وتحويل «استثمار يرفع الكميات» إلى «استثمار تراهن عليه لبلوغ الكميات»."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "بعد المقدمة يطوّر النص عنصر العنوان في فقرتين جيدتين (آلية العقد، ثم الركابي والقادري). لكن فشل العقود السابقة جاء في الفقرة الثامنة بعيداً عن مقارنة 2009 و2010، وتصريح جعفر عن «نموذج التعاقد المحسّن» جاء تحت العنوان الفرعي «من ركود الإنتاج إلى أزمة هرمز» الذي لا يصف مضمونه. أما فقرة «أوبك» والضمانات وفقرة طرق التصدير فمجمعتان كما ينبغي.",
+              "repair": "نقل «وكانت العقود السابقة قد عجزت…» إلى ذيل الفقرة الأولى من المتن، ونقل تصريح جعفر إلى فقرة الركابي والقادري، فيبقى تحت العنوان الفرعي الأول الركود وهرمز وضغط واشنطن فقط."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام تطابق SOURCE 2: الرسم الثابت من دولار إلى دولارين، و145 مليار برميل تكفي 85 عاماً، و4.5 مليون برميل، و90%، و60 مليار دولار، و1.8 مليون برميل في بيان 16 ديسمبر، و15 مليار دولار لخط كركوك-بانياس. النسب سليمة: «بحسب مطلعين»، و«بحسب ما أوردته بلومبرغ»، وتفكير المسؤولين العراقيين منسوب إلى مطلعين. الهدف بقي هدفاً، وخيارات تحييد قيود «أوبك» بقيت خيارات، وشروط مجلس الوزراء بقيت «أولية».",
+              "repair": "عبارة «أكثر من مثلي إنتاجهما الحالي» أدق إذا قيل: «أي أكثر من ضعف إنتاج الحقلين حالياً»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان يقول إن العراق يعرض تقاسم الأرباح على «إكسون» و«شيفرون» سعياً إلى هدف إنتاجي. والدفعة تحدد ما تغيّر فعلاً: شروط أولية أقرّها مجلس الوزراء لكل شركة وحقولها. ويوضح المتن أن المفاوضات لم تكتمل («خلال الأشهر المقبلة»). الشركتان معروفتان، والعراق مسمّى في العنوان.",
+              "repair": "العنوان أتم بذكر ما يُسعى إليه: «العراق يغري «إكسون» و«شيفرون» بتقاسم الأرباح سعياً إلى إنتاج 10 ملايين برميل يومياً»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "التفسيرات الثلاثة التي يقدمها SOURCE 2 كلها حاضرة. السبب: ركود الإنتاج عند 4.5 مليون برميل، وأزمة هرمز التي سرّعت المسعى. ردّ الأطراف: الركابي والقادري وجعفر و«شيفرون» و«بي بي» ودافع التنفيذيين. العاقبة: الاصطدام بـ«أوبك» وطلب الضمانات وطرق التصدير. وفي «لماذا يهمّ» ثلاث مقدمات مسندة: التخلي عن جزء من عائد البرميل، وتركّز الصادرات في هرمز، وخيار تحميل خفوضات «أوبك» على الإنتاج القائم. واستنتاجاتها مشروطة ومتناسبة، وصيغة الرهان صُححت.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "عنصر العنوان، أي نموذج تقاسم الأرباح، يُطوَّر بعد المقدمة مباشرة. لكن فقرة «وكانت الوكالة قد ذكرت في تقرير عام 2012…» عن إخفاق العقود القديمة جاءت بعد فقرتي الحقول والمفاوضات، بعيداً عن مقارنة 2009 و2010 التي تكملها. أما القسمان تحت العنوانين الفرعيين فمجمّعان جيداً.",
+              "repair": "تُدمج فقرة تقرير 2012 و«شل» وهدف 12 مليوناً في الفقرة الأولى من المتن، ثم تتوالى فقرة الحقول والطاقة المستهدفة، ففقرة تسارع المفاوضات وموعد «شيفرون»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«إذ لا يملك العراق منفذاً بحرياً سوى محطة تصدير في البصرة» تُلحق بكلام القادري معلومةً هي من نص «بلومبرغ». و«أما العقود التي وقّعتها الشركات الكبرى» تسقط قيد «For the most part». الأرقام الأخرى مطابقة: 1.8 مليون برميل، و145 مليار برميل، و85 عاماً، و90%، و60 مليار دولار، و15 مليار دولار، و16 ديسمبر.",
+              "repair": "فصل معلومة البصرة في جملة مستقلة، وإضافة «معظم» قبل العقود."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 8,
+      "mendIssues": [
+        "بناء (المشكلة 2 السابقة باقية جزئياً): انتقل تصريح جعفر إلى موضعه الصحيح، لكن فشل العقود السابقة ما زال بعيداً عن مقارنته. فقرة «وكانت الوكالة قد ذكرت في تقرير عام 2012… تخلّت «شل» عن السيطرة على حقل مجنون عام 2018، وبقي إنتاج البلاد دون هدف 12 مليون برميل» جاءت رابعةً في المتن، وتفصلها عن فقرة عقود 2009 و2010 فقرةُ الحقول وفقرةُ تسارع المفاوضات. ومرجع «الوكالة» صار ملتبساً بعد فقرتين عن غيرها، فقد يفهمه القارئ «بلومبرغ». الإصلاح: تُضم هذه الفقرة إلى ذيل الفقرة الأولى من المتن مع تسمية «وكالة الطاقة الدولية» صراحةً، ثم تأتي فقرة غرب القرنة 2 ومجنون، وبعدها فقرة تسارع المفاوضات وموعد «شيفرون» (SOURCE 2).",
+        "إسناد: «ويرى القادري أن إيصال النفط إلى الأسواق سيظل خطراً رئيسياً، إذ لا يملك العراق منفذاً بحرياً سوى محطة تصدير في البصرة» تنسب تفسير المنفذ الوحيد إلى القادري، وهو في SOURCE 2 من كلام «بلومبرغ» نفسها. الإصلاح: تُفصل الجملة، مثلاً: «ويرى القادري أن إيصال النفط إلى الأسواق سيظل خطراً رئيسياً. فالعراق لا يملك منفذاً بحرياً سوى محطة تصدير في البصرة تمر شحناتها عبر الخليج».",
+        "دقة: «أما العقود التي وقّعتها الشركات الكبرى في العراق عامي 2009 و2010 فكانت تعوّض التكاليف وتدفع رسماً ثابتاً» تعمّم على كل العقود. ويقول SOURCE 2 إن ذلك كان «في معظمها» («For the most part»). الإصلاح: «وكانت معظم العقود التي وقّعتها الشركات الكبرى… تعوّض التكاليف…».",
+        "صندوق «الأرقام»: بند «الهدف الذي تضمنته عقود 2009 و2010: 12 مليون برميل يومياً» رقم من خلفية العقود القديمة وإخفاقها، لا من حدث العروض الجديدة. يُحذف من الصندوق ويبقى في النص (SOURCE 2).",
+        "المشكلات السابقة 1 و3 و4 و5 و8 و9 أُصلحت: صيغة الرهان في «لماذا يهمّ»، وتوسّع «بي بي» في كركوك، ودافع التنفيذيين منذ غزو 2003، وحذف بندي هرمز من الصندوق، وتحديد الحقول في الدفعة، وعبارة «أكثر من ضعف إنتاجهما حالياً».",
+        "عنصر العنوان، أي نموذج تقاسم الأرباح، يُطوَّر بعد المقدمة مباشرة. لكن فقرة «وكانت الوكالة قد ذكرت في تقرير عام 2012…» عن إخفاق العقود القديمة جاءت بعد فقرتي الحقول والمفاوضات، بعيداً عن مقارنة 2009 و2010 التي تكملها. أما القسمان تحت العنوانين الفرعيين فمجمّعان جيداً. — تُدمج فقرة تقرير 2012 و«شل» وهدف 12 مليوناً في الفقرة الأولى من المتن، ثم تتوالى فقرة الحقول والطاقة المستهدفة، ففقرة تسارع المفاوضات وموعد «شيفرون».",
+        "«إذ لا يملك العراق منفذاً بحرياً سوى محطة تصدير في البصرة» تُلحق بكلام القادري معلومةً هي من نص «بلومبرغ». و«أما العقود التي وقّعتها الشركات الكبرى» تسقط قيد «For the most part». الأرقام الأخرى مطابقة: 1.8 مليون برميل، و145 مليار برميل، و85 عاماً، و90%، و60 مليار دولار، و15 مليار دولار، و16 ديسمبر. — فصل معلومة البصرة في جملة مستقلة، وإضافة «معظم» قبل العقود.",
+        "العنوان أتم بذكر ما يُسعى إليه: «العراق يغري «إكسون» و«شيفرون» بتقاسم الأرباح سعياً إلى إنتاج 10 ملايين برميل يومياً»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 1,
+        "rounds": 2,
+        "found": 1
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 122,
+        "calls": 9,
+        "tiers": [
+          "handout got 10 0s: rights 10",
+          "plan 15s 1c",
+          "place got 85 new 49 fit 4 saw 4 14s 1c: file 22 quality 18 subject 10 used 3 abroad 6 judge 1",
+          "sources got 89 new 46 fit 4 saw 4 26s 2c: unread 3 file 21 quality 9 subject 29 used 2 abroad 7 judge 1",
+          "writer got 38 new 6 fit 2 saw 2 14s 1c: file 16 quality 6 subject 9 judge 1",
+          "subject got 149 new 78 fit 14 saw 12 45s 3c: unread 6 file 27 used 7 subject 37 quality 14 rights 1 front 1 abroad 5",
+          "compare nothing 7s 1c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "معظم عقود الخدمة السابقة كانت تدفع رسماً ثابتاً بنحو دولار إلى دولارين للبرميل وتحتفظ الحكومة بالحصة الساحقة من الإيرادات، مع احتمال كميات كبيرة يعوض ذلك جزئياً، والعقود الجديدة تتيح للشركات استرداد التكاليف ثم تقاسم الأرباح.",
+          "source": 2
+        },
+        {
+          "fact": "لم تتحقق الكميات الموعودة في العقود السابقة وبقي الإنتاج دون هدف 12 مليون برميل يومياً، ويسعى الزيدي إلى تحفيز الشركات على رفع الإنتاج إلى 10 ملايين برميل يومياً.",
+          "source": 2
+        },
+        {
+          "fact": "يعتمد العراق على هرمز في نحو 90% من صادراته ولا يملك منفذاً بحرياً سوى محطة البصرة، ويجري بحث خط أنابيب بقيمة 15 مليار دولار من كركوك إلى بانياس.",
+          "source": 2
+        },
+        {
+          "fact": "من الخيارات المطروحة أن يطبق العراق خفوضات «أوبك» على إنتاجه القائم لا على براميل الشركات الأجنبية.",
+          "source": 2
+        }
+      ],
+      "slug": "iraq-profit-sharing-exxon-chevron-oil-75193c",
+      "title": "العراق يغري «إكسون» و«شيفرون» بعقود تقاسم أرباح سعياً إلى إنتاج 10 ملايين برميل يومياً",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "الدولار يهبط دون 150 ليرة سورية في السوق الموازية ويقترب من السعر الرسمي",
+      "section": "markets",
+      "importance": 6,
+      "sources": [
+        "https://alwatan.sy/%d8%ab%d9%84%d8%a7%d8%ab%d9%8a%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d9%88%d8%a7%d9%84%d9%84%d9%8a%d8%b1%d8%a9-%d8%a7%d9%84%d8%aa%d8%b1%d9%83%d9%8a%d8%a9-%d9%88%d8%a7%d9%84%d9%84%d9%8a/",
+        "https://alwatan.sy/%d8%aa%d9%82%d8%a7%d8%b1%d8%a8-%d8%b3%d8%b9%d8%b1%d9%8a-%d8%a7%d9%84%d8%b5%d8%b1%d9%81-%d9%87%d9%84-%d8%aa%d8%b5%d9%84-%d9%85%d9%83%d8%a7%d8%b3%d8%a8-%d8%a7%d9%84%d9%84%d9%8a%d8%b1%d8%a9-%d8%a5/",
+        "https://www.annahar.com/syria/economy/376652/%D8%AA%D8%AD%D8%B3%D9%86-%D9%84%D8%A7%D9%81%D8%AA-%D9%84%D9%84%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%A3%D9%85%D8%A7%D9%85-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D8%A8%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%D9%86-%D9%85%D8%B9-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A7%D8%AA-%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9"
+      ],
+      "followUp": {
+        "title": "سوريا تحصر التسعير والتداول النقدي في الأسواق بالليرة وحدها",
+        "newSince": "هبط الدولار في السوق الموازية من مستويات قاربت 158 ليرة إلى ما دون 150 ليرة بعد قرارات حصر التعامل بالليرة، فبلغ 135 ليرة لفترة وجيزة ثم ارتد إلى 148 ليرة."
+      },
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "العنوان يحدد البلد والحدث بوضوح. لكن الجملة الفرعية تنسب الاقتراب من النشرة الرسمية إلى مستوى 148 بعد الارتداد. ويتوقف التقرير عند 148 ليرة، مع أن المصدر 3 يعطي يوم السبت 135 للشراء و138 للمبيع.",
+              "repair": "اجعل الاقتراب من النشرة صفة للهبوط إلى ما دون 150، وانسب كل سعر إلى مصدره وتوقيته: «ارتد إلى 148 بحسب فتوح، فيما بلغ السبت 135 للشراء و138 للمبيع بحسب «النهار»»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يورد التقرير تفسيرين للهبوط: إحلال الليرة السورية محل التركية، وشكّ عبد الكريم في نسبته إلى التعميم وحده. لكنه يحذف الوقائع التي يستند إليها الشك، وهي ثلاثة أيام عند 158.50 وتوضيح الوزارة مساء اليوم السابق (المصدر 2)، ويحذف آلية تصريف المدخرات وتراجع الطلب اليومي (المصدر 1). ولا يعرّف بفتوح رغم أن المصدر 1 يذكر صفته.",
+              "repair": "أضف صفة فتوح، ووقائع التوقيت والتوضيح الوزاري، وتصريف الحائزين مدخراتهم، في فقرتين بعد المقدمة."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "العنوان يقول إن الدولار هبط دون 150. وتفسير الهبوط موزع على الفقرات الثانية والثالثة والرابعة، وتتوسطه جملة عن تعميم الوزارة، ثم يعود في قسمَي الليرة التركية والأسر. أما خانة «لماذا يهمّ» فتعيد الخلاصة التي ختمت بها الفقرة الرابعة والفقرتان الأخيرتان.",
+              "repair": "رتّب التقرير هكذا: المقدمة، ثم مسار السعر (158، 135، 148)، ثم تفسير فتوح وتفسير عبد الكريم معاً، ثم حاجة المستوردين إلى الدولار والهوامش، ثم الليرة التركية، ثم دخل الأسر. واجعل الخانة تستنتج شيئاً لا يقوله المتن، مثل مَن يتحمل كلفة الفارق بين السعرين ما دام الاستيراد خارج الحصر."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«أي إلى سعر المبيع في النشرة الرسمية» مساواة لا يذكرها أي مصدر، وتخلط سعراً موازياً بسعر المبيع الرسمي. و«لتعزيز هذه الثقة لمدة ثلاثة أشهر» تحرّف المعنى، فالمطلوب في المصدر 2 طمأنات تعزز الثقة باستقرار سعر الصرف خلال الأشهر الثلاثة المقبلة على الأقل. و«لن تتراجع» تجزم بما يطرحه المصدر احتمالاً.",
+              "repair": "احذف المساواة بالسعر الرسمي. واكتب: «أن تقدم الحكومة والمصرف المركزي طمأنات تعزز الثقة باستقرار سعر الصرف ثلاثة أشهر على الأقل». واستبدل «لن تتراجع» بـ«قد لا تتراجع»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "العنوان يحدد البلد والحدث: هبوط الدولار دون 150 ليرة في السوق السورية الموازية. والجملة الفرعية لم تعد تنسب الاقتراب من النشرة إلى مستوى 148. لكنها تنتهي عند 148 كأنه السعر الحالي، والمصدر 3 يعطي يوم السبت 135 للشراء و138 للمبيع.",
+              "repair": "«لامس 135 ليرة لفترة وجيزة ثم ارتد إلى 148، قبل أن يُتداول السبت عند 135 للشراء و138 للمبيع»، ثم التحذير من تراجع دخل الأسر."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يقدّم التقرير التفسيرين الواردين في المصدرين: تراجع الطلب اليومي وتصريف المدخرات بحسب فتوح (المصدر 1)، وشك عبد الكريم بوقائعه، أي ثلاثة أيام عند 158.50 وتوضيح الوزارة مساء اليوم السابق (المصدر 2). ويقدّم الأثر على الأسر بمثال الحوالة، والهوامش الاحترازية برقمها. وخانة «لماذا يهمّ» تنطلق من مقدمات مثبتة: استثناء الاستيراد، والدعوة إلى توفير الدولار في المصارف، والهوامش. وتستنتج منها مَن يدفع الفارق إذا عاد المستوردون إلى السوق الموازية، وهذا معنى لا يقوله المتن.",
+              "repair": "في الخانة: «تمويل الاستيراد هو الحلقة» يجزم بأنه القناة الوحيدة، والمتن يقدّم قناة أخرى هي الجمود السعري. الأدق: «تمويل الاستيراد، وقد بقي خارج الحصر، حلقة حاسمة في انتقال تحسن الليرة إلى أسعار السلع»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "العنوان يقول إن الدولار هبط دون 150. ويطوّر المتن ذلك بعد المقدمة مباشرة: مسار السعر، ثم تفسير فتوح، ثم وقائع عبد الكريم عن التوقيت. وتليها أقسام الطلب على الدولار للاستيراد، والليرة التركية، ودخل الأسر، وكل قسم من فقرتين.",
+              "repair": "اختم الفقرة الأولى بسعر السبت بوصفه آخر نقطة في المسار، لا بوصفه رقماً معلقاً بعد تقدير النسبة."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«فور تطبيق قرار حصر التعامل بالليرة وقرار استبدال الليرة التركية» و«انتقد قرار استبدال الليرة التركية» تحددان قراراً لا يحدده المصدر 1 بهذا الشكل، فهو يقول «القرارين المذكورين» و«القرار الثاني» في سياق قرارات الحصر. وجملة «قد يكون السبب الرئيس» أسقطت ما يعود إليه الاحتمال، وهو تحسن سعر الصرف.",
+              "repair": "«فور تطبيق قرارَي الحصر» و«رأى أن ما أعقب قرارات الحصر أثار ذعراً في الأسواق»، وأعد «يحسّن سعر صرفها بصورة كبيرة» قبل «قد يكون السبب الرئيس»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 8,
+      "mendIssues": [
+        "خطأ فعلي (تحديد القرار المقصود، المصدر 1): «لكنه انتقد قرار استبدال الليرة التركية في الشمال لأنه أثار ذعراً في الأسواق». المصدر 1 لا ينتقد الاستبدال نفسه. يصف فتوح خطة السحب والاستبدال التدريجية بالتنسيق مع الجانب التركي، ثم يقول إن «ما حدث نتيجة القرار الثاني أدى إلى خلق حالة من الذعر». يأتي ذلك بعد افتتاح المقال بـ«قرارات حصر التعاملات الحكومية والتجارية»، وهما قراران تذكرهما «النهار» (المصدر 3) بالترتيب: تعميم المالية ثم تعميم التجارة. لذلك تبدو الجملة متناقضة في ظاهرها: خطة استبدال تدريجية يمتدحها، وقرار استبدال ينتقده. ويتكرر التحديد نفسه في «فور تطبيق قرار حصر التعامل بالليرة وقرار استبدال الليرة التركية في الشمال»، والمصدر يقول «نتيجة القرارين المذكورين» فقط. الإصلاح: «لكنه رأى أن ما أعقب قرارات الحصر أثار ذعراً في الأسواق، وأنه كان ينبغي أن يسحب المركزي الليرة التركية سحباً مخططاً بالاتفاق المسبق مع المركزي التركي…». وفي الفقرة الأولى: «وقدّر فتوح انخفاض السعر الموازي فور تطبيق قرارَي الحصر بنسبة تراوحت بين 6.6 و9%».",
+        "الدقة والتوقيت (المصدران 1 و3): الجملة الفرعية والفقرة الأولى تجعلان 148 ليرة نهاية المسار: «لامس 135 ليرة لفترة وجيزة ثم ارتد إلى 148». ثم تضيف الفقرة الأولى بلا ربط: «وسُجّل الدولار في السوق الموازية السبت عند 135 ليرة للشراء و138 للمبيع». سعر السبت هو السعر الوحيد المؤرخ، وهو الأحدث. أما 148 فرقم غير مؤرخ يذكره فتوح. فلا يعرف القارئ أين يقف الدولار الآن. الإصلاح: اجعل سعر السبت خاتمة المسار في الجملة الفرعية والفقرة الأولى، مثل: «لامس 135 ليرة لفترة وجيزة ثم ارتد إلى 148 بحسب خبير، قبل أن يُتداول السبت عند 135 للشراء و138 للمبيع قرب النشرة الرسمية». وانقل جملة السبت إلى آخر مسار السعر بعبارة تحدد تتابع الأسعار.",
+        "دقة الإسناد (المصدر 1): «ورأى أن إحلال الليرة السورية محل هذه الكتلة سيولّد طلباً كبيراً على العملة الوطنية، وقد يكون السبب الرئيس لقرار المصرف المركزي». سقطت من الجملة الحلقة التي يربطها فتوح بالقرار، وهي أن ذلك «يؤدي في المحصلة إلى تحسن سعر صرفها بصورة كبيرة». وهذه الحلقة هي ما يصل قسم الليرة التركية بعنوان الهبوط. الإصلاح: «ورأى أن إحلال الليرة السورية محل هذه الكتلة سيولّد طلباً كبيراً على العملة الوطنية يحسّن سعر صرفها بصورة كبيرة، وأن ذلك قد يكون السبب الرئيس لقرار المصرف المركزي استبدال الليرة التركية».",
+        "صياغة: «وإن معرفة هل سيخفض الدفع بالليرة الطلب على الدولار على نحو مستدام تتطلب بيانات» تركيب متعثر. الأفصح: «وإن الحكم على ما إذا كان توسيع الدفع بالليرة سيخفض الطلب على الدولار على نحو مستدام يحتاج إلى بيانات عن التداول الفعلي في الأيام التالية». وكذلك «وهو ما سمّاه «الجمود السعري»» توحي بأن عبد الكريم صاغ المصطلح، والمصدر 2 يقول «تُعرف اقتصادياً بـ». الأدق: «وهي حالة تُعرف بـ«الجمود السعري»».",
+        "العنوان يحدد البلد والحدث: هبوط الدولار دون 150 ليرة في السوق السورية الموازية. والجملة الفرعية لم تعد تنسب الاقتراب من النشرة إلى مستوى 148. لكنها تنتهي عند 148 كأنه السعر الحالي، والمصدر 3 يعطي يوم السبت 135 للشراء و138 للمبيع. — «لامس 135 ليرة لفترة وجيزة ثم ارتد إلى 148، قبل أن يُتداول السبت عند 135 للشراء و138 للمبيع»، ثم التحذير من تراجع دخل الأسر.",
+        "«فور تطبيق قرار حصر التعامل بالليرة وقرار استبدال الليرة التركية» و«انتقد قرار استبدال الليرة التركية» تحددان قراراً لا يحدده المصدر 1 بهذا الشكل، فهو يقول «القرارين المذكورين» و«القرار الثاني» في سياق قرارات الحصر. وجملة «قد يكون السبب الرئيس» أسقطت ما يعود إليه الاحتمال، وهو تحسن سعر الصرف. — «فور تطبيق قرارَي الحصر» و«رأى أن ما أعقب قرارات الحصر أثار ذعراً في الأسواق»، وأعد «يحسّن سعر صرفها بصورة كبيرة» قبل «قد يكون السبب الرئيس».",
+        "في الخانة: «تمويل الاستيراد هو الحلقة» يجزم بأنه القناة الوحيدة، والمتن يقدّم قناة أخرى هي الجمود السعري. الأدق: «تمويل الاستيراد، وقد بقي خارج الحصر، حلقة حاسمة في انتقال تحسن الليرة إلى أسعار السلع».",
+        "اختم الفقرة الأولى بسعر السبت بوصفه آخر نقطة في المسار، لا بوصفه رقماً معلقاً بعد تقدير النسبة."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 1,
+        "rounds": 2,
+        "found": 1
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 84,
+        "calls": 6,
+        "tiers": [
+          "handout got 6 0s: rights 6",
+          "plan 11s 1c",
+          "place got 56 new 14 fit 4 saw 4 6s 1c: file 15 front 3 abroad 4 judge 1",
+          "sources nothing 8s 1c",
+          "writer got 52 new 9 fit 3 saw 3 11s 1c: file 42 subject 3 quality 1 judge 1",
+          "subject got 158 new 76 fit 13 saw 6 47s 2c: unread 6 file 64 subject 36 used 4 quality 7 abroad 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "استثناء الاستيراد والتصدير من القرار يُبقي التجار بحاجة إلى الدولار لتمويل مستورداتهم",
+          "source": 1
+        },
+        {
+          "fact": "دعا فتوح إلى تمكين المصارف من تلبية طلبات التجار للدولار بسلاسة وبتكلفة واضحة كي لا يعودوا إلى السوق الموازية",
+          "source": 1
+        },
+        {
+          "fact": "حذّر فتوح من أن مخاوف تذبذب الصرف قد تدفع التجار إلى إضافة هوامش أمان على الأسعار بالليرة قد تتراوح بين 15 و25% لتعويض فرق التحويل إلى الدولار",
+          "source": 1
+        },
+        {
+          "fact": "يرى عبد الكريم أن هبوط الدولار يقلّص دخل الأسر المعتمدة على الحوالات ما لم تنخفض الأسعار، وأن التجار قد يترددون في خفضها",
+          "source": 2
+        }
+      ],
+      "slug": "syria-dollar-parallel-market-falls-below-150-6a3538",
+      "title": "الدولار يهبط دون 150 ليرة في السوق السورية الموازية",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "واشنطن ترفع العقوبات عن ست شركات وتسع ناقلات اتُّهمت بتهريب نفط إيراني بوصفه عراقياً",
+      "section": "energy",
+      "importance": 6,
+      "sources": [
+        "https://aawsat.com/node/5354491",
+        "https://en.mehrnews.com/news/250220/US-removes-some-tankers-companies-from-sanctions-list"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والفاعل («واشنطن») والمضمون (رفع العقوبات عن 9 ناقلات و6 شركات اتُّهمت بتهريب نفط إيراني). ويضيف العنوان الفرعي تهمة المزج وتاريخها، ويذكر الاستهلال غياب السبب المعلن. لا تناقض بين هذه الأجزاء.",
+              "repair": "يُستحسن أن يسمّي العنوان الفرعي ما يتحدث عنه بدل «الشبكة» التي لم يعرّفها العنوان: «كانت وزارة الخزانة قد اتهمت الشركات والناقلات في سبتمبر 2025 بمزج النفط الإيراني بالخام العراقي وتسويقه على أنه عراقي المنشأ بالكامل»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "لم تذكر وزارة الخزانة سبباً للرفع، والمسودة تقول ذلك بأمانة. وتحمل المسودة مقارنة سابقة من المصدر 2: رفع ثماني ناقلات في 7 ديسمبر ووصف الخطوة بأنها تحديث لبرنامج العقوبات، مع إسنادها إلى «مهر». لكنها تُسقط آلية التهمة (النقل من سفينة إلى أخرى في الخليج والموانئ العراقية) ومقر «بابيلون» في دبي، وكلاهما في المصدر 1 والمصدر 2.",
+              "repair": "يُضاف مقر دبي في الفقرة الأولى، وآلية النقل من سفينة إلى أخرى في الفقرة الثانية."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "خبر العنوان، أي رفع العقوبات بلا سبب، يتطور مباشرة بعد الاستهلال بذكر المشمولين ثم التهمة الأصلية ثم سابقة 7 ديسمبر، وهو ترتيب سليم. غير أن «هذا المزج» في الفقرة الثانية يحيل إلى العنوان الفرعي لا إلى المتن.",
+              "repair": "تُعرّف الفقرة الثانية المزج صراحةً مع تاريخ فرض العقوبات، بدل الإحالة بـ«هذا المزج»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأعداد (6 شركات و9 ناقلات، وثماني ناقلات في 7 ديسمبر) والتوقيت (مساء الجمعة، وسبتمبر 2025) مطابقة للمصادر. والتهمة منسوبة إلى الوزارة لا مقدمة كحقيقة، ووصف خطوة 7 ديسمبر منسوب إلى واشنطن عبر «مهر».",
+              "repair": ""
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يبيّنان أن واشنطن، أي وزارة الخزانة، رفعت العقوبات عن ناقلات وشركات اتُّهمت بتهريب نفط إيراني بمزجه بالخام العراقي. والاستهلال يضيف أن المكتب لم يذكر سبباً، وهذا هو القيد الأساسي على الخبر.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "المصادر لا تقدم سبباً للرفع، والمسودة تقول ذلك بأمانة. وهي تحمل التهمة الأصلية وآليتها (المصدران 1 و2) وسابقة 7 ديسمبر ووصفها بأنها تحديث لبرنامج العقوبات (المصدر 2)، مع إسنادها إلى «مهر» الإيرانية شبه الرسمية. ولا حشو فيها.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الترتيب سليم: المشمولون، ثم التهمة الأصلية، ثم السابقة. لكن عبارة «إن المزج كان يجري سراً، وإن الشحنات كانت تُسوَّق» تفترض أن القارئ عرف المزج من العنوان الفرعي، والمتن لم يذكره.",
+              "repair": "«وكانت الوزارة قد قالت حين فرضت العقوبات في سبتمبر 2025 إن الشبكة كانت تمزج سراً النفط الإيراني بالخام العراقي وتسوّقه على أنه عراقي المنشأ بالكامل للالتفاف على العقوبات»، مع نقل العنوان الفرعي إلى تفصيل لا يكرره المتن."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأعداد (6 شركات، 9 ناقلات، 5 شركات في جزر مارشال، 8 ناقلات في 7 ديسمبر) والتوقيت (مساء الجمعة) ومقر دبي وأسماء الناقلات كلها مطابقة للمصدرين.",
+              "repair": "يمكن تخفيف الإسناد الأخير إلى: «وكانت الولايات المتحدة قد رفعت في 7 ديسمبر ثماني ناقلات نفط مرتبطة بإيران من قائمة العقوبات، ووصفت الخطوة بأنها جزء من جهود وزارة الخزانة لتحديث برنامج العقوبات وتطويره، بحسب وكالة «مهر» الإيرانية شبه الرسمية»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 4,
+      "mendIssues": [
+        "مرجع غامض لا يزال قائماً (المشكلتان 1 و5 من المراجعة السابقة): في الفقرة الثانية «إن المزج كان يجري سراً، وإن الشحنات كانت تُسوَّق على أنها عراقية المنشأ بالكامل». المتن لا يذكر المزج ولا الشحنات قبل ذلك، فالاستهلال يقول «شبكة لتهريب النفط الإيراني» فقط، ولا يعرف قارئ المتن ما الذي كان يُمزج بماذا. كذلك سقط تاريخ فرض العقوبات من المتن. الإصلاح: «وكانت الوزارة قد قالت حين فرضت العقوبات في سبتمبر 2025 إن الشبكة كانت تمزج سراً النفط الإيراني بالخام العراقي وتسوّقه على أنه عراقي المنشأ بالكامل للالتفاف على العقوبات» (المصدر 1 والمصدر 2).",
+        "تكرار بين العنوان الفرعي والمتن بعد الإصلاح السابق: العنوان الفرعي «اتهمت الشركات والناقلات في سبتمبر 2025 بمزج نفط إيراني بالخام العراقي وتسويقه على أنه عراقي المنشأ» سيتكرر حين يعرّف المتن المزج. الإصلاح: يحمل العنوان الفرعي تفصيلاً آخر من الحدث نفسه، مثل «القرار شمل «بابيلون نافيغيشن» ومقرها دبي وخمس شركات مرتبطة بها، وكانت الوزارة قد فرضت العقوبات في سبتمبر 2025»، وتُختصر الفقرة الأولى من المتن بما لا يكرره.",
+        "الترتيب سليم: المشمولون، ثم التهمة الأصلية، ثم السابقة. لكن عبارة «إن المزج كان يجري سراً، وإن الشحنات كانت تُسوَّق» تفترض أن القارئ عرف المزج من العنوان الفرعي، والمتن لم يذكره. — «وكانت الوزارة قد قالت حين فرضت العقوبات في سبتمبر 2025 إن الشبكة كانت تمزج سراً النفط الإيراني بالخام العراقي وتسوّقه على أنه عراقي المنشأ بالكامل للالتفاف على العقوبات»، مع نقل العنوان الفرعي إلى تفصيل لا يكرره المتن.",
+        "يمكن تخفيف الإسناد الأخير إلى: «وكانت الولايات المتحدة قد رفعت في 7 ديسمبر ثماني ناقلات نفط مرتبطة بإيران من قائمة العقوبات، ووصفت الخطوة بأنها جزء من جهود وزارة الخزانة لتحديث برنامج العقوبات وتطويره، بحسب وكالة «مهر» الإيرانية شبه الرسمية»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 1,
+        "rounds": 2,
+        "found": 1
+      },
+      "photoSearch": {
+        "end": "place",
+        "s": 193,
+        "calls": 12,
+        "tiers": [
+          "handout got 10 0s: rights 10",
+          "plan 15s 1c",
+          "place got 182 new 64 fit 11 saw 11 39s 3c: unread 3 file 34 quality 17 subject 19 used 8 rights 1 abroad 8 judge 1",
+          "sources got 101 new 31 fit 9 saw 9 30s 3c: unread 4 file 23 quality 10 subject 21 used 13 rights 1 abroad 2 judge 2",
+          "writer got 70 new 16 fit 3 saw 3 21s 1c: file 28 rights 2 used 4 subject 13 quality 3 abroad 3 judge 1",
+          "subject got 158 new 37 fit 8 saw 8 35s 2c: unread 6 file 37 subject 17 quality 17 used 25 rights 2 abroad 4",
+          "compare got 160 new 23 fit 24 saw 6 52s 2c: unread 5 rights 2 file 52 used 21 quality 9 subject 11"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "us-treasury-delists-tankers-iranian-oil-network-11f347",
+      "title": "واشنطن ترفع العقوبات عن 9 ناقلات و6 شركات اتهمتها بتهريب نفط إيراني",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "باكستان تنهي دعم الوقود بعد صرف 80 مليار روبية في ظل أزمة الشرق الأوسط",
+      "section": "economy",
+      "importance": 5,
+      "outcome": "deferred: run budget spent"
+    }
+  ],
+  "llm": {
+    "calls": 69,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 1272668,
+    "completionTokens": 263655,
+    "cacheReadTokens": 246158,
+    "costUsd": 9.7098,
+    "byModel": {
+      "claude-cli/claude-opus-5-5": 69
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 153727,
+        "read": 0,
+        "out": 3741,
+        "usd": 0.6897
+      },
+      "desk": {
+        "calls": 16,
+        "in": 144312,
+        "read": 136670,
+        "out": 71343,
+        "usd": 2.1457
+      },
+      "writer": {
+        "calls": 15,
+        "in": 280399,
+        "read": 109488,
+        "out": 75828,
+        "usd": 2.8268
+      },
+      "critic": {
+        "calls": 9,
+        "in": 168422,
+        "read": 0,
+        "out": 43007,
+        "usd": 1.5339
+      },
+      "checker": {
+        "calls": 7,
+        "in": 55868,
+        "read": 0,
+        "out": 48147,
+        "usd": 1.1866
+      },
+      "vision": {
+        "calls": 21,
+        "in": 223782,
+        "read": 0,
+        "out": 21589,
+        "usd": 1.3271
+      }
+    }
+  },
+  "log": [
+    "[06:20:26] image: dropped \"USS Comstock - Replenishment-At-Sea (9719858).jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:20:26] image: dropped \"USNS John Ericsson replenishes USS America in the Philippine Sea.jpg\" — a warship or weapon, and the story is not about the military",
+    "[06:20:26] image: dropped \"Messerschmitt Me 163B-1a.jpg\" — names too little of ship, oil, transfer",
+    "[06:20:26] image: dropped \"Oil spills ship wreck.jpg\" — dated 2004, an archival picture",
+    "[06:20:26] image: dropped \"Ship «Empress Maria» in storm.jpg\" — dated 1892, an archival picture",
+    "[06:20:26] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:27] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:27] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:28] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:29] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:32] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:34] commons \"Persian Gulf tanker 2026\": 0 usable of 12",
+    "[06:20:35] commons \"Persian Gulf tanker\": 10 usable of 12",
+    "[06:20:35] image: dropped \"Khalig-fars-Persian-Gulf 01.jpg\" — names too little of tanker",
+    "[06:20:35] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of tanker",
+    "[06:20:35] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of tanker",
+    "[06:20:35] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of tanker",
+    "[06:20:35] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of tanker",
+    "[06:20:35] image: dropped \"RFA Olna (A123) in the Persian Gulf 1991.JPEG\" — dated 1991, an archival picture",
+    "[06:20:35] image: dropped \"Oil tanker, gas tanker in the high sea Refinery Industry cargo ship (5\" — taken in Croatia, which the story does not name",
+    "[06:20:35] image: dropped \"A matter a scale.jpg\" — taken in Netherlands, which the story does not name",
+    "[06:20:35] image: dropped \"Chemical Oil Products Tanker 'Stolt Petrel' - North sea - Netherlands \" — taken in Netherlands, which the story does not name",
+    "[06:20:44] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=625 in=11289 read=0 out=848 attempt=1 ms=9239",
+    "[06:20:44] image: vision rejected all candidates (The story names its own tankers (Adina, Liliana, Camila). Photos 1 and 3 show other ships whose names or brands are the most legible thing in the frame: HANNE KNUTSEN, LOCH RANNOCH/LERWICK, and Stena Teekay. Readers would take them for the tankers in the news, and 'Lerwick' places photo 1 in the UK. Photo 2 is a hazy, grey, distant 2010 snapshot of named UK shuttle tankers. None works as a neutral picture of a tanker at sea, so let the fallback find one.)",
+    "[06:20:44] image: tier 4, the story's point and its subject: oil tanker Persian Gulf | ship-to-ship oil transfer | tanker loading Basra oil | oil tanker | tanker ship at sea | Basra oil terminal tanker",
+    "[06:20:44] pexels \"ship-to-ship oil transfer\": 8 usable",
+    "[06:20:44] pexels \"oil tanker\": 8 usable",
+    "[06:20:44] pexels \"oil tanker Persian Gulf\": 8 usable",
+    "[06:20:44] pexels \"tanker ship at sea\": 8 usable",
+    "[06:20:44] commons \"oil tanker Persian Gulf\": 17 usable of 24",
+    "[06:20:44] image: dropped \"Khalig-fars-Persian-Gulf 01.jpg\" — names too little of oil, tanker",
+    "[06:20:44] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of oil, tanker",
+    "[06:20:44] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of oil, tanker",
+    "[06:20:44] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of oil, tanker",
+    "[06:20:44] image: dropped \"US Navy 051111-N-8163B-032 An oil tanker docked to the Al Basrah Oil T\" — a warship or weapon, and the story is not about the military",
+    "[06:20:44] image: dropped \"US Navy 041207-N-6932B-014 The oil tanker Omala is one of hundreds of \" — dated 2004, an archival picture",
+    "[06:20:44] image: dropped \"US Navy 041020-N-1348L-054 The U.S. Coast Guard cutter Monomoy (WPB 13\" — dated 2004, an archival picture",
+    "[06:20:44] image: dropped \"US Navy 051019-N-5088T-002 An F-14D Tomcat banks over an oil tanker wh\" — a warship or weapon, and the story is not about the military",
+    "[06:20:44] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of oil, tanker",
+    "[06:20:44] image: dropped \"US Navy 041028-N-1348L-128 The guided missile cruiser USS Mobile Bay (\" — dated 2004, an archival picture",
+    "[06:20:44] image: dropped \"US Navy 041020-N-1348L-037 The guided missile destroyer USS Preble (DD\" — dated 2004, an archival picture",
+    "[06:20:44] image: dropped \"US Navy 070603-N-0684R-107 Sonar Technician (Surface) 2nd Class Kim Di\" — a warship or weapon, and the story is not about the military",
+    "[06:20:44] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[06:20:45] pexels \"Basra oil terminal tanker\": 8 usable",
+    "[06:20:45] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:45] pexels \"tanker loading Basra oil\": 8 usable",
+    "[06:20:45] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:46] commons \"ship-to-ship oil transfer\": 14 usable of 24",
+    "[06:20:46] image: dropped \"Oil spills ship wreck.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] image: dropped \"Ship «Empress Maria» in storm.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] image: dropped \"Henry Robins - Her Majesty’s Ship Clio.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] image: dropped \"Ship werck oil spills aerial view.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] image: dropped \"Ship on lower Mississippi.jpeg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:20:46] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:20:46] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:20:46] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of ship-to-ship, oil, transfer",
+    "[06:20:46] commons \"tanker loading Basra oil\": 2 usable of 2",
+    "[06:20:46] image: dropped \"A large red cargo ship docked at an industrial port with scenic mounta\" — names too little of tanker, loading, oil",
+    "[06:20:47] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:20:47] commons \"oil tanker\": 19 usable of 24",
+    "[06:20:47] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:47] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:47] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
+    "[06:20:47] image: set aside \"Crude Oil Tanker in Port Arthur, Texas.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:47] image: set aside \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:47] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
+    "[06:20:47] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[06:20:47] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:47] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:48] commons \"tanker ship at sea\": 12 usable of 24",
+    "[06:20:48] image: dropped \"Vulcania meeting tanker in the adriatic sea.jpg\" — dated 1960, an archival picture",
+    "[06:20:48] image: dropped \"Sea Brilliance IMO 7408720 und Esso Pacific T Vestnes 07-1985.jpg\" — dated 1985, an archival picture",
+    "[06:20:48] image: dropped \"'World Concord' tanker at sea off Ballyquintin, Co. Down.jpg\" — dated 1954, an archival picture",
+    "[06:20:48] image: set aside \"Aerial view of a large industrial ship navigating the open ocean, show\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:20:48] commons \"Basra oil terminal tanker\": 7 usable of 12",
+    "[06:20:48] image: dropped \"Tankers at the Iraqi Al Basra Oil Terminal in the Northern Arabian Gul\" — dated 2004, an archival picture",
+    "[06:20:48] image: dropped \"US Navy 040613-N-0401E-004 Engineman 2nd Class Robert Looney stands wa\" — dated 2004, an archival picture",
+    "[06:20:48] image: dropped \"US Navy 040613-N-0401E-002 Engineman 2nd Class Joe Pearson stands watc\" — dated 2004, an archival picture",
+    "[06:20:48] image: dropped \"US Navy 040613-N-0401E-003 Engineman 2nd Class Robert Looney and Engin\" — dated 2004, an archival picture",
+    "[06:20:48] image: dropped \"USS Whidbey Island003.jpg\" — dated 2004, an archival picture",
+    "[06:20:48] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of oil, terminal, tanker",
+    "[06:20:48] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of oil, terminal, tanker",
+    "[06:20:48] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, terminal, tanker",
+    "[06:20:48] image: dropped \"An oil tanker sails past Cochin Port, Vallarpadam Island.jpg\" — taken in India, which the story does not name",
+    "[06:20:48] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
+    "[06:20:48] image: dropped \"Chemical tanker Ramira - IMO 9890599 - North Sea Canal at IJmuiden-814\" — taken in Netherlands, which the story does not name",
+    "[06:20:48] image: dropped \"Chemical tanker Ramira - IMO 9890599 - North Sea Canal at IJmuiden-814\" — taken in Netherlands, which the story does not name",
+    "[06:21:05] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1301 in=11821 read=0 out=1545 attempt=1 ms=15588",
+    "[06:21:05] image: \"A massive blue cargo ship sailing on calm waters under a cle\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[06:21:18] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1054 in=9416 read=0 out=1255 attempt=1 ms=13569",
+    "[06:21:18] image: \"A picturesque view of ships navigating coastal waters under \" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[06:21:18] image: an illustration of the story's own subject, to set beside the photograph held: oil tanker | ship-to-ship oil transfer | tanker loading oil | tanker ship sea | oil terminal tanker",
+    "[06:21:18] commons \"oil tanker\": 19 usable of 24",
+    "[06:21:18] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
+    "[06:21:19] image: set aside \"Crude Oil Tanker in Port Arthur, Texas.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
+    "[06:21:19] pexels \"oil tanker\": 8 usable",
+    "[06:21:19] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[06:21:19] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] commons \"ship-to-ship oil transfer\": 14 usable of 24",
+    "[06:21:19] image: dropped \"Oil spills ship wreck.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: dropped \"Ship «Empress Maria» in storm.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: dropped \"Henry Robins - Her Majesty’s Ship Clio.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: dropped \"Ship werck oil spills aerial view.jpg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: dropped \"Ship on lower Mississippi.jpeg\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:21:19] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:21:19] image: dropped \"USS Hornet (CV-8)- Fuel Oil Filling & Transfer and Suction Piping FRS.\" — dated 1919, an archival picture",
+    "[06:21:19] pexels \"ship-to-ship oil transfer\": 8 usable",
+    "[06:21:19] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of ship-to-ship, oil, transfer",
+    "[06:21:19] image: set aside \"Cargo ships and oil tankers on the Bosporus strait, capturing global t\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"Aerial shot of oil tankers and storage facility in North Jakarta, Indo\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] pexels \"tanker ship sea\": 8 usable",
+    "[06:21:19] pexels \"tanker loading oil\": 8 usable",
+    "[06:21:19] pexels \"oil terminal tanker\": 8 usable",
+    "[06:21:19] commons \"tanker loading oil\": 8 usable of 24",
+    "[06:21:19] image: set aside \"Product terminal at Preemraff Lysekil with tankers.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: dropped \"Snowfall at night over Brofjorden and Preemraff oil refinery.jpg\" — names too little of tanker, loading, oil",
+    "[06:21:19] image: dropped \"Tanker offshore terminal.jpg\" — dated 2003, an archival picture",
+    "[06:21:19] image: dropped \"A large red cargo ship docked at an industrial port with scenic mounta\" — names too little of tanker, loading, oil",
+    "[06:21:19] image: set aside \"Huge oil tanker equipped with cranes docked at sea. Industrial maritim\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] image: set aside \"A large oil tanker docked at an industrial port with refinery and moun\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:19] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:21:20] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:21:21] commons is busy (cirrussearch-too-busy-error); asked again",
+    "[06:21:22] commons \"tanker ship sea\": 12 usable of 24",
+    "[06:21:22] image: set aside \"Solomon Sea (oil tanker), in the Solent, England.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:22] image: dropped \"Vulcania meeting tanker in the adriatic sea.jpg\" — dated 1960, an archival picture",
+    "[06:21:22] image: dropped \"Sea Brilliance IMO 7408720 und Esso Pacific T Vestnes 07-1985.jpg\" — dated 1985, an archival picture",
+    "[06:21:22] image: set aside \"Aerial view of a large industrial ship navigating the open ocean, show\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:22] image: set aside \"A large LNG tanker ship on the ocean at sunset, capturing the tranquil\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:22] commons \"oil terminal tanker\": 13 usable of 24",
+    "[06:21:22] image: dropped \"Foreshore at Oil Terminal with Tanker discharging - geograph.org.uk - \" — dated 2004, an archival picture",
+    "[06:21:22] image: set aside \"Large storage tanks at an industrial port facility by the water under \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:21:22] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of oil, terminal, tanker",
+    "[06:21:22] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of oil, terminal, tanker",
+    "[06:21:22] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of oil, terminal, tanker",
+    "[06:21:53] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=2678 in=10519 read=0 out=2946 attempt=1 ms=29942",
+    "[06:22:11] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-5 effort=xhigh thinking=1399 in=11112 read=0 out=1719 attempt=1 ms=17920",
+    "[06:22:11] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"US DoD ABOT - hrs 090827-A-9884M-003.jpg\"",
+    "[06:22:11] published \"واشنطن ترفع العقوبات عن 9 ناقلات و6 شركات اتهمتها بتهريب نفط إيراني\" -> us-treasury-delists-tankers-iranian-oil-network-11f347",
+    "[06:22:11] run budget of 35 minutes spent; \"باكستان تنهي دعم الوقود بعد صرف 80 مليار روبية في ظل أزمة الشرق الأوسط\" waits for the next run"
+  ]
+}
