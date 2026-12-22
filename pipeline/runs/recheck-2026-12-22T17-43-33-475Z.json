@@ -1,0 +1,98 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-22T17:43:33.475Z",
+  "durationSec": 128,
+  "read": 2,
+  "corrected": 1,
+  "report": [
+    {
+      "slug": "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64",
+      "title": "«أكوا» السعودية تغلق تمويلاً بـ500 مليون دولار لمحطة تحلية في الشارقة الإماراتية",
+      "kind": "news",
+      "outcome": "listed",
+      "counts": {
+        "sentences": 10,
+        "checked": 10,
+        "supported": 7,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 3,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "nadec-buys-nada-dairy-herd-milk-supply-aa9088",
+      "title": "«نادك» السعودية تشتري قطيع «ندى» بـ370 مليون ريال وتزودها بالحليب 20 عاماً",
+      "kind": "news",
+      "outcome": "corrected",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 28,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "class": "attribution",
+          "sentence": "وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إذا اكتملت الصفقة.",
+          "quote": "بلغ إجمالي قطيع الأبقار لدى \"نادك\" 108.4 ألف رأس بنهاية 2025، وفقا للتقرير السنوي للشركة، ويتوقع أن يرتفع عدد رؤوس القطيع لديها إلى 129.5 ألف رأس بزيادة 19.5%، في حال إتمام صفقة الاستحواذ على قطيع \"ندى\".",
+          "source": "Al Eqtisadiah",
+          "correction": "The figures are right, but the source credits only the 108,400 head to the company's annual report and gives the 129,500 projection impersonally (\"it is expected\"), not as a forecast by Nadec."
+        }
+      ]
+    }
+  ],
+  "llm": {
+    "calls": 3,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 23343,
+    "completionTokens": 18913,
+    "cacheReadTokens": 0,
+    "costUsd": 0.4717,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 3
+    },
+    "byRole": {
+      "checker": {
+        "calls": 3,
+        "in": 23343,
+        "read": 0,
+        "out": 18913,
+        "usd": 0.4717
+      }
+    },
+    "correctionsEditorCalls": 1
+  },
+  "log": [
+    "[17:43:34] second look: 2 to read now (2 published pieces not yet read; 327 read clean before publication and left out of the audit sample)",
+    "[17:44:06] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1308 in=6534 read=0 out=3641 attempt=1 ms=26344",
+    "[17:44:06] acwa-hamriyah-sharjah-desalination-financial-close-f9ea64: 10 of 10 sentences checked · 7 supported · 0 without a source · 0 confirmed error(s) · 3 listed for a person",
+    "[17:44:29] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1153 in=8485 read=0 out=8091 attempt=1 ms=52556",
+    "[17:44:29] nadec-buys-nada-dairy-herd-milk-supply-aa9088: 30 of 30 sentences checked · 28 supported · 0 without a source · 1 confirmed error(s)",
+    "[17:44:29]   ✗ [attribution] وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزياد — The figures are right, but the source credits only the 108,400 head to the company's annual report and gives the 129,500 projection impersonally (\"it is expecte",
+    "[17:44:29] corrections: 1 story to the corrections editor",
+    "[17:44:29] [correct] nadec-buys-nada-dairy-herd-milk-supply-aa9088: fetching 2 source(s)",
+    "[17:44:52] [correct] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=377 in=26006 read=0 out=3360 attempt=1 ms=22204",
+    "[17:44:52] [correct] nadec-buys-nada-dairy-herd-milk-supply-aa9088: corrected; fields body",
+    "[17:44:52]     note: نسبت نسخة سابقة من هذا الخبر إلى «نادك» توقع ارتفاع قطيعها إلى 129.5 ألف رأس إذا اكتملت الصفقة، والصحيح أن هذا التوقع أوردته صحيفة «الاقتصادية» من دون أن تنسبه إلى الشركة.",
+    "[17:44:52] [correct] done: 1 corrected, 0 stand, 0 refused or failed; report pipeline/runs/corrections-2026-12-22T17-44-29-281Z.json",
+    "[17:44:54] nadec-buys-nada-dairy-herd-milk-supply-aa9088:   source https://asharqbusiness.com/companies/161103/%D9%86%D8%A7%D8%AF%D9%83-%D8%AA%D9%8: thin; read from the copy saved at publication (fetched 2026-12-20T10:48:54.634Z)",
+    "[17:45:41] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=715 in=8324 read=0 out=7181 attempt=1 ms=46803",
+    "[17:45:41] nadec-buys-nada-dairy-herd-milk-supply-aa9088: the correction reads clean where it wrote"
+  ]
+}

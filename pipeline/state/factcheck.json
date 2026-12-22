@@ -8869,22 +8869,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "المجموعة الأم تحقق ربحاً قبل الضريبة قدره 4.1 مليار درهم رغم تضاعف أسعار وقود الطائرات وتراجع عدد المسافرين 22%",
-          "quote": "Against unprecedented regional challenges and high fuel prices, the group has delivered a profit before tax of AED4.1 billion ($1.1 billion). Customer demand held firm and our cargo operations made a strong contribution, keeping revenue and cash levels healthy even as global jet fuel prices doubled against the same period last year, impacting our costs and profitability,”"
-        },
-        {
-          "sentence": "ارتفعت كلفة الوقود على الناقلة 60% قبل التحوط، ولم تزد فاتورتها الصافية إلا 13% بفضل مكاسب التحوط.",
-          "quote": "لكن مكاسب التحوط البالغة 7.1 مليار درهم ساعدت في احتواء الزيادة الصافية في تكاليف الوقود عند 13%، بينما ظل الوقود أكبر مكونات المصروفات التشغيلية، مستحوذاً على 34% من إجماليها."
-        },
-        {
-          "sentence": "سجلت مجموعة الإمارات ربحاً قبل الضريبة قدره 4.1 مليار درهم (1.1 مليار دولار)، و3.6 مليار درهم (مليار دولار) بعد احتساب ضريبة الدخل.",
-          "quote": "After accounting for income tax charges, the group’s profit after tax was AED3.6 billion ($1 billion)."
-        }
-      ],
       "outcome": "clean"
     },
     "bank-of-england-raises-rates-to-4-percent-a3418e": {
@@ -8913,29 +8897,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "هدف الزيادة منع انتقال فاتورة الطاقة إلى الأجور والأسعار الأخرى، فتصبح تسويات الأجور مطلع العام الجديد اختباراً حاسماً للقرار.",
-        "وقالت اللجنة إن السياسة النقدية ليست على مسار محدد مسبقاً، وإنها ستقيّم في كل اجتماع مدى احتمال انتقال أسعار الطاقة المرتفعة إلى الأسعار الأخرى والاقتصاد، متعهدة بتعديل الفائدة عند الضرورة لإعادة التضخم إلى 2% على المدى المتوسط."
-      ],
-      "weak": [
-        {
-          "sentence": "بنك إنجلترا يرفع الفائدة إلى 4% في أول زيادة منذ 2023",
-          "quote": "Central bank lifts borrowing costs for first time since 2023"
-        },
-        {
-          "sentence": "يتوقع البنك أن يقترب التضخم من 5% بحلول منتصف العام المقبل مع مواصلة أسعار الطاقة صعودها في الشهر التاسع من صراع الشرق الأوسط",
-          "quote": "The conflict in the Middle East is now in its ninth month. Global energy prices have continued to rise from an already elevated level."
-        },
-        {
-          "sentence": "رفع بنك إنجلترا الخميس سعر الفائدة الرئيسي ربع نقطة مئوية إلى 4%، في أول زيادة لتكاليف الاقتراض في بريطانيا منذ 2023، قائلاً إن الضغوط التضخمية الكامنة في الاقتصاد باتت كافية لتبريرها.",
-          "quote": "However, the degree of inflationary pressure in the pipeline is now sufficient to warrant an increase in Bank Rate."
-        },
-        {
-          "sentence": "فإذا جاءت أعلى من توقعات الشركات مع صعود التضخم نحو 5%، فالأرجح أن يواجه المقترضون في بريطانيا زيادة أخرى، في وقت تمتص فيه شركات كثيرة جزءاً من التكاليف من هوامش أرباحها.",
-          "quote": "Agency intelligence suggested that many firms were also absorbing higher costs partly through lower profit margins."
-        }
-      ],
       "outcome": "clean"
     },
     "egypt-urban-inflation-slows-nine-month-low-e8bbed": {
@@ -8963,9 +8924,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [],
       "outcome": "clean"
     },
     "jpmorgan-index-saudi-riyal-sukuk-inclusion-6f34e9": {
@@ -8993,18 +8951,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "الدولة: السعودية (صكوك بالريال) · عدد الإصدارات: 8 · القيمة الاسمية (مليار دولار): 79 · الوزن عند اكتمال الإدراج: 2.71%",
-          "quote": "وتجدر الإشارة إلى أن المؤشر سيشهد إضافة ثمانية صكوك سعودية قيمتها 79 مليار دولار، فضلاً عن تسع سندات فلبينية بقيمة اسمية إجمالية 50 مليار دولار."
-        },
-        {
-          "sentence": "الدولة: الفلبين (سندات بالبيزو) · عدد الإصدارات: 9 · القيمة الاسمية (مليار دولار): 50 · الوزن عند اكتمال الإدراج: 1.64%",
-          "quote": "وتجدر الإشارة إلى أن المؤشر سيشهد إضافة ثمانية صكوك سعودية قيمتها 79 مليار دولار، فضلاً عن تسع سندات فلبينية بقيمة اسمية إجمالية 50 مليار دولار."
-        }
-      ],
       "outcome": "clean"
     },
     "ihc-third-quarter-profit-falls-third-0a92ce": {
@@ -9033,22 +8979,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "أرباح الربع المقابل من 2025 ضمّت مكسباً بقيمة 2.7 مليار درهم من بيع شركة تبريد، وتكاليف التمويل قفزت 32%",
-          "quote": "IHC booked an AED2.7 billion gain in the third quarter of 2025 after selling district cooling company PAL Cooling , swelling its profit in the prior-year period."
-        },
-        {
-          "sentence": "تراجع صافي ربح الشركة العالمية القابضة، أكبر شركة مدرجة في الإمارات، 30% على أساس سنوي في الربع الثالث إلى 3.3 مليار درهم (887 مليون دولار)، رغم صعود إيراداتها 31% إلى 35.6 مليار درهم، بحسب حسابات موقع «أرابيان غلف بزنس إنسايت» (AGBI).",
-          "quote": "Operating expenses and finance costs rose as IHC made a third-quarter net profit of AED3.3 billion ($887 million), down 30 percent year on year, according to AGBI calculations."
-        },
-        {
-          "sentence": "إذا واصلت المجموعة تمويل برنامجها الاستثماري بالاقتراض الذي رفع صافي دينها إلى 30.4 مليار درهم، فستبقى تكاليف التمويل، التي قفزت 32% في الربع الثالث، عبئاً مباشراً على ربحها الفصلي.",
-          "quote": "وبلغ النقد والأرصدة المصرفية 76.6 مليار درهم في نهاية سبتمبر، فيما ارتفع صافي الدين إلى 30.4 مليار درهم، نتيجة الحصول على تمويلات لدعم البرنامج الاستثماري للمجموعة."
-        }
-      ],
       "outcome": "clean"
     },
     "fao-food-price-index-october-2026-86a80b": {
@@ -9076,9 +9006,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [],
       "outcome": "clean"
     },
     "emaar-sales-fall-third-quarter-backlog-8f99f2": {
@@ -9107,29 +9034,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "إذا بقيت المبيعات الجديدة عند وتيرة الربع الثالث، فقد تستهلك إعمار رصيدها المتراكم أسرع مما تعوّضه.",
-        "وإذا شمل ارتفاع فواتير البناء المنازل المبيعة سلفاً، فقد يضيق الهامش الذي تقوم عليه أرباحها الحالية."
-      ],
-      "weak": [
-        {
-          "sentence": "هبطت مبيعات إعمار العقارية، أكبر مطور عقاري في دبي والشركة الأم المدرجة التي تقف وراء «دبي مول» و«برج خليفة»، 46% إلى 8.2 مليار درهم في الربع الثالث، رغم نمو إيراداتها 13% في الأشهر التسعة الأولى من العام.",
-          "quote": "Group revenue rose 13 percent to AED37.5 billion ($10 billion) in the first nine months of the year, Emaar Properties reported. Net profit climbed 17 percent to just over AED17 billion."
-        },
-        {
-          "sentence": "بلغت المبيعات العقارية للمجموعة 34.7 مليار درهم (9.4 مليار دولار) في الأشهر التسعة المنتهية في 30 سبتمبر، سجلت منها «إعمار للتطوير»، ذراعها السكنية المدرجة التي تملك إعمار العقارية نحو أربعة أخماسها، 26.2 مليار درهم.",
-          "quote": "وسجّلت إعمار للتطوير مبيعات عقارية بقيمة 26.2 مليار درهم (7.1 مليارات دولار) خلال الأشهر التسعة الأولى من عام 2026."
-        },
-        {
-          "sentence": "ارتفعت إيرادات المجموعة في الأشهر التسعة إلى 37.5 مليار درهم (10.2 مليار دولار)، من 33.1 مليار درهم قبل عام، وصعد صافي ربحها بعد الضريبة 16.8% إلى 17.109 مليار درهم، من 14.647 مليار درهم.",
-          "quote": "وبلغ صافي الربح بعد الضريبة 17.109 مليار درهم مقارنة مع 14.647 مليار درهم، بنمو 16.8 بالمئة."
-        },
-        {
-          "sentence": "لكن إيرادات مراكز التسوق والتجزئة ارتفعت 10% إلى 5.2 مليار درهم، مع نسبة إشغال نحو 98% حتى 30 سبتمبر.",
-          "quote": "وبلغت الإيرادات 5.2 مليارات درهم (1.4 مليار دولار)، بزيادة 10 بالمئة مقارنةً بالأشهر التسعة الأولى من عام 2025."
-        }
-      ],
       "outcome": "clean"
     },
     "us-presses-china-busan-deal-rare-earths-farm-purchases-dcf97b": {
@@ -9158,11 +9062,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "فإذا تمسك كل طرف بشرطه، بقيت المشتريات الزراعية الصينية عند الالتزامات القائمة، ولم يمضِ خفض الرسوم المتبادل."
-      ],
-      "weak": [],
       "outcome": "clean"
     },
     "openai-raises-11-billion-trillion-valuation-fa8f7b": {
@@ -9191,18 +9090,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "المبلغ دفعة أولى من جولة قد يبلغ مجموعها نحو 20 مليار دولار، أقل من 30 ملياراً استهدفتها الشركة في البداية",
-          "quote": "ومن المتوقع استكمال الجزء المتبقي من الجولة، التي قد تصل قيمتها الإجمالية إلى 20 مليار دولار، خلال الأسابيع المقبلة، بحسب أحد الأشخاص.تجري الشركة المطورة للذكاء الاصطناعي محادثات منذ أكثر من شهر لجمع تمويل كبير، بعدما أرجأت خططها لطرح أسهمها للاكتتاب العام الأولي."
-        },
-        {
-          "sentence": "قبلت «أوبن إيه آي» تقييماً دون 1.4 تريليون دولار التي استهدفتها، في جولة قد يبلغ مجموعها نحو 20 مليار دولار من 30 ملياراً سعت إليها؛ وهذا السعر الذي قبل به المستثمرون صار أحدث مرجع لتقييم الشركة قبل طرح أسهمها المتوقع في العام المقبل.",
-          "quote": "كانت \"أوبن إيه آي\" قد استهدفت في البداية جمع 30 مليار دولار أو أكثر، عند تقييم يبلغ 1.4 تريليون دولار، وفقاً لما أوردته \"بلومبرغ نيوز\"، قبل أن تقلص خططها وسط موجة تراجع حادة في أسواق الأسهم للشركات العاملة في قطاع الذكاء الاصطناعي."
-        }
-      ],
       "outcome": "clean"
     },
     "oil-traders-seek-us-licenses-sanctioned-tankers-582b45": {
@@ -9230,18 +9117,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "شركات نفط كبرى تسعى إلى تراخيص أمريكية لتشغيل نحو 50 ناقلة خاضعة للعقوبات",
-          "quote": "وتجري أربع شركات على الأقل، من بينها مجموعة \"ترافيغورا\"، ومجموعة \"فيتول\"، ومجموعة \"ميركوريا للطاقة\"، وشركة بترول أبوظبي الوطنية \"أدنوك\"، محادثات مع مسؤولين أميركيين للحصول على تراخيص تتيح لها شراء أو استئجار بعض السفن المدرجة على القائمة السوداء للحكومة الأميركية، وفقاً لأشخاص مطلعين على الأمر."
-        },
-        {
-          "sentence": "أفادت «بلومبرغ» بأن أربع شركات على الأقل، هي فيتول (Vitol) وترافيغورا (Trafigura) وميركوريا (Mercuria) وشركة بترول أبوظبي الوطنية «أدنوك»، تتفاوض مع مسؤولين أمريكيين على تراخيص تتيح لها شراء نحو 50 ناقلة خاضعة للعقوبات الأمريكية أو استئجارها، بعدما رفع نقص السفن تكاليف الشحن إلى مستويات قياسية.",
-          "quote": "وتجري أربع شركات على الأقل، من بينها مجموعة \"ترافيغورا\"، ومجموعة \"فيتول\"، ومجموعة \"ميركوريا للطاقة\"، وشركة بترول أبوظبي الوطنية \"أدنوك\"، محادثات مع مسؤولين أميركيين للحصول على تراخيص تتيح لها شراء أو استئجار بعض السفن المدرجة على القائمة السوداء للحكومة الأميركية، وفقاً لأشخاص مطلعين على الأمر."
-        }
-      ],
       "outcome": "clean"
     },
     "sp-500-biggest-weekly-loss-ai-midterms-f9fb82": {
@@ -9270,47 +9145,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [
-        {
-          "status": "conflict",
-          "field": "title",
-          "sentence": "إس آند بي 500 يخسر 2.7% في أسوأ أسبوع منذ أبريل 2025",
-          "quote": "The benchmark index headed for its ‌worst ⁠week since June.",
-          "source": "Moneycontrol"
-        },
-        {
-          "status": "conflict",
-          "field": "lede",
-          "sentence": "أنهى مؤشر إس آند بي 500 الأسبوع منخفضاً 2.7%، في أكبر خسارة أسبوعية له منذ أبريل 2025، وسط مخاوف على رهانات الذكاء الاصطناعي عقب اكتساح الديمقراطيين انتخابات التجديد النصفي الأمريكية.",
-          "quote": "The benchmark index headed for its ‌worst ⁠week since June.",
-          "source": "Moneycontrol"
-        },
-        {
-          "status": "conflict",
-          "field": "keyFacts",
-          "sentence": "إغلاق إس آند بي 500 الجمعة: 7376.86 نقطة",
-          "quote": "Unofficially, the S&P 500 climbed 0.32% to end the session at 7,376.92 points.",
-          "source": "Moneycontrol"
-        },
-        {
-          "status": "conflict",
-          "field": "body",
-          "sentence": "وأغلق إس آند بي 500 مرتفعاً 0.31% عند 7376.86 نقطة، لكن مكاسب ناسداك 100 في الجلسة لم تكفِ لتعويض خسائر الخميس.",
-          "quote": "Unofficially, the S&P 500 climbed 0.32% to end the session at 7,376.92 points.",
-          "source": "Moneycontrol"
-        }
-      ],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "خسارة إس آند بي 500 الأسبوعية: 2.7%",
-          "quote": "The US benchmark ended the week 2.7% lower, the most since April 2025."
-        },
-        {
-          "sentence": "مستوى الدعم التالي لناسداك 100: نحو 26100 نقطة",
-          "quote": "The next key support level for the tech gaugse is the 61.8% Fibonacci level around 26,100."
-        }
-      ],
       "outcome": "listed"
     },
     "imf-georgieva-ai-slowdown-central-banks-6a0c11": {
@@ -13894,6 +13728,115 @@
           }
         ],
         "secondCorrection": "stands"
+      }
+    },
+    "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64": {
+      "at": "2026-12-22T17:43:34.747Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "v79",
+      "checker": "e80242e7f7",
+      "publishedAt": "2026-12-20T10:48:54.337Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 10,
+        "checked": 10,
+        "supported": 7,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 3,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "subtitle",
+          "sentence": "التمويل يمتد 28 عاماً من دون ضمانات لأول مشروع مستقل لتحلية المياه تابع لهيئة كهرباء ومياه وغاز الشارقة، والمقرر تشغيله تجارياً في 2030",
+          "quote": "The plant is expected to reach full operational capacity in 2028, supplying drinking water sufficient to meet the needs of 1.4 million people.",
+          "source": "Arab News"
+        },
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "وتطوّر «أكوا» المشروع بالشراكة مع «إيتوتشو» وهيئة كهرباء ومياه وغاز الشارقة من خلال شركة «معين لتحلية المياه بالتناضح العكسي»، التي تملك «أكوا» فيها 28.41%، بنموذج البناء والتملك والتشغيل.",
+          "quote": "\"أكوا\" قالت إن حصتها في \"معين\" لتحلية المياه بالتناضح العكسي ذات المسؤولية المحدودة 28.5%، وسيبدأ المشروع عملياته التشغيلية في 2030، على أن تتولى \"معين\" تشغيل المحطة 30 عاما بعد ذلك، مبينة أنه لا توجد أطراف ذات علاقة.",
+          "source": "Al Eqtisadiah"
+        },
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "ومن المقرر أن يبدأ التشغيل التجاري في 2030، لتدير «أكوا» المحطة بعده 30 عاماً، وتشتري الهيئة كامل إنتاجها من المياه.",
+          "quote": "\"أكوا\" قالت إن حصتها في \"معين\" لتحلية المياه بالتناضح العكسي ذات المسؤولية المحدودة 28.5%، وسيبدأ المشروع عملياته التشغيلية في 2030، على أن تتولى \"معين\" تشغيل المحطة 30 عاما بعد ذلك، مبينة أنه لا توجد أطراف ذات علاقة.",
+          "source": "Al Eqtisadiah"
+        }
+      ],
+      "notFound": [],
+      "weak": [],
+      "outcome": "listed"
+    },
+    "nadec-buys-nada-dairy-herd-milk-supply-aa9088": {
+      "at": "2026-12-22T17:43:34.739Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-5",
+      "lessons": "control",
+      "checker": "e80242e7f7",
+      "publishedAt": "2026-12-20T10:58:22.120Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 30,
+        "checked": 30,
+        "supported": 28,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "id": 21,
+          "field": "body",
+          "sentence": "وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إذا اكتملت الصفقة.",
+          "claim": "Nadec's herd was 108,400 head at end-2025 according to its annual report, and the company itself forecasts a rise to 129,500 head, up 19.5%, if the deal completes.",
+          "verdict": "contradicted",
+          "status": "confirmed",
+          "source": 2,
+          "sourceName": "Al Eqtisadiah",
+          "sourceDate": "2026-12-20",
+          "quote": "بلغ إجمالي قطيع الأبقار لدى \"نادك\" 108.4 ألف رأس بنهاية 2025، وفقا للتقرير السنوي للشركة، ويتوقع أن يرتفع عدد رؤوس القطيع لديها إلى 129.5 ألف رأس بزيادة 19.5%، في حال إتمام صفقة الاستحواذ على قطيع \"ندى\".",
+          "correction": "The figures are right, but the source credits only the 108,400 head to the company's annual report and gives the 129,500 projection impersonally (\"it is expected\"), not as a forecast by Nadec.",
+          "class": "attribution"
+        }
+      ],
+      "listed": [],
+      "notFound": [],
+      "weak": [
+        {
+          "sentence": "في المقابل تموّل «نادك» من مواردها وتسهيلاتها صفقةً ترفع قطيعها 19.5%، وعليها نقل القطيع إلى مرافقها قبل انتهاء الاستخدام المجاني لمزرعة «ندى» بعد 24 شهراً من الإتمام، أو بعد تمديد لا يتجاوز 6 أشهر.",
+          "quote": "استخدام مرافق مزرعة ندى دون إيجار أو رسوم لمدة 24 شهرا من تاريخ إتمام الصفقة، مع إمكانية تمديد الفترة مرة واحدة لمدة تصل إلى 6 أشهر."
+        }
+      ],
+      "outcome": "corrected",
+      "note": "نسبت نسخة سابقة من هذا الخبر إلى «نادك» توقع ارتفاع قطيعها إلى 129.5 ألف رأس إذا اكتملت الصفقة، والصحيح أن هذا التوقع أوردته صحيفة «الاقتصادية» من دون أن تنسبه إلى الشركة.",
+      "verified": {
+        "at": "2026-12-22T17:45:41.510Z",
+        "resolved": true,
+        "remaining": [],
+        "newFound": []
       }
     }
   }

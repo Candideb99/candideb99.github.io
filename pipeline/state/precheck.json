@@ -21461,6 +21461,118 @@
           "noted": []
         }
       ]
+    },
+    "brent-tops-93-tanker-attacks-reach-basra-19e984": {
+      "at": "2026-12-22T17:55:25.015Z",
+      "title": "برنت يتجاوز 93 دولاراً مع امتداد الهجمات على الناقلات إلى البصرة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 31,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "saudi-arabia-licenses-citibank-branch-after-22-years-cfc321": {
+      "at": "2026-12-22T18:02:05.403Z",
+      "title": "السعودية ترخص لـ«سيتي بنك» الأمريكي بفتح فرع بعد 22 عاماً من بيع حصة «سامبا»",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v80",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "egypt-poverty-rate-rises-inflation-subsidies-acbeb0": {
+      "at": "2026-12-22T18:09:45.313Z",
+      "title": "معدل الفقر في مصر يرتفع إلى 36.6% في 2023-2024 بعد تضخم قياسي",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v80",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 30,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "congress-passes-ai-chip-export-curbs-5263f5": {
+      "at": "2026-12-22T18:15:39.924Z",
+      "title": "الكونغرس الأمريكي يقر قيوداً أشد على تصدير رقائق الذكاء الاصطناعي ومعدات تصنيعها",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v80",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 35,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

@@ -1,0 +1,25 @@
+{
+  "startedAt": "2026-12-22T17:44:29.505Z",
+  "dryRun": false,
+  "items": [
+    {
+      "slug": "nadec-buys-nada-dairy-herd-milk-supply-aa9088",
+      "issue": "The body says «وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إذا اكتملت الصفقة.» (Nadec's herd was 108,400 head at end-2025 according to its annual report, and the company itself forecasts a rise to 129,500 head, up 19.5%, if the deal completes.). Source Al Eqtisadiah says: \"بلغ إجمالي قطيع الأبقار لدى \"نادك\" 108.4 ألف رأس بنهاية 2025، وفقا للتقرير السنوي للشركة، ويتوقع أن يرتفع عدد رؤوس القطيع لديها إلى 129.5 ألف رأس بزيادة 19.5%، في حال إتمام صفقة الاستحواذ على قطيع \"ندى\".\". The figures are right, but the source credits only the 108,400 head to the company's annual report and gives the 129,500 projection impersonally (\"it is expected\"), not as a forecast by Nadec.",
+      "outcome": "corrected",
+      "problems": [],
+      "fields": [
+        "body"
+      ],
+      "note": "نسبت نسخة سابقة من هذا الخبر إلى «نادك» توقع ارتفاع قطيعها إلى 129.5 ألف رأس إذا اكتملت الصفقة، والصحيح أن هذا التوقع أوردته صحيفة «الاقتصادية» من دون أن تنسبه إلى الشركة.",
+      "model": "claude-cli/claude-opus-5-6",
+      "before": {},
+      "after": {},
+      "changedSentences": [
+        "وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إذا اكتملت الصفقة."
+      ],
+      "newSentences": [
+        "وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، ويُتوقع أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إذا اكتملت الصفقة، بحسب صحيفة «الاقتصادية» السعودية."
+      ]
+    }
+  ]
+}

@@ -282,10 +282,13 @@
     "iraq-profit-sharing-exxon-chevron-oil-75193c:39115df3",
     "syria-dollar-parallel-market-falls-below-150-6a3538:306e2f61",
     "us-treasury-delists-tankers-iranian-oil-network-11f347:0b436718",
-    "iraq-profit-sharing-exxon-chevron-oil-75193c:f748af85"
+    "iraq-profit-sharing-exxon-chevron-oil-75193c:f748af85",
+    "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:f859e435",
+    "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:b6dc8e4b",
+    "nadec-buys-nada-dairy-herd-milk-supply-aa9088:e5026fed"
   ],
-  "version": 79,
-  "updatedAt": "2026-12-20T10:28:47.330Z",
+  "version": 80,
+  "updatedAt": "2026-12-22T17:45:41.750Z",
   "lessons": [
     {
       "id": "L1",
@@ -429,11 +432,13 @@
         "oil-extends-gains-iran-hits-eight-tankers-484f85:c1cce8ce",
         "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
         "iraq-profit-sharing-exxon-chevron-oil-75193c:39115df3",
-        "syria-dollar-parallel-market-falls-below-150-6a3538:306e2f61"
+        "syria-dollar-parallel-market-falls-below-150-6a3538:306e2f61",
+        "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:f859e435",
+        "nadec-buys-nada-dairy-herd-milk-supply-aa9088:e5026fed"
       ],
-      "seen": 69,
+      "seen": 71,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-12-20T10:28:47.330Z",
+      "lastSeen": "2026-12-22T17:45:41.750Z",
       "status": "active",
       "previous": [
         "Credit each sentence to whom the source credits it: an unattributed sentence is the outlet's own, never 'the sources said'; background is not an official's statement; a data firm owns only its figure; an analyst's forecast is not the outlet's view. Add no conclusion nobody drew.",
@@ -542,11 +547,12 @@
         "fitch-affirms-uae-rating-despite-iran-war-8c5e5a:4ead2592",
         "uae-rating-oil-surplus-abu-dhabi-assets-c24abd:73f32d6c",
         "houthis-claim-attacks-saudi-refineries-jazan-71c5ba:d50b0ec5",
-        "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266"
+        "gulf-2027-growth-hinges-on-hormuz-exports-597179:58f50266",
+        "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:b6dc8e4b"
       ],
-      "seen": 44,
+      "seen": 45,
       "createdAt": "2026-09-25T07:41:52.105Z",
-      "lastSeen": "2026-12-19T15:38:23.797Z",
+      "lastSeen": "2026-12-22T17:45:41.750Z",
       "status": "active",
       "previous": [
         "Tie each figure to the exact item, place, day and instrument the source's sentence attaches it to. Flows from the broader Middle East are not Hormuz flows, one day's flow is not a daily rate, and diesel is not all fuel.",
@@ -855,15 +861,8 @@
       "sharpenedAt": "2026-12-17T23:57:45.184Z"
     }
   ],
-  "model": "claude-cli/claude-opus-5-5",
+  "model": "claude-cli/claude-opus-5-6",
   "history": [
-    {
-      "at": "2026-09-28T14:13:30.720Z",
-      "mistakes": 1,
-      "applied": [
-        "reinforce L1 (+1; reworded at most once a week)"
-      ]
-    },
     {
       "at": "2026-09-28T21:19:02.634Z",
       "mistakes": 4,
@@ -1320,6 +1319,14 @@
         "sharpen L2 (+2)",
         "reinforce L1 (+1; reworded at most once a week)",
         "reinforce L3 (+1; reworded at most once a week)"
+      ]
+    },
+    {
+      "at": "2026-12-22T17:45:41.750Z",
+      "mistakes": 3,
+      "applied": [
+        "reinforce L2 (+2; reworded at most once a week)",
+        "reinforce L4 (+1; reworded at most once a week)"
       ]
     }
   ],
