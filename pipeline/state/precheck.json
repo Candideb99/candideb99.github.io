@@ -21433,6 +21433,34 @@
           "noted": []
         }
       ]
+    },
+    "europe-gas-storage-winter-2026-2027-outlook-18724b": {
+      "at": "2026-12-22T17:21:49.171Z",
+      "title": "باحث بالفيدرالي: أوروبا تستطيع اجتياز شتاء قاسٍ إذا استقرت واردات الغاز المسال",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 39,
+            "checked": 39,
+            "supported": 34,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 4,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
