@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khazendar Newsroom</title>
+  <link rel="icon" href="/favicon.svg">
+  <style>{{style}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="rail" aria-label="Newsroom">
+  <a class="brand" href="#desk"><img src="/logo-dark.svg" width="118" height="53" alt="خازندار"><span>Newsroom</span></a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="sections" onclick="toggleMenu()">{{menu}} Menu</button>
+  <div id="sections">
+    <div class="group">Workspace</div>
+    <a class="nav on" data-tab="desk" href="#desk">{{desk}}Overview</a>
+    <a class="nav" data-tab="drafts" href="#drafts">{{edit}}Drafts<b class="new" id="n-drafts"></b></a>
+    <a class="nav" data-tab="stories" href="#stories">{{stories}}Stories</a>
+    <a class="nav" data-tab="messages" href="#messages">{{mail}}Messages<b class="new" id="n-msgs" style="display:none"></b></a>
+    <div class="group">Operations</div>
+    <a class="nav" data-tab="schedule" href="#schedule">{{calendar}}Schedule</a>
+    <a class="nav" data-tab="quality" href="#quality">{{shield}}Quality</a>
+    <a class="nav" data-tab="tools" href="#tools">{{tools}}Tools</a>
+    <a class="nav" data-tab="set" href="#set">{{settings}}Settings</a>
+    <div class="foot">
+      <div class="light" id="deploy-light"><i></i><span>Checking deployment…</span></div>
+      <a href="{{live}}" target="_blank" rel="noopener">Open live site {{out}}</a>
+      <a href="{{repo}}/actions" target="_blank" rel="noopener">GitHub runs {{out}}</a>
+    </div>
+  </div>
+</nav>
+<main id="main" tabindex="-1">
+  <header class="top">
+    <div><h1 id="page-title" tabindex="-1">Editor’s desk</h1><p id="subtitle"></p></div>
+    <div class="actions">
+      <button class="quiet" id="reload" title="Refresh local data" aria-label="Refresh local data" onclick="refresh(true)">{{refresh}}</button>
+      <button class="go create" onclick="openComposer()">{{plus}}New draft</button>
+    </div>
+  </header>
+  <div id="connection" role="status" hidden></div>
+  <div id="auto-note" class="notice" role="status" hidden></div>
+  <div class="running" id="running" style="display:none">
+    <div class="h">{{spin}}<span id="running-name">Working</span><span class="m" id="running-time"></span><span class="ok" id="running-count"></span><button class="danger sm" style="margin-inline-start:auto" onclick="stopJob(this)">Stop</button></div>
+    <pre id="running-lines"></pre>
+    <p id="running-link" style="display:none;margin:0"></p>
+    <details><summary>Show every line</summary><pre id="log"></pre></details>
+  </div>
+  
+  <section class="pane on" id="pane-desk">
+    <div class="band">
+      <div class="automation">
+        <div><div class="k">Cloud publishing</div><div class="auto" id="auto"><i></i>Checking…</div></div>
+        <button class="quiet sm" id="pauseBtn" onclick="togglePause()" style="display:none">Pause</button>
+      </div>
+      <a href="#schedule"><div class="k">News clock {{arrow}}</div><div class="v" id="b-next">Checking…</div></a>
+      <a href="#quality"><div class="k">Last report {{arrow}}</div><div class="v" id="b-last">—</div></a>
+      <a href="#drafts"><div class="k">Awaiting review {{arrow}}</div><div class="v" id="b-wait">—</div></a>
+    </div>
+    <div class="notice queue" id="draft-notice" hidden></div>
+    <div id="attention">
+      <details class="notice" id="unsent" style="display:none">
+        <summary><span id="unsent-text"></span></summary>
+        <p>These commits include local changes that GitHub has not received. Sending them can update the live site.</p>
+        <button class="quiet sm" onclick="sendWaiting(this)">Send to the site</button>
+      </details>
+      <details class="notice" id="needs" style="display:none">
+        <summary>Needs you <span id="issue-count"></span></summary>
+        <p id="needs-when"></p><ul id="needs-list"></ul><a href="{{repo}}/issues" target="_blank">Open GitHub issues →</a>
+      </details>
+      {{launch}}
+    </div>
+    <div class="split">
+      <div class="activity-wrap">
+        <div class="heading">
+          <h2>Publishing activity</h2>
+          <div class="period" aria-label="Chart range" role="group">
+            <button data-period="7">7D</button><button data-period="14" aria-pressed="true">14D</button><button data-period="30">30D</button>
+          </div>
+        </div>
+        <div id="period-label" class="m"></div>
+        <div id="activity" aria-label="Stories per day"></div>
+        <div class="legend"><span>News</span><span>Other stories</span><strong id="total"></strong></div>
+      </div>
+      <div class="mix">
+        <div class="heading"><h2>News by section</h2><a href="#schedule" title="View freshness and schedule">Details {{arrow}}</a></div>
+        <div class="m" id="mix-dates"></div>
+        <div id="distribution"></div>
+      </div>
+    </div>
+    <div class="heading latest-head"><h2>Latest stories</h2><a href="#stories" onclick="resetStories()">View all <span id="b-live"></span> {{arrow}}</a></div>
+    <div id="archive-note" class="m"></div>
+    <table class="list compact" aria-label="Latest stories"><thead><tr><th>Story</th><th>Section</th><th>Published</th><th>Score</th><th aria-label="Actions"></th></tr></thead><tbody id="latest"></tbody></table>
+  </section>
+  <section class="pane" id="pane-drafts">
+    <div id="drafts-empty" class="zero" hidden>{{edit}}<h2>No drafts waiting</h2><p>Start a new draft and review it here before publishing.</p><button class="go" onclick="openComposer()">New draft</button></div>
+    <div id="drafts-wrap" style="display:none"><div id="drafts"></div>
+      <div id="drafts-all" style="display:none;margin-top:12px"><button class="go" onclick="publishAll(this)">Publish all drafts</button></div>
+    </div>
+  </section>
+  <section class="pane" id="pane-schedule">
+    <h2>Cloud schedule</h2>
+    <p id="clock-status"></p>
+    <p class="m">GitHub checks once an hour. It may start one eligible run or skip the check. Times below are local targets and can be delayed. While publishing is paused, only market prices and the calendar are read again, a few times a day, without the AI.</p>
+    <ul class="sched" id="sched"></ul>
+    <h2>Section freshness</h2>
+    <p class="m">From the local archive. Sections quiet for three days get priority for the next eligible story.</p>
+    <div id="cov"></div><div id="hubs"></div>
+  </section>
+  <section class="pane" id="pane-quality">
+    <h2>Weekly checks</h2>
+    <p id="quality-date" class="m"></p>
+    <div id="tiles" class="tiles"></div>
+    <h2>Last run report</h2>
+    <p id="report" class="m"></p>
+        <details class="fold" id="rejected-box" style="display:none"><summary>Not published from the last run <span id="rejected-n"></span></summary><div class="in m" id="rejected"></div></details>
+    <details class="fold" id="checks-box" style="display:none"><summary>The checks in detail <span>daily review</span></summary><div class="in"><ul class="plain" id="checks"></ul></div></details>
+    <details class="fold" id="lessons-box" style="display:none"><summary><b id="lessons-sum" style="font-weight:600"></b></summary><div class="in"><ol class="m" id="lessons-list" style="margin:0;padding-inline-start:20px"></ol></div></details>
+  </section>
+  <section class="pane" id="pane-tools">
+    <h2>Local workspace</h2>
+    <div class="get">
+      <div class="row"><button class="quiet" onclick="run('pull')">Sync from GitHub</button><span>Bring the latest stories and state onto this laptop.</span></div>
+      <div class="row"><button class="quiet" onclick="run('build')">Build preview</button><span>Preview the website locally, including drafts.</span></div>
+      <div class="row"><button class="quiet" onclick="run('dry')">Test one story</button><span>Use the configured model for a dry run without saving an article.</span></div>
+      <div class="row"><button class="quiet" onclick="run('feature')">In depth · في العمق</button><span>Write a one-off draft. Scheduled production is off.</span></div>
+    </div>
+    <p class="m" id="models-used"></p>
+  </section>
+  <dialog id="composer" aria-labelledby="composer-title">
+    <form id="draft-form">
+      <div class="heading"><h2 id="composer-title">New draft</h2><button class="quiet" type="button" aria-label="Close" onclick="document.getElementById('composer').close()">{{close}}</button></div>
+      <label>Story type<select id="type" onchange="composerFields()">
+        <option value="news">News</option><option value="analysis">Analysis</option><option value="explainer">Explainer</option>
+        <option value="idea">An economist’s idea</option><option value="paper">Research paper</option><option value="weekly">Weekly review</option>
+      </select></label>
+      <div id="news-fields">
+        <label>Section<select id="newsSection"><option value="">All sections</option><option value="economy">الاقتصاد</option><option value="markets">الأسواق</option><option value="energy">الطاقة</option><option value="companies">الشركات</option><option value="technology">التكنولوجيا</option></select></label>
+        <label>Up to<select id="limit"><option value="1">1 story</option><option value="2">2 stories</option><option value="3">3 stories</option><option value="4" selected>4 stories</option></select></label>
+      </div>
+      <label id="analysis-fields" hidden>Focus<select id="analysisSection"><option value="">This week</option><option value="economy">الاقتصاد</option><option value="markets">الأسواق</option><option value="energy">الطاقة</option></select></label>
+      <p class="m">This syncs the workspace and uses the configured model. Drafts wait for your approval.</p>
+      <p id="draft-error" class="no" role="alert"></p>
+      <div class="actions"><button type="button" class="quiet" onclick="document.getElementById('composer').close()">Cancel</button><button class="go" id="start-job">Start writing</button></div>
+    </form>
+  </dialog>
+<!-- ================================ STORIES ================================ -->
+<section class="pane" id="pane-stories">
+  <div class="bar">
+    <input type="text" aria-label="Search stories" dir="auto" id="f-q" placeholder="Search a headline…" oninput="filterLive()">
+    <select aria-label="Filter by section" id="f-section" onchange="filterLive()"><option value="">every section</option><option value="economy">الاقتصاد</option><option value="markets">الأسواق</option><option value="energy">الطاقة</option><option value="companies">الشركات</option><option value="technology">التكنولوجيا</option><option value="analysis">تحليلات</option><option value="explainers">مدخل</option></select>
+    <select aria-label="Filter by kind" id="f-kind" onchange="filterLive()"><option value="">every kind</option><option value="news">news</option><option value="analysis">analysis</option><option value="explainer">explainer</option><option value="idea">economist's idea</option><option value="paper">paper</option><option value="weekly">weekly</option><option value="feature">in depth</option></select>
+    <select aria-label="Filter by month" id="f-month" onchange="filterLive()"><option value="">any month</option></select>
+    <select aria-label="Filter by where" id="f-where" onchange="filterLive()"><option value="">anywhere</option><option value="front">on the front page</option><option value="section">section pages only</option></select>
+    <button class="quiet sm" id="reset-filter" onclick="resetStories()">Reset</button><span class="m" role="status" id="f-count"></span>
+  </div>
+  <div id="filter-note" class="m" hidden></div><table class="list archive" aria-label="Story archive"><thead><tr><th>Story</th><th>Where</th><th>Score</th><th>Sources</th><th></th></tr></thead><tbody id="live"></tbody></table>
+  <p id="f-more" style="display:none;margin:14px 0 0"><button class="quiet" onclick="showMore()">Show more</button> <span class="m" id="f-more-note"></span></p>
+  <details class="fold" style="margin-top:14px"><summary>What «Where» means</summary><p class="in m" style="margin:0"><b>Where</b> estimates where the story appears among the front page's lead, one of the four cover stories, a reading beside them, a second story, «الأخبار في سطور», the top stories, or its section page (and الأحدث). Positions are estimates from this local copy. Lower section blocks are omitted. Nothing is ever archived away — every story keeps its page, its section's older pages and its topic page for good, as the big dailies do.</p></details>
+</section>
+
+<!-- ================================ MESSAGES ================================ -->
+<section class="pane" id="pane-messages">
+  <span id="msgs-count" hidden></span>
+  <p class="m" id="msgs-hint" style="margin:0 0 18px">What readers send from the site's «تواصل معنا» page, newest first. They are kept on the site's host, not on this laptop.</p>
+  <div class="bar" id="msgs-bar" style="display:none">
+    <select id="msgs-topic" aria-label="Message subject" onchange="renderMessages()"><option value="">every subject</option><option value="correction">corrections</option><option value="suggestion">notes and suggestions</option><option value="business">ads and partnerships</option><option value="other">other</option></select>
+    <button class="quiet sm" onclick="loadMessages(true)">Check now</button>
+    <span class="m" id="msgs-when"></span>
+  </div>
+  <div id="msgs"><p class="empty">Loading…</p></div>
+</section>
+
+<!-- ================================ SETTINGS ================================ -->
+<section class="pane" id="pane-set">
+  <div class="subnav" id="setnav"><button type="button" data-sub="status" aria-pressed="true" class="on">Status</button><button type="button" data-sub="publish">Publishing</button><button type="button" data-sub="model">AI model</button><button type="button" data-sub="keys">Keys</button></div>
+    <div class="sub on" data-sub="status">
+      <h2>Right now</h2>
+      <div id="now" class="dots" style="font-size:15px;margin-bottom:8px">checking…</div>
+      <h2>Service checks</h2>
+      <div id="switches" class="m dots">checking…</div>
+      <p class="m" style="margin-top:22px"><a href="#chat">Open the site editing chat →</a></p>
+    </div>
+    <div class="sub set" data-sub="publish">
+      <h2>Automatic publishing</h2>
+      <label><span>Cloud runs</span>
+        <select id="reviewSel" disabled><option value="0">Publish automatically after editorial checks</option><option value="1">Write drafts and wait — I approve every story from the desk</option></select></label>
+      <button class="go" id="apply-review" disabled onclick="saveReview()">Apply</button> <span class="m" id="reviewsaved"></span>
+      <p class="m">Runs you start from the desk always wait for you. This is only about the cloud.</p>
+    </div>
+    <div class="sub set" data-sub="model">
+      <h2>Writing model</h2>
+      <p class="m">The selected provider chooses, writes and checks stories. Saved connections stay available.</p>
+
+      <label><span>Provider</span>
+        <select id="activeProvider" onchange="onProviderChange()">
+          <option value="codex">ChatGPT subscription — Codex (no API bill)</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="claude">Anthropic Claude (subscription)</option>
+          <option value="openai">OpenAI API (separate billing)</option>
+          <option value="qwen">Alibaba Qwen</option>
+          <option value="openrouter">OpenRouter / Multi-model Hub</option>
+        </select>
+      </label>
+
+      <div style="display:flex;align-items:flex-end;gap:8px">
+        <label style="flex:1"><span>Model for the newsroom</span>
+          <select id="newsroomModel"></select>
+        </label>
+        <button class="quiet sm" type="button" style="margin-bottom:8px" id="discover" onclick="refreshModels()" title="Query API for newly released models">↻ Discover Models</button>
+      </div>
+
+      <label id="thinkingRow"><span>Reasoning &amp; Thinking depth (Gemini)</span>
+        <select id="thinkingBudget">
+          <option value="-1">Deepest Reasoning (Maximum / Unlimited) — Recommended</option>
+          <option value="32768">High Reasoning (32,768 thinking tokens)</option>
+          <option value="8192">Balanced Reasoning (8,192 thinking tokens)</option>
+          <option value="2048">Fast Reasoning (2,048 thinking tokens)</option>
+          <option value="0">Standard / No Extra Thinking (0 tokens)</option>
+        </select>
+      </label>
+
+      <label id="effortRow"><span>How hard Claude thinks when it chooses photographs <span class="m">— writing stays at Claude's default: at Extra the writer ran out of time. Max is not offered; it uses up the plan fastest.</span></span>
+        <select id="claudeEffort">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="xhigh">Extra</option>
+        </select>
+      </label>
+
+      <label style="display:none"><span>Model for the site-change chat</span>
+        <select id="chatModel">
+          <option value="">Default (same as newsroom)</option>
+          <option value="claude-opus-5-6">Claude Opus 5.6</option>
+          <option value="claude-sonnet-5-6">Claude Sonnet 5.6</option>
+          <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
+        </select>
+      </label>
+
+      <button class="go" id="applyWriters" onclick="saveWriters()">Apply</button> <span class="m" id="writersaved"></span>
+      <button class="quiet" type="button" onclick="saveWriters(true)">Use locally for testing</button>
+      <p class="m">Apply changes this laptop and the cloud's runs. «Use locally for testing» changes this laptop only.</p>
+    </div>
+    <div class="sub set" data-sub="keys">
+      <h2>Active provider</h2>
+      <p style="margin:0 0 12px"><label style="font-weight:400;display:flex;gap:8px;align-items:center;margin:0"><input type="checkbox" id="k_gh" checked style="width:auto;margin:0"> Send a key I save to GitHub too, so the cloud can use it</label> <span class="m" id="k_note"></span></p>
+      <div id="keystatus" style="display:none"></div>
+      <div id="keys-active">
+
+      <div class="keycard" id="card_codex">
+        <div class="khead">
+          <div><b>ChatGPT subscription — Codex</b> <span class="badge" id="badge_codex">checking…</span><br><span class="m" id="ks_codex">checking…</span><br><span class="m">Reasoning effort: {{effort}}. Applies to local and GitHub cloud calls after deployment.</span></div>
+          <span id="act_btn_codex"></span>
+        </div>
+        <p class="m">Uses your ChatGPT subscription allowance, with no Platform API key. Connect another account below and select it when needed. A cancelled or unusable subscription stops its model calls; it never starts paid API calls or silently switches providers.</p>
+        <button class="quiet sm" type="button" onclick="testCodex(this)">Test ChatGPT subscription</button> <span class="m" id="codex-test" role="status" aria-live="polite"></span>
+        <h3>Primary and backup accounts</h3>
+        <p class="m">Keep both accounts signed in. Prefer the primary; use the backup when a quota window is exhausted. Return to the primary once its allowance is available. If both are exhausted, stop until a reported reset. Authentication refreshes automatically while the sessions remain valid.</p>
+        <div class="keyrow"><label>Run location<select id="pool-target" onchange="renderPoolSelectors()"><option value="local">This laptop</option><option value="cloud">GitHub scheduled publishing</option></select></label><label>Primary account<select id="pool-primary"></select></label><label>Backup account<select id="pool-backup"></select></label></div>
+        <p><label><input type="checkbox" id="pool-enabled" style="width:auto"> Enable quota fallback</label></p>
+        <button class="quiet sm" id="pool-save" onclick="saveAccountPool()">Save account pair</button> <button class="quiet sm" onclick="refreshCloudQuotas()">Read latest cloud usage report</button>
+        <p class="m" id="pool-note" role="status" aria-live="polite"></p>
+        <div id="chatgpt-accounts"></div>
+        <p class="m">Subscription expiry: OpenAI sign-in does not provide a reliable current cancellation/renewal date. Dates below are reminders entered by you; token expiry is different and refreshes automatically.</p>
+        <div class="keyrow"><label><span>New connection</span><select id="chatgpt-target"><option value="local">Another account for this laptop</option><option value="cloud">Separate sign-in for GitHub scheduled publishing</option></select></label><label><span>Sign-in method</span><select id="chatgpt-method"><option value="browser">Browser sign-in</option><option value="device">Device code</option></select></label><button class="quiet" type="button" onclick="connectChatGPT()">Connect ChatGPT account</button></div>
+        <p class="m" id="chatgpt-login" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Gemini Card -->
+      <div class="keycard" id="card_gemini">
+        <div class="khead">
+          <div><b>Google Gemini API Key</b> <span class="badge" id="badge_gemini">checking…</span><br><span class="m" id="ks_gemini">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="act_btn_gemini"></span>
+            <button class="quiet sm" onclick="reveal('k_gemini')">Edit</button>
+          </div>
+        </div>
+        <div class="keyrow" id="w_k_gemini" style="display:none">
+          <label><input type="password" id="k_gemini" placeholder="AIzaSy... (Gemini API key)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('GEMINI_API_KEY','k_gemini')">Save</button>
+        </div>
+      </div>
+
+      <!-- Claude Card -->
+      <div class="keycard" id="card_claude">
+        <div class="khead">
+          <div><b>Claude Subscription Token</b> <span class="badge" id="badge_claude">checking…</span><br><span class="m" id="ks_oauth">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="act_btn_claude"></span>
+            <button class="quiet sm" onclick="reveal('k_oauth')">Edit</button>
+          </div>
+        </div>
+        <div class="keyrow" id="w_k_oauth" style="display:none">
+          <label><input type="password" id="k_oauth" placeholder="sk-ant-oat... (Claude CLI token)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('CLAUDE_CODE_OAUTH_TOKEN','k_oauth')">Save</button>
+        </div>
+        <div class="khead" style="margin-top:8px">
+          <div><b>Claude Direct API Key</b> <span class="m">— pay-per-use alternative</span><br><span class="m" id="ks_ant">checking…</span></div>
+          <button class="quiet sm" onclick="reveal('k_ant')">Edit</button>
+        </div>
+        <div class="keyrow" id="w_k_ant" style="display:none">
+          <label><input type="password" id="k_ant" placeholder="sk-ant-api... (Claude API key)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('ANTHROPIC_API_KEY','k_ant')">Save</button>
+        </div>
+      </div>
+
+      <!-- OpenAI Card -->
+      <div class="keycard" id="card_openai">
+        <div class="khead">
+          <div><b>OpenAI API Key</b> <span class="badge" id="badge_openai">checking…</span><br><span class="m" id="ks_openai">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="act_btn_openai"></span>
+            <button class="quiet sm" onclick="reveal('k_openai')">Edit</button>
+          </div>
+        </div>
+        <div class="keyrow" id="w_k_openai" style="display:none">
+          <label><input type="password" id="k_openai" placeholder="sk-proj-... (OpenAI key)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('OPENAI_API_KEY','k_openai')">Save</button>
+        </div>
+        <p class="m"><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Create an API key</a> · <a href="https://platform.openai.com/settings/organization/billing/overview" target="_blank" rel="noopener noreferrer">Set up API billing</a>. API usage is billed separately from your ChatGPT subscription.</p>
+        <p class="m">Save the key above, then test GPT-6.1 Sol here. If OpenAI is selected above, the test uses its selected newsroom model. This makes one small billed request and leaves the active controller unchanged.</p>
+        <button class="quiet sm" type="button" onclick="testOpenAI(this)">Test OpenAI connection</button> <span class="m" id="openai-test" role="status" aria-live="polite"></span>
+      </div>
+
+      <!-- Qwen Card -->
+      <div class="keycard" id="card_qwen">
+        <div class="khead">
+          <div><b>Alibaba Qwen / DashScope Key</b> <span class="badge" id="badge_qwen">checking…</span><br><span class="m" id="ks_qwen">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="act_btn_qwen"></span>
+            <button class="quiet sm" onclick="reveal('k_qwen')">Edit</button>
+          </div>
+        </div>
+        <div class="keyrow" id="w_k_qwen" style="display:none">
+          <label><input type="password" id="k_qwen" placeholder="sk-... (DashScope key)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('DASHSCOPE_API_KEY','k_qwen')">Save</button>
+        </div>
+      </div>
+
+      <!-- OpenRouter Card -->
+      <div class="keycard" id="card_openrouter">
+        <div class="khead">
+          <div><b>OpenRouter API Key</b> <span class="badge" id="badge_openrouter">checking…</span><br><span class="m" id="ks_openrouter">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span id="act_btn_openrouter"></span>
+            <button class="quiet sm" onclick="reveal('k_openrouter')">Edit</button>
+          </div>
+        </div>
+        <div class="keyrow" id="w_k_openrouter" style="display:none">
+          <label><input type="password" id="k_openrouter" placeholder="sk-or-... (OpenRouter key)" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('OPENROUTER_API_KEY','k_openrouter')">Save</button>
+        </div>
+      </div>
+
+      </div>
+      <details class="fold" id="keys-idle" style="margin-bottom:8px"><summary>Other providers <span>not in use, their keys kept</span></summary></details>
+
+      <h2>Photo libraries</h2>
+      <p class="m" style="margin:0 0 8px">Free keys that widen the picture desk's search. Unsplash: sign in at unsplash.com/developers, create an app, and paste its Access Key here.</p>
+      <div class="keycard" id="card_pexels">
+        <div class="khead">
+          <div><b>Pexels API Key</b><br><span class="m" id="ks_pexels">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center"><button class="quiet sm" onclick="reveal('k_pexels')">Edit</button></div>
+        </div>
+        <div class="keyrow" id="w_k_pexels" style="display:none">
+          <label><input type="password" id="k_pexels" placeholder="Pexels API key" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('PEXELS_API_KEY','k_pexels')">Save</button>
+        </div>
+      </div>
+      <div class="keycard" id="card_unsplash">
+        <div class="khead">
+          <div><b>Unsplash Access Key</b><br><span class="m" id="ks_unsplash">checking…</span></div>
+          <div style="display:flex;gap:6px;align-items:center"><button class="quiet sm" onclick="reveal('k_unsplash')">Edit</button></div>
+        </div>
+        <div class="keyrow" id="w_k_unsplash" style="display:none">
+          <label><input type="password" id="k_unsplash" placeholder="Unsplash Access Key" autocomplete="off"></label>
+          <button class="quiet" onclick="saveKey('UNSPLASH_ACCESS_KEY','k_unsplash')">Save</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="sub set" data-sub="publish">
+      <h2>Site details</h2>
+      <label><span>Contact email <span class="m">— AdSense will not approve the site without one</span></span><input type="email" id="contactEmail" value="{{contact}}"></label>
+      <label><span>Publisher name</span><input type="text" id="publisher" value="{{publisher}}"></label>
+      <label><span>AdSense publisher id <span class="m">— looks like ca-pub-1234567890</span></span><input type="text" id="adsenseClient" value="{{adsense}}"></label>
+      <label><span>Google verification code</span><input type="text" id="googleSiteVerification" value="{{verify}}"></label>
+      <label><span>Visible to search engines?</span>
+        <select id="private"><option value="true"{{unlisted}}>No — keep it unlisted (before launch)</option><option value="false"{{listed}}>Yes — ask Google and Bing to list it (launch)</option></select></label>
+      <label><span>News pace <span class="m">— how many news stories a day; analyses and explainers keep their own times</span></span>
+        <select id="pace"><option value="standard"{{standard}}>Standard — {{standardText}}</option><option value="launch"{{fast}}>Launch — {{fastText}} (about 40% more news spend)</option></select></label>
+      <button class="go" onclick="saveSettings(this)">Save and publish</button> <span class="m" id="saved"></span>
+    </div>
+</section>
+
+<!-- ================================ CHAT ================================ -->
+<section class="pane" id="pane-chat">
+  <h2>Change the site</h2>
+  <p class="m" style="margin:0 0 12px"><a href="#set">← Settings</a> · For changing how the site <b>looks and works</b> — the design, a page, the newsroom's rules, its sources. Running the paper is done on the Desk. Arabic or English: <i>"الخط صغير في الموبايل"</i>, <i>"add the Saudi central bank feed"</i>, <i>"why does the copy desk keep refusing Al Jazeera stories?"</i></p>
+  <div id="thread"><div class="empty" id="thread-empty">Ask below. The answer appears right here, in this thread, usually within a minute — with a line for each thing it does on the way.</div></div>
+  <div class="ask"><textarea id="msg" placeholder="Type here, then press Enter…"></textarea><button class="go" id="send" onclick="ask()">Send</button></div>
+  <div class="chg" id="changes" style="display:none">
+    <b>Site changes not live yet — your call</b>
+    <div id="changes-body"></div>
+    <button class="go" onclick="publishChanges(this)">Publish to the live site</button>
+    <button class="quiet" onclick="run('build')">Preview locally first</button>
+    <button class="danger" onclick="undoChanges(this)">Undo the last change</button>
+  </div>
+</section>
+</main>
+<div id="toasts" popover="manual" aria-live="polite"></div>
+<dialog aria-label="Story preview" id="overlay" onclick="if(event.target===this)closePreview()"><div id="preview"></div></dialog>
+
+<script>{{boot}}
+{{activity}}
+{{app}}</script></body></html>

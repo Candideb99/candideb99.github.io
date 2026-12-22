@@ -22,6 +22,7 @@
     "markets": "node pipeline/markets.mjs",
     "calendar": "node pipeline/calendar.mjs",
     "control": "node scripts/control-room.mjs",
+    "control:app": "powershell.exe -NoProfile -File scripts/newsroom/install.ps1 -Open",
     "fonts": "node scripts/copy-fonts.mjs",
     "predev": "node scripts/copy-fonts.mjs",
     "prebuild": "node scripts/copy-fonts.mjs",

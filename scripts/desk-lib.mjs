@@ -42,32 +42,32 @@ const SCHEDULED_WORKFLOWS = ["news-clock.yml", "editor.yml"];
  * (scripts/news-clock.mjs). `run` has runProgram()'s shape, so the self-test stands in for gh. Answers what to tell him.
  */
 export async function setPaused(on, { run, repo }) {
-  const set = await run("gh", ["variable", "set", "KHAZENDAR_PAUSED", "--repo", repo, `--body=${on ? 1 : 0}`]);
-  if (!set.ok) return `Could not ${on ? "pause" : "resume"}: GitHub did not take it, and the cloud runs as before. ${set.out.slice(0, 160) || "gh could not reach GitHub"}`;
+  // The switch, and the runs it must stop, asked of GitHub at the same time: one after another, a pause took about 25 s
+  // on 2026-12-20, when GitHub answered this laptop in 4 to 16 s a call. A run is cancelled only once the switch took.
+  const setting = run("gh", ["variable", "set", "KHAZENDAR_PAUSED", "--repo", repo, `--body=${on ? 1 : 0}`]);
   if (!on) {
-    const off = [];
-    for (const workflow of SCHEDULED_WORKFLOWS) if (!(await run("gh", ["api", "-X", "PUT", `repos/${repo}/actions/workflows/${workflow}/enable`])).ok) off.push(workflow);
+    const [set, ...enabled] = await Promise.all([setting, ...SCHEDULED_WORKFLOWS.map((workflow) => run("gh", ["api", "-X", "PUT", `repos/${repo}/actions/workflows/${workflow}/enable`]))]);
+    if (!set.ok) return `Could not resume: GitHub did not take it, and the cloud stays paused. ${set.out.slice(0, 160) || "gh could not reach GitHub"}`;
+    const off = SCHEDULED_WORKFLOWS.filter((_, i) => !enabled[i].ok);
     return `Resumed — the newsroom's next round starts within the hour; nothing it missed while paused is written late.${off.length ? ` GitHub did not confirm that ${off.join(" and ")} ${off.length === 1 ? "is" : "are"} switched on: look at the repository's Actions page.` : ""}`;
   }
+  const [set, ...lists] = await Promise.all([setting, ...PAUSED_WORKFLOWS.map((workflow) => run("gh", ["run", "list", "--workflow", workflow, "--repo", repo, "--limit", "20", "--json", "databaseId,status"]))]);
+  if (!set.ok) return `Could not pause: GitHub did not take it, and the cloud runs as before. ${set.out.slice(0, 160) || "gh could not reach GitHub"}`;
   const stopped = [];
   const unsure = [];
-  for (const workflow of PAUSED_WORKFLOWS) {
-    const list = await run("gh", ["run", "list", "--workflow", workflow, "--repo", repo, "--limit", "20", "--json", "databaseId,status"]);
+  const going = [];
+  PAUSED_WORKFLOWS.forEach((workflow, i) => {
     let runs = null;
     try {
-      runs = list.ok ? JSON.parse(list.out) : null;
+      runs = lists[i].ok ? JSON.parse(lists[i].out) : null;
     } catch {
       runs = null;
     }
-    if (!Array.isArray(runs)) {
-      unsure.push(`the runs of ${workflow} could not be read`);
-      continue;
-    }
-    for (const r of runs.filter((r) => r.status !== "completed")) {
-      if ((await run("gh", ["run", "cancel", String(r.databaseId), "--repo", repo])).ok) stopped.push(r.databaseId);
-      else unsure.push(`run ${r.databaseId} would not stop`);
-    }
-  }
+    if (!Array.isArray(runs)) unsure.push(`the runs of ${workflow} could not be read`);
+    else going.push(...runs.filter((r) => r.status !== "completed"));
+  });
+  const cancelled = await Promise.all(going.map((r) => run("gh", ["run", "cancel", String(r.databaseId), "--repo", repo])));
+  going.forEach((r, i) => (cancelled[i].ok ? stopped.push(r.databaseId) : unsure.push(`run ${r.databaseId} would not stop`)));
   const n = stopped.length;
   return [
     "Paused — nothing will be written or published until you press Resume. Stories already live stay live.",

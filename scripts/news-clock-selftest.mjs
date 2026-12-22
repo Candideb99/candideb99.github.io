@@ -292,8 +292,22 @@ await check("Pause sets the switch first, then stops every run still going, and 
 await check("a pause GitHub refused stops nothing and says the cloud runs as before", async () => {
   const gh = fakeGh({ "variable set": { ok: false, out: "HTTP 401" } });
   const said = await setPaused(true, { run: gh.run, repo: "o/r" });
-  assert.equal(gh.calls.length, 1);
+  assert.deepEqual(gh.calls.filter((c) => c.startsWith("run cancel") || c.includes("--body=0")), []);
   assert.match(said, /^Could not pause.*runs as before/);
+});
+await check("Pause and Resume ask GitHub at the same time, not one call after another (2026-12-20: 4 to 16 s a call)", async () => {
+  const slow = (gh) => async (command, args) => { await new Promise((r) => setTimeout(r, 120)); return gh.run(command, args); };
+  const gh = fakeGh({ "--workflow newsroom.yml": listing([{ databaseId: 11, status: "in_progress" }]), "--workflow news-clock.yml": listing([{ databaseId: 21, status: "queued" }]), "--workflow editor.yml": listing([]) });
+  let t = Date.now();
+  assert.match(await setPaused(true, { run: slow(gh), repo: "o/r" }), /2 runs were still going/);
+  // One round for the switch and the three lists, one for the two cancels: 240 ms; one after another it was 720.
+  assert.ok(Date.now() - t < 480, `pause took ${Date.now() - t} ms`);
+  t = Date.now();
+  assert.match(await setPaused(false, { run: slow(fakeGh()), repo: "o/r" }), /^Resumed/);
+  assert.ok(Date.now() - t < 240, `resume took ${Date.now() - t} ms`);
+});
+await check("a resume GitHub refused says the cloud stays paused", async () => {
+  assert.match(await setPaused(false, { run: fakeGh({ "variable set": { ok: false, out: "HTTP 401" } }).run, repo: "o/r" }), /^Could not resume.*stays paused/);
 });
 await check("a pause that cannot read the runs going says one may still publish", async () => {
   const gh = fakeGh({ "--workflow newsroom.yml": { ok: false, out: "timeout" } });

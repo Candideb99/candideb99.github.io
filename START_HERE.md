@@ -7,9 +7,9 @@ You own an automated Arabic economics newspaper. This page is the whole operatin
 | What | Where | Why you go there |
 | --- | --- | --- |
 | The live website | https://khazendar.pages.dev | What readers see, served by Cloudflare Pages (since 2026-09-21). It rebuilds itself from GitHub on every publish and every automatic run. The old address https://candideb99.github.io still works as a mirror. |
-| **The control room (on this laptop)** | double-click `OPEN_CONTROL_ROOM.cmd` (your browser opens at its address, usually http://127.0.0.1:7777; when Windows has reserved that port it moves to 4777 or another) | **Where you do everything.** See what was published, *talk to the paper in plain words and have it change the site*, run the newsroom, remove a story, and publish when you are ready. |
+| **Newsroom on this laptop** | Double-click **Khazendar Newsroom** on the desktop, in this folder or in Start. | Review drafts, inspect published stories, read messages and manage cloud publishing. |
 | The cloud runs | https://github.com/Candideb99/candideb99.github.io/actions | Every automatic run with a table of what it published or rejected and why. |
-| Hermes, the local editor | double-click `TALK_TO_HERMES.cmd` | The older way to talk to an agent, from a black terminal window. The control room's **Chat** tab replaces it and is easier. |
+| Hermes, the local editor | double-click `TALK_TO_HERMES.cmd` | The older way to talk to an agent, from a black terminal window. The site editing chat is available under **Settings → Status**. |
 
 Nothing here uses your GPU. Writing and website control happen via AI providers (Google Gemini is active; Claude, OpenAI, Qwen, and OpenRouter are supported and kept in idle mode; see section 5); the site is built and served by GitHub.
 
@@ -71,7 +71,7 @@ About four times a day (a news round once 4½ hours have passed since the last o
   last, on the control room's Desk under "Daily checks".
 
 You never have to touch it. If a story is wrong, either open the control room on this laptop
-(double-click `OPEN_CONTROL_ROOM.cmd`) and press **Unpublish**, or, from any device, open an issue on
+(the **Khazendar Newsroom** shortcut) and press **Unpublish** (it asks for a second click on the same button), or, from any device, open an issue on
 the repository and write `@claude` followed by the request in plain words (see section 5).
 
 **What the front page does on its own.** The cover shows the day's strongest story and lists the next
@@ -98,33 +98,19 @@ you ever need it.
 
 ## 2d. The control room — the editor's desk
 
-Double-click **`OPEN_CONTROL_ROOM.cmd`**. Three places in the left rail — **Desk**, **Stories**,
-**Settings** — and the Desk opens first. It says, before anything else, that the
-newsroom is running on its own: the next automatic run, the last one, how many stories are live, and
-whether anything waits for you. Under that, **every part of the paper**: each section with today's
-and this week's count and its last story, so you can see at a glance that nothing is being neglected
-(a section quiet for three days is marked *due for one*, and the balancing rule feeds it next).
+Open **Khazendar Newsroom** from its shortcut on the desktop, in this folder or in the Start menu: it opens as a window of its own, with no console. `OPEN_CONTROL_ROOM.cmd` only installs or updates the app (first use, or after its own code changes) and makes those shortcuts. For the browser version use `OPEN_CONTROL_ROOM.cmd --browser`.
 
-**Pause everything** sits in that first band: it stops the cloud from writing and publishing until you
-press Resume, a run in progress included (stories already live stay live). After Resume the next
-round starts within the hour, and nothing missed while paused is written late. Under the coverage strip, **Latest on the site** lists
-the ten newest stories with the same ⋯ menu as the Stories page.
+**Overview** shows cloud publishing status, the last local run report, drafts and pending changes. **Pause** stops cloud writing and publishing, including a running round. **Resume** allows the news clock to start eligible work again. The clock checks hourly and skips missed work. GitHub can delay checks.
 
-You do not have to check anything. The desk exists for the few decisions that are yours:
+The charts use the local archive. Click a day or section to see those stories. After two days without a new story the charts end on the newest archived date and show the date range. **Tools** offers manual sync, site preview and a dry run. The app skips automatic sync when it finds local changes. Review those edits before starting a manual sync or a new draft.
 
-> **read a draft you asked for → Publish or Discard · find a story → open, make it the lead, move it, or unpublish**
+**New draft** starts a news round or a single analysis, explainer, economist’s idea, paper reading or weekly review. Runs you start here wait under **Drafts** for approval. Use **Stories** to search and open a preview, or the ⋯ menu to manage a story. Press **/** to search and **Reset** to clear all filters.
 
-**Get new material.** 📰 News stories — for the whole paper or for one section (الاقتصاد, الأسواق,
-الطاقة, الشركات, التكنولوجيا, دفاع) and how many; 📘 An explainer; 📈 An analysis (of the week, or of one
-section, e.g. defence only); 🔬 A research paper; 🗓 The week's review. Each writes **drafts**. Nothing
-reaches the site until you approve it. A news run takes 20–40 minutes for four stories and the panel
-shows *"2 of 4 written · 1 refused"* while it works, with a Stop button; the others take 3–5 minutes.
+**Schedule** lists the automatic runs and section freshness. **Quality** shows the last report, held stories, weekly checks and lessons. **Messages** holds reader correspondence. **Settings** includes connection status, publishing, models, keys and a link to the site editing chat.
 
 **Where a story goes, and who decides.** The front page is picked by a formula: the **lead** is the
 strongest fresh news story (the editor's importance score, minus a point per 12 hours of age, plus 1.5
-for a photo); the **cover** is the lead plus the four strongest of the freshest twelve; the next five
-run in the **ticker**; everything else sits on its section page and in الأحدث. The live list shows
-each story's place in a *Where* column, and **Make it the lead** overrides the formula for 48 hours
+for a photo); the **cover** is the lead plus the four strongest of the freshest twelve; the archive lists each story's estimated placement from this laptop’s copy in the *Where* column, and **Make it the lead** overrides the formula for 48 hours
 when you want a story on top. The section is chosen by the editor model from the filing guide in
 `src/data/sections.json` (what belongs where, and the confusable cases); when it still gets one
 wrong, **Move to…** on the story's row re-files it in one click, live in a minute. If the same

@@ -83,7 +83,11 @@ Windows and fires it. `TALK_TO_HERMES.cmd` opens an interactive session.
 
 ## Control room
 
-Double-click `OPEN_CONTROL_ROOM.cmd` (or `npm run control`); it opens the browser itself at the port it got: 7777, or 4777 and then any free port when Windows has reserved 7777 (it did on 2026-09-24, in the block 7722-7821). It shows the last run's report, the next scheduled cloud run, every article with its critic score, and buttons to run the newsroom, write an explainer, dry-run, build a local preview, sync, publish local changes, or unpublish a story. It binds to localhost only, obeys only the page it served (a token drawn at every launch; other websites, other host names and framing are refused: CLAUDE.md, Security) and uses no GPU.
+On Windows, open **Khazendar Newsroom** from its shortcut (desktop, Start menu, or this folder): it starts the app directly, with no console window. `OPEN_CONTROL_ROOM.cmd` installs or updates it and makes the shortcuts; the first run builds the desktop app for the current user, using the installed .NET Framework compiler and Edge WebView2 runtime. It downloads the pinned Microsoft WebView2 SDK from NuGet and verifies its SHA-256 digest before extracting the three required libraries; a later update of the app's own code only recompiles it. No administrator access is needed. The executable and its private browser profile live in `%LOCALAPPDATA%\Khazendar\Newsroom`. The app uses this checkout and its Node.js dependencies. Run the launcher again after moving the folder or updating the Windows host.
+
+The window owns its local server. Opening it twice brings back the same window. Finish or stop an active job before closing. On launch it syncs a clean workspace and leaves local edits alone. **Tools → Sync from GitHub** is available for a manual sync. Draft runs also sync before writing. The app preserves the cloud's publishing and pause settings.
+
+For a browser, use `OPEN_CONTROL_ROOM.cmd --browser` on Windows or run `npm run control` and open the loopback address it prints. The server tries port 7777 and alternatives when it is unavailable. The same private interface and session checks apply in both modes. The operator files in `scripts/newsroom/` are separate from the public Astro site.
 
 ## Design and brand
 

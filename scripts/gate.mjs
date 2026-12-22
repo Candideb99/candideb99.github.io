@@ -86,6 +86,11 @@ const safeguards = spawnSync(process.execPath, [path.join("scripts", "pipeline-s
 if (safeguards.status !== 0) fail("the newsroom's safeguards (scripts/pipeline-selftest.mjs)", safeguards.stdout + safeguards.stderr);
 console.log(`[ok] the newsroom's safeguards pass their known cases (${seconds(t)})`);
 
+t = Date.now();
+const desk = spawnSync(process.execPath, ["scripts/newsroom-selftest.mjs"], { cwd: ROOT, encoding: "utf8" });
+if (desk.status !== 0) fail("newsroom app", desk.stdout + desk.stderr);
+console.log(`[ok] newsroom interface, activity and local session (${seconds(t)})`);
+
 // 1c-1. «من زمن الفكرة»: every drawing of an idea's time is free, kept at its size, captioned and printed by its idea
 // (scripts/exhibits-selftest.mjs, 2026-11-22).
 t = Date.now();
