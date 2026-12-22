@@ -21573,6 +21573,69 @@
           "noted": []
         }
       ]
+    },
+    "iraq-oil-profit-sharing-contracts-basra-exports-434f77": {
+      "at": "2026-12-22T19:47:58.929Z",
+      "title": "العراق يتجه إلى تقاسم مكاسب صعود النفط مع الشركات الأجنبية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 46,
+            "checked": 46,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 13,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 26,
+              "field": "body",
+              "class": "attribution",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "ويستهدف العراق الآن طاقة تقارب 1.8 مليون برميل يومياً من مجنون وغرب القرنة 2، أي أكثر من ضعف إنتاجهما الحالي، بحسب مكتب رئيس الوزراء علي الزيدي.",
+              "quote": "وقال مكتب رئيس الوزراء علي الزيدي في بيان في 16 ديسمبر إن الطاقة الإنتاجية المستهدفة للحقلين تقارب 1.8 مليون برميل يومياً. وتزيد هذه الطاقة على ضعف إنتاج الحقلين الحالي.",
+              "source": "Khazendar",
+              "sourceN": 1,
+              "correction": "The prime minister's office is cited only for the target of about 1.8 million barrels per day; the comparison with more than double current output is the source article's own statement, not attributed to the office."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 47,
+            "checked": 47,
+            "supported": 34,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 13,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
