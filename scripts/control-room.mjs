@@ -640,10 +640,10 @@ async function health() {
       tokenSet: Boolean(local.CLAUDE_CODE_OAUTH_TOKEN),
       cloudKeySet: /ANTHROPIC_API_KEY/.test(secrets),
       cloudTokenSet: /CLAUDE_CODE_OAUTH_TOKEN/.test(secrets),
-      model: local.KHAZENDAR_CLAUDE_MODEL || (activeProvider === "claude" ? local.KHAZENDAR_MODEL : "") || "claude-opus-5-5",
+      model: local.KHAZENDAR_CLAUDE_MODEL || (activeProvider === "claude" ? local.KHAZENDAR_MODEL : "") || "claude-opus-5-6",
       // The current Claude models (the 3.5 models of 2024 offered here until 2026-10-31 are retired: chosen, the newsroom
       // would stop).
-      models: ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"],
+      models: ["claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-haiku-5-5"],
     },
     openai: {
       id: "openai",
@@ -838,7 +838,7 @@ async function startChat(message) {
     const args = [...CLI.slice(1), "-p", "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits", "--append-system-prompt", CHAT_RULES];
     // The chat runs Claude Code, so its model is a Claude model; "Default (same as newsroom)" is the newsroom's own (until
     // 2026-10-31 it passed none, and the CLI's own default answered; the menu also offered Gemini and GPT models it cannot run).
-    args.push("--model", /^claude-/.test(keys.KHAZENDAR_CHAT_MODEL ?? "") ? keys.KHAZENDAR_CHAT_MODEL : keys.KHAZENDAR_CLAUDE_MODEL || "claude-opus-5-5");
+    args.push("--model", /^claude-/.test(keys.KHAZENDAR_CHAT_MODEL ?? "") ? keys.KHAZENDAR_CHAT_MODEL : keys.KHAZENDAR_CLAUDE_MODEL || "claude-opus-5-6");
     // The conversation is resumed only once Claude Code has said it exists (every line it prints carries its session):
     // an id kept from a run that never started made every later message resume a conversation that was not there.
     if (chat.sessionId) args.push("--resume", chat.sessionId);
@@ -1396,8 +1396,8 @@ code{background:var(--paper-3);padding:2px 6px;font-size:13px;border-radius:2px}
       <label style="display:none"><span>Model for the site-change chat</span>
         <select id="chatModel">
           <option value="">Default (same as newsroom)</option>
-          <option value="claude-opus-5-5">Claude Opus 5.5</option>
-          <option value="claude-sonnet-5-5">Claude Sonnet 5.5</option>
+          <option value="claude-opus-5-6">Claude Opus 5.6</option>
+          <option value="claude-sonnet-5-6">Claude Sonnet 5.6</option>
           <option value="claude-haiku-5-5">Claude Haiku 5.5</option>
         </select>
       </label>
@@ -2032,7 +2032,7 @@ fetch('/changes').then(function(r){return r.json()}).then(renderChanges);
 // served: a token drawn fresh at every launch goes with every request, the address asked for must be the desk's own,
 // a request a browser marks as sent by another site is refused, and the desk's page cannot be framed.
 const DESK_TOKEN = randomBytes(32).toString("hex");
-/** gemini-3.8-flash, claude-opus-5-5, google/gemini-3.8-flash:free: what a model name may contain, and nothing else. */
+/** gemini-3.8-flash, claude-opus-5-6, google/gemini-3.8-flash:free: what a model name may contain, and nothing else. */
 const MODEL_NAME = /^[A-Za-z0-9][A-Za-z0-9._:/@-]{0,127}$/;
 const SECURITY_HEADERS = {
   "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'none'",

@@ -342,8 +342,61 @@ export function readoutRoute(draft, warnings, { floor, room }) {
   return { send, short, withheld: !send, left };
 }
 
-function structureFaults({ kind, lede, body }) {
+/** The most words a lesson runs, lede and body (its brief asks for 400-600; structureFaults()). */
+export const LESSON_MAX_WORDS = 650;
+/** An analysis's (its brief asks for 500-700). */
+export const ANALYSIS_MAX_WORDS = 780;
+/** A word's root, near enough to tell whether two sentences speak of one thing. */
+const rootOf = (w) => w.replace(/^[وفبلك](?=.{4})/, "").replace(/(?:ها|هم|ات|ون|ين|ان|ية|ة|ه|ي)$/, "").slice(0, 4);
+const rootsOf = (text) => new Set(contentWords(text).map(rootOf));
+const ASKING = /^(?:لماذ|كيف|ماذا|متى|أين|هل|كم)/;
+
+/**
+ * A published news headline an analysis's headline says again, or null: half the words of the shorter, five or more. Over
+ * the 24 analyses since 30 October it finds four, each the news story of the day before; at four words it also paired Saudi
+ * Arabia's oil revenue with a software company's profit.
+ */
+export function titleEcho(title, newsTitles) {
+  const mine = rootsOf(title);
+  let best = null;
+  for (const t of newsTitles ?? []) {
+    const theirs = rootsOf(t);
+    const shared = [...mine].filter((w) => theirs.has(w)).length;
+    const share = shared / Math.max(1, Math.min(mine.size, theirs.size));
+    if (shared >= 5 && share >= 0.5 && (!best || share > best.share)) best = { t, share };
+  }
+  return best?.t ?? null;
+}
+
+/** A size said in words: «عُشر قيمة بضاعته», «ضعفي ما كان» answer «كم» as a figure does. */
+const SIZE_WORD = /(?<![\p{L}\p{M}])(?:و|ف|ب|ل|ك)?(?:ال)?(?:نصف|ثلث|ثلثا|ثلثي|ثلثَي|ربع|خُمس|خمس|خُمسي|سدس|سُدس|ثُمن|عُشر|عشر|ضعف|ضعفا|ضعفي|ضعفَي|ضعفين|أضعاف|مثلي|مثلَي|أمثال)(?![\p{L}\p{M}])/u;
+
+/**
+ * How a lesson is built (2026-12-22; the owner: "was it too wordy?", and of the lesson of 17 December, "says too little or just
+ * recites news again"). Measured over the 34 since 23 October: 470 words in the middle one before the textbook rebuild of
+ * 8 November, 740 after it; 9 of the 11 sections of 17-20 December opened on a question; and a last paragraph that shares at
+ * most one word with the headline, 10 of the 30 newest, in seven of the ten read stopped on an analyst, a tanker fire or a
+ * release calendar where the answer should stand (Iran's «فكم هوى نفطها؟» among them). An idea piece keeps its own length.
+ */
+function lessonFaults({ title, lede, body, idea }) {
   const found = [];
+  const blocks = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const paras = blocks.filter((p) => !/^#/.test(p));
+  const total = wordsIn(lede) + paras.reduce((n, p) => n + wordsIn(p), 0);
+  if (!idea && total > LESSON_MAX_WORDS) found.push(`${STRUCTURE} الشرح ${total} كلمة وحدّه 600؛ احذف ما لا يحتاجه الجواب: تعريف لا يستعمله، وطريقة قياس لا يقوم عليها، وحدود التشبيه، ومثال ثانٍ على الفكرة نفسها، وتحفظ على رقم من أرقامنا، وفقرة من الخبر. احذف الجملة ولا تختصرها، وأبقِ الخطوة التي تصل السبب بالنتيجة.`);
+  const openers = blocks.filter((p, i) => !/^#/.test(p) && (i === 0 || /^#/.test(blocks[i - 1])) && /؟/.test(p.split(/(?<=[.؟!])\s+/).slice(0, 2).join(" ")));
+  if (openers.length >= 2) found.push(`${STRUCTURE} ${openers.length} أقسام تبدأ بسؤال («${openers[0].split(/\s+/).slice(0, 7).join(" ")}…»)، فيُقرأ الشرح قائمة أسئلة وأجوبة؛ ابدأ كل قسم بجملة تكمل ما قبلها وتحمل جوابه، ولا يبقَ في المتن كله أكثر من سؤال واحد.`);
+  const last = paras.at(-1) ?? "";
+  const asked = [...rootsOf(title)].filter((w) => !ASKING.test(w));
+  const met = asked.filter((w) => rootsOf(last).has(w)).length;
+  const size = /(?<![\p{L}\p{M}])(?:و|ف)?كم(?![\p{L}\p{M}])/u.test(title);
+  if (last && asked.length >= 5 && (met <= 1 || (size && !/\d/.test(normalizeDigits(last)) && !SIZE_WORD.test(last)))) found.push(`${STRUCTURE} الفقرة الأخيرة («${last.split(/\s+/).slice(0, 8).join(" ")}…») لا تجيب عن سؤال العنوان؛ اختم بجوابه في جملتين أو ثلاث بكلمات السؤال نفسها${size ? "، ومعه الرقم الذي يسأل عنه وما يقوم عليه من افتراض" : ""}، ولا يأتِ بعده رأي ولا موعد ولا خبر.`);
+  return found;
+}
+
+function structureFaults({ kind, title = "", lede, body, idea = false }) {
+  const found = [];
+  if (kind === "explainer") return lessonFaults({ title, lede, body, idea });
   const heads = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
   const ledeWords = wordsIn(lede);
   if (kind === "news") {
@@ -369,6 +422,8 @@ function structureFaults({ kind, lede, body }) {
   }
   if (kind === "analysis") {
     if (heads.length > 3) found.push(`${STRUCTURE} ${heads.length} عناوين فرعية، والتحليل حجة واحدة من ثلاث خطوات على الأكثر؛ القسم الذي يروي خبراً آخر من أخبار الأسبوع وليس خطوة في حجة العنوان يُحذف، ويبقى من وقائعه ما تحتاجه الحجة في جملة حيث تحتاجه.`);
+    const total = ledeWords + wordsIn(body.replace(/^##\s.*$/gm, ""));
+    if (total > ANALYSIS_MAX_WORDS) found.push(`${STRUCTURE} التحليل ${total} كلمة وحدّه 700؛ احذف ما لا يخطو بالحجة إلى عنوانها: تفصيل من خبر منشور، أو قول ثانٍ في المعنى نفسه، أو خلفية يعرفها من قرأ الخبر.`);
     if (ledeWords > 75) found.push(`${STRUCTURE} مقدمة التحليل ${ledeWords} كلمة؛ هي جملتان أو ثلاث بأقل من 60 كلمة تقول الحجة مسنودة بواقعتها الأولى، وما زاد ينتقل إلى أول المتن.`);
   }
   // A reading opens on what was found (PAPER_CREDIT, write.mjs): all 11 published to November printed their authors' names in
@@ -620,6 +675,18 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true }
   const ledeWords = lede.trim().split(/\s+/).filter(Boolean).length;
   if (news && ledeWords > 55) issues.push(`المقدمة طويلة (${ledeWords} كلمة)؛ اجعلها جملتين إلى ثلاث بأقل من 45 كلمة: الفعل، الفاعل، الرقم، السبب.`);
 
+  // The card's second line and the box, each one breath (2026-12-22): on 17-20 December a dek ran 31 words round a contract's
+  // terms and four boxes 61 to 79; a count of seven digits or more is read by no one («5,430,421,875 سهماً»), and the desks
+  // round it. The desk's trade: its guard knows a rounded count for the same fact.
+  if (news) {
+    const dekWords = dek.trim().split(/\s+/).filter(Boolean).length;
+    if (dekWords > 26) warnings.push(`السطر التمهيدي ${dekWords} كلمة؛ جملة واحدة بأقل من 24 تقول أهم ما يكمل العنوان، وما زاد مكانه المتن إن لم يكن فيه.`);
+    const boxWords = box.trim().split(/\s+/).filter(Boolean).length;
+    if (boxWords > 60) warnings.push(`«لماذا يهمّ» ${boxWords} كلمة؛ نتيجة واحدة في جملتين أو ثلاث بأقل من 55 كلمة، ولا تُعد فيها وقائع قالها المتن.`);
+    const raw = [...new Set(normalizeDigits(`${lede}\n${body}`).match(/(?<![\d.,])\d{1,3}(?:,\d{3}){2,}(?![\d,])/g) ?? [])];
+    if (raw.length) warnings.push(`عدد بخاناته كلها («${raw.slice(0, 2).join("»، «")}») لا يُقرأ؛ قرّبه بكلمة مقياسه («نحو 5.43 مليار سهم»)، وإن كان يعيد عدداً مقرّباً ذُكر قبله فاحذفه.`);
+  }
+
   // Sentences that run past forty words are translation, not Arabic news.
   const sentences = sentencesOf(body);
   const long = sentences.filter((s) => s.split(/\s+/).length > 45);
@@ -861,7 +928,7 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true }
   const second = kind === "analysis" ? /(?<![؀-ۿ])(?:فيما|بينما)(?![؀-ۿ])|[،؛]\s*و?أما(?![؀-ۿ])/ : /(?<![؀-ۿ])(?:فيما|بينما)(?![؀-ۿ])/;
   if (second.test(dek)) (kind === "analysis" ? issues : warnings).push(kind === "analysis" ? `الوصف الفرعي يضيف فكرة ثانية بـ«فيما/بينما» أو «أما… فـ»؛ وصف التحليل جملة واحدة تقول خلاصته: من يربح أو يخسر وماذا.` : `الوصف الفرعي يضيف تطوراً ثانياً بـ«فيما/بينما»؛ الوصف الفرعي جملة واحدة عن الخبر نفسه.`);
   // How the piece is built (structureFaults() above): handed to the revision, never to the desk.
-  warnings.push(...structureFaults({ kind, lede, body }));
+  warnings.push(...structureFaults({ kind, title, lede, body, idea: Boolean(draft.lessonPlan?.idea) }));
   // The same hedge again and again («والأرجح… والأرجح… فالأرجح»): 8 of the 27 published analyses said «الأرجح» three times
   // or more, against one news story of 478; the critic asks a reading to be framed as one, and the hedge rule above offered
   // «والأرجح أن» as the alternative. The desk keeps every hedge (its guard) but words each one differently.

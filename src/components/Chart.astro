@@ -87,6 +87,13 @@ const PAD = bareColumns
   ? { top: 28, right: 12, bottom: 8, left: 12 }
   : narrow ? { top: 22, right: 16, bottom: 8, left: 66 } : compact ? { top: 22, right: 16, bottom: 8, left: 56 } : { top: 28, right: 24, bottom: 10, left: 76 };
 PAD.bottom += below;
+// A line prints its last value to the right of its last point: the margin holds that label whole. «3.88%» was cut at the
+// edge of a phone (2026-12-22, the first chart of policy rates; one decimal had always fitted).
+if (chart.type === "line" && chart.series.length <= 3) {
+  const longest = Math.max(...chart.series.map((s) => markValue(s.values[s.values.length - 1]).length));
+  const halfSlot = (W - PAD.left - PAD.right) / Math.max(1, n) / 2;
+  PAD.right = Math.max(PAD.right, Math.ceil(12 + longest * TEXT * 0.6 - halfSlot * 0.9));
+}
 const plotW = W - PAD.left - PAD.right;
 const slot = plotW / n;
 const x = (i: number) => PAD.left + slot * i;

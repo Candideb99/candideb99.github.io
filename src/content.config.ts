@@ -79,13 +79,15 @@ const worked = z
   .object({
     title: z.string(),
     formula: z.string(),
-    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "per_quarter", "annualized"]),
+    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "per_quarter", "annualized", "weighted_part"]),
     // One term for a recovery (the fall it undoes, lib/lesson.mjs WORKED_OPS), two or more for the rest. A term the
     // stories do not give is `assumed`, round, and marked on the page (2026-11-24).
     terms: z.array(z.object({ label: z.string(), value: z.number(), unit: z.string().default(""), assumed: z.boolean().optional() })).min(1).max(6),
     // A share or a ratio of one thing on two scales, its figures on one scale for the working line (2026-11-24).
     operands: z.array(z.number()).optional(),
     result: z.object({ label: z.string(), value: z.number(), unit: z.string().default("") }),
+    // The same sum under one or two other values of its assumed term, computed by code (2026-12-22).
+    vary: z.array(z.object({ value: z.number(), result: z.number() })).max(2).optional(),
     hypothetical: z.boolean().default(false),
     // The step a part prints in, after that step's first paragraph (2026-11-08); without one, the page's default place.
     section: z.number().int().min(1).max(4).nullable().optional(),
@@ -148,6 +150,39 @@ const diagram = z
       inflows: z.array(flow).min(1).max(3),
       outflows: z.array(flow).min(1).max(3),
       net: z.number(),
+    }),
+    // Two levels and the distance between them, a total and its parts, a price round a piece of news (2026-12-22).
+    z.object({
+      type: z.literal("gap"),
+      title: z.string(),
+      caption: z.string().default(""),
+      section: z.number().int().min(1).max(4).nullable().optional(),
+      unit: z.string().default(""),
+      low: z.string(),
+      high: z.string(),
+      points: z.array(z.object({ label: z.string(), low: z.number(), high: z.number(), gap: z.number() })).min(1).max(3),
+    }),
+    z.object({
+      type: z.literal("parts"),
+      title: z.string(),
+      caption: z.string().default(""),
+      section: z.number().int().min(1).max(4).nullable().optional(),
+      unit: z.string().default(""),
+      whole: flow,
+      parts: z.array(z.object({ label: z.string(), value: z.number(), rest: z.boolean().optional() })).min(2).max(4),
+      assumed: z.boolean().optional(),
+    }),
+    z.object({
+      type: z.literal("path"),
+      title: z.string(),
+      caption: z.string().default(""),
+      section: z.number().int().min(1).max(4).nullable().optional(),
+      shape: z.enum(["priced_in", "gradual", "overshoot", "fade"]),
+      direction: z.enum(["up", "down"]).default("up"),
+      y: z.string(),
+      news: z.string(),
+      event: z.string(),
+      level: z.string().optional(),
     }),
     z.object({
       type: z.literal("chain"),

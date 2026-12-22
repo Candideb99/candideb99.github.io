@@ -375,17 +375,20 @@ const EXPLAINER_SYSTEM = `You are the explainers editor of خازندار, an Ar
  * explainers came out as textbook entries priced in «وحدات نقدية» under jargon headlines (the owner, on four of them:
  * "looks like ai badly written topics with bad headlines that is even more confusing").
  */
-export async function selectExplainerTopic({ recentArticles, existingExplainers, log, subject = null }) {
+export async function selectExplainerTopic({ recentArticles, olderArticles = [], existingExplainers, log, subject = null }) {
   const user = `Recent خازندار news (exact title — lede):
 ${recentArticles.map((a) => `- ${a.title} — ${truncate(a.lede ?? "", 220)}`).join("\n") || "- (none)"}
 
-Explainers already published (do not ask their questions again):
+${olderArticles.length ? `Older خازندار news, titles only (never a question's origin; a figure the answer needs may come from one):
+${olderArticles.map((a) => `- ${a.title}`).join("\n")}
+
+` : ""}Explainers already published (do not ask their questions again):
 ${existingExplainers.map((t) => `- ${t}`).join("\n") || "- (none)"}
 
 ${subject ? `This explainer replaces Khazendar's earlier one on the same subject, which asked «${subject}» as a textbook would. Keep that subject: choose the question on it that readers of one of these stories are left asking, in their words, never the textbook's.
-` : ""}Choose ONE question that readers of one of these stories are left asking: the mechanism, the term or the consequence behind the news that the story itself does not explain. It must be a question many readers share, answerable from standard economics plus the facts in the stories, and not one the explainers above have answered. The answer is taught as a lesson a layperson can follow and a student of economics finds deep enough (the owner, 2026-11-08: "like economics textbooks with graphs, mathematics and everything", "bachelor and master degree students level", "it should be for layperson too"), so of two such questions choose the one a first economics course would teach with a figure or a sum on the stories' own numbers: a price moved by supply and demand, money flowing into and out of something, one change leading to the next.
+` : ""}Choose ONE question that readers of one of these stories are left asking: the mechanism, the term or the consequence behind the news that the story itself does not explain. It must be a question many readers share, answerable from standard economics plus the facts in the stories, and not one the explainers above have answered. The answer is taught as a lesson a layperson can follow and a student of economics finds deep enough (the owner, 2026-11-08: "like economics textbooks with graphs, mathematics and everything", "bachelor and master degree students level", "it should be for layperson too"), so of two such questions choose the one a first economics course would teach with a figure or a sum on the stories' own numbers: a price moved by supply and demand, money flowing into and out of something, two levels that do not close up, what a total is made of, a price that moves before its cause. ANSWERABLE: before you choose it, find the answer in these stories' own figures. A question of size (كم، إلى أي حد) only when they give the size, or everything but one value a round assumption can stand for; a comparison only when they give both sides, and then the story with the other side's figure is among the pegs or the older ones.
 Best is a puzzle the news itself sets, two facts that seem not to add up or a figure that does not mean what it seems to, since the piece is told as the story of its answer and its headline stays this question. Write the question as that reader would say it, in everyday Arabic. A reader cannot ask about a term he has not learned yet, so a term the answer has to teach stays out of the question unless the news headline itself used it. The form, not the subject: «لماذا لا يرتفع سعر الخبز في اليوم الذي يهبط فيه الجنيه؟»; the subject comes from the list above.
-Return JSON: {"question_ar":"<the question, ending in «؟», at most 14 words>","answer_ar":"<the short answer, one Arabic sentence>","concept_ar":"<the concept the answer turns on, in Arabic>","concept_en":"<the same in English>","peg_titles":["<1-3 exact titles from the list above whose facts raise the question; the first is the story the explainer opens on>"]}`;
+Return JSON: {"question_ar":"<the question, ending in «؟», at most 14 words>","answer_ar":"<the short answer, one Arabic sentence>","concept_ar":"<the concept the answer turns on, in Arabic>","concept_en":"<the same in English>","peg_titles":["<1-3 exact titles from the recent list whose facts raise the question; the first is the story the explainer opens on>"],"background_titles":["<0-2 exact titles from the older list, only for a figure the answer needs and the pegs lack; empty when they have it all>"]}`;
   const { data, model } = await chat({
     role: "editor",
     system: EXPLAINER_SYSTEM,
@@ -398,7 +401,9 @@ Return JSON: {"question_ar":"<the question, ending in «؟», at most 14 words>"
       if (!matchTitles(d.peg_titles, recentArticles, 3).length) throw new Error("peg_titles names no story of the list");
     },
   });
-  return { topic: data, related: matchTitles(data.peg_titles, recentArticles, 3), model };
+  const related = matchTitles(data.peg_titles, recentArticles, 3);
+  const background = matchTitles(data.background_titles, olderArticles, 2).filter((a) => !related.includes(a));
+  return { topic: data, related, background, model };
 }
 
 const IDEA_SYSTEM = `You are the editor of «الفكر الاقتصادي», the weekly page of خازندار, an Arabic economics publication, that explains one economist's idea through a story of the week. You answer with one JSON object only.`;
@@ -484,10 +489,10 @@ ANALYSES ALREADY PUBLISHED (do not choose a theme that repeats one of these):
 ${existingAnalyses.map((t) => `- ${t}`).join("\n") || "- (none)"}
 
 TASK
-Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what a defence deal means for a local industry. Prefer themes with concrete figures in the stories, direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story. The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
+Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what a defence deal means for a local industry. Prefer themes with concrete figures in the stories, direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story, nor one whose answer a story already reports from its own source (a rating agency's outlook is the news; what it leaves unsaid for one country, one payer or one budget may be an analysis). Say in "adds" the one thing the piece will say that no story above says; when you cannot, choose another question. Two events joined only by the week they fell in are two subjects. The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
 
 Return JSON:
-{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
+{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","adds":"<one Arabic sentence: what this analysis says that none of the stories above says, drawn from their facts together>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
   let related = [];
   const { data, model } = await chat({
     role: "editor",
@@ -499,6 +504,7 @@ Return JSON:
     log,
     validate: (d) => {
       if (!d?.theme_ar || !d?.question_ar) throw new Error("theme or question missing");
+      if (!String(d.adds ?? "").trim()) throw new Error('"adds" is empty: say what the analysis says that no story says, or choose another question');
       // Four at most (2026-11-11): the analyses handed four or five stories told them one after another.
       related = matchTitles(d.related_titles, recentArticles, ANALYSIS_STORIES);
       if (related.length < 2) throw new Error(`fewer than two related_titles match the coverage list (${related.length})`);
@@ -510,6 +516,7 @@ Return JSON:
     question_ar: String(data.question_ar).trim(),
     related_titles: related.map((a) => a.title),
     hook: String(data.hook ?? "").trim(),
+    adds: String(data.adds ?? "").trim(),
     angle: String(data.angle ?? "").trim(),
   };
   return { topic, related, model };

@@ -51,9 +51,10 @@ function partSignature(part) {
     part.title, part.caption, part.center, part.price, part.quantity, part.supply, part.demand, part.result?.label,
     part.control?.label, part.control?.gap, part.wedge?.label, part.x, part.y, part.label, part.second?.label, part.longRun?.label,
     ...(part.marks ?? []).map((m) => m.label), ...(part.terms ?? []).map((t) => t.label), ...(part.inflows ?? []).map((f) => f.label),
-    ...(part.outflows ?? []).map((f) => f.label), ...(part.steps ?? []),
+    ...(part.outflows ?? []).map((f) => f.label), ...(part.steps ?? []), part.low, part.high, part.whole?.label, part.news, part.event, part.level,
+    ...(part.points ?? []).map((p) => p.label), ...(part.parts ?? []).map((p) => p.label),
   ].filter(Boolean).join(" ");
-  const values = [...(part.terms ?? []).map((t) => t.value), ...(part.inflows ?? []).map((f) => f.value), ...(part.outflows ?? []).map((f) => f.value), ...(part.rows ?? []).flatMap((r) => [r.price, r.demand, r.supply]), part.equilibrium?.price, part.equilibrium?.quantity].filter((v) => v !== undefined);
+  const values = [...(part.terms ?? []).map((t) => t.value), ...(part.inflows ?? []).map((f) => f.value), ...(part.outflows ?? []).map((f) => f.value), ...(part.rows ?? []).flatMap((r) => [r.price, r.demand, r.supply]), part.equilibrium?.price, part.equilibrium?.quantity, ...(part.points ?? []).flatMap((p) => [p.low, p.high, p.gap]), part.whole?.value, ...(part.parts ?? []).map((p) => p.value)].filter((v) => v !== undefined);
   // The formula's words help (its constants, «× 100», are no figure of the story).
   return { words: words(`${strings} ${part.formula ?? ""}`), figures: figures(`${strings} ${values.join(" ")}`) };
 }

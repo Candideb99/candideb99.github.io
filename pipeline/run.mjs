@@ -32,7 +32,7 @@ import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writ
 import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
 import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, programmaticChecks, TEXT_SUM, WORKED_LOST } from "./lib/verify.mjs";
-import { asksForWorked, unshownResults } from "./lib/lesson.mjs";
+import { asksForWorked, assumedResults, lessonResults, unshownResults } from "./lib/lesson.mjs";
 import { READOUT, readoutRoute, structural } from "./lib/style.mjs";
 import { copyEdit } from "./lib/copydesk.mjs";
 import { keptBlock, lessonsBlock, lessonsHash, loadLessons } from "./lib/lessons.mjs";
@@ -45,7 +45,7 @@ import { saveSnapshot } from "./lib/snapshots.mjs";
 import { pickImage } from "./lib/images.mjs";
 import { photoFree, usedPhotos } from "./lib/photo-key.mjs";
 import { cleanTags, storyText as tagsText } from "./lib/tags.mjs";
-import { ARTICLES_DIR, buildSlug, loadExistingArticles, mergeNewsRefresh, mergeRewrite, recentNews, serializeArticle, weekStories } from "./lib/article.mjs";
+import { ARTICLES_DIR, buildSlug, loadExistingArticles, mergeNewsRefresh, mergeRewrite, olderNews, recentNews, serializeArticle, weekStories } from "./lib/article.mjs";
 import { usage as llmUsage } from "./lib/llm.mjs";
 import { accountRefused } from "./lib/refusals.mjs";
 import { USER_AGENT, domainOf, fetchPublic, fingerprint, hoursSince, isoNow, readState, restoredFigures, sleep } from "./lib/util.mjs";
@@ -1140,7 +1140,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // So does a reading whose lede names its researchers before it has said what they found (2026-12-16).
   // A sum worked in the text with no worked example to show it (`TEXT_SUM`, 2026-11-24) goes the same way.
   // So does a worked example the calculator refused or the checks dropped, with the reason (`WORKED_LOST`, 2026-12-17).
-  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
+  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)).concat(structural(c.warnings)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
   const straightOut = review.verdict === "publish" && review.score >= 6 && checks.ok && !offPlan(checks).length;
   if (!straightOut) {
@@ -1158,6 +1158,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
     ({ draft, checks } = lastCut(draft, checks, { sources: checkSources ?? [], as: cutAs, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     ({ draft, checks } = await lastDeskPass(draft, checks, { sources: checkSources ?? [], kind: deskKind, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
+    ({ draft, checks } = sentenceCut(draft, checks, { recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     draft = keepTitle(draft);
     if (!checks.ok) {
       entry.outcome = `rejected after revision: ${checks.issues.join(" | ")}`;
@@ -1187,7 +1188,10 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         // its mend pasted the critic's suggested «0.1 … 8.6% … 0.86%» as a bare result; `mendAddsTextSum()`).
         const recheck = (d) => {
           const c = programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles });
-          const back = restoredFigures(reviewed, revisedDraft, d, mendIssues.join(" "));
+          // A figure the worked example now computes is the calculation asked for, not one brought back: the Iran lesson's
+          // mend, asked for the sum, was refused for the 72% the revision had cut for want of it (2026-12-18).
+          const worked = [...lessonResults(d.worked, d.diagram), ...assumedResults(d.worked)].join(" ");
+          const back = restoredFigures(reviewed, revisedDraft, d, `${mendIssues.join(" ")} ${worked}`);
           const sum = mendAddsTextSum(checks, c);
           const added = [...(back.length ? [`الإصلاح الأخير أعاد رقماً حذفته المراجعة: ${back.join("، ")}`] : []), ...(sum ? [sum] : [])];
           return added.length ? { ...c, ok: false, issues: [...c.issues, ...added] } : c;
@@ -1197,6 +1201,9 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         // As a news story's mend (2026-10-28): one more desk pass before a mend is thrown away for the desk's fault.
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = lastCut(mended, mendedChecks, { sources: checkSources ?? [], as: cutAs, recheck }));
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, recheck }));
+        // And the sentence cut a news story's mend has had since 22 November: the yen lesson's mend, which had put right its
+        // critic's findings, was thrown away for one sentence over the length limit, and the draft carrying them went out.
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = sentenceCut(mended, mendedChecks, { recheck }));
         mended = keepTitle(mended);
         if (mendedChecks.ok) {
           draft = mended;
@@ -1341,9 +1348,9 @@ function runExplainer() {
       log("not enough recent coverage to anchor an explainer");
       return { report, published: 0 };
     }
-    const { topic, related, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, existingExplainers: explainers, log });
-    log(`explainer question: ${topic.question_ar} (${topic.concept_en}); opens on "${related[0]?.title}"`);
-    const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, log });
+    const { topic, related, background, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, olderArticles: olderNews(existing, recent), existingExplainers: explainers, log });
+    log(`explainer question: ${topic.question_ar} (${topic.concept_en}); opens on "${related[0]?.title}"${background.length ? `; a figure from "${background.map((a) => a.title).join('", "')}"` : ""}`);
+    const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, background, log });
     // A chart of official data when one shows what the piece explains (the owner, 2026-09-24: "explainers usually add
     // graphs"); Claude chooses from a menu, code fetches the figures from the IMF or the World Bank.
     const dataChart = await chartFor(draft);
@@ -1352,9 +1359,9 @@ function runExplainer() {
       kind: "explainer",
       section: "explainers",
       draft,
-      sources: internalSources(related),
+      sources: internalSources([...related, ...background]),
       // Since 2026-10-23 an explainer opens on the stories that raised its question, so it is checked against them.
-      checkSources: internalSources(related, { withText: true }),
+      checkSources: internalSources([...related, ...background], { withText: true }),
       recentTitles: explainers,
       story: { angle: question },
       headlineHint: topic.concept_en,
@@ -1439,7 +1446,9 @@ function runAnalysis() {
       log("not enough recent coverage to anchor an analysis");
       return { report, published: 0 };
     }
-    const { topic, related, model: editorModel } = await selectAnalysisTopic({ recentArticles: recent, existingAnalyses: analyses, log });
+    const told = existing.filter((a) => a.kind === "analysis").slice(0, 40).map((a, i) => (i < 6 && a.subtitle ? `${a.title} — ${a.subtitle}` : a.title));
+    const { topic, related, model: editorModel } = await selectAnalysisTopic({ recentArticles: recent, existingAnalyses: told, log });
+    log(`analysis adds: ${topic.adds}`);
     log(`analysis theme: ${topic.theme_ar} (${topic.theme_en}); question: ${topic.question_ar}`);
     for (const a of related) log(`  related: ${a.title}`);
     const sources = internalSources(related, { withText: true });
@@ -1716,17 +1725,17 @@ async function rewriteExplainer(old, { existing, report, replace }) {
     return { report, published: 0 };
   }
   const explainers = existing.filter((a) => a.kind === "explainer").map((a) => a.title);
-  const { topic, related, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, existingExplainers: explainers, subject: old.title, log });
+  const { topic, related, background, model: editorModel } = await selectExplainerTopic({ recentArticles: recent, olderArticles: olderNews(existing.filter((a) => age(a) >= 0), recent, { at }), existingExplainers: explainers, subject: old.title, log });
   log(`explainer question: ${topic.question_ar} (${topic.concept_en}); opens on "${related[0]?.title}"`);
-  const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, log, today: old.publishedAt });
+  const { draft, model: writerModel, question } = await writeExplainer({ topic, relatedArticles: related, background, log, today: old.publishedAt });
   const dataChart = await chartFor(draft);
   if (dataChart) Object.assign(draft, { chart: dataChart, dataChart: true });
   return finishHubPiece({
     kind: "explainer",
     section: "explainers",
     draft,
-    sources: internalSources(related),
-    checkSources: internalSources(related, { withText: true }),
+    sources: internalSources([...related, ...background]),
+    checkSources: internalSources([...related, ...background], { withText: true }),
     recentTitles: explainers,
     story: { angle: question },
     headlineHint: topic.concept_en,

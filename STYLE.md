@@ -286,7 +286,7 @@ has exactly our template. Now:
   its sources and are checked like an analysis's (`programmaticChecks()`); a paragraph that announces a hypothesis
   («لو…»، «لنفترض…») may compute its own numbers. The researcher who plans it, the first to read the stories whole, may
   narrow what the question takes as given to what they report, and nothing else in it (`heldQuestion()`). No fixed sections: at most three subheads, each the reader's next
-  question or its answer stated as a fact; the piece ends on the last thing the reader needs or the next dated event. 450-700 words.
+  question or its answer stated as a fact; the last paragraph answers the headline in its own words, with its figure when it asks for one, and nothing follows it. 400-600 words since 2026-12-22, two terms at most, no section opening on a question, and a figure that shows the answer itself (a gap, a total's parts, a price before and after the news) before supply and demand.
 - **A paper reading leads with the finding in plain words**; a statistic is translated before it is given and never
   sits in the headline, dek or box; the method gets the paragraph the reader needs to trust the number; the paper's
   caveats keep a paragraph of their own; no academic labels. 400-600 words (Reuters' write-ups of a Fed paper run about 300).
@@ -302,7 +302,7 @@ has exactly our template. Now:
 - **Analyses have no fixed sections either** (the second audit, the same day: all 12 ran ما الذي تغيّر / من يربح ومن
   يخسر / السيناريوهات / ما الذي نراقبه and closed on «نراقب»). The argument is stated positively, never against a claim
   nobody made («لا… وحده»); a scenario appears only where the stories show a real fork; the piece ends on the next
-  dated decision or the last fact the argument needs. 600-900 words. Every hub piece's last review findings are mended
+  dated decision or the last fact the argument needs. 500-700 words, saying something none of its stories says. Every hub piece's last review findings are mended
   before publication, and analyses, paper readings and the weekly pass the check before publication as news does.
 - **A news outlet's arithmetic is not a fact**: an average or share it computed is recomputed or left out, a share keeps
   its base, and «المصدران» says whose sources they are. «رفع الدعم» means removing a subsidy: «زيادة الدعم» for a rise.

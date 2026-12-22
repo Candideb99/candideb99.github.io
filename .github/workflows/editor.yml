@@ -132,7 +132,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
-          KHAZENDAR_CLAUDE_MODEL: ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-5' }}
+          KHAZENDAR_CLAUDE_MODEL: ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-6' }}
           KHAZENDAR_CLAUDE_EFFORT: ${{ vars.KHAZENDAR_CLAUDE_EFFORT || 'xhigh' }}
         run: |
           if [ -n "$SLUGS" ]; then node pipeline/backfill-images.mjs --only="$SLUGS" || echo "The picture search failed; the stories run as text."; fi
@@ -219,11 +219,11 @@ jobs:
           # The commands a fix needs, and nothing else (the action allows no shell command by default). No push, pull,
           # checkout or pull request: the step after this one publishes the editor's commits once the gate passes.
           # No `find` either: its -exec and -delete reach past any pattern (Glob and Grep do its job).
-          # Opus 5.5 by name, like the newsroom (the owner, 2026-09-24: "use claude opus 5.5"; the action installs
-          # Claude Code 2.1.281, which runs it). Without --model the action ran its own default.
+          # Opus 5.6 by name, like the newsroom (the owner, 2026-12-22: "change the news room into opus 5.6"; the action
+          # installs Claude Code 2.1.309, tested that day to run it). Without --model the action ran its own default.
           claude_args: >-
             --max-turns 40
-            --model ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-5' }}
+            --model ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-6' }}
             --allowedTools "Bash(gh run list:*),Bash(gh run view:*),Bash(npm ci),Bash(npm run check),Bash(npm run build),Bash(node scripts/gate.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(echo:*),Bash(cat:*),Bash(ls:*),Bash(grep:*),Bash(head:*),Bash(tail:*),Bash(wc:*),Bash(sort:*),Read,Edit,Write,Glob,Grep"
           prompt: |
             You are the editor-in-chief of خازندار, an automated Arabic economics news website. You are

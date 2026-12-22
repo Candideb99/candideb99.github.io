@@ -68,6 +68,8 @@ export function workingOf(worked) {
       const year = Number((100 * times ** 4).toFixed(1));
       return `100${` × ${figure(times)}`.repeat(4)} ≈ ${figure(year)}`;
     }
+    // The rest's change, and what the whole moved beyond it carried by the part's share alone.
+    case "weighted_part": return `${b} + (${a} − ${b}) ÷ ${operand(values[2])}% = ${r}%`;
     case "recovery": return `${a} ÷ (100 − ${a}) × 100 = ${r}%`;
     default: return `(${b} − ${a}) ÷ ${a} × 100 = ${r}%`;
   }

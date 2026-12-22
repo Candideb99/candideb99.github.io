@@ -39,7 +39,7 @@ export const PROVIDERS = ["gemini", "claude", "codex", "openai", "qwen", "openro
 
 export const DEFAULT_MODELS = {
   gemini: "gemini-3.8-flash",
-  claude: "claude-opus-5-5",
+  claude: "claude-opus-5-6",
   openai: "gpt-6.1-sol",
   codex: "gpt-6.1-sol",
   qwen: "qwen-plus",
@@ -47,7 +47,7 @@ export const DEFAULT_MODELS = {
 };
 
 /** Backward compatibility: export CLAUDE_MODEL as referenced in factcheck and tests. */
-export const CLAUDE_MODEL = "claude-opus-5-5";
+export const CLAUDE_MODEL = "claude-opus-5-6";
 export const GEMINI_MODEL = "gemini-3.8-flash";
 
 export function getActiveProvider() {

@@ -181,6 +181,20 @@ export async function loadExistingArticles() {
 }
 
 /** News stories of the last 72 hours, newest first, never a draft: the coverage a hub piece (explainer, analysis) is anchored in. */
+/**
+ * News older than `recent`, for one figure an explainer's answer needs and this week's stories lack (2026-12-22): three weeks
+ * back from `at` (a rewrite's own date), the stories of weight (importance 7 or more) first, then the newest, never a draft.
+ */
+export function olderNews(existing, recent, { at = Date.now(), days = 21, max = 60 } = {}) {
+  const shown = new Set(recent.map((a) => a.slug));
+  const age = (a) => (at - Date.parse(a.publishedAt)) / 86400000;
+  const weight = (a) => Number(a.quality?.importance ?? 0) >= 7;
+  return existing
+    .filter((a) => a.kind === "news" && !a.draft && !shown.has(a.slug) && age(a) >= 0 && age(a) <= days)
+    .sort((x, y) => weight(y) - weight(x) || String(y.publishedAt).localeCompare(String(x.publishedAt)))
+    .slice(0, max);
+}
+
 export const recentNews = (existing, max) => existing.filter((a) => a.kind === "news" && !a.draft && hoursSince(a.publishedAt) < 72).slice(0, max);
 
 /**

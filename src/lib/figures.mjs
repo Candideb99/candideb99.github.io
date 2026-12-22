@@ -338,11 +338,52 @@ export function curve(fig) {
   return { items, key, summary, facts: { path } };
 }
 
-/** The drawing of any graph template, or null for the templates drawn in HTML (flows, chain). */
+// ---------------------------------------------------------------- a price round a piece of news
+const NEWS_AT = 0.3;
+const EVENT_AT = 0.74;
+const SETTLED = 0.58;
+/** Each path as its (time, level) points: where the price stood, what the news did to it, where the event found it. */
+const PATHS = {
+  priced_in: [[0, 0.26], [NEWS_AT, 0.26], [NEWS_AT, 0.7], [1, 0.7]],
+  gradual: [[0, 0.26], [NEWS_AT, 0.26], [EVENT_AT, 0.7], [1, 0.7]],
+  overshoot: [[0, 0.26], [NEWS_AT, 0.26], [NEWS_AT, 0.86], ...Array.from({ length: 24 }, (_, i) => NEWS_AT + ((i + 1) * (1 - NEWS_AT)) / 24).map((t) => [t, SETTLED + (0.86 - SETTLED) * Math.exp(-3.4 * (t - NEWS_AT))])],
+  fade: [[0, 0.26], [NEWS_AT, 0.26], [NEWS_AT, 0.72], [EVENT_AT, 0.72], [EVENT_AT, 0.34], [1, 0.34]],
+};
+/**
+ * A price over time round a piece of news and the event it announces (2026-12-22): four of the lessons since 8 November
+ * asked why a price moved before its cause (the dollar before the Fed's rise, Europe's gas before the cold), and none
+ * could be drawn but as a chain of boxes. The two moments are numbered on the axis and named in the key, where a long name
+ * has room on a phone; the move up to the event is shaded, since that is the answer: it had happened by then.
+ */
+export function path(fig) {
+  const down = fig.direction === "down";
+  const at = ([t, v]) => MAP(t, down ? 0.96 - v : v);
+  const pts = PATHS[fig.shape].map(at);
+  const items = [...axes(fig.y, "الزمن")];
+  const [x1] = MAP(NEWS_AT, 0);
+  const [x2] = MAP(EVENT_AT, 0);
+  items.push({ k: "poly", points: [[x1, TOP + 6], [x2, TOP + 6], [x2, O.y], [x1, O.y]], cls: "fig__shade" });
+  for (const [x, n] of [[x1, "1"], [x2, "2"]]) items.push({ k: "line", x1: x, y1: TOP + 6, x2: x, y2: O.y, cls: "fig__guide fig__guide--strong" }, { k: "text", x, y: O.y + 24, text: n, anchor: "middle", cls: "fig__curve", color: "var(--ink)" });
+  const key = [{ text: `1: ${fig.news}` }, { text: `2: ${fig.event}` }];
+  if (fig.shape === "overshoot") {
+    const y = at([0, SETTLED])[1];
+    items.push({ k: "line", x1: O.x, y1: y, x2: O.x + 512, y2: y, cls: "fig__line", color: BLUE, dash: true });
+    key.push({ color: BLUE, dashed: true, text: fig.level });
+  }
+  items.push({ k: "path", d: pathOf(pts), cls: "fig__line", color: GREEN });
+  items.push({ k: "dot", x: pts[0][0], y: pts[0][1], color: GREEN }, { k: "dot", x: pts.at(-1)[0], y: pts.at(-1)[1], color: GREEN });
+  const WHAT = { priced_in: "ويبقى عنده حين يقع الحدث", gradual: "شيئاً فشيئاً حتى الحدث", overshoot: "ويتجاوز المستوى الذي يستقر عنده ثم يعود إليه ببطء", fade: "ثم يعيد معظم حركته عند الحدث" };
+  const summary = `${fig.title}: ${fig.y} ${down ? "ينخفض" : "يرتفع"} عند ${fig.news}، قبل ${fig.event}، ${WHAT[fig.shape]}.`;
+  const levelAt = (t) => { const i = PATHS[fig.shape].findLastIndex(([u]) => u <= t); return PATHS[fig.shape][i][1]; };
+  return { items, key, summary, facts: { before: at([0, 0.26])[1], atNews: at([0, levelAt(NEWS_AT)])[1], atEvent: at([0, levelAt(EVENT_AT)])[1], end: pts.at(-1)[1], points: pts } };
+}
+
+/** The drawing of any graph template, or null for the templates drawn in HTML (flows, gap, parts, chain). */
 export function drawFigure(fig) {
   if (!fig) return null;
   if (fig.type === "supply_demand") return supplyDemand(fig);
   if (fig.type === "schedule") return schedule(fig);
   if (fig.type === "curve") return curve(fig);
+  if (fig.type === "path") return path(fig);
   return null;
 }

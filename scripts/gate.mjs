@@ -93,6 +93,13 @@ const exhibits = spawnSync(process.execPath, [path.join("scripts", "exhibits-sel
 if (exhibits.status !== 0) fail("the ideas' period drawings (scripts/exhibits-selftest.mjs)", exhibits.stdout + exhibits.stderr);
 console.log(`[ok] the ideas' period drawings are free, kept and printed by their idea (${seconds(t)})`);
 
+// 1b''. The explainers' and analyses' rules: what a lesson can compute and draw, its length, its answer
+// (scripts/explainers-selftest.mjs, 2026-12-22).
+t = Date.now();
+const lessonRules = spawnSync(process.execPath, [path.join("scripts", "explainers-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (lessonRules.status !== 0) fail("the explainers' rules (scripts/explainers-selftest.mjs)", lessonRules.stdout + lessonRules.stderr);
+console.log(`[ok] the explainers' and analyses' rules pass their known cases (${seconds(t)})`);
+
 t = Date.now();
 const newsEvidence = spawnSync(process.execPath, [path.join("scripts", "news-evidence-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (newsEvidence.status !== 0) fail("news evidence collection (scripts/news-evidence-selftest.mjs)", newsEvidence.stdout + newsEvidence.stderr);

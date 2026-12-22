@@ -1356,7 +1356,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
   const summary = built([["آخر", "ثالث", "آخر", "رابع", "آخر", "غيره"].map(opinion).join(" "), para(9)]);
   check("a document's items read out one by one are handed to the revision; a second voice or two is ordinary reporting", [structureOf(summary).map((w) => w.includes("بنود الوثيقة")), structureOf(built([["آخر", "ثالث"].map(opinion).join(" "), para(9)])).length], [[true], 0]);
   const tour = [para(9), "## الموانئ", para(9), para(9), "## القناة", para(9), para(9), "## المضيق", para(9), para(9), "## السكك", para(9), para(9)];
-  check("an analysis under four subheads is a tour of the week's stories; under three it passes", [structureOf(built(tour), "analysis").map((w) => w.includes("4 عناوين فرعية")), structureOf(built(tour.slice(0, 10)), "analysis").length], [[true], 0]);
+  check("an analysis under four subheads is a tour of the week's stories; under three it passes", [structureOf(built(tour), "analysis").filter((w) => /عناوين فرعية/.test(w)).map((w) => w.includes("4 عناوين فرعية")), structureOf(built(tour.slice(0, 10)), "analysis").length], [[true], 0]);
   check("an analysis lede past 75 words is handed to the revision; one of 60 passes", [structureOf(built([para(9)], { lede: para(8) }), "analysis").map((w) => w.includes("مقدمة التحليل 80 كلمة")), structureOf(built([para(9)], { lede: para(6) }), "analysis").length], [[true], 0]);
   const secondIdea = (subtitle, kind) => styleIssues(built([para(9)], { subtitle }), { kind }).issues.filter((i) => i.startsWith("الوصف الفرعي يضيف فكرة ثانية")).length;
   check(
@@ -1648,7 +1648,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const writeText = readFileSync(new URL("../pipeline/lib/write.mjs", import.meta.url), "utf8");
     check(
       "run.mjs sends the reason to the revision and the mend and takes unshown results out after them; the reviser is told once, inside its own call",
-      [/w\.startsWith\(WORKED_LOST\)\) : kind/.test(runText), /asksForWorked\(\[\.\.\.issues, \.\.\.mendIssues\]\)/.test(runText), /unshownResults\(d\)/.test(runText), /kind === "explainer" && attempt === 1 \? workedFault\(/.test(writeText), asksForWorked(asked), asksForWorked(["جملة طويلة"])],
+      [/w\.startsWith\(WORKED_LOST\)\)\.concat\(structural/.test(runText), /asksForWorked\(\[\.\.\.issues, \.\.\.mendIssues\]\)/.test(runText), /unshownResults\(d\)/.test(runText), /kind === "explainer" && attempt === 1 \? workedFault\(/.test(writeText), asksForWorked(asked), asksForWorked(["جملة طويلة"])],
       [true, true, true, true, true, false],
     );
   }

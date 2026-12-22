@@ -16,7 +16,7 @@ import path from "node:path";
 import readline from "node:readline";
 
 const REPO = "Candideb99/candideb99.github.io";
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-opus-5-6";
 const ROOTS = [
   path.join(process.env.APPDATA ?? "", "npm", "node_modules", "@anthropic-ai", "claude-code"),
   "/usr/local/lib/node_modules/@anthropic-ai/claude-code",

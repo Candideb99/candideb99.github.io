@@ -10,6 +10,9 @@
  * - curve: one of the field's named curves (Laffer, Phillips, the production frontier, Lorenz, Kuznets, diminishing
  *   returns, the yield curve, the J-curve, prospect theory's value curve);
  * - flows: what flows into something (from the reader's right) and out of it, each bar as long as its value, and the net;
+ * - gap: two levels of one measure, once or before and after, each a bar from the right, the distance between their ends
+ *   in the house green; parts: a total and what made it, each part's bar starting where the one before it ended;
+ * - path: a price over time round a piece of news and the event it announced (figures.mjs path());
  * - chain: two to five steps of cause and effect, read right to left.
  *
  * The geometry of the first three is src/lib/figures.mjs, which the pipeline's self-test holds to the economics. The
@@ -41,6 +44,35 @@ const fl = diagram.type === "flows" ? diagram : null;
 const maxFlow = fl ? Math.max(...fl.inflows.map((f: any) => f.value), ...fl.outflows.map((f: any) => f.value), 1) : 1;
 const width = (v: number) => `${Math.max(6, (v / maxFlow) * 100).toFixed(1)}%`;
 const withUnit = (v: number) => (fl?.unit ? `${fmt(v)} ${fl.unit}` : fmt(v));
+
+// A gap and a total's parts: rows of bars on one scale, each { label, value, from, tone } with `from` where it starts.
+type Bar = { label: string; value: string; from: number; size: number; tone: "a" | "b" | "gap" | "whole" };
+const gp = diagram.type === "gap" ? diagram : null;
+const pt = diagram.type === "parts" ? diagram : null;
+const barUnit: string = diagram.unit ?? "";
+const say = (v: number) => (barUnit === "%" ? `${fmt(v)}%` : barUnit ? `${fmt(v)} ${barUnit}` : fmt(v));
+// The distance between two percentages is in points, never in percent.
+const sayGap = (v: number) => (barUnit.startsWith("%") ? `${fmt(v)} نقطة مئوية` : say(v));
+const groups: { head: string; bars: Bar[] }[] = gp
+  ? gp.points.map((p: any) => ({
+      head: gp.points.length > 1 || p.label !== gp.title ? p.label : "",
+      bars: [
+        { label: gp.high, value: say(p.high), from: 0, size: p.high, tone: "b" },
+        { label: gp.low, value: say(p.low), from: 0, size: p.low, tone: "a" },
+        { label: "الفارق", value: sayGap(p.gap), from: p.low, size: p.high - p.low, tone: "gap" },
+      ],
+    }))
+  : pt
+    ? [{
+        head: "",
+        bars: [
+          { label: pt.whole.label, value: say(pt.whole.value), from: 0, size: Math.abs(pt.whole.value), tone: "whole" },
+          ...pt.parts.map((p: any, i: number) => ({ label: p.label, value: sayGap(p.value), from: pt.parts.slice(0, i).reduce((s: number, q: any) => s + Math.abs(q.value), 0), size: Math.abs(p.value), tone: i === pt.parts.reduce((m: number, q: any, k: number) => (Math.abs(q.value) > Math.abs(pt.parts[m].value) ? k : m), 0) ? "gap" : "a" })),
+        ],
+      }]
+    : [];
+const barTop = Math.max(0.0001, ...groups.flatMap((g) => g.bars.map((b) => b.from + b.size)));
+const pct = (v: number) => `${((v / barTop) * 100).toFixed(2)}%`;
 ---
 
 <figure class="diagram" aria-labelledby="diagram-title">
@@ -141,6 +173,24 @@ const withUnit = (v: number) => (fl?.unit ? `${fmt(v)} ${fl.unit}` : fmt(v));
     </div>
   )}
 
+  {groups.length > 0 && (
+    <div class="levels">
+      {groups.map((g) => (
+        <div class="levels__group">
+          {g.head && <p class="levels__head ui" set:html={isolateNumbers(g.head)} />}
+          {g.bars.map((b) => (
+            <div class={`levels__row levels__row--${b.tone}`}>
+              <span class="levels__label" set:html={isolateNumbers(b.label)} />
+              <span class="levels__track"><span class="levels__bar" style={`margin-inline-start:${pct(b.from)};width:${pct(b.size)}`} /></span>
+              <span class="levels__value" set:html={isolateNumbers(b.value)} />
+            </div>
+          ))}
+        </div>
+      ))}
+      {pt?.assumed && <p class="diagram__note ui">إسهام كل جزء محسوب على الحصة المفترضة في المثال المحسوب، لا رقم معلن.</p>}
+    </div>
+  )}
+
   {diagram.type === "chain" && (
     <ol class:list={["chain", { "chain--long": diagram.steps.length > 3 }]}>
       {diagram.steps.map((s: string, i: number) => (
@@ -217,6 +267,21 @@ const withUnit = (v: number) => (fl?.unit ? `${fmt(v)} ${fl.unit}` : fmt(v));
     .flows { grid-template-columns: 1fr; }
     .flows__center { justify-self: stretch; }
   }
+
+  /* Two levels and their distance, a total and its parts: one row a bar, its name above, its figure at the end. */
+  .levels { display: grid; gap: 1.1rem; margin-top: 0.9rem; }
+  .levels__head { padding-bottom: 0.25rem; border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
+  /* The figures' column is one width in every row, or each bar would be drawn on a scale of its own and the distance would
+     not start where the lower level ends (seen in the first screenshots, 2026-12-22). */
+  .levels__row { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; column-gap: 0.8rem; align-items: center; margin-top: 0.5rem; }
+  .levels__label { grid-column: 1 / -1; font-family: var(--font-ui); font-size: var(--fs-sm); line-height: 1.4; color: var(--ink); }
+  .levels__track { display: block; height: 0.85rem; }
+  .levels__bar { display: block; height: 100%; min-width: 2px; background: var(--chart-2); }
+  .levels__row--a .levels__bar { background: var(--chart-3, var(--ink-3)); }
+  .levels__row--whole .levels__bar { background: var(--ink-3); }
+  .levels__row--gap .levels__bar { background: var(--green); }
+  .levels__row--gap .levels__label, .levels__row--gap .levels__value { color: var(--green); font-weight: 700; }
+  .levels__value { line-height: 1.35; text-align: end; font-family: var(--font-ui); font-size: var(--fs-sm); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 
   /* A chain of cause and effect, right to left, each step's number in the house green. */
   .chain { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.6rem 1.8rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
