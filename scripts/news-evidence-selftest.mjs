@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import dns from "node:dns/promises";
+import { syncBuiltinESMExports } from "node:module";
 import assert from "node:assert/strict";
 import { readArticleHtml, extractArticle } from "../pipeline/lib/extract.mjs";
 import { collectNewsEvidence, eventSourcesOf, independentOutletCount, needsRatingsReference, officialDocument } from "../pipeline/lib/news-evidence.mjs";
@@ -137,9 +139,13 @@ const paid = await collectNewsEvidence({ ids: [1] }, [item(1, { paywalled: true 
 assert.equal(paid.sources[0].text, "");
 
 // Real fetch plumbing with scripted HTTP responses: robots and every redirect remain checked.
+// The address lookup is scripted too: the gate failed on a dropped connection, not on the code (2026-12-23).
 const originalFetch = globalThis.fetch;
+const originalLookup = dns.lookup;
 const fetchedUrls = [];
 try {
+  dns.lookup = async () => [{ address: "93.184.215.14", family: 4 }];
+  syncBuiltinESMExports();
   globalThis.fetch = async (url) => {
     fetchedUrls.push(String(url));
     if (String(url).endsWith("/robots.txt")) return new Response("User-agent: *\nAllow: /\n");
@@ -154,7 +160,11 @@ try {
   };
   const robots = await extractArticle("https://www.bankofengland.co.uk/news/2026/decision", { allowUrl: (url) => Boolean(officialDocument(url)) });
   assert.equal(robots.reason, "robots-disallow");
-} finally { globalThis.fetch = originalFetch; }
+} finally {
+  globalThis.fetch = originalFetch;
+  dns.lookup = originalLookup;
+  syncBuiltinESMExports();
+}
 // Two official sources whose pages the reader cannot read (2026-11-09): Brazil's central bank's notes come whole in its
 // feed (`feedText`), the Bank of Japan's decisions only as PDFs (`readPdf`).
 const note = "O Comitê de Política Monetária decidiu manter a taxa Selic em 13,75% a.a., em linha com a estratégia de convergência da inflação. ".repeat(6).trim();
