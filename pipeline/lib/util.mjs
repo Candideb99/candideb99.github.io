@@ -421,17 +421,17 @@ function unitBoundNumbers(text) {
 }
 
 const ARABIC_SCALES = { "ألف": 1e3, "ألفا": 1e3, "ألفاً": 1e3, "آلاف": 1e3, "مليون": 1e6, "مليونا": 1e6, "مليوناً": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارا": 1e9, "ملياراً": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
-const SCALED_COUNT = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s+(ألفاً|ألفا|ألف|آلاف|مليوناً|مليونا|مليون|ملايين|مليارات|ملياراً|مليارا|مليار|تريليونات|تريليون)(?![\u0600-\u06ff])/g;
+const SCALED_COUNT = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s+(ألفاً|ألفا|ألف|آلاف|مليوناً|مليونا|مليون|ملايين|مليارات|ملياراً|مليارا|مليار|تريليونات|تريليون)(?![\u0600-\u06ff])(?:\s+(?:من\s+)?([\u0600-\u06ff]+))?/g;
 
 /**
  * The counts an Arabic text writes with a scale word («456 ألف», «1.7 مليار»): each figure as written (thousands
- * separators off), its value, its scale and its decimals.
+ * separators off), its value, its scale, its decimals and the word after it («دولار», «برميل»), when there is one.
  */
 export function scaledCounts(text) {
   const normalized = normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",");
   return [...normalized.matchAll(SCALED_COUNT)].map((m) => {
     const token = m[1].replace(/,/g, "");
-    return { token, value: Number(token), scale: ARABIC_SCALES[m[2]], decimals: (token.split(".")[1] ?? "").length };
+    return { token, value: Number(token), scale: ARABIC_SCALES[m[2]], decimals: (token.split(".")[1] ?? "").length, unit: m[3] ?? "" };
   });
 }
 

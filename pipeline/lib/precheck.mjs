@@ -16,12 +16,16 @@
  * The fact-check is the same one the second look uses (lib/factcheck.mjs): a separate call that sees the story and
  * the sources, never the writer's reasoning, and a contradiction counts only when code finds the source sentence it
  * quotes. Agreement between two model calls proves nothing here; the source sentence does.
+ *
+ * Beside it, since 2026-12-22, a story with a total of a billion or more is read for one thing its sources cannot settle:
+ * whether so large a figure can be true (lib/sizecheck.mjs). What code shows impossible is repaired like any proved error.
  */
 import { chat } from "./llm.mjs";
 import { correctionIssue, quoteFound, verifyStory } from "./factcheck.mjs";
 import { WRITER_SYSTEM } from "./write.mjs";
 import { arabicRatio, normalizeDigits, refersBack, sentenceUnits, ungroundedNumbers, writeJsonAtomic } from "./util.mjs";
 import { fixNames } from "./copydesk.mjs";
+import { sizeCheck } from "./sizecheck.mjs";
 
 export const MAX_REPAIRS = 3;
 
@@ -330,11 +334,15 @@ async function trimUnsourced({ draft, sources, checks, validate, log, judgeWith 
  * fails it is refused, and the refusal is told to the next repair. A cut draft is checked with `validate(draft, { cut:
  * true })`. The result carries every round, for the record.
  * `unsourced`: a news story's sentences no source bears on are read once it is clean (trimUnsourced above); `trimmed`
- * counts those cut. `verify`, `repairWith` and `judgeWith` stand in for the model in the self-test
- * (scripts/pipeline-selftest.mjs).
+ * counts those cut. `size` ({ existing, board }: our published stories and the market board) has the story's large totals
+ * read too, on the first reading and again after a repair that touched one; `earlier` in the result is the sentence of
+ * ours such a repair rests on, a source of the story's evidence from then on. `verify`, `repairWith`, `judgeWith` and
+ * `sizeWith` stand in for the model in the self-tests (scripts/pipeline-selftest.mjs, sizecheck-selftest.mjs).
  */
-export async function precheck({ draft, sources, log = () => {}, validate = null, maxRepairs = MAX_REPAIRS, unsourced = false, verify = verifyStory, repairWith = repair, judgeWith = judgeUnsourced }) {
+export async function precheck({ draft, sources, log = () => {}, validate = null, maxRepairs = MAX_REPAIRS, unsourced = false, size = null, verify = verifyStory, repairWith = repair, judgeWith = judgeUnsourced, sizeWith = sizeCheck }) {
   const check = checkSourcesOf(sources);
+  const earlier = [];
+  let readSizes = Boolean(size);
   const rounds = [];
   if (!check.length) return { ok: false, held: "no source text to check the story against", draft, rounds, repairs: 0 };
   let current = draft;
@@ -342,15 +350,23 @@ export async function precheck({ draft, sources, log = () => {}, validate = null
   let refusal = "";
   for (;;) {
     let v;
+    let sizes = null;
     try {
-      v = await verify({ story: current, sources: check, log });
+      [v, sizes] = await Promise.all([
+        verify({ story: current, sources: check, log }),
+        readSizes ? sizeWith({ story: current, sources: check, existing: size.existing, board: size.board, log }) : null,
+      ]);
     } catch (error) {
       if (error.meta?.quota || error.meta?.status === 401) throw error;
       // A check that cannot run is not a check passed: the story waits for a round in which it can.
       return { ok: false, held: `the fact-check could not run (${short(error)})`, draft: current, rounds, repairs };
     }
-    const found = v.checks.filter((c) => c.verdict === "contradicted" && STOPS.has(c.status));
+    const found = [...v.checks.filter((c) => c.verdict === "contradicted" && STOPS.has(c.status)), ...(sizes?.findings ?? [])];
+    readSizes = Boolean(sizes?.findings.length);
+    check.push(...(sizes?.earlier ?? []));
+    earlier.push(...(sizes?.earlier ?? []));
     const round = { counts: v.counts, found: found.map(compact), noted: v.checks.filter((c) => c.verdict !== "supported" && !STOPS.has(c.status) && c.status !== "not_found").map(compact).slice(0, 8) };
+    if (sizes?.read || sizes?.failed) round.totals = { read: sizes.read, impossible: sizes.findings.length, ...(sizes.failed ? { failed: sizes.failed } : {}) };
     rounds.push(round);
     // The final reading's verdict on every sentence, with the source sentence it quoted: the story's evidence map. A
     // sentence cut for want of a source leaves it with the sentence.
@@ -358,7 +374,7 @@ export async function precheck({ draft, sources, log = () => {}, validate = null
       const trim = unsourced ? await trimUnsourced({ draft: current, sources: check, checks: v.checks, validate, log, judgeWith }) : null;
       if (trim) round.unsourced = trim.record;
       const cut = new Set(trim?.removedIds ?? []);
-      return { ok: true, draft: trim?.draft ?? current, rounds, repairs, trimmed: cut.size, checks: v.checks.filter((c) => !cut.has(c.id)).map(compact) };
+      return { ok: true, draft: trim?.draft ?? current, rounds, repairs, earlier, trimmed: cut.size, checks: v.checks.filter((c) => !cut.has(c.id)).map(compact) };
     }
     let fixed = null;
     while (!fixed && repairs < maxRepairs) {

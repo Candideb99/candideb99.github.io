@@ -103,6 +103,10 @@ console.log(`[ok] the ideas' period drawings are free, kept and printed by their
 t = Date.now();
 const lessonRules = spawnSync(process.execPath, [path.join("scripts", "explainers-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (lessonRules.status !== 0) fail("the explainers' rules (scripts/explainers-selftest.mjs)", lessonRules.stdout + lessonRules.stderr);
+
+// 1c-1. A total too large to be true is caught, and a sound one is not (scripts/sizecheck-selftest.mjs, 2026-12-22).
+const sizes = spawnSync(process.execPath, [path.join("scripts", "sizecheck-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (sizes.status !== 0) fail("the check of large totals (scripts/sizecheck-selftest.mjs)", sizes.stdout + sizes.stderr);
 console.log(`[ok] the explainers' and analyses' rules pass their known cases (${seconds(t)})`);
 
 t = Date.now();

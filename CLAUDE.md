@@ -18,7 +18,7 @@ This file holds only what every session needs. The dated notes (what the owner s
 | `pictures-1-foundations.md`, `pictures-2-people-brands.md`, `pictures-3-november.md`, `pictures-4-late-november.md` | `images`, `commons`, `photolibs`, the picture scripts, `Photo.astro` | the cascade, every picture rule and the owner's ruling behind it, what the free libraries lack |
 | `sources-and-coverage.md`, `sources-and-coverage-2.md` | `sources.json`, `reports.json`, `feeds`, `extract`, `reports`, `select` | which outlets and why, ownership labels, the reports desk, politics that moves money, world coverage |
 | `market-data.md` | `markets.mjs`, `calendar.mjs`, `quotes`, `context`, the market components | the board's moves, the price line a story gets, the calendar |
-| `fact-check.md` | `factcheck`, `precheck`, `snapshots`, `recheck` | the check before publication, the saved evidence, recovery without a person |
+| `fact-check.md` | `factcheck`, `precheck`, `sizecheck`, `snapshots`, `recheck` | the check before publication, the saved evidence, recovery without a person |
 | `loops-and-lessons.md` | `lessons`, `paired`, `evidence`, `health`, the morning round | the second look, the lessons and how they are proved, the stress test |
 | `site.md`, `site-2.md`, `site-3.md` | everything in `src/`, DESIGN.md, the site checks | type scale, front page, masthead, menus, sections, the site's own bugs |
 | `models-and-usage.md` | `llm.mjs`, the provider modules | providers, effort levels and their tests, the Claude CLI, what the plan costs |

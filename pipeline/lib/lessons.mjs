@@ -75,6 +75,8 @@ const evidenceId = (slug, sentence) => `${slug}:${createHash("sha1").update(Stri
  * clean. The second kind is the current writer's own, which is what the learning should follow most (a stress test the
  * same day found 91% of the lessons had come from the free models' printed mistakes). A flag the corrections editor
  * overruled ("stands"), one it refused, one only listed for a person, and a story held unrepaired are not evidence.
+ * Nor is a total too large to be true (class "size", lib/sizecheck.mjs): the source printed it and the writer copied it
+ * faithfully, so there is nothing for the writer to learn.
  */
 export async function verifiedMistakes(ledgerPath = LEDGER_PATH, precheckPath = PRECHECK_PATH) {
   const ledger = await readJson(ledgerPath, { stories: {} });
@@ -92,7 +94,7 @@ export async function verifiedMistakes(ledgerPath = LEDGER_PATH, precheckPath = 
     for (const round of entry.rounds ?? []) {
       if (!round.repaired) continue;
       for (const c of round.found ?? []) {
-        if (!c.sentence || !c.quote) continue;
+        if (!c.sentence || !c.quote || c.class === "size") continue;
         out.push({ id: evidenceId(slug, c.sentence), slug, at: entry.at, class: c.class, field: c.field, sentence: c.sentence, quote: c.quote, source: c.source ?? "", correction: c.correction ?? "", writer: entry.writer ?? null, origin: "draft" });
       }
     }

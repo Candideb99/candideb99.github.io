@@ -445,6 +445,15 @@ const PAIRS_PER_DAY = 2;
 const PAIRS_PATH = path.join(root, "pipeline", "state", "pairs.json");
 const PRECHECK_PATH = path.join(root, "pipeline", "state", "precheck.json");
 
+/** The site's market board, for the check of a story's large totals (lib/sizecheck.mjs); without it the check has no prices but the story's. */
+async function marketBoard() {
+  try {
+    return JSON.parse(await readFile(path.join(root, "src", "data", "markets.json"), "utf8"));
+  } catch {
+    return null;
+  }
+}
+
 /**
  * What the check before publication found, story by story, and the stories it held (lib/precheck.mjs). The learner
  * reads the repaired errors as the current writer's own proved mistakes; the second look reads which stories were
@@ -758,7 +767,7 @@ async function produceStory({ story, candidates, existing, recentTitles, models,
   // clean, the sentences of its dek, lede and body that no source bears on are cut, but for a definition, a quote code
   // finds or the wires' clause on a withheld term (2026-10-28); such a cut may take the story a tenth under the floor.
   const lessonsTag = control ? "control" : LESSONS_VERSION ? `v${LESSONS_VERSION}` : null;
-  const pre = await precheck({ draft, sources, log, validate: (d, { cut = false } = {}) => programmaticChecks(d, sources, { recentTitles, minWords: cut ? Math.floor(minWords * 0.9) : minWords }), unsourced: true });
+  const pre = await precheck({ draft, sources, log, validate: (d, { cut = false } = {}) => programmaticChecks(d, sources, { recentTitles, minWords: cut ? Math.floor(minWords * 0.9) : minWords }), unsourced: true, size: { existing, board: await marketBoard() } });
   const found = pre.rounds.reduce((n, r) => n + r.found.length, 0);
   entry.precheck = { ok: pre.ok, repairs: pre.repairs, rounds: pre.rounds.length, found, ...(pre.trimmed ? { unsourcedCut: pre.trimmed } : {}) };
   await checkpoint(pre.ok ? "checked" : "held", { finalDraft: pre.ok ? pre.draft ?? draft : draft, finalReview: review, precheck: entry.precheck });
@@ -833,7 +842,7 @@ async function produceStory({ story, candidates, existing, recentTitles, models,
   // verdicts, never the pages), committed with the story. From the same numbered list the check read, so each quote
   // stays with its own source. A failure to save never stops a story.
   const storyText = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters, ...(draft.keyFacts ?? []).map((k) => `${k.label} ${k.value}`)].join("\n");
-  if (!DRY_RUN) await saveSnapshot({ slug: refresh ? `${slug}-refresh-${Date.now()}` : slug, title: draft.title, publishedAt: refresh?.data.publishedAt ?? isoNow(), kind: refresh ? "editorial-refresh" : "publication", sources: checkSourcesOf(sources), checks: pre.checks ?? [], storyText }).catch((error) => log(`evidence for ${slug} not saved: ${String(error.message).slice(0, 120)}`));
+  if (!DRY_RUN) await saveSnapshot({ slug: refresh ? `${slug}-refresh-${Date.now()}` : slug, title: draft.title, publishedAt: refresh?.data.publishedAt ?? isoNow(), kind: refresh ? "editorial-refresh" : "publication", sources: [...checkSourcesOf(sources), ...(pre.earlier ?? [])], checks: pre.checks ?? [], storyText }).catch((error) => log(`evidence for ${slug} not saved: ${String(error.message).slice(0, 120)}`));
   if (short && !refresh) SHORT_PUBLISHED += 1;
   // The evidence pairs measure the lessons on developed reports; a short story is not paired.
   return { slug, items, title: draft.title, pairing: !control && LESSONS && !short ? { story, sources, firstDraft, firstNotes: notes, slug, title: draft.title } : null };
@@ -1278,9 +1287,11 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // figures no story carries (the check would call them drift and repair them away).
   let precheckTag = null;
   let preChecks = [];
+  let preEarlier = [];
   if (kind !== "explainer") {
-    const pre = await precheck({ draft, sources: checkSources, log, validate: (d) => programmaticChecks(d, checkSources, { ...flags, recentTitles }) });
+    const pre = await precheck({ draft, sources: checkSources, log, validate: (d) => programmaticChecks(d, checkSources, { ...flags, recentTitles }), size: { existing, board: await marketBoard() } });
     preChecks = pre.checks ?? [];
+    preEarlier = pre.earlier ?? [];
     entry.precheck = { ok: pre.ok, repairs: pre.repairs, rounds: pre.rounds.length, found: pre.rounds.reduce((n, r) => n + r.found.length, 0) };
     if (!pre.ok) {
       entry.outcome = `held by the check before publication: ${pre.held}`;
@@ -1340,7 +1351,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // first copy.
   if (!DRY_RUN) {
     const storyText = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters, ...(draft.keyFacts ?? []).map((k) => `${k.label} ${k.value}`)].join("\n");
-    await saveSnapshot({ slug, title: draft.title, publishedAt: replace ? null : isoNow(), sources: checkSources, checks: preChecks, storyText }).catch((error) => log(`evidence for ${slug} not saved: ${String(error.message).slice(0, 120)}`));
+    await saveSnapshot({ slug, title: draft.title, publishedAt: replace ? null : isoNow(), sources: [...checkSources, ...preEarlier], checks: preChecks, storyText }).catch((error) => log(`evidence for ${slug} not saved: ${String(error.message).slice(0, 120)}`));
   }
   entry.outcome = "published";
   entry.slug = slug;
