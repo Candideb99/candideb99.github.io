@@ -218,14 +218,12 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   if (grounded) {
     // An explainer's worked hypothesis computes figures no story carries («لو مرّر التاجر الزيادة كاملة…»): the
     // paragraph that announces it is left to the critic, who checks its arithmetic.
-    const hypothesis = HYPOTHESIS;
-    const checked = explainer
-      ? [draft.title, draft.subtitle, draft.lede, ...String(draft.body ?? "").split(/\n\s*\n/).filter((p) => !hypothesis.test(p)), draft.whyItMatters].join("\n")
-      : prose;
+    // Its example's own figures may be said again in the paragraphs that follow it (exampleIn() below).
+    const heldBy = (line) => [...sourceTexts, computedFigures(draft), underAssumption(line, draft.worked)];
     // An explainer's text may say its worked example's result once, which code computed from grounded figures.
     const missing = explainer
-      ? [...new Set(checked.split(/\n\s*\n|\n/).flatMap((line) => ungroundedNumbers(line, [...sourceTexts, computedFigures(draft), underAssumption(line, draft.worked)])))]
-      : ungroundedNumbers(`${checked}\n${factsText}`, sourceTexts);
+      ? [...new Set([...[draft.title, draft.subtitle, draft.lede, draft.whyItMatters].flatMap((line) => ungroundedNumbers(line ?? "", heldBy(line ?? ""))), ...lessonMissing(draft.body, heldBy)])]
+      : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts);
     // Any figure the sources do not carry forces a revision; the reviser removes or corrects it.
     if (missing.length) {
       issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.`);
@@ -238,8 +236,8 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
       const plan = draft.lessonPlan;
       // An idea piece's plan (write.mjs planIdea) names its centre `idea` where an explainer's names it `insight`.
       const planText = [plan.insight, plan.idea, JSON.stringify(plan.path ?? []), plan.calculation, plan.ending].filter(Boolean).join("\n");
-      const told = [draft.lede, ...String(draft.body ?? "").split(/\n\s*\n/).filter((p) => !hypothesis.test(p))].join("\n");
-      const offPlan = ungroundedNumbers(told, [planText, computedFigures(draft), assumedResults(draft.worked).join(" ")]);
+      const planned = [planText, computedFigures(draft), assumedResults(draft.worked).join(" ")];
+      const offPlan = [...new Set([...ungroundedNumbers(draft.lede ?? "", planned), ...lessonMissing(draft.body, () => planned)])];
       if (offPlan.length) warnings.push(`خارج الخطة: الأرقام ${offPlan.join("، ")} لا تحملها أي خطوة من خطة الشرح (lessonPlan)؛ احذف الجمل التي تحملها، فما تركته الخطة يبقى خارج المقال.`);
     }
   }
@@ -339,6 +337,12 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
  * section. The critic's second pass and the check before publication read the cut story as they read any other.
  * Returns { draft, checks, cut: [the sentences removed] } or null.
  */
+/**
+ * How many faults the checks found: a finding that counts its cases («جمل طويلة جداً (2)») is that many. Counted as one
+ * until 2026-12-22, so with two long sentences no single cut looked like progress and none was made: the week's review
+ * of 18 December, written, desked and reviewed twice, was thrown away for two sentences.
+ */
+const faultCount = (checks) => checks.issues.reduce((n, i) => n + (Number(String(i).slice(0, 60).match(/^[^«:]*\((\d{1,2})\)/)?.[1]) || 1), 0);
 export function cutFaultySentences(draft, checks, recheck, { max = 2 } = {}) {
   const notProse = (line) => /^\s*(?:#|\|)/.test(line) || !line.trim();
   // A subhead with no paragraph left under it is dropped.
@@ -358,10 +362,11 @@ export function cutFaultySentences(draft, checks, recheck, { max = 2 } = {}) {
         const rest = [...units.slice(0, si), ...units.slice(end)].join(" ").trimEnd();
         const candidate = { ...current.draft, body: tidy([...lines.slice(0, li), rest, ...lines.slice(li + 1)]) };
         const again = recheck(candidate);
-        if (again.issues.length >= current.checks.issues.length) continue;
+        const left = faultCount(again);
+        if (left >= faultCount(current.checks)) continue;
         // The cut that clears the most faults, and of those the smallest: a sound sentence before a faulty one that
         // points back at it would take both, where the faulty one alone is enough.
-        if (!best || again.issues.length < best.checks.issues.length || (again.issues.length === best.checks.issues.length && removed.length < best.removed.length)) best = { draft: candidate, checks: again, removed };
+        if (!best || left < best.left || (left === best.left && removed.length < best.removed.length)) best = { draft: candidate, checks: again, removed, left };
       }
     }
     if (!best) break;
@@ -380,8 +385,69 @@ const computedFigures = (draft) => [...lessonResults(draft.worked, draft.diagram
  * whether the sentence does. Until 2026-12-22 such a figure was "in no source" everywhere but in a paragraph opening on
  * «لو», so the Iran lesson of 18 December lost its answer to the last cut.
  */
-const ASSUMING = /(?<![\p{L}\p{M}])(?:و|ف|ب|ل)?(?:إذا|إن كان|إن كانت|لو|افتراض|الافتراض|افترضنا|نفترض|بحصة|بفرض)(?![\p{L}\p{M}])/u;
+const ASSUMING = /(?<![\p{L}\p{M}])[وف]?(?:[بل]?(?:إذا|إن كان|إن كانت|لو|افتراض|الافتراض|افترضنا|نفترض)|بحصة|عند حصة|بفرض|في حال|متى كان|متى كانت|لنأخذ)(?![\p{L}\p{M}])/u;
 const underAssumption = (line, worked) => (ASSUMING.test(line) ? assumedResults(worked).join(" ") : "");
+
+/**
+ * An explainer's invented example past the paragraph that announces it (2026-12-22; Codex saw the fault first, on its own
+ * branch). «لنفترض أن الدولار يُشترى بـ92 سنتاً ثم يصير 94» was the critic's to read, and the next paragraph («من دفع 92
+ * سنتاً ربح») carried figures no source has: the last cut took it out and left the example without its point. The
+ * example's own figures are licensed in the rest of its section, and wherever the text names «المثال»; so is the
+ * paragraph right after it that opens on a condition («إذا ارتفعت الفائدة إلى 7%…»), with the figures it adds. Never a
+ * sentence that reports (a source named, a weekday, or one opening on what a price did): there an example's figure is a
+ * claim like any other. «إذا بلغ السعر» and «حين سجّل» report nothing; «حتى لو» and «كما لو» open no example, though
+ * their own paragraph is read as the hypothesis it is; «على سبيل المثال» names a case of the news, not ours.
+ * Returns { supposed: the indexes of the lines that are the example, figures(line, index): what else a line may say }.
+ */
+const EXAMPLE_LABEL = /(?<![\p{L}\p{M}])(?:[وفب]?(?:ال)?(?:مثال|أرقام|أسعار|حالة))\s+(?:ال)?(?:افتراضي|توضيحي|متخيَّ?ل)(?:ة|اً|ًا)?(?![\p{L}\p{M}])/u;
+const EXAMPLE_NAMED = /(?<![\p{L}\p{M}])(?<!سبيل )[وفبل]?(?:في |ب)?(?:هذا )?المثال(?![\p{L}\p{M}])/u;
+const EXAMPLE_GOES_ON = /^(?:و|ف)?(?:أما )?(?:إذا|لو|إن (?:كان|بقي|ارتفع|هبط|صعد|زاد|بلغ|رفع|خفض)ت?)(?![\p{L}\p{M}])/u;
+const REPORTS = /(?<![\p{L}\p{M}])[وف]?(?:بحسب|وفق|وفقاً|حسب|أفاد|أفادت|أعلن|أعلنت|سجّ?ل|سجّ?لت|أظهرت|أظهر|قال|قالت|ذكر|ذكرت|بلغ|بلغت|يوم الاثنين|الاثنين (?:الماضي|المقبل)|الأحد|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|أمس|في تعاملات)(?![\p{L}\p{M}])/u;
+const MOVED = /^و?(?:ارتفع|صعد|قفز|هبط|تراجع|انخفض|وصل|رفع|خفض|خفّض|زاد|أغلق|استقر|تجاوز)ت?(?![\p{L}\p{M}])/u;
+const ON_CONDITION = /(?<![\p{L}\p{M}])[وف]?(?:إذا|لو|إن|حين|حينما|عندما|كلما|متى|حتى|ريثما)\s+(?:ما\s+)?(?:بلغ|سجّ?ل)ت?(?![\p{L}\p{M}])/gu;
+const reports = (text) => REPORTS.test(text.replace(ON_CONDITION, " "));
+export function exampleIn(body) {
+  const supposed = new Set();
+  const said = [];
+  const own = new Map();
+  let section = null;
+  let after = false;
+  for (const [i, raw] of String(body ?? "").split("\n").entries()) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^#/.test(line)) {
+      section = null;
+      after = false;
+      continue;
+    }
+    if (/^\|/.test(line)) continue;
+    const opens = HYPOTHESIS.test(line.replace(/(?<![\p{L}\p{M}])[وف]?(?:حتى|كما)\s+لو(?![\p{L}\p{M}])/gu, " ")) || EXAMPLE_LABEL.test(line);
+    if (!opens && HYPOTHESIS.test(line)) {
+      supposed.add(i);
+      after = false;
+      continue;
+    }
+    if (opens || (after && EXAMPLE_GOES_ON.test(line) && !reports(line))) {
+      supposed.add(i);
+      said.push(line);
+      section = opens ? line : `${section}\n${line}`;
+      after = true;
+      continue;
+    }
+    after = false;
+    if (section) own.set(i, section);
+  }
+  const all = said.join("\n");
+  return {
+    supposed,
+    figures: (text, i) => (reports(text) ? "" : EXAMPLE_NAMED.test(text) ? all : MOVED.test(text.trim()) ? "" : own.get(i) ?? ""),
+  };
+}
+/** The figures of an explainer's body that neither its sources nor its example carry, line by line. */
+const lessonMissing = (body, held) => {
+  const example = exampleIn(body);
+  return String(body ?? "").split("\n").flatMap((line, i) => (example.supposed.has(i) || !line.trim() ? [] : sentenceUnits(line).flatMap((s) => ungroundedNumbers(s, [...held(line), example.figures(s, i)]))));
+};
 
 /** The faults the last cut can take out of a revised news draft (cutToSources below). */
 export const CUTTABLE = /أرقام لا تظهر في المصادر|خبر ثانٍ ملحق بالخبر/;
@@ -404,26 +470,26 @@ export const CUTTABLE = /أرقام لا تظهر في المصادر|خبر ث�
  */
 export function cutToSources(draft, sources, { news = true, explainer = false } = {}) {
   const sourceTexts = [...sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`), ...(explainer ? [computedFigures(draft)] : [])];
-  const supposed = (line) => explainer && HYPOTHESIS.test(line);
-  const prose = [draft.title, draft.subtitle, draft.lede, ...String(draft.body ?? "").split(/\n\s*\n/).filter((p) => !supposed(p)), draft.whyItMatters].join("\n\n");
+  const example = explainer ? exampleIn(draft.body) : null;
+  const prose = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters].join("\n\n");
   const factsText = explainer ? "" : (draft.keyFacts ?? []).map((f) => `${f.label} ${f.value}`).join("\n");
   const held = (line) => (explainer ? [...sourceTexts, underAssumption(line, draft.worked)] : sourceTexts);
-  const missing = new Set(explainer ? prose.split(/\n+/).flatMap((line) => ungroundedNumbers(line, held(line))) : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts));
-  const ungrounded = (text) => ungroundedNumbers(text, held(text)).some((n) => missing.has(n));
+  const missing = new Set(explainer ? [...[draft.title, draft.subtitle, draft.lede, draft.whyItMatters].flatMap((line) => ungroundedNumbers(line ?? "", held(line ?? ""))), ...lessonMissing(draft.body, held)] : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts));
+  const ungrounded = (text, own = "") => ungroundedNumbers(text, own ? [...held(text), own] : held(text)).some((n) => missing.has(n));
   if (ungrounded(`${draft.title}\n${draft.subtitle}`)) return null;
   const cut = [];
   const sentencesIn = (line) => sentenceUnits(line);
-  const cutField = (text, { stitches = false } = {}) => {
+  const cutField = (text, { stitches = false, body = false } = {}) => {
     const lines = String(text ?? "").split("\n");
     const kept = [];
-    for (const line of lines) {
+    for (const [i, line] of lines.entries()) {
       // A subhead or a table row is not prose: a figure there cannot be cut sentence by sentence.
       if (/^\s*(?:#|\|)/.test(line)) {
         if (missing.size && ungrounded(line)) return null;
         kept.push(line);
         continue;
       }
-      if (supposed(line)) {
+      if (body && example?.supposed.has(i)) {
         kept.push(line);
         continue;
       }
@@ -437,7 +503,7 @@ export function cutToSources(draft, sources, { news = true, explainer = false } 
           cut.push(sentencesIn(line).slice(sentencesIn(line).indexOf(sentence)).join(" "));
           break;
         }
-        cutLast = (missing.size > 0 && ungrounded(sentence)) || (cutLast && refersBack(sentence));
+        cutLast = (missing.size > 0 && ungrounded(sentence, body && example ? example.figures(sentence, i) : "")) || (cutLast && refersBack(sentence));
         if (cutLast) cut.push(sentence);
         else out.push(sentence);
       }
@@ -447,7 +513,7 @@ export function cutToSources(draft, sources, { news = true, explainer = false } 
   };
   if (news && sentencesIn(String(draft.lede ?? "").replace(/\n+/g, " ")).some((s) => STITCH.test(s))) return null;
   const lede = cutField(draft.lede);
-  const body = cutField(draft.body, { stitches: news });
+  const body = cutField(draft.body, { stitches: news, body: true });
   const whyItMatters = cutField(draft.whyItMatters);
   if (lede === null || body === null || whyItMatters === null || !lede) return null;
   const keyFacts = (draft.keyFacts ?? []).filter((f) => {

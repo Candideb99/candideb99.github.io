@@ -28,7 +28,7 @@ import { collectNewsEvidence, eventSourcesOf, independentOutletCount } from "./l
 import { marketData, repeatsInstrument } from "./lib/context.mjs";
 import { MARKET_QUOTE_URL } from "./lib/quotes.mjs";
 import { readPace } from "./lib/pace.mjs";
-import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories } from "./lib/select.mjs";
+import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories, keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories } from "./lib/select.mjs";
 import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
 import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, programmaticChecks, TEXT_SUM, WORKED_LOST } from "./lib/verify.mjs";
@@ -48,7 +48,7 @@ import { cleanTags, storyText as tagsText } from "./lib/tags.mjs";
 import { ARTICLES_DIR, buildSlug, loadExistingArticles, mergeNewsRefresh, mergeRewrite, olderNews, recentNews, serializeArticle, weekStories } from "./lib/article.mjs";
 import { usage as llmUsage } from "./lib/llm.mjs";
 import { accountRefused } from "./lib/refusals.mjs";
-import { USER_AGENT, domainOf, fetchPublic, fingerprint, hoursSince, isoNow, readState, restoredFigures, sleep } from "./lib/util.mjs";
+import { USER_AGENT, domainOf, fetchPublic, fingerprint, hoursSince, isoNow, keptLog, readState, restoredFigures, sleep } from "./lib/util.mjs";
 import { pickDataChart } from "./lib/datacharts.mjs";
 import { IDEA_MIN_CHARS, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "./lib/ideas.mjs";
 import { coveredBy, latestEdition, loadRegistry, monthKey, pdfPages, readEdition, releaseStory, reportStory } from "./lib/reports.mjs";
@@ -195,16 +195,28 @@ function markItems(state, items, decision, slug) {
   for (const item of items) {
     const fp = fingerprint(item.url);
     const prior = state.items[fp];
-    const strikes = decision === "rejected" ? (prior?.decision === "rejected" ? (prior.strikes ?? 1) + 1 : 1) : 0;
+    const strikes = decision === "rejected" ? (prior?.strikes ?? (prior?.decision === "rejected" ? 1 : 0)) + 1 : 0;
     state.items[fp] = { at: isoNow(), decision, slug, title: item.title, ...(strikes ? { strikes } : {}) };
   }
 }
 
-/** Whether a state entry still keeps its item out of the candidates: everything does, except a single rejection older than REJECT_RETRY_HOURS. */
+/** Whether a state entry still keeps its item out of the candidates: everything does, except a story waiting for its turn and a single rejection older than REJECT_RETRY_HOURS. */
 function blocks(entry) {
-  if (!entry) return false;
+  // A story put off for lack of time is still to be written (lib/select.mjs waitMark()).
+  if (!entry || entry.decision === "waiting") return false;
   if (entry.decision !== "rejected" || (entry.strikes ?? 1) >= 2) return true;
   return hoursSince(entry.at) < REJECT_RETRY_HOURS;
+}
+
+/** Marks the items of the stories a run chose and could not reach, so that the next one is told (lib/select.mjs). */
+async function markWaiting(state, stories, candidates, waiting = []) {
+  const before = { ...state.items };
+  releaseWaiting(state.items, stories.flatMap((s) => waitedAs(s, waiting)), isoNow());
+  for (const story of stories) for (const item of story.ids.map((id) => candidates.find((c) => c.id === id)).filter(Boolean)) {
+    const fp = fingerprint(item.url);
+    state.items[fp] = waitMark(story, item, before[fp], isoNow());
+  }
+  await saveState(state);
 }
 
 async function gatherCandidates(sources, state, existing) {
@@ -279,7 +291,10 @@ async function gatherCandidates(sources, state, existing) {
     if (!byFeed.has(c.sourceId)) byFeed.set(c.sourceId, []);
     byFeed.get(c.sourceId).push(c);
   }
-  const capped = [];
+  // A story put off by the last round keeps its items in the list, however many fresher ones their feeds carry.
+  const capped = candidates.filter((c) => stillWaiting(state.items[fingerprint(c.url)]));
+  const held = new Set(capped);
+  for (const [id, list] of byFeed) byFeed.set(id, list.filter((c) => !held.has(c)));
   for (let round = 0; capped.length < CANDIDATE_CAP && [...byFeed.values()].some((list) => list.length > round); round++) {
     for (const list of byFeed.values()) if (list[round] && capped.length < CANDIDATE_CAP) capped.push(list[round]);
   }
@@ -384,11 +399,11 @@ async function lastDeskPass(draft, checks, { sources, kind = "news", recheck, mi
  * desk's trade loses the sentence that carries it, in code, instead of the whole story (2026-11-22: three of the four
  * stories lost in a week were the editor's 8s, each for one sentence). Never for a writer's fault, as the desk pass.
  */
-function sentenceCut(draft, checks, { recheck }) {
+function sentenceCut(draft, checks, { recheck, max = 2 }) {
   if (checks.ok || checks.issues.some((i) => WRITERS_FAULT.test(i))) return { draft, checks };
-  const cut = cutFaultySentences(draft, checks, recheck);
+  const cut = cutFaultySentences(draft, checks, recheck, { max });
   if (!cut) {
-    log("sentence cut: no one or two sentences of the body clear the faults");
+    log(`sentence cut: no ${max} sentences or fewer of the body clear the faults`);
     return { draft, checks };
   }
   log(`sentence cut: ${cut.cut.length} sentence(s) removed (${cut.cut.map((s) => `«${s.slice(0, 50)}…»`).join(" ")}); clean`);
@@ -910,8 +925,13 @@ async function runNews(report) {
   // The places with no story lately, for the editor's rotation (select.mjs, THE WEIGHTS); none on a run for chosen sections.
   const quiet = SECTIONS.length ? null : quietPlaces(existing.filter((a) => !a.draft));
   if (quiet && (quiet.desks.length || quiet.areas.length)) log(`rotation: quiet ${[...quiet.desks, ...quiet.areas].map((p) => `${p.name} (${Number.isFinite(p.days) ? `${Math.floor(p.days)}d` : "never"})`).join(", ")}`);
-  const { stories, model: editorModel } = await selectStories({ candidates, recentTitles, recent, sections, coverage24h, quiet, limit: runLimit, log, only: SECTIONS });
+  const waiting = SECTIONS.length ? [] : waitingStories(candidates, state.items);
+  if (waiting.length) log(`waiting from the last round: ${waiting.map((w) => `"${w.headline}" [${w.importance}]`).join(", ")}`);
+  const selection = await selectStories({ candidates, recentTitles, recent, sections, coverage24h, quiet, waiting, limit: runLimit, log, only: SECTIONS });
+  const editorModel = selection.model;
+  const { stories, owed: waited } = keepWaiting(selection.stories, waiting);
   log(`editor (${editorModel}) selected ${stories.length} stories`);
+  if (waiting.length) log(`waiting stories chosen again: ${waited.size} of ${waiting.length}`);
   // Never a rotation story here: those come beyond the limit, and rotationSwap() below runs one of them at most, as a
   // tie-breaker and never in place of an Arab story. Taken by score with the rest, two of them (Kenya, Kazakhstan)
   // took both places of a run from its Iraqi and Jordanian stories before that rule was ever asked (2026-11-23).
@@ -931,14 +951,16 @@ async function runNews(report) {
   const sectionIds = sections.map((x) => (typeof x === "string" ? x : x.id));
   // The stories a balance brought in: the rotation, a tie-breaker, never undoes one.
   const balanced = new Set();
-  // …and the ones a balance owes the run a place for (the section's and the Arab world's): writeOrder() below.
-  const owed = new Set();
+  // …and the ones a balance owes the run a place for (the section's and the Arab world's), with
+  // the ones the last round put off: writeOrder() below.
+  const owed = new Set(waited);
   const starved = SECTIONS.length ? [] : sectionIds.filter((sec) => !existing.some((a) => a.kind === "news" && a.section === sec && hoursSince(a.publishedAt) < 72) && !chosen.some((x) => x.section === sec));
   for (const sec of starved) {
     const pick = ordinary.find((x) => x.section === sec && !chosen.includes(x) && x.importance >= MIN_IMPORTANCE - 1);
     if (!pick) continue;
     if (chosen.length >= runLimit) {
-      const served = chosen.filter((x) => chosen.filter((y) => y.section === x.section).length > 1 || (coverage24h[x.section] ?? 0) > 0).sort((x, y) => x.importance - y.importance)[0];
+      // Nor does a story the last round put off give way again: it would wait until it is stale.
+      const served = chosen.filter((x) => !waited.has(x)).filter((x) => chosen.filter((y) => y.section === x.section).length > 1 || (coverage24h[x.section] ?? 0) > 0).sort((x, y) => x.importance - y.importance)[0];
       if (!served || served.importance > pick.importance + 1) continue;
       chosen.splice(chosen.indexOf(served), 1);
       log(`section balance: "${served.headlineHint}" (${served.section}, ${served.importance}) gives way`);
@@ -961,7 +983,7 @@ async function runNews(report) {
       // Never the story the section balance has just brought in (`balanced`): a technology story added for a section
       // three days empty gave way at once to a Gulf markets story, and the run had two of markets and none of
       // technology, where the other markets story could have gone (2026-11-23).
-      const elsewhere = chosen.filter((s) => !arabWorld(s.regions) && !balanced.has(s)).sort((x, y) => x.importance - y.importance)[0];
+      const elsewhere = chosen.filter((s) => !arabWorld(s.regions) && !balanced.has(s) && !waited.has(s)).sort((x, y) => x.importance - y.importance)[0];
       if (chosen.length < runLimit) chosen.push(pick);
       else if (elsewhere && elsewhere.importance <= pick.importance + 1) {
         chosen.splice(chosen.indexOf(elsewhere), 1, pick);
@@ -973,7 +995,7 @@ async function runNews(report) {
   }
   // Rotation (select.mjs, THE WEIGHTS; the owner, 2026-11-21: "cover everything, but yet the most important stuff"): one
   // story a run from the Arab desk or the part of the world that has waited longest, never in place of an Arab story.
-  const rotation = quiet ? rotationSwap({ chosen, stories, quiet, runLimit, minImportance: MIN_IMPORTANCE, keep: balanced }) : null;
+  const rotation = quiet ? rotationSwap({ chosen, stories, quiet, runLimit, minImportance: MIN_IMPORTANCE, keep: new Set([...balanced, ...waited]) }) : null;
   if (rotation) {
     if (rotation.drop) {
       chosen.splice(chosen.indexOf(rotation.drop), 1);
@@ -999,11 +1021,16 @@ async function runNews(report) {
     if (Date.now() - RUN_STARTED > RUN_BUDGET_MS) {
       log(`run budget of ${RUN_BUDGET_MS / 60000} minutes spent; "${story.headlineHint}" waits for the next run`);
       report.push({ headline: story.headlineHint, section: story.section, importance: story.importance, outcome: "deferred: run budget spent" });
+      await markWaiting(state, [story], candidates, waiting);
       continue;
     }
     try {
       const result = await produceStory({ story, candidates, existing, recentTitles: publishedTitles, models: { editor: editorModel }, report });
-      if (!result) continue;
+      releaseWaiting(state.items, waitedAs(story, waiting), isoNow());
+      if (!result) {
+        await saveState(state);
+        continue;
+      }
       if (result.rejected) {
         markItems(state, result.items, "rejected");
       } else {
@@ -1021,6 +1048,7 @@ async function runNews(report) {
         // for a later run, rather than taking the rejection mark for a refusal that was never about them.
         log(`desk paused, the model's allowance is spent: ${String(error.message).split("\n").pop()}`);
         for (const rest of chosen.slice(chosen.indexOf(story))) report.push({ headline: rest.headlineHint, section: rest.section, outcome: "deferred: the model's allowance is spent", retryAt: error.meta.retryAt ?? error.meta.resets ?? null });
+        await markWaiting(state, chosen.slice(chosen.indexOf(story)), candidates, waiting);
         break;
       }
       if (error.meta?.status === 401) {
@@ -1028,12 +1056,14 @@ async function runNews(report) {
         // event's items out for twelve hours, a second one for three weeks.
         log(`desk paused, the model refused the newsroom's login: ${String(error.message).split("\n").pop().slice(0, 160)}`);
         for (const rest of chosen.slice(chosen.indexOf(story))) report.push({ headline: rest.headlineHint, section: rest.section, outcome: "deferred: the model refused the newsroom's login" });
+        await markWaiting(state, chosen.slice(chosen.indexOf(story)), candidates, waiting);
         break;
       }
       log(`story failed "${story.headlineHint}": ${String(error.message).split("\n")[0]}`);
       report.push({ headline: story.headlineHint, section: story.section, outcome: `error: ${String(error.message).split("\n")[0]}` });
       // A story that failed outright takes the rejection mark like a rejected one (another try after twelve
       // hours, then no more): unmarked, the editor chose the same failing story run after run (2026-09-24).
+      releaseWaiting(state.items, waitedAs(story, waiting), isoNow());
       markItems(state, story.ids.map((id) => candidates.find((c) => c.id === id)).filter(Boolean), "rejected");
       await saveState(state);
       await sleep(3000);
@@ -1158,7 +1188,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
     ({ draft, checks } = lastCut(draft, checks, { sources: checkSources ?? [], as: cutAs, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     ({ draft, checks } = await lastDeskPass(draft, checks, { sources: checkSources ?? [], kind: deskKind, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
-    ({ draft, checks } = sentenceCut(draft, checks, { recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
+    // Three sentences at most of a long piece, two of a news story; its word floor is checked again either way.
+    ({ draft, checks } = sentenceCut(draft, checks, { max: 3, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     draft = keepTitle(draft);
     if (!checks.ok) {
       entry.outcome = `rejected after revision: ${checks.issues.join(" | ")}`;
@@ -1203,7 +1234,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, recheck }));
         // And the sentence cut a news story's mend has had since 22 November: the yen lesson's mend, which had put right its
         // critic's findings, was thrown away for one sentence over the length limit, and the draft carrying them went out.
-        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = sentenceCut(mended, mendedChecks, { recheck }));
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = sentenceCut(mended, mendedChecks, { recheck, max: 3 }));
         mended = keepTitle(mended);
         if (mendedChecks.ok) {
           draft = mended;
@@ -2095,7 +2126,7 @@ async function main() {
     refreshed: outcome.refreshed ?? 0,
     report: outcome.report,
     llm: llmUsage,
-    log: logLines.filter((l) => !/\] feed /.test(l)).slice(-150),
+    log: keptLog(logLines),
   };
   await writeRunReport(summary);
   const md = markdownSummary(summary);

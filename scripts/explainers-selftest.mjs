@@ -10,8 +10,8 @@ import { cutToSources, programmaticChecks } from "../pipeline/lib/verify.mjs";
 import { structural, styleIssues, titleEcho } from "../pipeline/lib/style.mjs";
 import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { olderNews } from "../pipeline/lib/article.mjs";
-import { halfYears, readBis } from "../pipeline/lib/datacharts.mjs";
-import { drawFigure } from "../src/lib/figures.mjs";
+import { buildDataChart, halfYears, readBis } from "../pipeline/lib/datacharts.mjs";
+import { drawFigure, partsInPoints } from "../src/lib/figures.mjs";
 import { workingOf } from "../src/lib/worked.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
 
@@ -68,6 +68,17 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   check("a part the assumed sum gives is let in and marked so; without the sum it is a figure of no source", [diagramFaults(p, w, told), p.assumed, diagramFaults(normalizeDiagram(parts), null, told)], [[], true, [3.2]]);
   check("parts that do not make the whole, or pull against it, are refused", [normalizeDiagram({ ...parts, parts: [{ label: "أ", value: 3 }, { label: "ب", value: 4 }] }), normalizeDiagram({ ...parts, parts: [{ label: "أ", value: 12 }, { label: "ب", value: null }] })], [null, null]);
 
+  // The reviser is shown the lesson with what code filled in, and sends it back whole.
+  const goods = normalizeDiagram({ ...parts, unit: "مليار ريال", title: "الصادرات", whole: { label: "الصادرات", value: 10.8 }, parts: [{ label: "النفط", value: 6.5 }, { label: "غير النفط", value: null }] });
+  const again = normalizeDiagram(structuredClone(goods));
+  check("a remainder code found, sent back filled in, is still code's; a part of no source that is no remainder is not", [diagramFaults(again, null, ["الصادرات 10.8 مليار ريال منها 6.5 مليار للنفط."]), again.parts[1].rest, diagramFaults(normalizeDiagram({ ...goods, parts: [{ label: "النفط", value: 6.1 }, { label: "غير النفط", value: 4.7 }] }), null, ["الصادرات 10.8 مليار ريال منها 6.5 مليار للنفط."])], [[], true, [6.1, 4.7]]);
+  const varied = normalizeWorked({ title: "t", formula: "f", op: "weighted_part", terms: w.terms, vary: [10], result: w.result });
+  check("a sum's other values come back with their results and are kept", [varied.vary.length, normalizeWorked(structuredClone(varied)).vary], [1, varied.vary]);
+  check("a fall written with its sign in the sum and without it in the figure is one fall", diagramFaults(normalizeDiagram(parts), normalizeWorked({ title: "t", formula: "f", op: "weighted_part", terms: w.terms.map((t, i) => (i < 2 ? { ...t, label: "تغير", value: -t.value } : t)), result: { label: "ر" } }), told), []);
+  check("a price in dinars keeps its three decimals, and its gap", normalizeDiagram({ ...rates, unit: "دينار", points: [{ label: "اليوم", low: 0.306, high: 0.309 }] }).points[0], { label: "اليوم", low: 0.306, high: 0.309, gap: 0.003 });
+  const shares = normalizeDiagram({ ...parts, title: "من يشتري الذهب", whole: { label: "الطلب كله", value: 100 }, parts: [{ label: "المجوهرات", value: 44 }, { label: "البنوك المركزية", value: 20 }, { label: "الاستثمار", value: null }] });
+  check("a hundred percent needs no source, and shares are percent where a contraction's parts are points", [diagramFaults(shares, null, ["المجوهرات 44% والبنوك المركزية 20%."]), partsInPoints(shares), partsInPoints(p)], [[], false, true]);
+
   const path = (shape, more = {}) => normalizeDiagram({ type: "path", shape, title: "الدولار قبل القرار", y: "سعر الدولار", news: "تلميح الفيدرالي", event: "قرار يناير", ...more });
   const at = (fig) => drawFigure(fig).facts; // y grows downward: a smaller y is a higher price
   const [priced, gradual, over, fade, down] = [at(path("priced_in")), at(path("gradual")), at(path("overshoot")), at(path("fade")), at(path("priced_in", { direction: "down" }))];
@@ -111,6 +122,26 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   check("the desk's guard takes the rounded count for the same fact", [Object.keys(rounded.accepted), rounded.rejected], [["body"], []]);
 }
 
+// ------------------------------------------------------------------ an invented example past its first paragraph
+{
+  const sources = [{ url: "https://x.com/a", title: "Yen", text: "The Bank of Japan raised its rate to 1.25 percent on Friday. The yen traded at 158 per dollar." }];
+  const piece = (body) => ({ title: "لماذا بقي الين ضعيفاً؟", subtitle: "رفع بنك اليابان الفائدة إلى 1.25%", lede: "رفع بنك اليابان الفائدة إلى 1.25% وبقي الين عند 158 للدولار.", body, keyFacts: [], worked: null });
+  const cut = (body) => cutToSources(piece(body), sources, { news: false, explainer: true })?.cut ?? null;
+  const missing = (body) => programmaticChecks(piece(body), sources, { explainer: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر"));
+  const first = "لنفترض أن مدّخراً يشتري الدولار بـ92 سنتاً، ثم يصير السعر 94 سنتاً.";
+  const kept = [`${first}\n\nالمدّخر الذي دفع 92 سنتاً ربح، ومن دفع 94 سنتاً اشترى متأخراً.`, "في مثال افتراضي، يشتري مدّخر الدولار بـ92 سنتاً. ثم يصير السعر 94 سنتاً.", "لنفترض أن شركة تقترض مئة دولار بفائدة 3%.\n\nإذا ارتفعت الفائدة إلى 7% دفعت الشركة 7 دولارات بدلاً من 3.", `${first}\n\n## الخلاصة\n\nوفي المثال دفع من تأخر 94 سنتاً.`];
+  check("an invented example keeps its second paragraph, its label and its condition", [kept.map(cut), kept.flatMap(missing)], [[null, null, null, null], []]);
+  const claims = [`${first}\n\nوفي السوق صعد الدولار إلى 97 سنتاً.`, `${first}\n\nوبلغ الدولار 94 سنتاً يوم الجمعة، بحسب رويترز.`, `${first}\n\n## السوق\n\nيتداول الدولار عند 94 سنتاً.`];
+  check("another figure, a report and another section are claims still", claims.map((b) => cut(b)?.length), [1, 1, 1]);
+  const reported = ["وارتفع الدولار الخميس إلى 94 سنتاً في سوق لندن.", "وصعد الدولار أمس إلى 94 سنتاً.", "ووصل الدولار بعد القرار الأخير إلى 94 سنتاً.", "إن البنك المركزي الأوروبي رفع الفائدة إلى 7%، والسوق توقعت ذلك."];
+  check("an example's figure told as the week's news is a claim: a day named, a price that moved, «إنّ» and not «إذا»", reported.map((s) => cut(`${first}\n\n${s}`)?.length ?? 0), [1, 1, 1, 1]);
+  check("«على سبيل المثال» names no example of ours, and «حتى لو» licenses nothing after its own paragraph", [`${first}\n\n## مصر\n\nوفي مصر على سبيل المثال ارتفع الدولار إلى 94 جنيهاً.`, "يبقى الدولار قوياً حتى لو بلغت فائدة أوروبا 3.75%.\n\nوالفائدة في أوروبا اليوم عند 3.75%."].map((b) => cut(b)?.length ?? 0), [1, 1]);
+  check("a condition on what a price reaches reports nothing", [`${first}\n\nفإذا بلغ السعر 96 سنتاً بعد شهر، ربح من اشترى مبكراً.`, `${first}\n\nومن انتظر حتى سجّل الدولار 94 سنتاً دفع أكثر، والفارق بين الاثنين سنتان.`].map(cut), [null, null]);
+  const price = (a, b, more = {}) => ({ title: "كم يدفع المشتري الثاني زيادة؟", formula: "الفرق = السعر الجديد − السعر القديم", op: "difference", hypothetical: true, terms: [{ label: "السعر الجديد", value: a, unit: "سنت", ...more }, { label: "السعر القديم", value: b, unit: "سنت" }], result: { label: "الفرق", unit: "سنت" } });
+  check("an example invented whole may hold two near prices; false precision, and an unround guess beside real figures, may not",
+    [normalizeWorked(price(94, 92))?.result.value, normalizeWorked(price(94.37, 92)), normalizeWorked({ ...price(94, 92, { assumed: true }), hypothetical: false })], [2, null, null]);
+}
+
 // ------------------------------------------------------------------ material and data
 {
   const story = (slug, days, importance = 6, more = {}) => ({ slug, kind: "news", publishedAt: new Date(Date.UTC(2026, 11, 19) - days * 86400000).toISOString(), quality: { importance }, ...more });
@@ -119,6 +150,8 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   const csv = 'FREQ,REF_AREA,COMPILATION,TIME_PERIOD,OBS_VALUE\nM,JP,"From 2026: around 1.25, encouraged",2026-05,0.75\nM,JP,x,2026-11,1.25\nM,US,"a ""b"", c",2026-05,3.625\nM,US,x,2026-11,3.875\nM,US,x,2026-12,4.125\nM,US,x,2026-10,\n';
   const read = readBis(csv);
   check("the BIS's file, its quoted notes and empty cells", read, { JP: { "2026-05": 0.75, "2026-11": 1.25 }, US: { "2026-05": 3.625, "2026-11": 3.875, "2026-12": 4.125 } });
+  // Egypt's rate is not in the BIS's file: the chart asked for came back as America's alone. No request is made.
+  check("a comparison with a country the source does not carry is no chart", await buildDataChart({ indicator: "policyrate", countries: ["EGY", "USA"], shape: "trend" }), null);
   check("half-years back from the last month both have", halfYears(read, ["JP", "US"]), ["2026-05", "2026-11"]);
 }
 
@@ -127,7 +160,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   const [run, write, select] = ["../pipeline/run.mjs", "../pipeline/lib/write.mjs", "../pipeline/lib/select.mjs"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8"));
   check("the reviser of a lesson is shown the operations and figures it may answer with", /"worked" and "diagram" take these fields[\s\S]{0,80}\$\{LESSON_SCHEMA\}/.test(write), true);
   check("a lesson's construction findings reach its revision and its mend", /startsWith\(WORKED_LOST\)\)\.concat\(structural\(c\.warnings\)\)/.test(run), true);
-  check("a hub piece's revision and mend lose a faulty sentence, not the whole round of corrections", (run.match(/= sentenceCut\(/g) ?? []).length, 4);
+  check("a hub piece's revision and mend lose three faulty sentences at most, not the whole round of corrections", [(run.match(/= sentenceCut\(/g) ?? []).length, (run.match(/= sentenceCut\([^\n]*max: 3/g) ?? []).length], [4, 2]);
   check("an analysis is chosen with what it adds", /"adds" is empty/.test(select), true);
 }
 

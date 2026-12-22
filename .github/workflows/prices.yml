@@ -1,0 +1,57 @@
+name: Prices
+
+# The live site is Cloudflare's, built from what is committed; the refresh inside deploy.yml reaches the GitHub Pages
+# mirror alone. A newsroom run commits its prices, so with the newsroom paused the live board stood still («منذ يومين»,
+# 22 December 2026) while the mirror moved. On this clock, prices over five hours old are read again and committed: no
+# model, no article, and nothing while the newsroom keeps them fresh. A push by the workflow's own token starts no other
+# workflow. A file of its own, never a job of deploy.yml: the newsroom calls that one with `contents: read`, and GitHub
+# refuses the whole calling file when a job inside asks for more, whether or not it would run.
+on:
+  schedule:
+    - cron: "49 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  prices:
+    name: Fresh prices for the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: How old are the committed prices?
+        id: age
+        run: |
+          hours=$(node -p 'const at = Date.parse(JSON.parse(require("fs").readFileSync("src/data/markets.json", "utf8")).updatedAt); Number.isFinite(at) ? Math.floor((Date.now() - at) / 36e5) : 99')
+          echo "the committed prices are $hours hours old"
+          echo "hours=$hours" >> "$GITHUB_OUTPUT"
+      - if: steps.age.outputs.hours >= 5
+        run: npm ci --no-audit --no-fund
+      - if: steps.age.outputs.hours >= 5
+        name: Read and commit them
+        shell: bash
+        run: |
+          node pipeline/markets.mjs
+          node pipeline/calendar.mjs || true
+          git config user.name "khazendar-newsroom"
+          git config user.email "newsroom@users.noreply.github.com"
+          git add src/data/markets.json src/data/calendar.json
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "data: market prices and calendar"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+          done
+          echo "push rejected three times"
+          exit 1

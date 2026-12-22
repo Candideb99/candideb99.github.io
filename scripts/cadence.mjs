@@ -57,7 +57,9 @@ function runsOf(workflow) {
   }).sort((a, b) => a.at - b.at);
 }
 const commits = execFileSync("git", ["log", "--author=khazendar-newsroom", `--since=${iso(from - 2 * DAY)}`, "--format=%cI|%s"], { encoding: "utf8" })
-  .trim().split("\n").filter(Boolean).map((l) => ({ at: Date.parse(l.slice(0, l.indexOf("|"))), subject: l.slice(l.indexOf("|") + 1) }));
+  .trim().split("\n").filter(Boolean).map((l) => ({ at: Date.parse(l.slice(0, l.indexOf("|"))), subject: l.slice(l.indexOf("|") + 1) }))
+  // The deploy clock's fresh prices (deploy.yml) are no newsroom run's.
+  .filter((c) => !c.subject.startsWith("data:"));
 const modeOf = (subject) => subject.match(/new (\w+) item/)?.[1] ?? subject.match(/after an? (\w+) run/)?.[1] ?? "other";
 // A dispatch by the workflow's own token is the clock's (or, before 2026-11-20, the fill-in's): both start only news.
 const newsroom = runsOf("newsroom.yml").map((r) => {

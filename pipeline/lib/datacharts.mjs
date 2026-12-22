@@ -95,7 +95,8 @@ export function halfYears(series, areas, points = 9) {
 }
 async function monthlyChart(ind, countries) {
   const asked = countries.filter((c) => ind.areas.includes(c)).slice(0, ind.single ? 1 : 3);
-  if (!asked.length) return null;
+  // A comparison asked for with a country the BIS does not carry is no chart, never the one country left of it.
+  if (!asked.length || (!ind.single && new Set(countries).size > 1 && asked.length < 2)) return null;
   const from = new Date().getUTCFullYear() - 5;
   const csv = await getText(`https://stats.bis.org/api/v2/data/dataflow/BIS/${ind.code}/${ind.key(asked.map((c) => BIS_AREA[c]).join("+"))}?startPeriod=${from}-01&format=csv`);
   const series = readBis(csv);

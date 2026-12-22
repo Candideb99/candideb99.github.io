@@ -1,5 +1,5 @@
 import { chat } from "./llm.mjs";
-import { hoursSince, truncate } from "./util.mjs";
+import { fingerprint, hoursSince, truncate } from "./util.mjs";
 import { DESK_NAMES, WORLD_AREAS, canonicalRegions, groundedRegions, worldAreasNamed } from "./regions.mjs";
 import { reportingOrigin } from "./outlets.mjs";
 
@@ -162,6 +162,55 @@ export function writeOrder(chosen, first = new Set()) {
 }
 
 /**
+ * What the desk chose and had no time for (2026-12-22). A run stops taking stories after its budget of minutes, or when the
+ * plan's allowance is spent, and the next one started from nothing: of the six stories put off that way between 17 and 20
+ * December five were never written, the Bank of England's decision among them (importance 7). Each of their items is now
+ * marked "waiting" in the newsroom's record with the story it belongs to (`waitMark()`; the mark never keeps the item out),
+ * and for WAITING_HOURS the next editor is told what it owes: `waitingStories()` gives { headline, importance, section, ids }
+ * from the candidates still in hand. The editor decides again, since a decision may have been overtaken; what it keeps
+ * is chosen a point above its score (`keepWaiting()`) and written right after the lead.
+ */
+export const WAITING_HOURS = 20;
+export const waitMark = (story, item, prior, at) => ({
+  at: stillWaiting(prior) ? prior.at : at,
+  decision: "waiting",
+  title: item.title,
+  story: story.headlineHint,
+  importance: story.importance,
+  section: story.section,
+  // A first rejection stays on the item's record while it waits: the next would be its second.
+  ...(prior?.strikes ? { strikes: prior.strikes } : {}),
+});
+export const stillWaiting = (entry) => entry?.decision === "waiting" && Boolean(entry.story) && hoursSince(entry.at) <= WAITING_HOURS;
+/** The names under which the stories a chosen story takes items from are waiting. */
+export const waitedAs = (story, waiting = []) => waiting.filter((w) => w.ids.some((id) => story.ids.includes(id))).map((w) => w.headline);
+/**
+ * A waiting story that had its turn owes nothing more, whatever came of it. Its items were marked by the last editor, and
+ * the next one may take only some of them (a newer report first, five at most): the one left out would tell a third editor
+ * the story is still owed. The mark stays without its story, which keeps no item out and gives none a place; a first
+ * rejection stays on it.
+ */
+export function releaseWaiting(items, names, at) {
+  for (const [fp, entry] of Object.entries(items)) if (entry?.decision === "waiting" && names.includes(entry.story)) items[fp] = { ...entry, at, story: null };
+}
+export function waitingStories(candidates, items = {}) {
+  const byStory = new Map();
+  for (const c of candidates) {
+    const mark = items[fingerprint(c.url)];
+    if (!stillWaiting(mark)) continue;
+    if (!byStory.has(mark.story)) byStory.set(mark.story, { headline: mark.story, importance: mark.importance ?? 0, section: mark.section ?? "", ids: [] });
+    byStory.get(mark.story).ids.push(c.id);
+  }
+  return [...byStory.values()].sort((a, b) => b.importance - a.importance);
+}
+/** The stories in the order a run takes them: one the last round owed stands a point above its score; `owed` are those. */
+export function keepWaiting(stories, waiting = []) {
+  const owed = new Set(stories.filter((s) => waiting.some((w) => w.ids.some((id) => s.ids.includes(id)))));
+  const rank = (s) => s.importance + (owed.has(s) ? 1 : 0);
+  return { stories: [...stories].sort((a, b) => rank(b) - rank(a)), owed };
+}
+
+/**
  * The editor's reading list within a size it can read (2026-11-22, the owner: "the news room could be overwhelmed").
  * The list grew with every batch of feeds: 600 candidates in October, 1,173 on 21 November, when it was 164,000 tokens
  * of one call. A candidate's line is its headline (140 characters) and its feed summary (220), so a day of long
@@ -214,12 +263,16 @@ function formatCandidate(c, summaryChars = 220) {
  * `coverage24h` maps section id → stories published there in the last 24 hours (for the balance rule).
  * `recent` gives the published stories with their dates, so the list says how long ago each ran; `follows` is the
  * published headline a chosen story continues (the desk notes then say what happened since, lib/editorial.mjs).
+ * `waiting` (waitingStories()) are the stories the last round chose and had no time to write.
  * `quiet` (quietPlaces()) names the Arab desks and parts of the world with no story lately; the editor may add a story
  * from each beyond the limit, marked `rotation`, and rotationSwap() decides in code which of them runs.
  * Returns an array of { ids, section, importance, angle, headlineHint, regions, follows, rotation, tie, sport }.
  */
 /** `only`: the sections a run was asked for (`--sections=`): the editor is told, so its list is of those sections. */
-export async function selectStories({ candidates, recentTitles, recent = null, sections, coverage24h = {}, quiet = null, limit, log, chatWith = chat, only = [] }) {
+export async function selectStories({ candidates, recentTitles, recent = null, sections, coverage24h = {}, quiet = null, waiting = [], limit, log, chatWith = chat, only = [] }) {
+  const waitingLine = waiting.length
+    ? `\nCHOSEN BY THIS DESK IN ITS LAST ROUND AND NOT YET WRITTEN, FOR LACK OF TIME ONLY:\n${waiting.map((w) => `- ${w.headline} (importance ${w.importance}, ${w.section}): ${w.ids.join(", ")}`).join("\n")}\nThese are owed a place. Choose each again within the limit, with its ids above and any newer candidate on the same event, and score it as it stands now. Leave one out only when it is among the stories already published, or a later development has overtaken it: then choose the development.\n`
+    : "";
   // The quiet places (quietPlaces()) the editor may add a story from, beyond its limit; a `rotation` naming any other is dropped.
   const quietNames = new Set([...(quiet?.desks ?? []), ...(quiet?.areas ?? [])].map((p) => p.name));
   const quietLine = quietNames.size
@@ -253,7 +306,7 @@ STORIES ALREADY PUBLISHED RECENTLY (do not select stories that merely repeat the
 ${publishedLines.length ? publishedLines.join("\n") : "- (none)"}
 
 STORIES PUBLISHED PER SECTION IN THE LAST 24 HOURS: ${coverageLine}${quietSections.length ? ` (no story yet in: ${quietSections.join(", ")})` : ""}${quietLine ? `\n${quietLine.trim()}` : ""}
-TASK${only.length ? `\nTHIS RUN IS FOR ${only.length > 1 ? "THESE SECTIONS" : "ONE SECTION"} ONLY: ${only.join(", ")}. Choose only stories that belong there by the filing guide in step 6, the best of them by the same bar; a story of any other section is not chosen in this run.` : ""}
+${waitingLine}TASK${only.length ? `\nTHIS RUN IS FOR ${only.length > 1 ? "THESE SECTIONS" : "ONE SECTION"} ONLY: ${only.join(", ")}. Choose only stories that belong there by the filing guide in step 6, the best of them by the same bar; a story of any other section is not chosen in this run.` : ""}
 1. Group candidate items that report the same underlying story into one cluster (items from different outlets about the same event belong together). A story is ONE event: one decision, one data release, one deal, one market move. Never merge different events into a cluster because they happened the same day or touch the same theme; a US confidence survey and a British rate outlook are two stories, not one, and a roundup is not a story. If two events are related, pick the more important and mention the other only if the writer needs it as context. A story cites at most FIVE candidate items (the outlets reporting that one event); a list of more than five ids means events have been merged, and the desk cuts it to the first five. "A week of central bank decisions", "markets await…", "X and Y" framings are roundups, not events: the story is the decision, the release, the deal or the move itself.
 2. Choose up to ${limit} stories: every event that clears the bar below, and fewer only when fewer clear it. A news site is edited, not filled, but a worthy story left unwritten is a gap in the file. Score each candidate on the news values an Arabic desk edits by (قيم الخبر): التأثير (does it change money, prices, jobs or policy for our readers?), الأهمية (a central bank, a government, a market, a major company), الآنية (it happened or was decided now; a figure already reported is news again only if the change is material), القرب (the Gulf, Egypt, the Levant, the Maghreb, or the global forces that move them: oil, the dollar, the Fed, the ECB, China, the other large economies, trade, technology), الضخامة (the size of the number), الصراع والنتائج (winners, losers, what follows). A story must carry at least three of these to be selected; importance below 6 is not published. State the values it carries in "news_value".
    Development over repetition: when a candidate advances a story Khazendar already ran (a running file), prefer the development to an unrelated marginal item; when it only repeats, skip it. A development is something that HAPPENED after that story was published: a new decision, figure, deal or incident, a price that moved, a named party's response that changes something for an economy. The same event in another outlet's words or with another count, more detail of it, or a position that already stood restated (a closure, a ban, a demand, a threat) is a repeat, however fresh the item. For a story that continues a published one, copy that published headline exactly into "follows", say in the angle what happened since, and lead the headline_hint with that alone: the working headline never tells the published event again, and never joins it to the day's other news with «و» or «مع».

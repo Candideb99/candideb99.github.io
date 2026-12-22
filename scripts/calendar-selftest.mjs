@@ -129,6 +129,9 @@ assert.match(viaFred.via.url, /fred\.stlouisfed\.org/);
 const viaListed = buildCalendar({ events: [] }, new Map([["bls-cpi", viaFred]]), stamp).sources.find((s) => s.id === "bls-cpi");
 assert.match(viaListed.url, /fred\.stlouisfed\.org/, "the page links the copy that was read");
 assert.ok(viaListed.via);
+// FRED's page for the next year was empty on 22 December 2026: the twelve dates already on record stay.
+const nextYear = { source: "bls-cpi", date: `${new Date(stamp).getUTCFullYear() + 2}-01-13`, title: "التضخم الأمريكي" };
+assert.ok(buildCalendar({ events: [nextYear] }, new Map([["bls-cpi", viaFred]]), stamp).events.some((e) => e.date === nextYear.date), "a copy that lists only this year keeps the next year's stored dates");
 await assert.rejects(readSource(source("boj"), async () => "<html>moved</html>"), /no events parsed/, "a page that parses to nothing is a failed reading, so the stored events stay");
 
 // 12. Small things the readers stand on.

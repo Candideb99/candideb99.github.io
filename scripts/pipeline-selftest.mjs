@@ -786,6 +786,14 @@ check(
   const two = { ...draft, body: body(long) };
   check("two faults in two sentences are both cut; three are not, and the story is left as it was",
     [cutFaultySentences(two, recheck(two), recheck)?.cut.length, cutFaultySentences({ ...two, body: `${two.body} ${long}` }, recheck({ ...two, body: `${two.body} ${long}` }), recheck, { max: 1 })], [2, null]);
+  // The checks count long sentences in one finding («جمل طويلة جداً (2)»): each cut is progress (the week's review of 18 December).
+  const counted = (d) => {
+    const n = sentences(d).filter((x) => x.split(/\s+/).length > 12).length;
+    return { ok: !n, issues: n ? [`جمل طويلة جداً (${n}): «وأضافت الشركة…»؛ اقسم كل جملة`] : [] };
+  };
+  const longs = (n) => ({ ...draft, body: `ارتفع السعر اليوم. ${long}\n\nوقال الوزير إن الإنتاج مستقر.${n > 1 ? ` ${long}` : ""}\n\nوتراجعت الشحنات هذا الشهر.${n > 2 ? ` ${long}` : ""}` });
+  check("two long sentences counted in one finding are both cut; a third only where three are allowed",
+    [cutFaultySentences(longs(2), counted(longs(2)), counted)?.cut.length, cutFaultySentences(longs(3), counted(longs(3)), counted), cutFaultySentences(longs(3), counted(longs(3)), counted, { max: 3 })?.cut.length], [2, null, 3]);
   const thin = { ...draft, body: "ارتفع السعر اليوم. وقال مراسل قناة إخبارية إن الحوادث تتكرر. وتراجعت الشحنات. وأغلق الميناء." };
   check("a cut that would leave the story under its floor is not made", cutFaultySentences(thin, recheck(thin), recheck), null);
   const s = (headlineHint, importance) => ({ headlineHint, importance });
@@ -803,6 +811,65 @@ check(
   await selectStories({ candidates: many, recentTitles: [], sections: [{ id: "economy", name: "الاقتصاد", description: "" }], limit: 1, log: () => {},
     chatWith: async ({ user, validate }) => { prompt = user; const data = { stories: [{ ids: ["c1"], section: "economy", importance: 7, angle: "a", headline_hint: "ه" }] }; validate(data); return { data, model: "stand-in" }; } });
   check("…and that is the list the editor is sent", [prompt.length < CANDIDATE_CHARS + 30000, prompt.includes("[c1334]")], [true, true]);
+}
+// A story chosen and put off for lack of time was never written (five of the six of 17-20 December 2026, the Bank of
+// England's decision among them): it waits, marked, and the next round is told what it owes.
+{
+  const { keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories, writeOrder, selectStories, WAITING_HOURS } = await import("../pipeline/lib/select.mjs");
+  const { fingerprint } = await import("../pipeline/lib/util.mjs");
+  const ago = (h) => new Date(Date.now() - h * 3_600_000).toISOString();
+  const boe = { headlineHint: "بنك إنجلترا يثبت الفائدة عند 4%", importance: 7, section: "economy", ids: ["c2", "c3"] };
+  const items = {
+    [fingerprint("https://a.com/boe")]: waitMark(boe, { title: "BoE holds" }, undefined, ago(5)),
+    [fingerprint("https://b.com/boe")]: waitMark(boe, { title: "Bank Rate" }, { decision: "rejected", strikes: 1, at: ago(14) }, ago(5)),
+    [fingerprint("https://c.com/old")]: waitMark({ ...boe, headlineHint: "قديم" }, { title: "old" }, undefined, ago(WAITING_HOURS + 1)),
+    [fingerprint("https://d.com/done")]: { at: ago(2), decision: "published", title: "done" },
+  };
+  const candidates = ["https://z.com/new", "https://a.com/boe", "https://b.com/boe", "https://c.com/old", "https://d.com/done"].map((url, i) => ({ id: `c${i + 1}`, url, title: `t${i}`, summary: "", sourceNameEn: "BBC", reliability: 3, kind: "news", lang: "en", publishedAt: ago(6) }));
+  const waiting = waitingStories(candidates, items);
+  check("a story put off for lack of time is owed to the next round, with its items, until it is stale", waiting, [{ headline: boe.headlineHint, importance: 7, section: "economy", ids: ["c2", "c3"] }]);
+  check("a wait keeps its first hour and the item's earlier rejection", [Math.round((Date.now() - Date.parse(waitMark(boe, { title: "x" }, items[fingerprint("https://a.com/boe")], ago(0)).at)) / 3_600_000), items[fingerprint("https://b.com/boe")].strikes, stillWaiting(items[fingerprint("https://d.com/done")])], [5, 1, false]);
+  check("a wait that ran out is a new one when the story is put off again", stillWaiting(waitMark(boe, { title: "x" }, items[fingerprint("https://c.com/old")], ago(0))), true);
+  // The next editor may take four of the story's five items: the fifth told the round after that the story, by then written
+  // or refused, was owed still.
+  const turn = structuredClone(items);
+  releaseWaiting(turn, waitedAs({ ids: ["c1", "c2"] }, waiting), ago(0));
+  check("a waiting story that had its turn owes nothing more, not by an item left out of it, and keeps none out",
+    [waitedAs({ ids: ["c9"] }, waiting), waitingStories(candidates, turn), turn[fingerprint("https://b.com/boe")].decision, turn[fingerprint("https://b.com/boe")].strikes, turn[fingerprint("https://d.com/done")].decision], [[], [], "waiting", 1, "published"]);
+  const s = (headlineHint, importance, ids) => ({ headlineHint, importance, ids });
+  const [lead, eight, again, seven] = [s("lead", 9, ["c1"]), s("eight", 8, ["c9"]), s("again", 7, ["c2"]), s("seven", 7, ["c8"])];
+  const { stories, owed } = keepWaiting([lead, eight, seven, again], waiting);
+  check("chosen again, it stands a point above its score and is written right after the lead", [stories.map((x) => x.headlineHint), writeOrder(stories, owed).map((x) => x.headlineHint)], [["lead", "eight", "again", "seven"], ["lead", "again", "eight", "seven"]]);
+  let prompt = "";
+  const ask = (w) => selectStories({ candidates, recentTitles: [], waiting: w, sections: [{ id: "economy", name: "الاقتصاد", description: "" }], limit: 1, log: () => {},
+    chatWith: async ({ user }) => { prompt = user; return { data: { stories: [{ ids: ["c2"], section: "economy", importance: 7, angle: "a", headline_hint: "ه" }] }, model: "stand-in" }; } });
+  await ask(waiting);
+  const told = /NOT YET WRITTEN[\s\S]*بنك إنجلترا يثبت الفائدة عند 4% \(importance 7, economy\): c2, c3/.test(prompt);
+  await ask([]);
+  check("the editor is told what it owes, and only then", [told, /NOT YET WRITTEN/.test(prompt)], [true, false]);
+  const run = readFileSync(new URL("../pipeline/run.mjs", import.meta.url), "utf8");
+  check("every way a round stops short marks what it leaves, a story's turn ends its wait, and a mark never keeps the item out", [(run.match(/await markWaiting\(state,[^\n]*, waiting\);/g) ?? []).length, (run.match(/releaseWaiting\(state\.items, waitedAs\(story, waiting\)/g) ?? []).length, /entry\.decision === "waiting"\) return false/.test(run)], [3, 2, true]);
+}
+{
+  const { keptLog } = await import("../pipeline/lib/util.mjs");
+  const lines = ["[1] editor selected 4 stories", "[1] feed bbc: 3 fresh items", ...Array.from({ length: 300 }, (_, i) => `[2] image: dropped "${i}"`), "[2] commons is busy (x); asked again", "[2] llm ok role=critic effort=xhigh", "[3] reject weekly"];
+  const kept = keptLog(lines);
+  check("a run report keeps the work's lines however many photographs were turned down, in their order", [kept[0], kept.at(-1), kept.length, kept.some((l) => /feed |asked again/.test(l))], ["[1] editor selected 4 stories", "[3] reject weekly", 82, false]);
+  const { parse } = await import("yaml");
+  const flows = readdirSync(new URL("../.github/workflows/", import.meta.url)).filter((f) => f.endsWith(".yml"));
+  const broken = flows.filter((f) => { try { return !parse(readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), "utf8")).jobs; } catch { return true; } });
+  check("every workflow file parses and has jobs: GitHub refuses the whole file for one bad line, and says so nowhere here", [flows.length > 3, broken], [true, []]);
+  // A job that calls another workflow lends it its own rights; one job inside that asks for more, run or not, and GitHub
+  // starts nothing from the calling file. The price job stood in deploy.yml for a morning, asking to write what the
+  // newsroom's call only reads: every newsroom round would have been refused (found in review before it was pushed).
+  const flow = (f) => parse(readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), "utf8"));
+  const LEVEL = { none: 0, read: 1, write: 2 };
+  const asksMore = (caller, called) => Object.values(called.jobs).flatMap((job) => Object.entries(job.permissions ?? called.permissions ?? {}).filter(([right, level]) => LEVEL[level] > LEVEL[caller[right] ?? "none"]).map(([right]) => right));
+  const calls = flows.flatMap((f) => { const file = flow(f); return Object.values(file.jobs).filter((j) => String(j.uses ?? "").startsWith("./")).map((j) => [f, j.permissions ?? file.permissions ?? {}, flow(j.uses.split("/").at(-1))]); });
+  check("no workflow called from another asks for a right its caller does not hold", [calls.length > 0, calls.flatMap(([f, rights, called]) => asksMore(rights, called).map((r) => `${f}: ${r}`)), asksMore({ contents: "read" }, { jobs: { a: { permissions: { contents: "write" } } } })], [true, [], ["contents"]]);
+  const prices = readFileSync(new URL("../.github/workflows/prices.yml", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  check("the live site's prices are committed on a clock, by a workflow that calls no model and adds no article",
+    [Boolean(parse(prices).on.schedule?.length), /git add src\/data\/markets\.json src\/data\/calendar\.json\n/.test(prices), /secrets\.|run\.mjs|content\/articles/.test(prices)], [true, true, false]);
 }
 check(
   "a central bank called «مصرف» is not given Egypt's markets",

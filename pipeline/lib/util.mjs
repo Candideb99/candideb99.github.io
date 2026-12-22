@@ -234,6 +234,18 @@ export function canonicalUrl(raw) {
   }
 }
 
+/**
+ * What a run report keeps of its log (GitHub keeps the whole of it for ninety days). The last 150 lines until 2026-12-22:
+ * a news round's picture searches come last and fill them, so of the rounds of 17-20 December none kept the editor's
+ * choices or a story's checks, and why a story was lost could not be read. Now the last 220 lines of the work and the
+ * last 80 of the picture desk's, in their order; the feeds' lines and a busy library's retries are left out.
+ */
+export function keptLog(lines, { work = 220, pictures = 80 } = {}) {
+  const shown = lines.map((l, i) => [i, l, /\] (?:image: |commons |openverse |pexels |unsplash )|role=vision|effort=xhigh/i.test(l)]).filter(([, l]) => !/\] feed |; asked again$/.test(l));
+  const last = (picture, n) => shown.filter(([, , p]) => p === picture).slice(-n);
+  return [...last(false, work), ...last(true, pictures)].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
+}
+
 export function fingerprint(url) {
   return sha1(canonicalUrl(url).toLowerCase()).slice(0, 16);
 }

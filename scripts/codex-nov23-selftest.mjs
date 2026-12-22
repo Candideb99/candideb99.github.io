@@ -126,7 +126,7 @@ check("the search reads neither the standing note under the sources nor the seco
   check("the second look reads an unread story again, reopens a correction that came back in no report, and counts the second pass's calls",
     [look.includes('const retryUnread = (e) => e.outcome === "unverifiable" && (e.unread ?? 1) < MAX_FAILURES && hoursSince(e.at) >= 12;'), look.includes('entry.reason = "the corrections editor wrote no report for it";'), look.includes("editorCalls += second.filter((i) => i.model).length;")],
     [true, true, true]);
-  check("the region balance never takes the place of the story the section balance brought in", [source("pipeline/run.mjs").includes("chosen.filter((s) => !arabWorld(s.regions) && !balanced.has(s))")], [true]);
+  check("the region balance never takes the place of the story the section balance brought in, nor of one the last round put off", [source("pipeline/run.mjs").includes("chosen.filter((s) => !arabWorld(s.regions) && !balanced.has(s) && !waited.has(s))")], [true]);
   check("a city's page stands under its desk, and an instrument's newest row says it is its latest price",
     [source("src/pages/tags/[tag]/[...page].astro").includes("deskOf(name) ?? DESKS.find((d) => d.name === groundedRegions([], { title: name })[0]) ?? DESKS.find((d) => d.id === \"world\")"), source("src/pages/markets/data/[id].astro").includes("const latest = !q.endOfDay && Boolean(q.time) && closes[0]?.d >= String(q.time).slice(0, 10);")],
     [true, true]);

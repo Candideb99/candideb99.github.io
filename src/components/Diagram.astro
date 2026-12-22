@@ -21,7 +21,7 @@
  * not really try to make it happen?".
  */
 import { isolateNumbers } from "@lib/bidi";
-import { VIEW, drawFigure } from "@lib/figures.mjs";
+import { VIEW, drawFigure, partsInPoints } from "@lib/figures.mjs";
 
 interface Props {
   diagram: any;
@@ -29,7 +29,7 @@ interface Props {
 const { diagram } = Astro.props;
 
 function fmt(v: number): string {
-  return v.toLocaleString("en-US", { maximumFractionDigits: 2 }).replace(/^-/, "−");
+  return v.toLocaleString("en-US", { maximumFractionDigits: 4 }).replace(/^-/, "−");
 }
 
 // The graph templates: what figures.mjs returns, drawn as SVG below.
@@ -50,7 +50,7 @@ type Bar = { label: string; value: string; from: number; size: number; tone: "a"
 const gp = diagram.type === "gap" ? diagram : null;
 const pt = diagram.type === "parts" ? diagram : null;
 const barUnit: string = diagram.unit ?? "";
-const say = (v: number) => (barUnit === "%" ? `${fmt(v)}%` : barUnit ? `${fmt(v)} ${barUnit}` : fmt(v));
+const say = (v: number) => (barUnit.startsWith("%") ? `${fmt(v)}${barUnit}` : barUnit ? `${fmt(v)} ${barUnit}` : fmt(v));
 // The distance between two percentages is in points, never in percent.
 const sayGap = (v: number) => (barUnit.startsWith("%") ? `${fmt(v)} نقطة مئوية` : say(v));
 const groups: { head: string; bars: Bar[] }[] = gp
@@ -67,7 +67,7 @@ const groups: { head: string; bars: Bar[] }[] = gp
         head: "",
         bars: [
           { label: pt.whole.label, value: say(pt.whole.value), from: 0, size: Math.abs(pt.whole.value), tone: "whole" },
-          ...pt.parts.map((p: any, i: number) => ({ label: p.label, value: sayGap(p.value), from: pt.parts.slice(0, i).reduce((s: number, q: any) => s + Math.abs(q.value), 0), size: Math.abs(p.value), tone: i === pt.parts.reduce((m: number, q: any, k: number) => (Math.abs(q.value) > Math.abs(pt.parts[m].value) ? k : m), 0) ? "gap" : "a" })),
+          ...pt.parts.map((p: any, i: number) => ({ label: p.label, value: partsInPoints(pt) ? sayGap(p.value) : say(p.value), from: pt.parts.slice(0, i).reduce((s: number, q: any) => s + Math.abs(q.value), 0), size: Math.abs(p.value), tone: i === pt.parts.reduce((m: number, q: any, k: number) => (Math.abs(q.value) > Math.abs(pt.parts[m].value) ? k : m), 0) ? "gap" : "a" })),
         ],
       }]
     : [];

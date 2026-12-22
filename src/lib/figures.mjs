@@ -387,3 +387,11 @@ export function drawFigure(fig) {
   if (fig.type === "path") return path(fig);
   return null;
 }
+
+/**
+ * Whether the parts of a percentage are points of it («انكماش 10.8%»: the oil's 7.6 points) or shares of a whole («حصة
+ * أوبك+ 45%»: Saudi Arabia's 10%). Only a rate of change is made of points.
+ */
+export function partsInPoints(diagram) {
+  return String(diagram?.unit ?? "").trim() === "%" && /(?<!\p{L})[وفبل]*(?:ال)?(?:نمو|تغي[ّ]?ر|تغيير|انكماش|هبوط|تراجع|انخفاض|ارتفاع|صعود|زيادة|تضخم|قفزة|نقص)(?!\p{L})/u.test(`${diagram.whole?.label ?? ""} ${diagram.title ?? ""}`);
+}

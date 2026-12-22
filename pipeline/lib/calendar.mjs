@@ -618,6 +618,9 @@ export async function readSource(source, fetchPage = get, log = () => {}) {
     if (!source.fred) throw error;
     const events = valid(await fredEvents(source, fetchPage));
     if (!events.length) throw new Error(`${error.message}; FRED: no events parsed`);
+    // FRED may list a year late: on 22 December 2026 its page for 2027 was empty, and the twelve inflation dates already on
+    // record left the agenda. Its reading keeps the stored dates beyond its own last one (buildCalendar(), `partial`).
+    events.partial = true;
     log(`calendar: ${source.id}: ${error.message} at bls.gov; read from FRED`);
     return { events, via: { note: source.via, url: `https://fred.stlouisfed.org/releases/calendar?rid=${source.fred}` } };
   }
