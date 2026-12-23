@@ -12,6 +12,7 @@ import { fixNames } from "./copydesk.mjs";
 import { contentWords } from "./style.mjs";
 import { arabicRatio, normalizeDigits, overlappingPhrases, truncate, ungroundedNumbers, wordCount } from "./util.mjs";
 import { keepLessonParts, LESSON_SCHEMA, WORKED_OPS, normalizeDiagram, normalizeWorked, workedFault, workedRefusal } from "./lesson.mjs";
+import { economistFault } from "./ideas.mjs";
 
 const HOUSE_STYLE = `HOUSE STYLE (the practice of the Arabic economics desks: الشرق الأوسط، الاقتصادية، الشرق بلومبرغ، CNBC عربية، الجزيرة)
 ${EDITORIAL_CRAFT}
@@ -936,9 +937,12 @@ ${IDEA_SCHEMA}`;
     temperature: 0.4,
     maxTokens: 9000,
     log,
-    validate: (d) => {
+    validate: (d, { attempt } = {}) => {
       ensureTags(d, [idea.economists[0].ar]);
       validateDraft(d, { ...IDEA_WORDS, whyBox: false });
+      // Said once: a spelling is worth one more try, never the week's piece.
+      const fault = attempt === 1 ? economistFault(d, idea) : null;
+      if (fault) throw new Error(fault);
     },
   });
   const draft = normalizeDraft(data, { kind: "explainer" });

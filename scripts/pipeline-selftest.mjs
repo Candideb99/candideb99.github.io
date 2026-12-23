@@ -37,7 +37,7 @@ import { styleIssues, bareNameInDek, structural, WRITER_ONLY, READOUT, tableRead
 import { weeklyParagraphFault } from "../pipeline/lib/write.mjs";
 import { CURVE_SHAPES, LESSON_SCHEMA, WORKED_OPS, asksForWorked, groundWorked, keepLessonParts, lessonNumbers, lessonResults, normalizeDiagram, normalizeWorked, partLabels, textArithmetic, unshownResults, workedFault, workedRefusal } from "../pipeline/lib/lesson.mjs";
 import { drawFigure } from "../src/lib/figures.mjs";
-import { IDEA_HOSTS, IDEA_SOURCE_CHARS, excerpt, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "../pipeline/lib/ideas.mjs";
+import { IDEA_HOSTS, IDEA_SOURCE_CHARS, economistFault, excerpt, fieldCounts, ideaCandidates, ideaRecord, lessonKind, loadIdeas, readIdeaSources } from "../pipeline/lib/ideas.mjs";
 import { selectIdea } from "../pipeline/lib/select.mjs";
 import { photoFree } from "../pipeline/lib/photo-key.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
@@ -1094,6 +1094,17 @@ check(
     [await pick({ id: "akerlof-lemons", question_ar: "لماذا يتردد المشتري كما رأى أكرلوف؟", peg_titles: [week[0].title] }), await pick({ id: "keynes-demand", question_ar: "س؟", peg_titles: [week[0].title] }), await pick({ id: "akerlof-lemons", question_ar: "أكرلوف والليمون", peg_titles: [week[0].title] }), await pick({ id: "akerlof-lemons", question_ar: "س؟", peg_titles: ["عنوان آخر"] })],
     ["akerlof-lemons", "id", "question_ar", "peg_titles"],
   );
+  // The editor saw "Ronald Coase" alone, made «كوز» of it, and the piece kept it under the catalogue's «كوس» (2026-12-23).
+  const coase = catalogue.ideas.find((i) => i.id === "coase-transaction-costs");
+  let shown = "";
+  await selectIdea({ candidates: [coase], recentArticles: week, chatWith: async ({ user }) => { shown = user; return { data: { id: coase.id, question_ar: "س؟", peg_titles: [week[0].title] }, model: "stand-in" }; } });
+  check("the idea editor reads the economist's name as the page prints it", shown.includes(`${coase.economists[0].ar} (Ronald Coase)`), true);
+  check(
+    "a draft that spells the economist another way is told once, one that spells him as the catalogue does is not",
+    [economistFault({ lede: "ل", body: "فسأل الاقتصادي البريطاني رونالد كوز" }, coase)?.includes("رونالد كوس"), economistFault({ lede: "ل", body: "وجواب كوس أن استخدام السوق مكلف" }, coase)],
+    [true, null],
+  );
+  check("every economist of the catalogue is found by the family name", catalogue.ideas.filter((i) => economistFault({ lede: "", body: `قال ${i.economists[0].ar}` }, i)).length, 0);
   // An idea piece's plan names its centre `idea`, an explainer's `insight`: a figure the plan carries there is on the plan.
   const planned = { title: "لماذا يتردد المشتري كما رأى أكرلوف؟", subtitle: "د", lede: "يتردد المشترون في سوق السيارات المستعملة.", body: "وجد أكرلوف أن 45% من المشترين يدفعون سعراً وسطاً.", keyFacts: [], whyItMatters: "", tags: ["أكرلوف"], regions: [], lessonPlan: { idea: "يدفع 45% من المشترين سعراً وسطاً", path: [{ bridge: "", question: "", answer: "", facts: [] }] } };
   const planChecks = programmaticChecks(planned, [{ sourceNameEn: "Wikipedia", title: "t", lang: "en", text: "45% of buyers pay an average price." }], { explainer: true, minWords: 0 });

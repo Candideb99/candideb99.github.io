@@ -122,6 +122,17 @@ export async function readIdeaSources(idea, { log = () => {}, read = extractArti
 /** The kind the lesson machinery reads an idea piece as (the desk, the reviser, the checks, the glossary): an explainer's. */
 export const lessonKind = (kind) => (kind === "idea" ? "explainer" : kind);
 
+/**
+ * What is wrong with how a draft names its idea's economist, or null: the catalogue's spelling stands nowhere in it. The
+ * line under the headline prints the catalogue's «كوس», and Coase's piece of 2026-12-23 called him «كوز» throughout.
+ */
+export function economistFault(draft, idea) {
+  const name = idea?.economists?.[0]?.ar?.trim();
+  const family = name?.split(/\s+/).at(-1);
+  if (!family || `${draft?.lede ?? ""}\n${draft?.body ?? ""}`.includes(family)) return null;
+  return `the economist is «${name}» in this publication: spell the name so wherever it stands (headline, lede, body, tags)`;
+}
+
 /** The idea's record printed with the piece (frontmatter `idea`): from the catalogue, never from a model. */
 export function ideaRecord(idea, fields) {
   return {
