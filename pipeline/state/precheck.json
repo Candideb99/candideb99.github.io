@@ -21636,6 +21636,146 @@
           "noted": []
         }
       ]
+    },
+    "us-approves-saudi-missile-warning-satellite-sale-114e72": {
+      "at": "2026-12-23T00:57:22.456Z",
+      "title": "واشنطن توافق على صفقة محتملة مع السعودية للإنذار من الصواريخ بـ12 مليار دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 26,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 16,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكانت هدنة دامت أربع سنوات بين الحوثيين المدعومين من إيران والتحالف العسكري بقيادة السعودية قد انهارت في يوليو، وتبادل الطرفان بعدها القصف كل يوم تقريباً.",
+              "quote": "وشهدت المواجهات بين الجانبين تصعيداً خلال أغسطس الماضي، عقب فترة هدوء استمرت نحو أربع سنوات، مع استهداف ناقلات نفط سعودية في البحر الأحمر، وفق الرواية الواردة في المادة، وذلك رداً على قصف استهدف مطار صنعاء ونُسب إلى الجيش اليمني المدعوم من الرياض.",
+              "source": "Ean Libya",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 3,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "saudi-expropriation-rules-compensation-market-value-016e95": {
+      "at": "2026-12-23T01:03:54.562Z",
+      "title": "السعودية تقر لائحة نزع الملكية بتعويض يزيد 20% على القيمة السوقية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 31,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "turkey-raises-minimum-wage-30-percent-2027-801deb": {
+      "at": "2026-12-23T01:13:22.714Z",
+      "title": "تركيا ترفع الحد الأدنى للأجور 30% في 2027 بما يقارب التضخم السنوي",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 28,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 32,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وفي نوفمبر، أوقف البنك المركزي خفض أسعار الفائدة عقب هبوط الاحتياطيات، وهو هبوط يرجع جزئياً إلى أزمة صناديق الاستثمار التي اندلعت في سبتمبر.",
+              "quote": "La perdita di riserve è stata determinata in parte dalla crisi di un fondo d'investimento esplosa a settembre e che ha coinvolto quasi mezzo milione di investitori.",
+              "source": "Teleborsa",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "maroc-telecom-dataprotect-cybersecurity-acquisition-f13f69": {
+      "at": "2026-12-23T01:19:03.348Z",
+      "title": "«اتصالات المغرب» توقع عقداً لشراء «داتابروتكت» للأمن السيبراني على مرحلتين",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 28,
+            "checked": 28,
+            "supported": 24,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
