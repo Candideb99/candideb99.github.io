@@ -283,9 +283,12 @@ const STRICTNESS = ["contradicted", "conflict", "not_found", "supported"];
  * critic had scored 10 was held, its reading refused three times over a minute each: a sum the story works out was
  * "supported" by the story itself, twice, and a headline that only asks had no row).
  * - The story is no evidence for itself: a sentence it "supports" has no source, "not_found".
- * - A sentence with two rows keeps the stricter one.
+ * - A sentence with two rows keeps the stricter one; two faults of one sentence are both kept and both judged. The first
+ *   version kept the first of them, and a wrong cause, which is only listed, hid the wrong figure beside it, which stops
+ *   the piece (found in review the same day).
  * An unknown verdict or number, or a self-quoted "conflict", is still refused and asked again.
  */
+const FAULTS = new Set(["contradicted", "conflict"]);
 function settleRows(checks) {
   const rows = [];
   for (const check of checks) {
@@ -293,6 +296,7 @@ function settleRows(checks) {
     const row = own && ["supported", "not_found"].includes(check.verdict) ? { ...check, verdict: "not_found", source: null, quote: "" } : check;
     const twin = rows.findIndex((r) => r?.id !== undefined && Number(r.id) === Number(row?.id));
     if (twin < 0 || ![rows[twin].verdict, row.verdict].every((v) => STRICTNESS.includes(v))) rows.push(row);
+    else if (FAULTS.has(rows[twin].verdict) && FAULTS.has(row.verdict)) rows.push(row);
     else if (STRICTNESS.indexOf(row.verdict) < STRICTNESS.indexOf(rows[twin].verdict)) rows[twin] = row;
   }
   return rows;
@@ -315,10 +319,11 @@ function validateChecks(data, sentences, only = null) {
   for (const check of data.checks) {
     const id = Number(check?.id);
     if (!["number", "string"].includes(typeof check?.id) || !Number.isInteger(id) || id < 1 || id > sentences.length) throw new Error("invalid checked sentence id");
-    if (seen.has(id)) throw new Error(`duplicate checked sentence id ${id}`);
+    if (seen.has(id) && !(FAULTS.has(check.verdict) && data.checks.every((c) => Number(c?.id) !== id || FAULTS.has(c.verdict)))) throw new Error(`duplicate checked sentence id ${id}`);
     seen.add(id);
-    // Asked about by itself, a sentence with no figure may state no fact: MUST_CHECK is a list of words.
-    if (only && check.verdict === "no_fact" && !/[\d٠-٩]/.test(sentences[id - 1].text)) continue;
+    // Asked about by itself, a sentence with no figure may state no fact: MUST_CHECK is a list of words. A headline that
+    // states something and what a sentence puts in someone's mouth are facts whatever the answer calls them.
+    if (only && check.verdict === "no_fact" && !/[\d٠-٩]/.test(sentences[id - 1].text) && sentences[id - 1].field !== "title" && !ATTRIBUTED.test(sentences[id - 1].text)) continue;
     if (!["supported", "contradicted", "conflict", "not_found"].includes(check.verdict)) throw new Error(`invalid verdict for sentence ${id}`);
     if (check.source !== null && check.source !== undefined && check.source !== "" && Number(check.source) === 0 && check.verdict !== "contradicted") throw new Error("the story itself can prove only an internal contradiction, never external support");
   }
@@ -365,7 +370,7 @@ export async function verifyStory({ story, sources, log = () => {}, chatWith = c
   for (const raw of data.checks) {
     const id = Number(raw?.id);
     const sentence = sentences[id - 1];
-    if (!sentence || seen.has(id)) continue;
+    if (!sentence || (seen.has(id) && !FAULTS.has(raw.verdict))) continue;
     seen.add(id);
     const verdict = ["supported", "contradicted", "conflict", "not_found"].includes(raw.verdict) ? raw.verdict : "not_found";
     const n = raw.source === null || raw.source === undefined || raw.source === "" ? null : Number(raw.source);
@@ -405,6 +410,13 @@ export async function verifyStory({ story, sources, log = () => {}, chatWith = c
       correction: verdict === "contradicted" ? String(raw.correction ?? "").slice(0, 400) : undefined,
       class: kind,
     });
+  }
+  // Of one sentence's faults, every one proved stands; with none proved, the heaviest alone.
+  const weight = (c) => ["confirmed", "drift", "conflict", "listed", "unverified"].indexOf(c.status);
+  for (const id of new Set(checks.filter((c, i) => checks.findIndex((o) => o.id === c.id) !== i).map((c) => c.id))) {
+    const own = checks.filter((c) => c.id === id);
+    const best = own.reduce((a, b) => (weight(b) < weight(a) ? b : a));
+    for (const c of own) if (c !== best && !(c.status === "confirmed" && best.status === "confirmed")) checks.splice(checks.indexOf(c), 1);
   }
   const count = (s) => checks.filter((c) => c.status === s).length;
   const unchecked = sentences.filter((s) => mustCheck(s) && !seen.has(s.id) && !factless.has(s.id)).map((s) => s.text);

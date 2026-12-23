@@ -26,7 +26,12 @@ const AFTER_COUNT = new Map([
  * A value with its unit, as Arabic counts: «10 ملايين برميل يومياً»، «5 نقاط مئوية»، «93 دولاراً للبرميل»، «2130 جنيهاً للفرد»; a
  * decimal and a round hundred keep the unit as it is («93.63 دولار»، «200 دولار»). A lesson's sum had printed «10 مليون برميل
  * يومياً» under a text that said «10 ملايين» (2026-12-23). A percentage takes its sign beside the digits.
+ * What follows the noun decides its form too: a measure's adjective agrees with it («25 متراً مكعباً»، «3 أمتار مكعبة»), a
+ * noun it is joined to takes its «اً» away («15 يوم عمل»، «25 برميل نفط»، but «5 أيام عمل»), and people's plurals are not made
+ * by an ending («عمال أجانب»), so such a unit is printed as it was given.
  */
+const AGREES = /^(?:مكعب|مربع|متري)$/;
+const PEOPLE = new Set(["عامل", "موظف", "شخص"]);
 export function counted(v, unit = "") {
   const u = String(unit ?? "").trim();
   if (!u) return figure(v);
@@ -37,9 +42,14 @@ export function counted(v, unit = "") {
   const last = Number.isInteger(size) ? size % 100 : 0;
   const count = !forms ? "" : last >= 3 && last <= 10 ? "few" : last >= 11 ? "many" : "";
   if (!count) return `${figure(v)} ${u}`;
-  // An adjective agrees with what it follows: «10 دراهم إماراتية»، «25 درهماً إماراتياً».
-  const adjective = rest.length && /[\p{L}]{3,}ي$/u.test(rest[0]) ? (count === "few" ? `${rest[0]}ة` : forms.many !== first ? `${rest[0]}اً` : rest[0]) : rest[0];
-  return [figure(v), forms[count], ...(rest.length ? [adjective, ...rest.slice(1)] : [])].join(" ");
+  const next = rest[0] ?? "";
+  const adjective = AGREES.test(next) || /[\p{L}]{3,}ي$/u.test(next);
+  if (adjective && count === "few" && PEOPLE.has(first)) return `${figure(v)} ${u}`;
+  // «يومياً»، «للبرميل»، «لكل فرد»، «في اليوم» stand apart from the noun; a feminine noun's adjective is feminine already.
+  const apart = !next || adjective || /(?:اً|ًا|ة|ية)$/u.test(next) || /^(?:لل|لكل$|في$|من$|على$|عن$|\/|\()/u.test(next);
+  if (!apart && count === "many" && forms.many !== first) return `${figure(v)} ${u}`;
+  const agreed = !adjective ? next : count === "few" ? `${next}ة` : forms.many !== first ? `${next}اً` : next;
+  return [figure(v), forms[count], ...(rest.length ? [agreed, ...rest.slice(1)] : [])].join(" ");
 }
 
 /**
@@ -90,6 +100,7 @@ export function workingOf(worked) {
       return `${factors.join(" × ")} = ${r}${signed ? "%" : ""}`;
     }
     case "percent_of": return `${b} × ${a} ÷ 100 = ${r}${resultPct}`;
+    case "real_value": return `${a} × 100 ÷ (100 + ${b}) = ${r}`;
     case "share": return `${a} ÷ ${b} × 100 = ${r}%`;
     // A hundred grown by the quarter's rate four times over: the compounding itself, which a reader can check by hand.
     case "per_quarter":

@@ -197,6 +197,14 @@ for (const [name, checks] of [
   for (const rows of [[{ id: 2, verdict: "supported", source: 1, quote }, wrong], [wrong, { id: 2, verdict: "supported", source: 1, quote }]]) {
     check("of a sentence's two rows the stricter stands, whichever came first", await read({ title: own.title, body: "The rate is now 3% lower." }, [good, ...rows]), [[1, "supported"], [2, "confirmed"]]);
   }
+  // Two faults of one sentence are both judged (found in review the same day: the first row, a cause, is only listed, and
+  // the wrong figure behind it, which stops the piece, was dropped).
+  const cause = { id: 2, verdict: "contradicted", source: 1, quote, class: "cause" };
+  const faulty = { title: own.title, body: "Rates fell to 2% as growth slowed." };
+  const twoSaid = [{ n: 1, name: "Central bank", title: "Rate decision", text: `${quote} It cited inflation. It was at 2% in May.` }];
+  const both = async (...rows) => (await verifyStory({ story: faulty, sources: twoSaid, chatWith: checkerReply([good, ...rows]) })).checks.map((c) => [c.id, c.class ?? null, c.status]);
+  check("a wrong cause never hides the wrong figure beside it, in either order", [await both(cause, wrong), await both(wrong, cause), await both({ ...wrong, quote: "Nothing on this page says so at all." }, wrong)], Array(3).fill([[1, null, "supported"], [2, "figure", "confirmed"]]));
+  check("…two proved faults both stand, and of two unproved ones the heavier", [await both(wrong, { ...wrong, class: "direction" }), await both(cause, { ...wrong, quote: "Nothing on this page says so at all." })], [[[1, null, "supported"], [2, "figure", "confirmed"], [2, "direction", "confirmed"]], [[1, null, "supported"], [2, "cause", "listed"]]]);
   const asks = { title: "لماذا تنتج الشركات بعض ما تحتاج إليه بنفسها؟", body: "The policy rate rose to 3%." };
   check("a headline that only asks needs no row", await read(asks, [{ id: 2, verdict: "supported", source: 1, quote }]), [[2, "supported"]]);
   check("…but one that asks about a figure does, as does one that states", [await read({ ...asks, title: "الفائدة 3%، فلماذا؟" }, [{ id: 2, verdict: "supported", source: 1, quote }]), await read({ ...asks, title: "المركزي يرفع الفائدة" }, [{ id: 2, verdict: "supported", source: 1, quote }])], ["unchecked factual sentence ids: 1", "unchecked factual sentence ids: 1"]);
@@ -233,6 +241,8 @@ for (const [name, checks] of [
   check("a sentence asked for by itself may be found to state no fact", [wordOnly.ids, wordOnly.unchecked, wordOnly.error], [[1, 2, 4], 0, undefined]);
   const figure = await read([[1, 2, 3], [{ id: 4, verdict: "no_fact" }]]);
   check("…never one that prints a figure, and never in the first reading", [/invalid verdict for sentence 4/.test(figure.error ?? ""), /invalid verdict for sentence 3/.test((await read([[1, 2, { id: 3, verdict: "no_fact" }, 4]])).error ?? "")], [true, true]);
+  const waved = { title: "المركزي يرفع الفائدة", body: "The rate is 3% now. وقال الوزير إن الدعم باقٍ." };
+  check("…nor a headline that states something, nor words put in a minister's mouth", [/invalid verdict for sentence 1/.test((await read([[2, 3], [{ id: 1, verdict: "no_fact" }]], waved)).error ?? ""), /invalid verdict for sentence 3/.test((await read([[1, 2], [{ id: 3, verdict: "no_fact" }]], waved)).error ?? "")], [true, true]);
   check("passed over twice, the check has not been made", /unchecked factual sentence ids: 4/.test((await read([[1, 2, 3], [1, 2, 3]])).error ?? ""), true);
   const long = { title: story.title, body: Array.from({ length: 9 }, (_, i) => `The rate was ${i + 1}% then.`).join(" ") };
   check("a reading that leaves out more than three of ten is read again whole", [/unchecked factual sentence ids: 7, 8, 9, 10/.test((await read([[1, 2, 3, 4, 5, 6]], long)).error ?? ""), (await read([[1, 2, 3, 4, 5, 6, 7], [8, 9, 10]], long)).ids?.length], [true, 10]);

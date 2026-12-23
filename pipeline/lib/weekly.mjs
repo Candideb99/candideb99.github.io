@@ -26,7 +26,11 @@ const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "ماي�
 const dayName = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`;
 /** A comma from five digits on, as the text and the board print: «50,744.30» but «3626.50». */
 const figure = (v, digits) => v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: "min2" });
-const signed = (v, digits) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
+const signed = (v, digits) => {
+  const size = Math.abs(v).toFixed(digits);
+  // A move too small to print has no direction: «−0.0%» stood beside «0.0%».
+  return `${!Number(size) ? "" : v > 0 ? "+" : "−"}${size}`;
+};
 
 /**
  * { table, text } or null when fewer than five of the prices have a close to be measured from. A price older than four

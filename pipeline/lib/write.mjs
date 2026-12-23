@@ -1188,7 +1188,7 @@ ${WEEKLY_SCHEMA}`;
       if (!Array.isArray(d.events) || d.events.length < 5) throw new Error("events: six to eight paragraphs, each {stories, paragraph}");
       const told = new Map();
       for (const [i, event] of d.events.entries()) {
-        const fault = weeklyParagraphFault(event?.paragraph, texts.join("\n\n"));
+        const fault = weeklyParagraphFault(event?.paragraph, [...texts, market?.text ?? ""].join("\n\n"));
         if (fault) throw new Error(`event ${i + 1}: ${fault}`);
         // The story an event is told from, its first. One that lends another event a fact is no second telling (the first
         // answer of the test of 23 December was refused for that, and written again).

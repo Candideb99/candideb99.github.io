@@ -424,10 +424,16 @@ function unitBoundNumbers(text) {
 
 /**
  * «من 90.61 إلى 93.63 دولار»، «ما بين 80 و120 نقطة أساس»: the first figure of a range has the unit its second is written with
- * (2026-12-23). Returns the text with that unit said twice, for whoever reads figures with their units.
+ * (2026-12-23). Returns the text with that unit said twice, for whoever reads figures with their units. A year before
+ * «إلى» is a date and gains nothing: «في الأشهر التسعة الأولى من 2026 إلى 188.66 مليون ريال» read as a rise from 2,026
+ * million, and three false growth rates were "worked out" from it (found in review the same day). A price between two
+ * others of its size («بين 2000 و2500 دولار») is still one.
  */
-const RANGE = /((?:من|بين)\s+(?:نحو\s+)?\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)\d[\d,]*(?:\.\d+)?\s*(%|(?:(?:ألف|آلاف|مليون|ملايين|مليار|مليارات)\s+)?(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\u0600-\u06ff]*(?:\s+(?:أساس|مئوية))?)(?![\u0600-\u06ff]))/g;
-export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, "$1 $2 ");
+const RANGE = /((?:من|بين)\s+(?:نحو\s+)?)(\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)(\d[\d,]*(?:\.\d+)?)\s*(%|(?:(?:ألف|آلاف|مليون|ملايين|مليار|مليارات)\s+)?(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\u0600-\u06ff]*(?:\s+(?:أساس|مئوية))?)(?![\u0600-\u06ff]))/g;
+export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, (whole, lead, first, second, unit) => {
+  const year = /^(?:19|20)\d\d$/.test(first) && !(/^[1-4]\d{3}$/.test(second.replace(/,/g, "")) && !/^(?:%|ألف|آلاف|مليون|ملايين|مليار|نقط|نقاط)/.test(unit));
+  return year ? whole : `${lead}${first} ${unit} `;
+});
 
 const ARABIC_SCALES = { "ألف": 1e3, "ألفا": 1e3, "ألفاً": 1e3, "آلاف": 1e3, "مليون": 1e6, "مليونا": 1e6, "مليوناً": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارا": 1e9, "ملياراً": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
 const SCALED_COUNT = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s+(ألفاً|ألفا|ألف|آلاف|مليوناً|مليونا|مليون|ملايين|مليارات|ملياراً|مليارا|مليار|تريليونات|تريليون)(?![\u0600-\u06ff])(?:\s+(?:من\s+)?([\u0600-\u06ff]+))?/g;

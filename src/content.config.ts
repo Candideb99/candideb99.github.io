@@ -79,7 +79,7 @@ const worked = z
   .object({
     title: z.string(),
     formula: z.string(),
-    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "per_quarter", "annualized", "weighted_part", "scaled"]),
+    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "real_value", "per_quarter", "annualized", "weighted_part", "scaled"]),
     // One term for a recovery (the fall it undoes, lib/lesson.mjs WORKED_OPS), two or more for the rest. A term the
     // stories do not give is `assumed`, round, and marked on the page (2026-11-24).
     terms: z.array(z.object({ label: z.string(), value: z.number(), unit: z.string().default(""), assumed: z.boolean().optional() })).min(1).max(6),
