@@ -316,6 +316,9 @@ check("a value's unit is counted as Arabic counts it", [
   const twice = answer();
   twice.events[5] = { stories: [2, 6], paragraph: event(5) };
   check("one event told in two paragraphs is asked again", await write(twice), "events 2 and 6 both tell story 2: one event is one paragraph");
+  const lent = answer();
+  lent.events[5] = { stories: [6, 2], paragraph: event(5) };
+  check("…and a story that lends a second one a fact is no second telling", (await write(lent)).dataTable, true);
   check("a reviser's own table never replaces it", keepDataChart(draft, { title: "x", table: { title: "أرقام الأسبوع", columns: ["أ"], rows: [["1"]] } }).table.title, "الأسواق في سبعة أيام");
   const seen = programmaticChecks({ ...draft }, [{ title: "قصص الأسبوع", text: articles.map((a) => a.body).join("\n"), summary: "", lang: "ar" }], { minWords: 0, weekly: true });
   check("its table is not dropped for figures its stories do not print", [seen.warnings.some((w) => w.startsWith("table dropped")), seen.issues.filter((i) => i.includes("أرقام لا تظهر"))], [false, []]);

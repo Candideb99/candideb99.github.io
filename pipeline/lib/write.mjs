@@ -1125,7 +1125,7 @@ const WEEKLY_SCHEMA = `{
   "subtitle": "Arabic dek: one sentence of at most 22 words with the week's fact or figure that bears the claim out, one idea, never a second development joined with «فيما» or «بينما»",
   "slug": "english-kebab-case-slug-4-to-7-words",
   "lede": "at most 45 words: the week's heaviest fact with its figure, then the claim in plain words",
-  "events": [{"stories": [the numbers of the stories this event is told from], "paragraph": "Arabic, 40-65 words in two or three sentences: what happened, the two or three figures it turns on with their unit and exactly the precision the story prints, the institution or outlet the story names for them, and why it happened or what it led to when a story says so"}],
+  "events": [{"stories": [the number of the story that reports this event, then those of any others it is told from], "paragraph": "Arabic, 40-65 words in two or three sentences: what happened, the two or three figures it turns on with their unit and exactly the precision the story prints, the institution or outlet the story names for them, and why it happened or what it led to when a story says so"}],
   "region": "two or three Arabic paragraphs, 130-210 words in all, printed under 'ما يعنيه للمنطقة'",
   "ahead": "one Arabic paragraph, 40-80 words, printed under 'ما ننتظره الأسبوع المقبل'",
   "why_it_matters": "one Arabic paragraph (30-60 words): the one consequence of the week that matters most to a reader's money, work or prices, stated plainly and not in the body's words; never a summary of the week, never open with «يعكس/يمثل/يُعدّ»",
@@ -1190,10 +1190,12 @@ ${WEEKLY_SCHEMA}`;
       for (const [i, event] of d.events.entries()) {
         const fault = weeklyParagraphFault(event?.paragraph, texts.join("\n\n"));
         if (fault) throw new Error(`event ${i + 1}: ${fault}`);
-        for (const n of Array.isArray(event.stories) ? event.stories.map(Number) : []) {
-          if (told.has(n)) throw new Error(`events ${told.get(n)} and ${i + 1} both tell story ${n}: one event is one paragraph`);
-          told.set(n, i + 1);
-        }
+        // The story an event is told from, its first. One that lends another event a fact is no second telling (the first
+        // answer of the test of 23 December was refused for that, and written again).
+        const n = Number((Array.isArray(event.stories) ? event.stories : [])[0]);
+        if (!n) continue;
+        if (told.has(n)) throw new Error(`events ${told.get(n)} and ${i + 1} both tell story ${n}: one event is one paragraph`);
+        told.set(n, i + 1);
       }
       ensureTags(d, ["حصاد الأسبوع", ...new Set(news.flatMap((a) => a.tags ?? []))].slice(0, 5));
       validateDraft(assembleWeekly(d, market, date), WEEKLY_WORDS);
