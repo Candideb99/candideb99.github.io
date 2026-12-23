@@ -21980,6 +21980,113 @@
           }
         }
       ]
+    },
+    "lng-tanker-attacks-hormuz-european-gas-prices-a0d6cc": {
+      "at": "2026-12-23T06:46:47.047Z",
+      "title": "هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 23,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "us-chip-stocks-slide-nasdaq-ends-winning-streak-8e49f5": {
+      "at": "2026-12-23T06:53:54.360Z",
+      "title": "ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 28,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 3,
+              "field": "lede",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "أغلق مؤشر ناسداك المجمع الثلاثاء منخفضاً 1.08% عند 24745.98 نقطة، لتتوقف مكاسبه بعد أربع جلسات، مع موجة بيع في أسهم شركات الرقائق الأمريكية.",
+              "quote": "تراجع مؤشر ناسداك المجمع بنسبة 1.08%، أو 279.63 نقطة، إلى 24737.66 نقطة.",
+              "source": "Al Jazeera Arabic",
+              "sourceN": 1,
+              "correction": ""
+            },
+            {
+              "id": 30,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكانت خسائر المؤشرين الرئيسيين الآخرين أخف من خسارة ناسداك، فقد أغلق مؤشر ستاندرد آند بورز 500 الأوسع نطاقاً منخفضاً 0.42% عند 7318.07 نقطة، وتراجع داو جونز الصناعي 0.04%.",
+              "quote": "انخفض مؤشر ستاندرد آند بورز 500 بنسبة 0.45%، أو 31.04 نقطة، إلى 7318.12 نقطة. هبط مؤشر داو جونز الصناعي بنسبة 0.03%، أو 16.70 نقطة، إلى 49783.13 نقطة.",
+              "source": "Al Jazeera Arabic",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "ebrd-approves-first-stage-syria-membership-f9bed1": {
+      "at": "2026-12-23T07:00:06.611Z",
+      "title": "البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 22,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
