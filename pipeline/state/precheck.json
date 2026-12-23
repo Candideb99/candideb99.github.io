@@ -22115,6 +22115,34 @@
           "noted": []
         }
       ]
+    },
+    "syria-zain-investment-ebrd-membership-funding-32855e": {
+      "at": "2026-12-23T15:22:39.348Z",
+      "title": "شبكة المحمول في سوريا قد تسبق مشاريع تنتظر التمويل الميسّر",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 42,
+            "checked": 42,
+            "supported": 26,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 14,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [

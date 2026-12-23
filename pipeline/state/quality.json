@@ -530,75 +530,93 @@
       "read": 8,
       "confirmedPerStory": 0.13,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-23",
+      "published": 25,
+      "news": 15,
+      "styleFaultsPerStory": 0,
+      "corrections": 3,
+      "read": 9,
+      "confirmedPerStory": 0.11,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-19T13:23:07.938Z",
+  "updatedAt": "2026-12-23T14:59:53.507Z",
   "week": {
-    "published": 36,
-    "news": 30,
-    "revisedShare": 0.97,
+    "published": 75,
+    "news": 57,
+    "revisedShare": 0.96,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.37,
-    "corrections": 1,
+    "styleWarningsPerStory": 0.4,
+    "corrections": 5,
     "usefulness": {
       "withLessons": {
-        "stories": 26,
-        "words": 459,
-        "keyFacts": 3.3
+        "stories": 47,
+        "words": 431,
+        "keyFacts": 3.1
       },
       "control": {
-        "stories": 1,
-        "words": 587,
-        "keyFacts": 3
+        "stories": 7,
+        "words": 454,
+        "keyFacts": 3.4
       }
     },
     "precheck": {
-      "checked": 33,
-      "clean": 31,
-      "repaired": 2,
+      "checked": 67,
+      "clean": 59,
+      "repaired": 8,
       "held": 0,
-      "errorsFound": 3,
+      "errorsFound": 11,
       "unsourcedCut": 1,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 3,
-      "correctionsVerifiedClean": 1,
+      "repairedBeforePublication": 11,
+      "correctionsVerifiedClean": 3,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 14,
-      "clean": 10,
-      "corrected": 1,
+      "read": 34,
+      "clean": 25,
+      "corrected": 3,
       "stands": 0,
       "refused": 0,
-      "listed": 3,
+      "listed": 6,
       "unverifiable": 0,
-      "confirmedPerStory": 0.07,
+      "confirmedPerStory": 0.09,
       "withLessons": {
-        "read": 11,
-        "confirmedPerStory": 0.09
+        "read": 23,
+        "confirmedPerStory": 0.04
       },
       "claudeWithout": {
-        "read": 3,
-        "confirmedPerStory": 0
+        "read": 11,
+        "confirmedPerStory": 0.18
       }
     },
     "runs": {
-      "count": 20,
-      "written": 36,
+      "count": 24,
+      "written": 38,
       "refused": 4,
-      "callsPerStory": 25.8,
-      "tokensPerStory": 518312,
-      "costPerStory": 3.22,
+      "callsPerStory": 20.8,
+      "tokensPerStory": 409657,
+      "costPerStory": 2.36,
       "note": "from the run reports kept (the newest 24)"
     },
     "recurring": [
       {
+        "what": "second look: attribution errors",
+        "stories": 2,
+        "examples": [
+          "houthis-claim-attacks-saudi-refineries-jazan-71c5ba: وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة ك",
+          "nadec-buys-nada-dairy-herd-milk-supply-aa9088: وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إ"
+        ]
+      },
+      {
         "what": "newsroom: skipped: a single independent non-official reporting origin (needs a second independently",
-        "stories": 3,
+        "stories": 2,
         "examples": []
       }
     ]
@@ -668,9 +686,9 @@
     "recurring": []
   },
   "lessons": {
-    "version": 77,
+    "version": 81,
     "active": 10,
-    "learnedFrom": 278,
+    "learnedFrom": 287,
     "kept": null,
     "lastTest": {
       "at": "2026-11-23T11:20:24.033Z",
@@ -723,7 +741,7 @@
     }
   },
   "evidence": {
-    "pairs": 78,
+    "pairs": 81,
     "vsKept": {
       "n": 0,
       "better": 0,
