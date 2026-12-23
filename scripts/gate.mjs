@@ -18,7 +18,7 @@
  * run by hand. On failure nothing is recorded, and the output says which step failed and how.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gateFiles, fingerprints } from "./gate-files.mjs";
@@ -164,7 +164,10 @@ const newsClock = spawnSync(process.execPath, [path.join("scripts", "news-clock-
 if (newsClock.status !== 0) fail("the news clock (scripts/news-clock-selftest.mjs)", newsClock.stdout + newsClock.stderr);
 console.log(`[ok] the news clock and the one-slot lines pass their known cases (${seconds(t)})`);
 
-// 2 and 3. The type check and the production build, as the project runs them.
+// 2 and 3. The type check and the production build, as the project runs them. From no kept story text: Astro keeps each
+// story's rendered text in node_modules/.astro, whatever else has changed since, and the live site builds without it. A
+// link in one text to a file of two stories outlived the second story (2026-12-23), and a changed plugin does not show.
+rmSync(path.join(ROOT, "node_modules", ".astro", "data-store.json"), { force: true });
 for (const [name, command] of [["astro check", "npm run check"], ["npm run build", "npm run build"]]) {
   t = Date.now();
   // One command line through the shell (npm is a .cmd on Windows); nothing in it comes from outside.

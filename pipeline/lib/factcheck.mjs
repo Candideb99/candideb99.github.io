@@ -322,8 +322,13 @@ function validateChecks(data, sentences, only = null) {
     if (seen.has(id) && !(FAULTS.has(check.verdict) && data.checks.every((c) => Number(c?.id) !== id || FAULTS.has(c.verdict)))) throw new Error(`duplicate checked sentence id ${id}`);
     seen.add(id);
     // Asked about by itself, a sentence with no figure may state no fact: MUST_CHECK is a list of words. A headline that
-    // states something and what a sentence puts in someone's mouth are facts whatever the answer calls them.
-    if (only && check.verdict === "no_fact" && !/[\d٠-٩]/.test(sentences[id - 1].text) && sentences[id - 1].field !== "title" && !ATTRIBUTED.test(sentences[id - 1].text)) continue;
+    // states something and what a sentence puts in someone's mouth are facts whatever the answer calls them: no source was
+    // found for them, which the last reading looks into (precheck.mjs). Refusing the answer held a sound piece over «أجرة
+    // نقل النفط», which reads like «نقل عن» (2026-12-23).
+    if (only && check.verdict === "no_fact" && !/[\d٠-٩]/.test(sentences[id - 1].text)) {
+      if (sentences[id - 1].field !== "title" && !ATTRIBUTED.test(sentences[id - 1].text.replace(/(?<![\p{L}\p{M}])[وف]?نقل(?![\p{L}\p{M}])(?![^.]*\sعن\s)/gu, " "))) continue;
+      Object.assign(check, { verdict: "not_found", source: null, quote: "" });
+    }
     if (!["supported", "contradicted", "conflict", "not_found"].includes(check.verdict)) throw new Error(`invalid verdict for sentence ${id}`);
     if (check.source !== null && check.source !== undefined && check.source !== "" && Number(check.source) === 0 && check.verdict !== "contradicted") throw new Error("the story itself can prove only an internal contradiction, never external support");
   }

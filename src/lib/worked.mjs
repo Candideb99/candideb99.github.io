@@ -46,7 +46,7 @@ export function counted(v, unit = "") {
   const adjective = AGREES.test(next) || /[\p{L}]{3,}ي$/u.test(next);
   if (adjective && count === "few" && PEOPLE.has(first)) return `${figure(v)} ${u}`;
   // «يومياً»، «للبرميل»، «لكل فرد»، «في اليوم» stand apart from the noun; a feminine noun's adjective is feminine already.
-  const apart = !next || adjective || /(?:اً|ًا|ة|ية)$/u.test(next) || /^(?:لل|لكل$|في$|من$|على$|عن$|\/|\()/u.test(next);
+  const apart = !next || adjective || /(?:اً|ًا|ة|ية)$/u.test(next) || /^(?:لل|لكل$|في$|من$|على$|عن$|عند$|إلى$|كل$|قبل$|بعد$|مقابل$|خلال$|ب(?:ال|أسعار|سعر|قيمة|حساب|عملة|قوة)|\/|\()/u.test(next);
   if (!apart && count === "many" && forms.many !== first) return `${figure(v)} ${u}`;
   const agreed = !adjective ? next : count === "few" ? `${next}ة` : forms.many !== first ? `${next}اً` : next;
   return [figure(v), forms[count], ...(rest.length ? [agreed, ...rest.slice(1)] : [])].join(" ");

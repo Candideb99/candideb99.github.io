@@ -230,7 +230,7 @@ for (const [name, checks] of [
           return { data, model: "offline-checker" };
         },
       });
-      return { ids: v.checks.map((c) => c.id), unchecked: v.unchecked.length, prompts, logs };
+      return { ids: v.checks.map((c) => c.id), statuses: v.checks.map((c) => c.status), unchecked: v.unchecked.length, prompts, logs };
     } catch (error) {
       return { error: error.message, prompts, logs };
     }
@@ -242,7 +242,9 @@ for (const [name, checks] of [
   const figure = await read([[1, 2, 3], [{ id: 4, verdict: "no_fact" }]]);
   check("…never one that prints a figure, and never in the first reading", [/invalid verdict for sentence 4/.test(figure.error ?? ""), /invalid verdict for sentence 3/.test((await read([[1, 2, { id: 3, verdict: "no_fact" }, 4]])).error ?? "")], [true, true]);
   const waved = { title: "المركزي يرفع الفائدة", body: "The rate is 3% now. وقال الوزير إن الدعم باقٍ." };
-  check("…nor a headline that states something, nor words put in a minister's mouth", [/invalid verdict for sentence 1/.test((await read([[2, 3], [{ id: 1, verdict: "no_fact" }]], waved)).error ?? ""), /invalid verdict for sentence 3/.test((await read([[1, 2], [{ id: 3, verdict: "no_fact" }]], waved)).error ?? "")], [true, true]);
+  const wavedOff = async (id, of) => { const got = await read([[1, 2, 3].filter((i) => i !== id), [{ id, verdict: "no_fact" }]], of); return got.error ?? got.statuses[got.ids.indexOf(id)] ?? "no row"; };
+  check("…nor a headline that states something, nor words put in a minister's mouth: no source was found for them", [await wavedOff(1, waved), await wavedOff(3, waved)], ["not_found", "not_found"]);
+  check("a word that only looks like speech is none", await wavedOff(3, { ...waved, body: "The rate is 3% now. وتشمل الكلفة أجرة نقل النفط بالأنابيب إلى الساحل." }), "no row");
   check("passed over twice, the check has not been made", /unchecked factual sentence ids: 4/.test((await read([[1, 2, 3], [1, 2, 3]])).error ?? ""), true);
   const long = { title: story.title, body: Array.from({ length: 9 }, (_, i) => `The rate was ${i + 1}% then.`).join(" ") };
   check("a reading that leaves out more than three of ten is read again whole", [/unchecked factual sentence ids: 7, 8, 9, 10/.test((await read([[1, 2, 3, 4, 5, 6]], long)).error ?? ""), (await read([[1, 2, 3, 4, 5, 6, 7], [8, 9, 10]], long)).ids?.length], [true, 10]);

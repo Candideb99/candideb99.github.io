@@ -429,9 +429,12 @@ function unitBoundNumbers(text) {
  * million, and three false growth rates were "worked out" from it (found in review the same day). A price between two
  * others of its size («بين 2000 و2500 دولار») is still one.
  */
+/** «في الأشهر التسعة الأولى من 2026 إلى 188.66 مليون ريال»: the words before «من» that make its figure a year. */
+const PERIOD_BEFORE = /(?:الأول|الأولى|الثاني|الثانية|الثالث|الرابع|الأخير|الأخيرة|أشهر|الأشهر|الربع|النصف|الفترة|بداية|نهاية|مطلع|أواخر|أوائل|منتصف|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+$/;
 const RANGE = /((?:من|بين)\s+(?:نحو\s+)?)(\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)(\d[\d,]*(?:\.\d+)?)\s*(%|(?:(?:ألف|آلاف|مليون|ملايين|مليار|مليارات)\s+)?(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\u0600-\u06ff]*(?:\s+(?:أساس|مئوية))?)(?![\u0600-\u06ff]))/g;
-export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, (whole, lead, first, second, unit) => {
-  const year = /^(?:19|20)\d\d$/.test(first) && !(/^[1-4]\d{3}$/.test(second.replace(/,/g, "")) && !/^(?:%|ألف|آلاف|مليون|ملايين|مليار|نقط|نقاط)/.test(unit));
+export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, (whole, lead, first, second, unit, at, text) => {
+  const to = Number(second.replace(/,/g, ""));
+  const year = /^(?:19|20)\d\d$/.test(first) && (/^(?:%|نقط|نقاط)/.test(unit) || PERIOD_BEFORE.test(text.slice(Math.max(0, at - 30), at)) || (first >= "2010" && first <= "2035" && /^(?:ألف|آلاف|مليون|ملايين|مليار)/.test(unit) && to < 1000));
   return year ? whole : `${lead}${first} ${unit} `;
 });
 

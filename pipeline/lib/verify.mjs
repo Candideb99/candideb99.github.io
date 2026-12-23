@@ -436,8 +436,11 @@ const EXAMPLE_NAMED = /(?<![\p{L}\p{M}])(?<!سبيل )[وفبل]?(?:في |ب)?(?
 /** «على خلاف المثال»، «خلافاً لمثالنا»: what follows is the world, not the example. */
 const AGAINST_EXAMPLE = /(?:خلاف|عكس|نقيض|بعيد|مقارن|قياس)[\p{L}\p{M}]*\s+(?:عن\s+|إلى\s+|ب|ل)?(?:هذا\s+)?(?:ال|ل)?مثال/u;
 const EXAMPLE_GOES_ON = /^(?:و|ف)?(?:أما )?(?:إذا|لو|إن (?:كان|بقي|ارتفع|هبط|صعد|زاد|بلغ|رفع|خفض)ت?)(?![\p{L}\p{M}])/u;
-/** A sentence that goes on with the one before: it opens on its result, on «له»، «عليه» of whoever that one was about, or on the rate already told («ومع زيادة الـ20% يتسلم…»). */
-const CARRIES_ON = /^(?:ف(?!ي(?:ما)?\s)|و?(?:هكذا|هنا|بذلك|بهذا|أي |الفرق|الفارق|الباقي|المجموع|الحاصل|النتيجة|الربح|الخسارة|الكلفة|التكلفة|المكسب|يبقى|يكون|يصير|يصبح|تصبح|تبقى|تكون))|^(?:\S+\s+){0,3}(?:له|لها|لهم|عليه|عليها|منه|منها|عنده|لديه|لديها|معه|إليه)(?![\p{L}\p{M}])|^(?:\S+\s+){0,3}[وفبل]?الـ?[\d٠-٩][\d٠-٩.٫]*\s*[%٪]/u;
+/** What ends an example in its own paragraph beside a report: a sentence set in a place («في الرياض»; «ريال سعودي» is none), or in a time gone by. */
+const setInPlace = (sentence) => countriesNamed([...sentence.matchAll(/(?<![\p{L}\p{M}])[وف]?(?:في|داخل|عبر)\s+([^\s،.]+(?:\s+[^\s،.]+)?)/gu)].map((m) => m[1]).join("، ")).size > 0;
+const GONE_BY = /(?<![\p{L}\p{M}])(?:العام|السنة|الشهر|الأسبوع|الفصل|الربع)\s+(?:الماضي|الماضية|السابق|السابقة|الجاري|الجارية)(?![\p{L}\p{M}])/u;
+/** An amount told in letters past one word: «مليوناً ومئتي ألف ريال»، «خمسين ألف ريال». */
+const SUM_IN_LETTERS = /(?<![\p{L}\p{M}])و?(?:(?:مئت|مئة|مائت|مائة|عشر|ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|نصف|ربع)[\p{L}\p{M}]*\s+(?:ألف|آلاف|مليون|ملايين)|(?:ألف|مليون|مليار)[\p{L}\p{M}]*\s+و(?:مئت|مئة|مائت|مائة|عشر|ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|نصف|ربع))/u;
 const REPORTS = /(?<![\p{L}\p{M}])[وف]?(?:بحسب|وفق|وفقاً|وفقا|حسب|أفاد|أفادت|أعلن|أعلنت|سجّ?ل|سجّ?لت|أظهرت|أظهر|قال|قالت|ذكر|ذكرت|بلغ|بلغت|[يت]قدّ?ر|يوم الاثنين|الاثنين (?:الماضي|المقبل)|الأحد|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|أمس|في تعاملات|(?:في|عام|خلال) (?:عام )?20\d\d)(?![\p{L}\p{M}\d])/u;
 const MOVED = /^و?(?:ارتفع|صعد|قفز|هبط|تراجع|انخفض|وصل|رفع|خفض|خفّض|زاد|أغلق|استقر|تجاوز)ت?(?![\p{L}\p{M}])/u;
 const ON_CONDITION = /(?<![\p{L}\p{M}])[وف]?(?:إذا|لو|إن|حين|حينما|عندما|كلما|متى|حتى|ريثما)\s+(?:ما\s+)?(?:بلغ|سجّ?ل)ت?(?![\p{L}\p{M}])/gu;
@@ -465,14 +468,15 @@ const RATE_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s*[%٪]/g;
  * the distance between two amounts the text tells, inside one currency; `told` are those it told since, themselves such
  * sums. A sum found here is the example's own, and rightly worked; one whose currency the sentence leaves out is read in
  * any the example has. A distance to a sum the text never told is not here: of 150 round amounts some thirty had passed.
+ * `inWords`: the text told one in letters («مليوناً ومئتي ألف ريال»), which sumsIn() does not read; any may be that one.
  */
-export function exampleSums(amounts, ratesText, told = []) {
+export function exampleSums(amounts, ratesText, told = [], { inWords = false } = {}) {
   const rates = [...new Set([...normalizeDigits(String(ratesText ?? "")).replace(/٫/g, ".").matchAll(RATE_TOLD)].map((m) => Number(m[1])))].filter((r) => r > 0 && r <= 100).slice(0, 5);
   const by = new Map();
   for (const { value, money } of amounts) by.set(money, [...(by.get(money) ?? []), value]);
   const worked = new Map([...by].map(([money, values]) => {
     const levels = [...new Set(values)].flatMap((a) => [a, ...rates.flatMap((r) => [a * (1 + r / 100), a * (1 - r / 100), (a * r) / 100])]);
-    const said = [...new Set([...values, ...told.filter((a) => a.money === money && levels.some((v) => Math.abs(v - a.value) <= 1e-6 * v)).map((a) => a.value)])];
+    const said = [...new Set([...values, ...told.filter((a) => a.money === money && levels.some((v) => Math.abs(v - a.value) <= 1e-6 * v)).map((a) => a.value), ...(inWords ? levels : [])])];
     return [money, [...levels, ...said.flatMap((a) => said.map((b) => Math.abs(a - b)))]];
   }));
   const among = (sets) => (v, money = null) => v > 0 && [...sets].some(([m, values]) => (money === null || m === money) && values.some((a) => Math.abs(a - v) <= 1e-6 * v));
@@ -516,18 +520,19 @@ export function exampleIn(body) {
     if (section) own.set(i, section);
     if (!amounts.length) continue;
     // Sentence by sentence: one that is the example's (named, or a condition) says its sums and its own amounts; one that
-    // carries it on in the paragraph («فيبقى له…»، «والفرق عن السوق…») says them when it works at least one sum on. An amount
-    // repeated alone is a claim, as before, and so is a sentence that names a place or starts on something of its own:
-    // «ويباع البيت الجديد في الرياض بـ1.38 مليون ريال» had passed as the example's for standing after it.
+    // follows it in the paragraph («فيبقى له…»، «ويكسب المالك…») says them when it works at least one sum on. An amount
+    // repeated alone is a claim, as before, and so is a sentence set in a place or a time gone by: «ويباع البيت الجديد في
+    // الرياض بـ1.38 مليون ريال» had passed as the example's for standing after it. What ends an example is listed, never
+    // what may follow it: a list of openings cut its own plain next sentence, «ويتسلم المالك…» (2026-12-23).
     let going = false;
     for (const sentence of sentenceUnits(raw).map((s) => s.trim())) {
       const named = EXAMPLE_NAMED.test(sentence);
-      const claims = reports(sentence) || MOVED.test(sentence) || /متوسط/.test(sentence) || AGAINST_EXAMPLE.test(sentence) || (!named && countriesNamed(sentence).size > 0);
+      const claims = reports(sentence) || MOVED.test(sentence) || /متوسط/.test(sentence) || AGAINST_EXAMPLE.test(sentence) || (!named && (setInPlace(sentence) || GONE_BY.test(sentence)));
       const its = !claims && (named || EXAMPLE_GOES_ON.test(sentence));
-      going = its || (going && !claims && (CARRIES_ON.test(sentence) || refersBack(sentence)));
+      going = its || (going && !claims);
       if (!going) continue;
       const printed = sumsIn(sentence).filter((a) => a.raw);
-      const sums = exampleSums(amounts, `${said.join("\n")}\n${workedOn.join("\n")}\n${sentence}`, [...since, ...printed]);
+      const sums = exampleSums(amounts, `${said.join("\n")}\n${workedOn.join("\n")}\n${sentence}`, [...since, ...printed], { inWords: SUM_IN_LETTERS.test(`${workedOn.join("\n")}\n${sentence}`) });
       const told = printed.filter((a) => sums.worked(a.value, a.money));
       if (its || told.some((a) => !sums.own(a.value, a.money))) {
         workedOn.push(sentence);
@@ -569,14 +574,14 @@ const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|أضعاف|�
  * Which way a figure goes: −1 or 1 by its own sign or the word of moving it stands to («انكمش الاقتصاد 0.5%»), 0 where neither
  * says, and for a level («هبط إلى 3%»). A fall of half a percent and a rise of two stand 2.5 points apart, not 1.5.
  */
-const WENT = /(?<![\p{L}\p{M}])[وفبل]{0,2}(?:ال)?(?:(انكم|تقل|تراجع|هبط|هبوط|انخف|خسر|خسار|خسائر|عجز|سالب)|نما|نمو|ارتف|صعد|صعود|زاد|زياد|قفز|ربح|أرباح|مكسب|فائض)[\p{L}\p{M}]*/gu;
+const WENT = /(?<![\p{L}\p{M}])[وفبلس]{0,2}(?:ال)?(?:((?:ا|[يت])نكم|[يت]?تقلّ?ص|[يت]?تراجع|[يت]?هبط|هبوط|(?:ا|[يت])نخف|[يت]?خسر|خسار|خسائر|عجز|سالب)|نما|نمو(?!ذ)|[يت]نمو(?!ي)|(?:ا|[يت])رتف|[يت]?صعد|صعود|زاد|زياد|[يت]زيد|[يت]زداد|[يت]?قفز|[يت]?ربح|أرباح|مكسب|فائض)[\p{L}\p{M}]*/gu;
 function direction(text, at) {
   const before = text.slice(Math.max(0, at - 60), at);
-  if (/(?:^|[^\d%\p{L}])[-−]$/u.test(before)) return -1;
+  if (/(?:^|[^\d%\p{L}])[-−]$/u.test(before)) return -2;
   if (/(?:^|\s)\+$/.test(before)) return 1;
   const clause = before.split(/[،؛.:؟!()«»]/).at(-1);
   const word = [...clause.matchAll(WENT)].at(-1);
-  if (!word || /(?<![\p{L}\p{M}])(?:إلى|من|عند|عن|فوق|دون|تحت|بين|حتى|مستوى|بعد|مقابل|و)(?![\p{L}\p{M}])/u.test(clause.slice(word.index + word[0].length))) return 0;
+  if (!word || /(?<![\p{L}\p{M}])(?:إلى|من|عند|عن|فوق|دون|تحت|بين|حتى|مستوى|بعد|مقابل|و|[وف]?(?:ل[يت])?بلغت?|[وف]?ل?[يت]بلغ|[وف]?ل[يت]صل|وصلت?)(?![\p{L}\p{M}])/u.test(clause.slice(word.index + word[0].length))) return 0;
   return word[1] ? -1 : 1;
 }
 
@@ -593,7 +598,7 @@ function figuresTold(paragraph) {
     const kind = THINGS.get((word ?? "").replace(/(?:اً|ًا)$/, "")) ?? "";
     return IS_MONEY.test(word ?? "") || (!scale && !kind) ? [] : [figure(raw, COUNTED[scale] ?? 1, "amount", kind)];
   });
-  const rates = [...text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(%|(?:نقطة|نقاط|نقطتين)(?: مئوية| أساس)?(?![\p{L}\p{M}]))/gu)].map((m) => figure(m[1], 1, m[2] === "%" ? "rate" : / أساس$/.test(m[2]) ? "basis" : "points", "", direction(text, m.index)));
+  const rates = [...text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(%|(?:نقطة|نقاط|نقطتين)(?: مئوية| أساس)?(?![\p{L}\p{M}]))/gu)].map((m) => figure(m[1], 1, m[2] === "%" ? "rate" : / أساس$/.test(m[2]) ? "basis" : / مئوية$/.test(m[2]) ? "points" : "point", "", direction(text, m.index)));
   return [...money, ...things, ...rates, ...[...text.matchAll(TIMES_TOLD)].map((m) => figure(m[1], 1, "times", ""))].filter((f) => Number.isFinite(f.value) && f.value > 0);
 }
 
@@ -620,12 +625,12 @@ export function derivedFigures(draft, sourceTexts) {
     const stands = new Set(all.filter((f) => ["amount", "rate"].includes(f.family) && !ungroundedNumbers(f.family === "rate" ? `${f.raw}%` : f.raw, sourceTexts, { ignoreYears: false, everyFigure: true }).length));
     const comesTo = (f) => [...stands].some((a) => [...stands].some((b) => {
       if (a.family !== b.family || !alike(a, b)) return false;
-      const apart = a.family === "rate" && a.way * b.way < 0;
+      const apart = a.family === "rate" && (a.way * b.way < 0 || (a.way + b.way === -2 && a.way !== b.way));
       if (apart ? a === b : a.value <= b.value) return false;
       const gap = apart ? a.value + b.value : a.value - b.value;
       const near = (v) => Math.abs(v - f.value) <= f.near + 1e-9 * f.value;
       if (f.family === "rate") return !apart && (near((gap / a.value) * 100) || near((gap / b.value) * 100) || (a.family === "amount" && near((b.value / a.value) * 100)));
-      if (a.family === "rate") return (f.family === "points" && near(gap)) || (f.family === "basis" && near(gap * 100));
+      if (a.family === "rate") return (["points", "point"].includes(f.family) && near(gap)) || (["basis", "point"].includes(f.family) && near(gap * 100));
       return (f.family === "amount" && alike(f, a) && alike(f, b) && near(gap)) || (f.family === "times" && near(a.value / b.value));
     }));
     for (let round = 0; round < 2; round += 1) {
@@ -637,8 +642,15 @@ export function derivedFigures(draft, sourceTexts) {
   return out;
 }
 /** The figures of a line that an analysis worked out, as it prints them: the same quantity of the same thing, never the same digits of another. */
-export const derivedIn = (line, derived) =>
-  (derived.length ? figuresTold(line).filter((f) => derived.some((d) => d.family === f.family && (d.kind === f.kind || !d.kind || !f.kind) && Math.abs(d.value - f.value) <= f.near + 1e-9 * f.value)).map((f) => f.raw).join("\n") : "");
+export function derivedIn(line, derived) {
+  if (!derived.length) return "";
+  const point = (d, f) => ["points", "basis", "point"].includes(d.family) && ["points", "basis", "point"].includes(f.family) && (d.family === "point" || f.family === "point");
+  const said = figuresTold(line).filter((f) => derived.some((d) => (d.family === f.family || point(d, f)) && (d.kind === f.kind || !d.kind || !f.kind) && Math.abs(d.value - f.value) <= f.near + 1e-9 * f.value));
+  // «بين 3.7 و5.5 مليون برميل»، «3.7 من أصل 5.5»، a box whose label has the unit: the figure stands bare beside its unit.
+  const text = normalizeDigits(line).replace(/٫/g, ".").replace(/٬/g, ",");
+  const bare = [...text.matchAll(/(?<![\d.,])\d[\d,]*(?:\.\d+)?(?=\s*(?:$|[،؛.:)](?!\d)|و\s?(?:نحو\s+)?\d|(?:إلى|من أصل|من)\s+(?:نحو\s+)?\d))/gu)].map((m) => m[0]);
+  return [...said, ...derived.filter((d) => bare.includes(d.raw) && (d.kind ? text.includes(d.kind) : /[%٪]|نقط|نقاط/.test(text)))].map((f) => f.raw).join("\n");
+}
 /** The figures an analysis prints that neither its stories nor its own working carry, line by line. */
 const analysisMissing = (text, sourceTexts, derived) => [...new Set(String(text ?? "").split("\n").flatMap((line) => (line.trim() ? ungroundedNumbers(line, [...sourceTexts, derivedIn(line, derived)]) : [])))];
 /** The figures of an explainer's body that neither its sources nor its example carry, line by line. */
@@ -713,7 +725,7 @@ function cutOnce(draft, sources, { news = true, explainer = false, analysis = fa
       // «وبالحساب نفسه لا يمحوها إلا…» stood on the page two paragraphs under a sum the cut had taken (2026-12-23).
       // A sum or its result (a share, a multiple), not any sentence with a figure in it: a count of workers cut elsewhere
       // took a sound comparison with it.
-      const sumGone = () => cut.some((s) => /\d\s*[%٪]|\d\s+(?:نقطة|نقاط|أضعاف|ضعف|مرات)/.test(normalizeDigits(s)) || (normalizeDigits(s).match(/\d[\d.,]*/g) ?? []).length > 1 || HYPOTHESIS.test(s) || EXAMPLE_NAMED.test(s));
+      const sumGone = () => cut.map(normalizeDigits).some((s) => /\d\s*[%٪]|\d\s+(?:نقطة|نقاط|أضعاف|ضعف|مرات)|(?<![\p{L}\p{M}])[وف]?(?:[يت]بقى|الباقي|(?:ال|ب)?(?:فرق|فارق)|المجموع|إذن|أي)(?![\p{L}\p{M}])/u.test(s) || (s.replace(/(?<![\d.,])(?:19|20)\d\d(?![\d.,]*\d)/g, "").match(/\d[\d.,]*/g) ?? []).length > 1 || HYPOTHESIS.test(s) || EXAMPLE_NAMED.test(s));
       for (const sentence of sentencesIn(line)) {
         if (stitches && STITCH.test(sentence)) {
           // The second event runs from its joint to the end of the paragraph.
