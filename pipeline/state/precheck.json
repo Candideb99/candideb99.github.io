@@ -21864,6 +21864,122 @@
           "noted": []
         }
       ]
+    },
+    "zain-syria-second-mobile-operator-licence-ed82b0": {
+      "at": "2026-12-23T02:39:06.528Z",
+      "title": "«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 29,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "air-algerie-tender-56-aircraft-largest-order-56f2c1": {
+      "at": "2026-12-23T02:47:50.487Z",
+      "title": "الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 11,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "egypt-natural-gas-storage-salt-caverns-timetable-ba324f": {
+      "at": "2026-12-23T02:55:11.750Z",
+      "title": "وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 21,
+            "checked": 21,
+            "supported": 19,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "ethiopia-seeks-compensation-delayed-nile-water-projects-7d0a53": {
+      "at": "2026-12-23T02:59:23.108Z",
+      "title": "إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 29,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 9,
+            "impossible": 0
+          }
+        }
+      ]
     }
   },
   "held": [

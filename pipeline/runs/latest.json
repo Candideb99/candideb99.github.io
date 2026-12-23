@@ -1,21 +1,73 @@
 {
-  "mode": "analysis",
-  "run": 51226631652,
-  "startedAt": "2026-12-23T02:18:18.788Z",
-  "durationSec": 519,
-  "published": 1,
+  "mode": "news",
+  "run": 51228736479,
+  "startedAt": "2026-12-23T02:31:09.275Z",
+  "durationSec": 1694,
+  "published": 4,
   "refreshed": 0,
   "report": [
     {
-      "headline": "أثر رفع العقوبات الأمريكية عن تسع ناقلات في شحن النفط العراقي مع امتداد الهجمات إلى البصرة",
-      "section": "analysis",
-      "outcome": "published",
-      "mendedAfterReview": 4,
-      "mendIssues": [
-        "إحالة بلا مرجع: يبدأ القسم الثاني بجملة «وهذا هامش ضيق لبغداد؛ فزيادة يوم واحد في السعر لا تعوّض سوى نقص صغير في الشحنات»، ولم يسبقها أي هامش أو رقم يعود إليه اسم الإشارة، فتبدو الفقرة كأن أولها حُذف. الإصلاح: افتتاحها بالمقارنة التي تقوم عليها، من سعري قصة 22 ديسمبر: «ارتفع برنت الثلاثاء من 90.61 إلى 93.63 دولار، ويكفي تراجع الشحنات بنحو 3.2% لمحو أثر هذه الزيادة في الإيرادات إذا بيع الخام بأسعار تتحرك مع برنت»، ثم حذف «وهذا هامش ضيق».",
-        "حكم جازم لا يصمد أمام رقم المقال نفسه: العنوان الفرعي «مكسب يمحوه تراجع محدود في التحميل» مبني على زيادة يوم واحد (3.33%)، بينما تنقل الفقرة التالية تقدير «أويل برايس» أن برنت زاد «بنحو 10 دولارات للبرميل خلال أسبوع»، وهي زيادة لا يمحوها إلا تراجع أكبر بكثير، بنحو 10% أو أكثر. الإصلاح: قصر الحكم على مكسب الثلاثاء، مثل «تراجع محدود في التحميل قد يمحو مكسب الثلاثاء»، وبيان أن مكسب الأسبوع أوسع هامشاً.",
-        "استنتاج معروض كأنه واقع: «فمشترو الخام يتحملون السعر الأعلى فور ارتفاعه، سواء حُمّلت شحناتهم من البصرة أم من ميناء آخر»، ومعه العنوان الفرعي «المشترون يدفعون أولاً وبغداد تنتظر الشحنات». لا تذكر أي من القصتين متى يدفع المشترون ولا كيف تُسعّر شحناتهم، وقصة 22 ديسمبر تورد أسعار عقود آجلة تسليم فبراير فقط. الإصلاح: «قد يواجه مشترو الخام كلفة أعلى أياً كان ميناء التحميل، أما العراق فلا يستفيد إلا من البراميل التي تغادر موانئه»، وتعديل العنوان الفرعي تبعاً لذلك.",
-        "تكرار الاستنتاج نفسه: يرد شرط استمرار التحميل لجني السعر المرتفع في العنوان الثانوي «تراجع التحميل قد يحرم بغداد من عائد الأسعار المرتفعة»، ثم في المقدمة «ولن تجني بغداد ثمار هذا الصعود على الأرجح إلا إذا استمر التحميل»، ثم في «فلا يجني الزيادة إلا عن البراميل التي تغادر موانئه»، ثم في الفقرتين الختاميتين «فإذا توقفت الإصابات… فقد تجني بغداد السعر المرتفع» و«أما إذا تكررت الإصابات… فقد يفقد العراق جزءاً من شحناته». الإصلاح: الاكتفاء به في المقدمة، ودمج الفقرتين الختاميتين وتمهيدهما «والمسار مفتوح على احتمالين» في فقرة واحدة تبقي الجديد فيها، وهو احتمال انتقال المكسب إلى منتجين تصل شحناتهم إلى المشترين."
+      "headline": "«زين» الكويتية تحصل على رخصة المشغّل الثاني للمحمول في سوريا باستثمارات تتجاوز 800 مليون دولار",
+      "section": "companies",
+      "importance": 8,
+      "sources": [
+        "https://www.aljarida.com/article/154292",
+        "https://alwatan.sy/%d9%87%d9%84-%d8%aa%d9%83%d8%b3%d8%b1-%d8%b2%d9%8a%d9%86-%d9%85%d8%b9%d8%a7%d8%af%d9%84%d8%a9-%d8%b6%d8%b9%d9%81-%d8%a7%d9%84%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%d8%a7%d8%aa%d8%9f/",
+        "https://alwatan.sy/%d8%b2%d9%8a%d9%86-%d8%b3%d9%88%d8%b1%d9%8a%d8%a9-%d8%aa%d9%86%d8%a7%d9%84-%d8%b1%d8%ae%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b4%d8%ba%d9%91%d9%84-%d8%a7%d9%84%d8%ab%d8%a7%d9%86%d9%8a-%d8%a8%d8%a7/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان التمهيدي أن الخبر عن سوريا وأن «زين» كويتية، ويحددان الشريك وهو الصندوق السيادي السوري، ويذكران أن الرخصة مُنحت وأن الخدمات لم تنطلق ولا موعد نهائياً لها، فلا يختلط الترخيص بالتشغيل.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تحمل المسودة خلفية المزايدة بقيمة 747 مليون دولار وتسوية ملف المشغّل السابق، ورد الهيئة الناظمة والخبير معرّفاً بصفته. لكنها تغفل هدف تغطية أكثر من 98% من السكان (SOURCE 1) وتحذير شبيب من الاستثمار في الجيل الخامس على حساب الجيل الرابع (SOURCE 2). أما «لماذا يهمّ» فيستنتج من كلفة التحديث والقدرة الشرائية احتمال طول استرداد الاستثمار بشرط بقاء الأسعار في المتناول، ومن حصة الربع أهمية حياد الهيئة، وهو استنتاج متناسب ومشروط.",
+              "repair": "إضافة هدف 98% إلى فقرة الخرافي، وتحذير شبيب بشأن الجيلين الرابع والخامس قبل حديثه عن أولوية السوريين."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي الاستثمارات المتجاوزة 800 مليون دولار، بعد المقدمة مباشرة في وجهة الأموال ومدتها. لكن قسم «إطلاق على مراحل» يبدأ بعبارة «رسالة ثقة بسوق بلاده» وأولويات الوزير، ولا يبلغ الإطلاق إلا في جملته الأخيرة، فتبقى الخطوة التالية بعيدة عن خطة الاستثمار التي تفسرها.",
+              "repair": "حذف العنوان الفرعي الأخير وجملة رسالة الثقة، ونقل مراحل الإطلاق إلى جوار خطة الاستثمار والتغطية، وضم متابعة الوزارة إلى فقرة الهيئة الناظمة."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الحصتان 75% و25% وقيمة المزايدة وتاريخ التوقيع مطابقة للمصادر. لكن عبارة «إن استثمارات الشركة الجديدة في شبكات الجيل الخامس والتقنيات الرقمية ستمتد على 10 سنوات» تذكر المدة بلا المبلغ، بينما يربط SOURCE 1 بين 800 مليون دولار والسنوات العشر، فقد يظن القارئ أنها استثمارات أخرى أو أن المبلغ يُنفق في أجل أقصر.",
+              "repair": "«ستستثمر 800 مليون دولار في شبكات الجيل الخامس والتقنيات الرقمية على مدى 10 سنوات»، منسوبة إلى الخرافي كما نقلت «الجريدة»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يفهم قارئ البطاقة أن «زين» الكويتية تدخل سوق المحمول السورية عبر «زين سورية» برخصة المشغّل الثاني وبشراكة مع الصندوق السيادي السوري. ويوضح العنوان الثانوي أن الخدمة لم تنطلق بعد، فلا يختلط توقيع الرخصة ببدء التشغيل.",
+              "repair": "اختياري: يرد غياب الموعد النهائي في العنوان الثانوي وحده، ويمكن وصله بالمتن هكذا: «ولم يُحدد بعد موعد نهائي لإطلاق الخدمات، على أن تعلن الجهات المعنية مراحله تباعاً»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل النص ما توفره المصادر من تفسير: المزايدة بقيمة 747 مليون دولار، وتسوية التزامات المشغّل السابق التي أتاحت الرخصة، وهدف تغطية أكثر من 98% من السكان. ويحمل كذلك مواقف الوزير والهيئة الناظمة، وتحفظ مصعب شبيب، معرّفاً بصفته، على تقديم الجيل الخامس على الرابع. ولا تورد المصادر توقعات سابقة أو رد فعل للسوق. وتستند «لماذا يهمّ» إلى كلفة التحديث والقدرة الشرائية وحصة الربع، وتستنتج منها احتمال طول الاسترداد بشرط بقاء الأسعار في المتناول، وأهمية حياد الهيئة، وهو استنتاج متناسب ومشروط.",
+              "repair": "اختياري: كلفة التحديث المرتفعة تحدٍّ محتمل عند شبيب، وحديثه عن القدرة الشرائية جاء في سياق ملاءمة الباقات لها، فالأدق في مطلع «لماذا يهمّ»: «قد تواجه «زين» في سوريا كلفة تحديث مرتفعة، مع حاجتها إلى باقات تناسب القدرة الشرائية للسوريين، وقد يطيل ذلك استرداد استثماراتها إذا بقيت الأسعار في متناولهم»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، أي الاستثمارات المتجاوزة 800 مليون دولار، بعد المقدمة مباشرة: مدتها وهدف تغطيتها ثم وجهتها ومراحل الإطلاق. ويلي ذلك مسار المزايدة والتسوية، ثم المنافسة وجودة الخدمة. وبقي عنوانان فرعيان، تحت كل منهما فقرتان أو أكثر تطابقان تسميته، وحُذفت جملة رسالة الثقة. وتضيف «لماذا يهمّ» استنتاجاً لا يكرر خاتمة المتن.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الحصتان 75% و25%، والتوقيع يوم الثلاثاء في دمشق، وقيمة المزايدة، ومدة السنوات العشر، ونسبة 98% بوصفها هدفاً للمراحل الأولى، كلها مطابقة للمصادر. وارتبطت المدة الآن بمبلغ الاستثمار عبر عبارة «هذه الاستثمارات».",
+              "repair": "اختياري: لم تنطلق الخدمة بعد، فالأوضح بدل «وسوريا خامس سوق تقدم فيها المجموعة خدمات الجيل الخامس» أن يقال: «وستكون سوريا، بحسب الخرافي، خامس أسواق المجموعة في خدمات الجيل الخامس». كما ذكر الخرافي 800 مليون دولار تحديداً، بينما عبارة «تتجاوز 800 مليون» وردت في «الوطن السورية»، فيحسن القول: «ستستثمر 800 مليون دولار على مدى 10 سنوات»."
+            }
+          }
+        }
       ],
       "precheck": {
         "ok": true,
@@ -24,199 +76,565 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "place",
-        "s": 129,
-        "calls": 8,
+        "end": "compare",
+        "s": 121,
+        "calls": 9,
         "tiers": [
-          "plan 13s 1c",
-          "place got 204 new 87 fit 7 saw 7 51s 5c: file 37 quality 29 subject 33 used 11 front 1 unread 1 rights 1 abroad 6 judge 1",
-          "writer got 24 new 6 29s: unread 3 file 9 quality 8 used 1 subject 3",
-          "subject got 183 new 47 fit 7 saw 7 36s 2c: unread 3 used 21 subject 32 file 27 quality 17 rights 1 abroad 2 judge 2",
-          "compare nothing 0s"
+          "handout got 7 0s: rights 7",
+          "plan 11s 1c",
+          "place got 3 new 1 1s: quality 1",
+          "sources nothing 11s 1c",
+          "writer got 17 new 6 fit 1 saw 1 10s 1c: subject 4 file 11 abroad 1 judge 1",
+          "subject got 168 new 95 fit 15 saw 12 35s 3c: unread 2 file 34 subject 17 quality 5 used 1 abroad 5",
+          "brand got 60 new 45 23s: unread 5 file 14 subject 43",
+          "people got 3 new 1 fit 1 saw 1 13s 1c: quality 1",
+          "compare nothing 16s 2c"
         ]
       },
-      "slug": "basra-port-attacks-threaten-iraq-oil-price-gain-a3243c",
-      "title": "انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط",
-      "score": 8,
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "عدّد مصعب شبيب بين التحديات المحتملة ارتفاع كلفة تحديث المحطات الخلوية وتقادم بعض التجهيزات وعدم استقرار الكهرباء والحاجة إلى توسيع الألياف الضوئية",
+          "source": 2
+        },
+        {
+          "fact": "ربط شبيب نجاح الشركة بباقات تناسب القدرة الشرائية للسوريين وتسعير واضح وشفاف",
+          "source": 2
+        },
+        {
+          "fact": "يملك الصندوق السيادي السوري 25% من «زين سورية» مقابل 75% لمجموعة «زين»",
+          "source": 3
+        },
+        {
+          "fact": "حمّل شبيب الهيئة الناظمة مسؤولية ضمان المنافسة العادلة بين «زين» و«سيريتل» ومراقبة الجودة والأسعار",
+          "source": 2
+        }
+      ],
+      "slug": "zain-syria-second-mobile-operator-licence-ed82b0",
+      "title": "«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "الخطوط الجزائرية تطرح في يناير مناقصة لشراء 56 طائرة في أكبر طلبية بتاريخها",
+      "section": "companies",
+      "importance": 7,
+      "sources": [
+        "https://asharqbusiness.com/companies/161439/%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%B7-%D8%A7%D9%84%D8%AC%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D8%B9%D8%AF-%D9%84%D8%B4%D8%B1%D8%A7%D8%A1-56-%D8%B7%D8%A7%D8%A6%D8%B1%D8%A9-%D9%81%D9%8A-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1/",
+        "https://algerie-eco.com/2026/12/22/air-algerie-92-millions-de-passagers-attendus-en-2026-et-64-vols-supplementaires-par-semaine-des-janvier/",
+        "https://www.tsa-algerie.com/air-algerie-92-millions-de-passagers-et-une-flotte-de-83-avions-en-2026/"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والسطر التالي له البلد والجهة ونشاطها: ناقلة جزائرية تعتزم شراء 56 طائرة عبر مناقصة دولية لم تُطرح بعد. ويحفظ الفعل «تعتزم» الفرق بين الخطة والصفقة المبرمة، ووصف «أكبر طلبية بتاريخها» وارد في SOURCE 1.",
+              "repair": "تحسين اختياري في السطر التالي للعنوان: «على أن يكتمل تسلم الطائرات بحلول 2035» بدلاً من «والناقلة تتوقع اكتمال تسلم الطائرات بحلول 2035»، فهي أقرب إلى صيغة SOURCE 1 التي تعرضه موعداً مقرراً."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يذكر النص الغرض من الطلبية (تجديد الأسطول وتوسيعه)، وحجم الأسطول الحالي البالغ 83 طائرة، والهدف الذي لم يتحقق (9.8 مليون مسافر مقابل 9.2 مليون متوقعة) وسببه المنسوب إلى بن حمودة. ولا تورد المصادر رد فعل من طرف آخر على المناقصة.",
+              "repair": "تحسين اختياري تسمح به المساحة: إضافة هدف 2027 من SOURCE 1 إلى فقرة المسافرين، مثل «وتستهدف نقل 10 ملايين مسافر في 2027، بزيادة تقارب 9%»، لأنه يوضح حجم التوسع المنتظر."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "تتناول الفقرة التالية للمقدمة الطلبية نفسها: أحجام الطائرات وما لم يُكشف عن قيمتها وتوزيعها. ثم ينتقل النص إلى الأسطول فحركة المسافرين فتوسيع الشبكة، ولكل فقرة موضوع واحد يتصل بخطة التوسع.",
+              "repair": "تحسين اختياري: قد توحي عبارة «بعد برنامج بدأته في 2023» بأن البرنامج انتهى، بينما يذكر SOURCE 1 أنه مستمر منذ 2023. والأوضح: «وتنفذ الشركة منذ 2023 برنامجاً يشمل شراء طائرات من…»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام مطابقة للمصادر: 56 طائرة، و13 طائرة متسلمة، و83 موزعة بين 68 و15، و9.2 مليون مسافر بزيادة 4.5% على 8.8 مليون، و99 وجهة، و64 رحلة أسبوعياً. وقُدم رقم 2026 بصيغة التوقع «وتتوقع المجموعة»، ونُسب سبب عدم بلوغ الهدف إلى بن حمودة.",
+              "repair": "تحسين اختياري: «بدءاً من 15 يناير المقبل» بدلاً من «بدءاً من 15 يناير» لتحديد السنة."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "compare",
+        "s": 182,
+        "calls": 16,
+        "tiers": [
+          "handout got 11 0s: rights 11",
+          "plan 15s 1c",
+          "place got 25 new 6 fit 5 saw 5 34s 5c: file 6 front 1 quality 2",
+          "sources got 105 new 69 fit 12 saw 12 56s 4c: unread 4 rights 10 file 3 subject 6 front 1 abroad 12",
+          "writer got 46 new 24 fit 9 saw 6 18s 1c: file 1 rights 2 front 1",
+          "subject got 147 new 52 fit 11 saw 11 28s 2c: unread 6 rights 12 front 2 subject 30 file 9 abroad 6",
+          "people got 20 new 10 5s: file 10 subject 10",
+          "compare got 96 new 30 fit 24 saw 6 26s 3c: unread 3 file 20 quality 7 subject 13 rights 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "air-algerie-tender-56-aircraft-largest-order-56f2c1",
+      "title": "الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "مصر تعدّ جدولاً زمنياً لمشروع تخزين الغاز الطبيعي في كهوف ملحية",
+      "section": "energy",
+      "importance": 6,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/22/3097901/%D9%85%D8%B5%D8%B1-%D8%AA%D8%AF%D8%B1%D8%B3-%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%D9%8A%D8%AC%D9%8A-%D9%84%D8%AA%D8%AE%D8%B2%D9%8A%D9%86-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A-",
+        "https://alborsaanews.com/2026/12/22/2015570"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يعرف قارئ البطاقة البلد وصاحب القرار: «وزير البترول المصري» في العنوان و«الوزير كريم بدوي» في العنوان الفرعي. ويفهم أن الجديد طلب جدول زمني لا بدء تنفيذ، إذ تصف المقدمة الجدول بأنه «استرشادي» والمواقع بأنها «محتملة».",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يورد المصدران غرض المشروع وآليته، وقد نقلهما النص: الشراء عند انخفاض الأسعار نسبياً، ومرونة منظومة الطاقة، ودعم دور مصر مركزاً إقليمياً. ولا يورد المصدران توقعاً سابقاً ولا رد فعل من طرف آخر. لكن جملة «قامت المفاضلة بينها على سمك الطبقات الملحية…» أغفلت معيار القرب من شبكات نقل الغاز والتسهيلات القائمة (المصدران 1 و2). أما مربع «لماذا يهمّ» فيبني على آلية الشراء المبكر استنتاجاً متناسباً: شرط الوفر أن يفوق فرق السعر كلفة الكهوف، مع بقاء مخاطرة تراجع الأسعار.",
+              "repair": "إضافة معيار القرب من شبكات نقل الغاز والبنية التحتية والتسهيلات القائمة إلى جملة المعايير، وإبدال «قامت المفاضلة بينها على» بعبارة «وشملت معايير التقييم»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو الجدول الزمني، وتشرحه الفقرة الأولى بعد المقدمة مباشرة بمراحله، ثم يأتي الملخص التنفيذي والتنسيق بين الجهات، فالغرض الاقتصادي، فالفحص الجيولوجي. ولكل عنوان داخلي فقرتان من موضوعه، ولا يكرر المربع خلاصة المتن.",
+              "repair": "تحسين اختياري: تقديم غرض المشروع بجملة قصيرة في المقدمة، مثل «ويرى الوزير أن التخزين يتيح شراء الغاز حين تنخفض أسعاره العالمية نسبياً»، حتى لا تسبقه ثلاث فقرات إجرائية، مع تخفيف تكرار الفكرة لاحقاً."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«لكن هذه النتائج ستخضع لتحقق مستقل» و«تنتظر تحققاً مستقلاً» تجعلان عملاً جارياً خطوة مستقبلية، والمصدران يقولان «ويجري استكمال أعمال التقييم والتحقق المستقل». كما تغيب نسبة الوقائع إلى بيان الوزارة الوارد في المصدر 1. وفي المقابل حافظ النص على تحفظات «نسبياً» و«المحتملة» و«المتوقعة».",
+              "repair": "كتابة «ويجري استكمال التقييم والتحقق المستقل من هذه النتائج» في المتن، و«والتحقق المستقل من ملاءمة المواقع لم يكتمل بعد» في العنوان الفرعي، وإضافة «وفق بيان وزارة البترول» عند ذكر الاجتماع."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد وصاحب القرار («وزير البترول المصري»)، ويربط العنوان الفرعي الاسم بالصفة («الوزير كريم بدوي»). الجديد هو طلب جدول زمني، وليس بدء التنفيذ. ويوضح العنوان الفرعي أن «التحقق المستقل من ملاءمة المواقع لم يكتمل بعد»، فلا يفهم القارئ أن المشروع أُقر أو أن مواقعه حُسمت.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يورد المصدران 1 و2 غرض المشروع وآليته، وقد نقلهما النص: الشراء عند الانخفاض النسبي للأسعار، ومرونة منظومة الطاقة، ودعم دور مصر مركزاً إقليمياً. وأضيف معيار القرب من شبكات النقل والتسهيلات القائمة. ولا يورد المصدران توقعاً سابقاً ولا رد فعل من طرف آخر، ولا يربط أي مصدر سعر «هنري هب» في المصدر 3 بالحدث، فإغفاله صحيح. وينطلق مربع «لماذا يهمّ» من آلية الشراء المبكر ليستنتج شرط الوفر، أي أن يفوق فرق السعر كلفة الكهوف، ومخاطرة تراجع الأسعار، وهو استنتاج محدود ومفيد.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتناول المتن الجدول الزمني الوارد في العنوان بعد المقدمة مباشرة: ظروف صدور التوجيه ثم مراحل الجدول. وتليه أقسام مترابطة عن غرض التخزين والفحص الجيولوجي والسعات والمتطلبات، وفي كل قسم فقرتان أو أكثر. ويبلغ طول المقدمة والمتن نحو 330 كلمة، أي فوق حد 300.",
+              "repair": "تحسينات اختيارية: «وجّه بدوي، استناداً إلى نتائج الدراسة، بإعداد ملخص تنفيذي» بدلاً من «كلّف بدوي… بإعداد»، لأن الفعل «كلّف» يحتاج إلى ذكر المكلَّف. و«ويجري استكمال التقييم والتحقق المستقل من هذه النتائج بمراجعة البيانات…» بدلاً من «لكن هذه النتائج لا تزال قيد استكمال التقييم والتحقق المستقل»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "صُحح تصوير التحقق المستقل، فصار عملاً جارياً لم يكتمل، كما في المصدرين 1 و2. وأُسندت وقائع الاجتماع إلى بيان الوزارة، وحُذفت «المفاضلة» بين المواقع. وحافظ النص على تحفظات «استرشادي» و«أولي» و«المحتملة» و«النسبي» و«المتوقعة»، ونسب الفوائد المرجوة إلى الوزير ولم يقدمها نتائج محققة.",
+              "repair": "تحسين اختياري: «ويشمل الجدول المطلوب استكمال التحقق الفني والدراسات والاختبارات الجيولوجية والمعملية، وإعداد التصميمات الهندسية» بدلاً من «ويبدأ… ثم»، لأن المصدرين يعددان المراحل بصيغة «يشمل» و«يتضمن» من دون نص صريح على ترتيبها."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "neutral",
+        "s": 203,
+        "calls": 16,
+        "tiers": [
+          "handout got 5 0s: rights 5",
+          "plan 14s 1c",
+          "place got 115 new 52 fit 13 saw 13 53s 3c: unread 3 file 38 quality 4 front 1 used 4 subject 12 abroad 8 judge 3",
+          "sources nothing 8s 1c",
+          "writer got 29 new 11 fit 3 saw 3 21s 1c: unread 1 file 11 subject 4 abroad 3 judge 1",
+          "subject got 172 new 64 fit 9 saw 7 45s 3c: unread 8 file 37 subject 30 used 8 rights 1 abroad 7 judge 1",
+          "people got 42 new 10 3s: subject 10 file 2",
+          "last got 74 new 12 fit 8 saw 8 29s 3c: file 39 quality 1 unread 1 abroad 4 judge 2",
+          "neutral got 163 new 27 fit 23 saw 6 31s 4c: unread 5 file 47 subject 22 used 5 rights 1 quality 3"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يرى الوزير أن سعات التخزين تتيح شراء الغاز في فترات الانخفاض النسبي للأسعار العالمية ثم استخدامه لاحقاً بحسب حاجة السوق والطلب الموسمي",
+          "source": 1
+        },
+        {
+          "fact": "تتضمن المراحل المقبلة تقدير التكاليف الاستثمارية والتشغيلية للمشروع",
+          "source": 2
+        },
+        {
+          "fact": "يُفترض أن يوضح الملخص التنفيذي الأثر التشغيلي للمشروع وقيمته الاقتصادية والتجارية المتوقعة",
+          "source": 2
+        }
+      ],
+      "slug": "egypt-natural-gas-storage-salt-caverns-timetable-ba324f",
+      "title": "وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل",
+      "section": "economy",
+      "importance": 6,
+      "sources": [
+        "https://www.garoweonline.com/en/world/africa/ethiopia-demands-225b-from-egypt-over-nile-projects",
+        "https://capitalethiopia.com/2026/12/22/ethiopia-seeks-22-5-billion-for-delayed-water-projects-from-nile-down-stream-countries/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يعرف قارئ البطاقة أن الخبر عن إثيوبيا، لكن العنوان «إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل» لا يقول ممن تطلبها، والعنوان الفرعي يذكر «دول المصب» عند الحديث عن الإجمالي فقط، فتغيب مصر عن البطاقة كلها رغم أن المصدر 1 يسميها طرفاً مطالَباً.",
+              "repair": "ذكر مصر في العنوان: «إثيوبيا تطالب مصر بتعويضات قدرها 22.5 مليار دولار عن تعثر مشروعاتها على النيل»، والتصريح بذلك في الجملة الأولى من المقدمة."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل النص التفسيرات التي يوفرها المصدران: سبب المطالبة (اتهام مصر بعرقلة التمويل والتنفيذ)، والأساس القانوني الذي تستند إليه أديس أبابا، ورفض مصر وحجج محلليها، وخلفية اتفاقية 1959، وعمل لجنة الأضرار والتعويضات. ولا يورد المصدران رقماً متوقعاً يقاس عليه. ومقدمات «لماذا يهمّ» مسندة إلى المصدرين، واستنتاجه أن تقاسم التكاليف قد يكون أقرب إلى التفاوض مشروط بتعذر إثبات الصلة ومتناسب مع الوقائع.",
+              "repair": "يمكن اختيارياً إضافة قول الوزير إن المشروعات المتأخرة كانت ستساعد البلاد على مواجهة الجفاف وتوسيع البنية التحتية للمياه (المصدر 2)، بعد فقرة الخسائر."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو مطالبة الـ22.5 مليار دولار، ويطوره المتن بعد المقدمة مباشرة بعدد المشروعات وتقدير الخسائر ومثال سد النهضة، ثم ينتقل إلى الشق الثاني من المبلغ فالخلاف القانوني، وينتهي بالخطوة التالية للجنة. والصندوق يضيف تمييزاً بين شقي الفاتورة من حيث الإثبات ولا يكرر خاتمة المتن.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأرقام 22.5 و11.42 و33.9 مليار دولار و9.1 مليون هكتار و95% و85% مطابقة للمصدرين، والتقديرات منسوبة إلى الدراسة أو إلى «تقديرات متداولة». لكن بند «تكلفة سد النهضة» في صندوق الأرقام يوحي بأنه جزء من المطالبة، وهو خلفية.",
+              "repair": "حذف بند «تكلفة سد النهضة» من صندوق الأرقام والإبقاء على الرقم في المتن."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يسمي العنوان الطرفين والمبلغ وسبب المطالبة، ويفصل العنوان الفرعي بين 22.5 مليار دولار المطلوبة من مصر وإجمالي 33.9 مليار دولار المطلوب من دول المصب. وتذكر المقدمة رفض القاهرة للاتهامات، فلا تبدو المطالبة حقاً ثابتاً.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تحمل المسودة ما يورده المصدران من تفسير: سبب المطالبة (تعثر أكثر من 23 مشروعاً وعرقلة التمويل)، وسندها القانوني، ورد المحللين المصريين وموقف القاهرة من سد النهضة، وخلفية اتفاقية 1959، والخطوة التالية عبر لجنة الأضرار والتعويضات. ولا يورد المصدران توقعاً سابقاً يقارن به المبلغ. ويبني صندوق «لماذا يهمّ» استنتاجاً محدوداً ومشروطاً عن اختلاف عبء الإثبات بين شقي المطالبة، ومقدماته مسندة إلى المصدرين.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور جديد العنوان، أي مطالبة مصر بالتعويض، بعد المقدمة مباشرة في ثلاث فقرات عن المشروعات والخسائر وأثر التأخر ومثال سد النهضة. ثم ينتقل النص إلى الشق الثاني من المبلغ، فالخلاف القانوني، ويُختم بعمل اللجنة وما سيُعلن لاحقاً. وتحت كل عنوان داخلي أكثر من فقرة تتصل به.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام 22.5 و33.9 و11.42 و5 مليارات دولار، و9.1 مليون هكتار، و95% و85%، وأكثر من 23 مشروعاً، مطابقة للمصدرين. والخسائر منسوبة إلى الدراسة، ونسبة 85% إلى تقديرات متداولة أوردتها «كابيتال»، ورأي المحللين المصريين إلى «غاروي أونلاين»، واقتصر صندوق الأرقام على أرقام المطالبة.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "handout",
+        "s": 5,
+        "calls": 1,
+        "tiers": [
+          "handout got 2 saw 1 5s 1c: rights 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "قدّرت الدراسة الخسائر الاقتصادية الناجمة عن تعثر أكثر من 23 مشروعاً بأكثر من 22.5 مليار دولار",
+          "source": 2
+        },
+        {
+          "fact": "استثمرت إثيوبيا بحسب الدراسة أكثر من 11.42 مليار دولار في صون التربة والمياه، وتدعو دول المصب إلى المساهمة في التكاليف",
+          "source": 2
+        },
+        {
+          "fact": "يرى الوزير الإثيوبي أن أعمال الصون تفيد السودان ومصر بالحد من انجراف التربة والرواسب ومخاطر الفيضانات",
+          "source": 1
+        },
+        {
+          "fact": "يقول محللون قانونيون مصريون إن المسؤولية تتطلب إثبات فعل غير مشروع دولياً وضرر فعلي وصلة مباشرة بينهما",
+          "source": 1
+        }
+      ],
+      "slug": "ethiopia-seeks-compensation-delayed-nile-water-projects-7d0a53",
+      "title": "إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل",
+      "score": 10,
       "image": "photo"
     }
   ],
   "llm": {
-    "calls": 20,
-    "failures": 0,
+    "calls": 79,
+    "failures": 1,
     "refused": 0,
-    "promptTokens": 309529,
-    "completionTokens": 55687,
-    "cacheReadTokens": 91422,
-    "costUsd": 2.0921,
+    "promptTokens": 1238883,
+    "completionTokens": 180360,
+    "cacheReadTokens": 159575,
+    "costUsd": 8.1881,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 20
+      "claude-cli/claude-opus-5-6": 79
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 8190,
+        "in": 163856,
         "read": 0,
-        "out": 1670,
-        "usd": 0.0662
-      },
-      "writer": {
-        "calls": 5,
-        "in": 56933,
-        "read": 36754,
-        "out": 17386,
-        "usd": 0.6273
+        "out": 4676,
+        "usd": 0.7489
       },
       "desk": {
-        "calls": 5,
-        "in": 43150,
-        "read": 54668,
-        "out": 20339,
-        "usd": 0.6335
+        "calls": 13,
+        "in": 138063,
+        "read": 68335,
+        "out": 43887,
+        "usd": 1.5282
+      },
+      "writer": {
+        "calls": 14,
+        "in": 188046,
+        "read": 91240,
+        "out": 37018,
+        "usd": 1.6581
       },
       "critic": {
-        "calls": 4,
-        "in": 55343,
+        "calls": 16,
+        "in": 238249,
         "read": 0,
-        "out": 7470,
-        "usd": 0.3707
+        "out": 28663,
+        "usd": 1.5264
       },
       "checker": {
-        "calls": 1,
-        "in": 8314,
+        "calls": 8,
+        "in": 67344,
         "read": 0,
-        "out": 6176,
-        "usd": 0.1568
+        "out": 49733,
+        "usd": 1.264
       },
       "vision": {
-        "calls": 4,
-        "in": 46177,
+        "calls": 27,
+        "in": 283750,
         "read": 0,
-        "out": 2646,
-        "usd": 0.2376
+        "out": 16383,
+        "usd": 1.4625
       }
     }
   },
   "log": [
-    "[02:18:18] newsroom start mode=analysis limit=4 dry-run=false",
-    "[02:18:35] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=953 in=8190 read=0 out=1670 attempt=1 ms=15941",
-    "[02:18:35] analysis adds: رفع العقوبات يزيل قيداً قانونياً عن التعامل مع تسع ناقلات، لكنه لا يعالج الخطر الأمني الذي بلغ البصرة، ميناء تصدير النفط الرئيسي في العراق، ولذلك لا يكفي وحده دليلاً على أن شحن الخام العراقي صار أيسر.",
-    "[02:18:35] analysis theme: أثر رفع العقوبات الأمريكية عن تسع ناقلات في شحن النفط العراقي مع امتداد الهجمات إلى البصرة (What the lifting of US sanctions on nine tankers means for Iraqi oil shipping as attacks reach Basra); question: هل يخفف رفع العقوبات الأمريكية عن تسع ناقلات وست شركات صعوبة شحن النفط العراقي بعدما وصلت الهجمات إلى البصرة؟",
-    "[02:18:35]   related: واشنطن ترفع العقوبات عن 9 ناقلات و6 شركات اتهمتها بتهريب نفط إيراني",
-    "[02:18:35]   related: برنت يتجاوز 93 دولاراً مع امتداد الهجمات على الناقلات إلى البصرة",
-    "[02:19:16] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2052 in=26008 read=0 out=4989 attempt=1 ms=40408",
-    "[02:19:55] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1951 in=20077 read=0 out=5019 attempt=1 ms=38281",
-    "[02:20:13] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=512 in=5097 read=13667 out=2552 attempt=1 ms=17933",
-    "[02:20:13] desk: body accepted on the second try",
-    "[02:20:13] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
-    "[02:20:13] desk \"هجمات البصرة تهدد نفط العراق أكثر مما يفيده رفع العقوبات الأمريكية\": rewrote subtitle, lede, whyItMatters, body",
-    "[02:20:13] checks analysis \"هجمات البصرة تهدد نفط العراق أكثر مما يفيده رفع العقوبات الأمريكية\": 558 words, 0 issues, 0 warnings",
-    "[02:20:42] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1801 in=17756 read=0 out=3377 attempt=1 ms=29135",
-    "[02:20:42] critic analysis: revise score=7 issues=6",
-    "[02:20:42]   · خطأ في عدد الشركات: «فالمكسب القانوني يعود أولاً إلى هذه الشركة والشركات الست المشطوبة» يجعل المستفيدين سبع شركات. قصة خازندار بتاريخ 20 ديسمبر تنص على أن الست ",
-    "[02:20:42]   · موضوعان: العنوان «هجمات البصرة تهدد نفط العراق أكثر مما يفيده رفع العقوبات الأمريكية» يفترض أن رفع العقوبات يفيد نفط العراق، ولا تقول ذلك أي من القصتين، فلا يجم",
-    "[02:20:42]   · استنتاج معروض كأنه واقع: «واتساع القائمة المتاحة قليل النفع لمُصدّر يتردد مالكو الناقلات في بلوغ أرصفته»، ومثله «الهجمات تمس استعداد السفن كلها للإبحار إلى مينا",
-    "[02:20:42]   · سقوط التحفظ وإعادة خلاصة منشورة: «فإذا تكررت الإصابات داخل الميناء وأحجم مالكو الناقلات عن دخوله، تحوّل الخوف الذي يرفع الأسعار إلى نقص فعلي في الإمدادات» يكرر ",
-    "[02:21:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2281 in=8621 read=18377 out=5266 attempt=1 ms=42443",
-    "[02:21:59] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1374 in=6362 read=13667 out=4820 attempt=1 ms=34535",
-    "[02:22:19] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=418 in=5193 read=13667 out=2599 attempt=1 ms=19671",
-    "[02:22:19] desk: body accepted on the second try",
-    "[02:22:19] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[02:22:19] desk \"انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط\": rewrote lede, body",
-    "[02:22:19] last cut: 2 sentence(s) removed («ارتفعت عقود برنت تسليم فبراير 3.33% إلى 93.63 دولا…» «وإذا تحرك سعر الخام العراقي بالنسبة نفسها، فإن ترا…»); clean",
-    "[02:22:46] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1710 in=19117 read=0 out=3173 attempt=1 ms=26903",
-    "[02:22:46] critic (second pass) analysis: revise score=8",
-    "[02:23:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1912 in=9849 read=18377 out=5067 attempt=1 ms=37642",
-    "[02:24:03] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1990 in=6421 read=13667 out=5349 attempt=1 ms=39788",
-    "[02:24:03] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[02:24:03] desk \"انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط\": rewrote lede, body",
-    "[02:24:03] last cut: 1 sentence(s) removed («وإذا كان الخام العراقي يُباع بأسعار تتحرك مع برنت،…»); clean",
-    "[02:24:03] mended analysis \"انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط\": the second pass's 4 finding(s) sent back once more",
-    "[02:24:49] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=812 in=8314 read=0 out=6176 attempt=1 ms=45265",
-    "[02:24:49] precheck analysis \"انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط\": clean",
-    "[02:26:22] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[02:26:22] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[02:26:22] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[02:26:26] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of tanker, loading",
-    "[02:26:26] image: dropped \"An industrial ship navigating through a canal with another vessel in t\" — names too little of tanker, loading",
-    "[02:26:26] image: set aside \"Huge oil tanker equipped with cranes docked at sea. Industrial maritim\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:32] commons \"Iraqi navy oil terminal\": 23 usable of 24",
-    "[02:26:32] image: dropped \"US Navy 060526-N-8959T-056 Iraqi Oil Terminal Fire in the Persian Gulf\" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"US Navy 041212-N-6932B-015 Hundreds of oil tankers each year receive t\" — dated 2004, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 090326-N-4774B-287 Sailors assigned to the guided-missile crui\" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"US Navy 050630-N-4309A-120 A member of the Iraqi military stands watch\" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"Tankers at the Iraqi Al Basra Oil Terminal in the Northern Arabian Gul\" — dated 2004, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 041212-N-6932B-013 Hundreds of oil tankers each year receive t\" — dated 2004, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 050130-N-0401E-002 Oil workers on Al Basrah Oil Terminal (ABOT\" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"US Navy 041207-N-6932B-014 The oil tanker Omala is one of hundreds of \" — dated 2004, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 030628-N-6077T-005 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 030629-N-4790M-003 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 030629-N-4790M-006 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[02:26:32] image: dropped \"US Navy 060526-O-99990-001 A fire aboard the Iraqi Khawr Al Amaya oil \" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"Navy vessels docked at a bustling city port with cranes and clear blue\" — a warship or weapon, and the story is not about the military",
-    "[02:26:32] image: dropped \"Monochrome photo of a cargo ship docked at an industrial port with cra\" — names too little of navy, oil, terminal",
-    "[02:26:32] image: dropped \"093004-N-7185S-196\" — names too little of navy, oil, terminal",
-    "[02:26:32] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of navy, oil, terminal",
-    "[02:26:32] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of navy, oil, terminal",
-    "[02:26:38] commons \"oil tanker Persian Gulf\": 17 usable of 24",
-    "[02:26:38] image: dropped \"Khalig-fars-Persian-Gulf 01.jpg\" — names too little of oil, tanker",
-    "[02:26:38] image: dropped \"Khalig-fars-Persian-Gulf 05.jpg\" — names too little of oil, tanker",
-    "[02:26:38] image: dropped \"Khalig-fars-Persian-Gulf 04.jpg\" — names too little of oil, tanker",
-    "[02:26:38] image: dropped \"Khalig-fars-Persian-Gulf 03.jpg\" — names too little of oil, tanker",
-    "[02:26:38] image: dropped \"US Navy 051111-N-8163B-032 An oil tanker docked to the Al Basrah Oil T\" — a warship or weapon, and the story is not about the military",
-    "[02:26:38] image: dropped \"US Navy 041020-N-1348L-054 The U.S. Coast Guard cutter Monomoy (WPB 13\" — dated 2004, an archival picture",
-    "[02:26:38] image: dropped \"US Navy 051019-N-5088T-002 An F-14D Tomcat banks over an oil tanker wh\" — a warship or weapon, and the story is not about the military",
-    "[02:26:38] image: dropped \"Khalig-fars-Persian-Gulf 02.jpg\" — names too little of oil, tanker",
-    "[02:26:38] image: dropped \"US Navy 041028-N-1348L-128 The guided missile cruiser USS Mobile Bay (\" — dated 2004, an archival picture",
-    "[02:26:38] image: dropped \"US Navy 041020-N-1348L-037 The guided missile destroyer USS Preble (DD\" — dated 2004, an archival picture",
-    "[02:26:38] image: dropped \"US Navy 070603-N-0684R-107 Sonar Technician (Surface) 2nd Class Kim Di\" — a warship or weapon, and the story is not about the military",
-    "[02:26:38] image: set aside \"Aerial shot of an oil tanker on the ocean at sunset in Galveston, Texa\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:38] image: set aside \"Oil tanker 'Northsea Shipping' sailing on calm waters during twilight,\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:38] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
-    "[02:26:38] image: set aside \"A large LNG tanker ship on the ocean at sunset, capturing the tranquil\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:40] commons \"Basrah Oil Terminal\": 17 usable of 24",
-    "[02:26:40] image: dropped \"US Navy 051111-N-8163B-032 An oil tanker docked to the Al Basrah Oil T\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"US Navy 090818-N-3659B-071 A group of Sailors transit a catwalk on the\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"US Navy 051111-N-8163B-007 The guided missile cruiser USS Chosin (CG 6\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"US Navy 040520-N-7586B-083 Secretary of the Navy, Gordon R. England, v\" — dated 2004, an archival picture",
-    "[02:26:40] image: dropped \"US Navy 050127-N-0401E-002 A Sailor assigned to Mobile Security Force \" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"US Navy 041208-N-6932B-008 British government officials in a Rigid Hul\" — dated 2004, an archival picture",
-    "[02:26:40] image: dropped \"US Navy 050127-N-0401E-001 Iraqi private security officers and Sailors\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"101114-N-6499D-265\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"093004-N-7185S-196\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"Monochrome photo of a cargo ship docked at an industrial port with cra\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of oil, terminal",
-    "[02:26:40] image: dropped \"A large cargo ship docked at an industrial port on a clear day with bl\" — names too little of oil, terminal",
-    "[02:26:40] commons \"oil tanker Iraq\": 16 usable of 24",
-    "[02:26:40] image: dropped \"Oil tanker Abqaiq in 2003.jpg\" — dated 2003, an archival picture",
-    "[02:26:40] image: dropped \"US Navy 051111-N-8163B-032 An oil tanker docked to the Al Basrah Oil T\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"US Navy 030629-N-4790M-004 USS Chosin (CG 65) enforces an exclusionary\" — dated 2003, an archival picture",
-    "[02:26:40] image: dropped \"At a Mabot offshore Iraqi oil installation, the commercial oil tanker \" — dated 2003, an archival picture",
-    "[02:26:40] image: dropped \"IMG_0474\" — names too little of oil, tanker",
-    "[02:26:40] image: dropped \"Oliver Hazzard Perry Class Frigate - from an 'Island AIr' De Havilland\" — names too little of oil, tanker",
-    "[02:26:40] image: dropped \"USS Theodore Roosevelt (CVN 71)_150828-N-ZF573-253\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
-    "[02:26:40] image: dropped \"USS George H.W. Bush (CVN 77)_141018-N-AP620-006\" — a warship or weapon, and the story is not about the military",
-    "[02:26:40] image: dropped \"USS George H.W. Bush (CVN 77)_141018-N-MW819-006\" — a warship or weapon, and the story is not about the military",
-    "[02:26:41] commons \"oil tanker\": 19 usable of 24",
-    "[02:26:41] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
-    "[02:26:41] image: set aside \"Crude Oil Tanker in Port Arthur, Texas.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: set aside \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
-    "[02:26:41] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[02:26:41] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
-    "[02:26:41] image: dropped \"An oil tanker sails past Cochin Port, Vallarpadam Island.jpg\" — taken in India, which the story does not name",
-    "[02:26:41] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
-    "[02:26:52] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=668 in=11517 read=0 out=934 attempt=1 ms=10031",
-    "[02:26:52] image: vision rejected all candidates (fallback pass) (No candidate fits. 1 is a night-vision military scene. 2 is a sharp daylight tanker, but it is plainly another named ship (Bow Excellence, with 'Odfjell Tankers' on the hull), while the story names the tankers that were hit, and nothing places it in Iraq. 3 is an archival black-and-white frame from the 1970s-80s. 4 does show the Basra oil terminal, but only as a distant strip behind a US Coast Guard cutter, and its file number suggests 2004, so it reads as a US patrol story. 5 is a puzzling close-up of an oil pool. 6 is a rusty bulk-cargo loader at an unidentified port with green hills, not crude loading at Basra.)",
-    "[02:26:58] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=266 in=10245 read=0 out=473 attempt=1 ms=5385",
-    "[02:26:58] image: vision rejected all candidates (fallback pass) (The only candidate is a dusk/night frame: a dark sky and dark foreground fill most of it, and glaring lamps compete with the ship. The daylight rule allows a night photograph only for the story's own event or place, and nothing in the file or frame places this in Basra or Iraq. The stern also shows the legible name of a different vessel, while the story names the tankers that were hit (Ophelia 1 and Trident 9), so readers could take it for one of them. A daylight frame of a tanker loading at Basra or an Iraqi oil terminal is needed.)",
-    "[02:26:58] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Iraq’s Khawr Al Amaya Oil Platform (KAAOT) just after sunris\"",
-    "[02:26:58] published analysis \"انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط\" -> basra-port-attacks-threaten-iraq-oil-price-gain-a3243c"
+    "[02:31:09] newsroom start mode=news limit=4 dry-run=false",
+    "[02:31:09] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[02:31:52] candidates: 2 price-service items left out (gold, dollar and share price tables)",
+    "[02:31:52] candidates: 1334 fresh unseen items",
+    "[02:31:52] rotation: quiet السودان والقرن الأفريقي (never), الأمريكتان (49d), روسيا وأوروبا الشرقية والبلقان (41d), آسيا الوسطى والقوقاز (37d), جنوب آسيا (33d), جنوب شرق آسيا وأستراليا (28d)",
+    "[02:32:31] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2312 in=163856 read=0 out=4676 attempt=1 ms=38799",
+    "[02:32:31] editor raw: 8 stories; first ids=[\"c914\",\"c639\",\"c894\"] section=companies",
+    "[02:32:31] editor (claude-cli/claude-opus-5-6) selected 8 stories",
+    "[02:32:31] rotation: \"أسهم الرقائق الأمريكية تهبط و«إنفيديا» تخسر 4.6% بفعل قيود التصدير وخفض التصنيف\" (7) gives way",
+    "[02:32:31] rotation: السودان والقرن الأفريقي has had no story for as long as the record runs; \"إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل\" [6] added",
+    "[02:32:31]   [8] companies (arab) — «زين» الكويتية تحصل على رخصة المشغّل الثاني للمحمول في سوريا باستثمارات تتجاوز 800 مليون دولار (c914,c639,c894)",
+    "[02:32:31]   [7] companies (arab) — الخطوط الجزائرية تطرح في يناير مناقصة لشراء 56 طائرة في أكبر طلبية بتاريخها (c374,c443,c297)",
+    "[02:32:31]   [7] markets (global) — أسهم الرقائق الأمريكية تهبط و«إنفيديا» تخسر 4.6% بفعل قيود التصدير وخفض التصنيف (c755,c227,c758,c735,c301) (deferred: over limit)",
+    "[02:32:31]   [6] energy (arab) — مصر تعدّ جدولاً زمنياً لمشروع تخزين الغاز الطبيعي في كهوف ملحية (c547,c424)",
+    "[02:32:31]   [6] economy (direct) — إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل (c1069,c382)",
+    "[02:32:31]   [6] energy (none) — «واي بي إف» و«شل» تطلبان حوافز لمشروع نفط صخري في الأرجنتين بـ23 مليار دولار (c216,c13) (rotation for الأمريكتان: not run)",
+    "[02:32:31]   [6] economy (none) — صندوق النقد يفرج عن 1.6 مليار دولار لأوكرانيا (c492,c368) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[02:32:31]   [5] technology (none) — هيئة المنافسة الهندية تنظر في حجب «واتساب» وكلاء الذكاء الاصطناعي المنافسين (c844,c1159,c900) (rotation for جنوب آسيا: not run)",
+    "[02:33:01] desk notes: 6 of 29 facts dropped (not in their source or copied from it)",
+    "[02:33:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=582 in=12145 read=0 out=3507 attempt=1 ms=24987",
+    "[02:33:01] desk notes: 23 facts (? 3, news 3, numbers 4, background 2, driver 1, reaction 7, next 3), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[02:33:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1782 in=28542 read=0 out=4599 attempt=1 ms=34168",
+    "[02:34:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=980 in=19560 read=0 out=3580 attempt=1 ms=25263",
+    "[02:34:01] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[]",
+    "[02:34:01] desk \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": rewrote lede, whyItMatters, body",
+    "[02:34:34] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1664 in=23628 read=0 out=4004 attempt=1 ms=32979",
+    "[02:34:34] critic \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": revise score=7 issues=7",
+    "[02:34:34]   · ينقص التقرير: الأرقام في سياقها وما يلي. يغفل النص هدف التغطية الذي أعلنه بدر الخرافي، وهو أن تسعى «زين سورية» في مراحلها الأولى إلى تغطية أكثر من 98% من السكان",
+    "[02:34:34]   · ينقص التقرير: رد الفعل. يحذف النص أهم ما قاله مصعب شبيب عن وجهة الاستثمار، وهو تشديده على ألا تتجه الشركة مباشرة إلى الجيل الخامس على حساب تحسين خدمات الجيل الر",
+    "[02:34:34]   · العنوان الفرعي «إطلاق على مراحل» لا يصف قسمه: فقرته الأولى عن رسالة الثقة وأولويات الوزير، ولا يرد الإطلاق إلا في الجملة الأخيرة. وثلاثة عناوين فرعية كثيرة على ",
+    "[02:34:34]   · جملة «ورأى وزير الاتصالات وتقانة المعلومات السوري عبد السلام هيكل في دخول المجموعة الكويتية رسالة ثقة بسوق بلاده» إشادة عامة بلا قرار أو رقم أو التزام، فهي حشو.",
+    "[02:35:03] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1145 in=14351 read=18248 out=4139 attempt=1 ms=29526",
+    "[02:35:38] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1945 in=5894 read=13667 out=4743 attempt=1 ms=34772",
+    "[02:35:38] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[02:35:38] desk \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": rewrote whyItMatters, body",
+    "[02:36:08] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2065 in=25953 read=0 out=3644 attempt=1 ms=29966",
+    "[02:36:08] critic (second pass) \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": publish score=10 issues=3",
+    "[02:37:05] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=819 in=9327 read=0 out=8852 attempt=1 ms=57449",
+    "[02:37:05] precheck \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": clean",
+    "[02:37:40] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[02:39:06] published \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\" -> zain-syria-second-mobile-operator-licence-ed82b0",
+    "[02:40:07] llm fail role=checker provider=claude model=claude-opus-5-6 attempt=1: duplicate checked sentence id 25",
+    "[02:41:05] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=727 in=9303 read=0 out=8592 attempt=2 ms=55308",
+    "[02:41:31] desk notes: 3 of 29 facts dropped (not in their source or copied from it)",
+    "[02:41:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=507 in=9446 read=0 out=3455 attempt=1 ms=25146",
+    "[02:42:06] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1815 in=26235 read=0 out=4670 attempt=1 ms=35196",
+    "[02:43:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1569 in=9294 read=0 out=9497 attempt=1 ms=63275",
+    "[02:43:09] evidence pair \"«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار\": 0 proved error(s) live (v81), 0 with the kept lessons (v0); the private drafts are not published",
+    "[02:43:37] desk notes: 2 of 29 facts dropped (not in their source or copied from it)",
+    "[02:43:37] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=666 in=11024 read=0 out=3467 attempt=1 ms=25823",
+    "[02:43:37] desk notes: 27 facts (? 3, news 3, numbers 5, driver 1, next 8, background 7), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[02:43:37] short story: \"الخطوط الجزائرية تطرح في يناير مناقصة لشراء 56 طائرة في أكبر طلبية بتاريخها\" has 1 facts explaining it (causes and reactions), fewer than 2 (1 of 7 short stories in 24 hours)",
+    "[02:43:51] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=681 in=9549 read=18248 out=1795 attempt=1 ms=13874",
+    "[02:44:07] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=779 in=18179 read=0 out=2058 attempt=1 ms=15991",
+    "[02:44:07] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[02:44:07] desk \"الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها\": rewrote lede, body",
+    "[02:44:26] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1066 in=18425 read=0 out=2323 attempt=1 ms=19096",
+    "[02:44:26] critic \"الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها\": publish score=9 issues=4",
+    "[02:44:26]   · تحسين اختياري في السطر التالي للعنوان: «على أن يكتمل تسلم الطائرات بحلول 2035» بدلاً من «والناقلة تتوقع اكتمال تسلم الطائرات بحلول 2035»، فهي أقرب إلى صيغة SOUR",
+    "[02:44:26]   · تحسين اختياري تسمح به المساحة: إضافة هدف 2027 من SOURCE 1 إلى فقرة المسافرين، مثل «وتستهدف نقل 10 ملايين مسافر في 2027، بزيادة تقارب 9%»، لأنه يوضح حجم التوسع ا",
+    "[02:44:26]   · تحسين اختياري: قد توحي عبارة «بعد برنامج بدأته في 2023» بأن البرنامج انتهى، بينما يذكر SOURCE 1 أنه مستمر منذ 2023. والأوضح: «وتنفذ الشركة منذ 2023 برنامجاً يشم",
+    "[02:44:26]   · تحسين اختياري: «بدءاً من 15 يناير المقبل» بدلاً من «بدءاً من 15 يناير» لتحديد السنة.",
+    "[02:44:48] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=659 in=6898 read=0 out=3216 attempt=1 ms=22164",
+    "[02:44:48] precheck \"الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها\": clean",
+    "[02:47:50] published \"الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها\" -> air-algerie-tender-56-aircraft-largest-order-56f2c1",
+    "[02:47:56] market data: بيانات السوق: الغاز الطبيعي (هنري هب)",
+    "[02:48:17] desk notes: 3 of 24 facts dropped (not in their source or copied from it)",
+    "[02:48:17] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=291 in=11545 read=0 out=2696 attempt=1 ms=20664",
+    "[02:48:17] desk notes: 21 facts (? 3, news 4, driver 2, reaction 3, background 4, next 5), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[02:48:49] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1971 in=10476 read=18248 out=4256 attempt=1 ms=32095",
+    "[02:49:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=925 in=5302 read=13667 out=3243 attempt=1 ms=23427",
+    "[02:49:12] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,body] rejected=[]",
+    "[02:49:12] desk \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\": rewrote title, subtitle, body",
+    "[02:49:52] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3153 in=21931 read=0 out=5384 attempt=1 ms=39335",
+    "[02:49:52] critic \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\": revise score=7 issues=6",
+    "[02:49:52]   · «لكن هذه النتائج ستخضع لتحقق مستقل يراجع البيانات…»، ومعها في العنوان الفرعي «والنتائج الجيولوجية الأولية تنتظر تحققاً مستقلاً»: يصوّر النص التحقق خطوة لم تبدأ،",
+    "[02:49:52]   · «قامت المفاضلة بينها على سمك الطبقات الملحية وأعماقها وامتدادها وتوزيعها الجيولوجي»: لا يذكر المصدران 1 و2 مفاضلة بين المواقع، بل فحصاً وتقييماً أولياً «وفق معا",
+    "[02:49:52]   · «وجاء التوجيه في اجتماع شارك فيه مسؤولو شركة «SLB» العالمية…»: لا يذكر التقرير في أي موضع أن وقائع الاجتماع وتوجيهات الوزير مصدرها بيان وزارة البترول والثروة ال",
+    "[02:49:52]   · يورد المصدران غرض المشروع وآليته، وقد نقلهما النص: الشراء عند انخفاض الأسعار نسبياً، ومرونة منظومة الطاقة، ودعم دور مصر مركزاً إقليمياً. ولا يورد المصدران توقعا",
+    "[02:50:15] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=875 in=13571 read=18248 out=3222 attempt=1 ms=23275",
+    "[02:50:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=927 in=5513 read=13667 out=3282 attempt=1 ms=25212",
+    "[02:50:40] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[02:50:40] desk \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\": rewrote body",
+    "[02:51:12] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2681 in=23813 read=0 out=4124 attempt=1 ms=31220",
+    "[02:51:12] critic (second pass) \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\": publish score=10 issues=2",
+    "[02:51:48] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=271 in=7940 read=0 out=5193 attempt=1 ms=36673",
+    "[02:51:48] precheck \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\": clean",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:10] image: dropped \"ʿABD AL-KARĪM IBN IBRĀHĪM IBN ʿABD AL-KARĪM IBN ḪALĪFA AL-ǦĪLĪ. al-Ins\" — names too little of karim, badawi",
+    "[02:54:11] commons \"كريم بدوي\": 0 usable of 2",
+    "[02:54:11] image: no photograph of the story's people",
+    "[02:54:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=2837 read=0 out=37 attempt=1 ms=2240",
+    "[02:54:14] image: last resort: underground gas storage facility Egypt | underground gas storage facility | underground gas storage facility industrial",
+    "[02:54:17] commons \"underground gas storage facility Egypt\": 0 usable of 0",
+    "[02:54:21] commons \"underground gas storage Egypt\": 0 usable of 0",
+    "[02:54:23] commons \"storage Egypt\": 7 usable of 24",
+    "[02:54:23] image: dropped \"Storage Jar MET DP100732.jpg\" — dated 2000, an archival picture",
+    "[02:54:23] commons \"underground gas storage facility\": 18 usable of 24",
+    "[02:54:30] commons \"underground gas storage facility industrial\": not answered (cirrussearch-too-busy-error)",
+    "[02:54:31] commons \"underground gas storage industrial\": 0 usable of 2",
+    "[02:54:31] commons \"underground gas\": 10 usable of 24",
+    "[02:54:31] image: dropped \"Kanchurinsko-Musinsky underground gas storage complex in Bashkortostan\" — taken in Russia, which the story does not name",
+    "[02:54:31] image: dropped \"Beynes station de compression gazière.jpg\" — taken in France, which the story does not name",
+    "[02:54:31] image: dropped \"Haidach gas storage 4.jpg\" — taken in Austria, which the story does not name",
+    "[02:54:31] image: dropped \"Reebie Storage, Chicago 2015-88.jpg\" — taken in United States, which the story does not name",
+    "[02:54:36] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=59 in=11817 read=0 out=280 attempt=1 ms=4095",
+    "[02:54:36] image: vision rejected all candidates (fallback pass) (None fits. Photos 1-3 (a Chicago column capital, Louvre artefacts, old clay jars at a monastery) have nothing to do with gas storage and only match the search words. Photos 4-6 show a real underground gas storage station, but their files place it in Pusztaederics, Hungary, which is wrong for a story about Egypt alone. They are also distant views in which the plant is small in a green rural landscape, and nothing in them says Egypt's project is still under study. Better to search for Karim Badawi or an Egyptian gas facility such as the Idku or Damietta LNG plants.)",
+    "[02:54:40] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=73 in=10419 read=0 out=232 attempt=1 ms=4398",
+    "[02:54:40] image: vision rejected all candidates (fallback pass) (Both files are placed by title, description and categories at Jemgum on the Ems in Germany, while the story is about Egypt alone, so they are the wrong country even though they show a real salt-cavern gas storage site. Both are also distant aerials of green farmland and scattered buildings, in which gas storage cannot be recognised at a glance. They show a site under construction, whereas Egypt's project is still at the study stage.)",
+    "[02:54:40] image: last pass, a neutral illustration: underground gas storage facility | salt cavern gas storage | gas processing plant | natural gas plant | gas storage",
+    "[02:54:40] commons \"underground gas storage facility\": 18 usable of 24",
+    "[02:54:41] pexels \"salt cavern gas storage\": 8 usable",
+    "[02:54:41] pexels \"gas processing plant\": 8 usable",
+    "[02:54:41] pexels \"natural gas plant\": 8 usable",
+    "[02:54:41] pexels \"gas storage\": 8 usable",
+    "[02:54:41] pexels \"underground gas storage facility\": 8 usable",
+    "[02:54:41] image: dropped \"Large industrial storage tanks with green railings against a clear blu\" — names too little of underground, gas, storage, facility",
+    "[02:54:41] image: dropped \"Aerial view of large industrial storage tanks in Banten, Indonesia, sh\" — names too little of underground, gas, storage, facility",
+    "[02:54:41] image: dropped \"Drone aerial view of industrial silos and pipelines in Banten, Indones\" — names too little of underground, gas, storage, facility",
+    "[02:54:41] image: dropped \"Black and white image of industrial tanks with pipes and ladders.\" — names too little of underground, gas, storage, facility",
+    "[02:54:41] image: set aside \"Aerial shot of a gas terminal featuring LNG storage tanks and tanker s\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[02:54:41] image: dropped \"Aerial shot of a power plant with storage tanks in lush Banten, Indone\" — names too little of underground, gas, storage, facility",
+    "[02:54:41] image: dropped \"Wide view of an industrial plant with smoke rising from storage tanks \" — names too little of underground, gas, storage, facility",
+    "[02:54:41] commons \"salt cavern gas storage\": 0 usable of 3",
+    "[02:54:41] commons \"salt cavern\": 19 usable of 24",
+    "[02:54:41] image: dropped \"Salem MA National Grid gas tank and boats in the Danvers River June 20\" — names too little of salt, cavern",
+    "[02:54:41] image: dropped \"From above of hanging LED lamps and salty stalactites on uneven walls \" — names too little of salt, cavern, gas, storage",
+    "[02:54:41] image: dropped \"Low angle of abstract textured walls and hanging LED lamps in Salina T\" — names too little of salt, cavern, gas, storage",
+    "[02:54:41] image: dropped \"Mesmerizing interior view of Salina Turda salt mine showcasing its uni\" — names too little of salt, cavern, gas, storage",
+    "[02:54:41] image: dropped \"An underground tunnel with stored bricks and industrial equipment, evo\" — names too little of salt, cavern, gas, storage",
+    "[02:54:41] image: dropped \"Large industrial storage tanks with green railings against a clear blu\" — names too little of salt, cavern, gas, storage",
+    "[02:54:41] image: dropped \"A cozy stone cellar filled with neatly arranged jars of preserves.\" — names too little of salt, cavern, gas, storage",
+    "[02:54:43] commons \"gas processing plant\": 13 usable of 24",
+    "[02:54:43] image: dropped \"Trumbull-Cliffs Furnace flue gas processing plant 1929.jpg\" — dated 1929, an archival picture",
+    "[02:54:43] image: set aside \"View of a large oil refinery plant with intricate pipelines in Trzebin\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[02:54:43] image: dropped \"A detailed view of industrial pipelines in a Saudi Arabian factory set\" — names too little of gas, processing, plant",
+    "[02:54:43] image: dropped \"A large industrial refinery complex with tall chimneys by the waterfro\" — names too little of gas, processing, plant",
+    "[02:54:43] image: dropped \"Industrial storage tank with metal stairs in an outdoor facility under\" — names too little of gas, processing, plant",
+    "[02:54:43] image: set aside \"Close-up of an industrial gas flare with a vibrant orange flame agains\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[02:54:43] image: dropped \"A detailed view of an industrial refinery featuring pipelines and larg\" — names too little of gas, processing, plant",
+    "[02:54:43] image: dropped \"View of an industrial refinery tower under construction with scaffoldi\" — names too little of gas, processing, plant",
+    "[02:54:43] image: dropped \"A large industrial refinery complex next to a river with a sunset back\" — names too little of gas, processing, plant",
+    "[02:54:43] commons \"natural gas plant\": 12 usable of 24",
+    "[02:54:43] image: dropped \"Blockheizkraftwerk Leipzig Möckern – Nordfassade.jpg\" — names too little of natural, gas, plant",
+    "[02:54:43] image: dropped \"Aerial view of large industrial storage tanks in Banten, Indonesia, sh\" — names too little of natural, gas, plant",
+    "[02:54:43] image: dropped \"Drone aerial view of industrial silos and pipelines in Banten, Indones\" — names too little of natural, gas, plant",
+    "[02:54:43] image: dropped \"A detailed view of a refinery's towers against a cloudy dusk sky, show\" — names too little of natural, gas, plant",
+    "[02:54:43] image: dropped \"A striking view of an industrial facility in Zuid-Holland, illuminated\" — names too little of natural, gas, plant",
+    "[02:54:44] commons \"gas storage\": 13 usable of 24",
+    "[02:54:44] image: dropped \"Telescope Gas Holder Storage Tank No 430 Pascal Iron Works (1861).jpg\" — dated 1861, an archival picture",
+    "[02:54:44] image: dropped \"Mast Gas Holder Storage Tank No 431 Pascal Iron Works (1861).jpg\" — dated 1861, an archival picture",
+    "[02:54:44] image: set aside \"Large industrial storage tanks with green railings against a clear blu\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[02:54:44] image: dropped \"Drone aerial view of industrial silos and pipelines in Banten, Indones\" — names too little of gas, storage",
+    "[02:54:44] image: dropped \"Monochrome image of industrial plant by the sea, framed by hills and w\" — names too little of gas, storage",
+    "[02:54:53] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=439 in=10924 read=0 out=672 attempt=1 ms=8405",
+    "[02:54:57] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=358 in=1231 read=0 out=381 attempt=1 ms=4509",
+    "[02:55:08] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=979 in=8259 read=0 out=1075 attempt=1 ms=10685",
+    "[02:55:08] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Gasometers in Pforzheim, Germany under a clear blue sky, sho\": A clear, sharp frame of a spherical gas tank and a gasholder shows the story's own subject, gas storage, with no readabl",
+    "[02:55:11] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=173 in=1229 read=0 out=196 attempt=1 ms=3311",
+    "[02:55:11] published \"وزير البترول المصري يطلب جدولاً زمنياً لمشروع تخزين الغاز في كهوف ملحية\" -> egypt-natural-gas-storage-salt-caverns-timetable-ba324f",
+    "[02:55:35] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=478 in=9379 read=0 out=3118 attempt=1 ms=22366",
+    "[02:55:35] desk notes: 26 facts (? 3, news 3, driver 5, numbers 4, background 5, reaction 3, next 2, remark 1), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[02:56:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1760 in=30619 read=0 out=4895 attempt=1 ms=39016",
+    "[02:56:41] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1211 in=19728 read=0 out=3754 attempt=1 ms=27336",
+    "[02:56:56] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=514 in=4256 read=13667 out=2165 attempt=1 ms=15456",
+    "[02:56:56] desk: body accepted on the second try",
+    "[02:56:56] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[02:56:56] desk \"إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل\": rewrote body",
+    "[02:57:23] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1673 in=21132 read=0 out=3392 attempt=1 ms=26924",
+    "[02:57:23] critic \"إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل\": revise score=8 issues=5",
+    "[02:57:23]   · العنوان «إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل» لا يذكر الجهة المطالَبة. ولا يسدّ العنوان الفرعي النقص، إذ يتحدث عن «دول الم",
+    "[02:57:23]   · في صندوق الأرقام، بند «تكلفة سد النهضة: نحو 5 مليارات دولار» خلفية وليس من أرقام المطالبة، فالسد مُوّل وأُنجز ولا تدخل تكلفته في مبلغ 22.5 ولا 33.9 مليار دولار ",
+    "[02:57:23]   · يعرف قارئ البطاقة أن الخبر عن إثيوبيا، لكن العنوان «إثيوبيا تطالب بتعويضات قدرها 22.5 مليار دولار عن تأخر مشروعاتها على النيل» لا يقول ممن تطلبها، والعنوان الفر",
+    "[02:57:23]   · الأرقام 22.5 و11.42 و33.9 مليار دولار و9.1 مليون هكتار و95% و85% مطابقة للمصدرين، والتقديرات منسوبة إلى الدراسة أو إلى «تقديرات متداولة». لكن بند «تكلفة سد النه",
+    "[02:57:51] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=943 in=13983 read=18248 out=4147 attempt=1 ms=27666",
+    "[02:58:27] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1872 in=6092 read=13667 out=4819 attempt=1 ms=36368",
+    "[02:58:27] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[02:58:27] desk \"إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل\": rewrote body",
+    "[02:58:44] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=963 in=22318 read=0 out=1989 attempt=1 ms=16380",
+    "[02:58:44] critic (second pass) \"إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل\": publish score=10 issues=0",
+    "[02:58:48] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=113 in=8447 read=0 out=376 attempt=1 ms=4117",
+    "[02:58:48] size check: 9 sentence(s) with a large total, none shown impossible",
+    "[02:59:18] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=663 in=6907 read=0 out=5088 attempt=1 ms=33681",
+    "[02:59:18] precheck \"إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل\": clean",
+    "[02:59:23] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=181 in=3484 read=0 out=354 attempt=1 ms=4859",
+    "[02:59:23] image: handout from Garowe Online, credited to مكتب رئيس الوزراء الإثيوبي: منظر جوي لسد النهضة الإثيوبي وخزانه على النيل الأزرق",
+    "[02:59:23] published \"إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً عن تعثر مشروعاتها على النيل\" -> ethiopia-seeks-compensation-delayed-nile-water-projects-7d0a53"
   ]
 }

@@ -3635,6 +3635,50 @@
         "classes": [],
         "programmatic": 1
       }
+    },
+    {
+      "at": "2026-12-23T02:39:06.562Z",
+      "slug": "zain-syria-second-mobile-operator-licence-ed82b0",
+      "checker": "e80242e7f7.2",
+      "lessons": "v81",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 29,
+        "notFound": 2,
+        "checked": 32,
+        "words": 401,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 28,
+        "notFound": 2,
+        "checked": 31,
+        "words": 429,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 28,
+        "notFound": 2,
+        "checked": 31,
+        "words": 429,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }
