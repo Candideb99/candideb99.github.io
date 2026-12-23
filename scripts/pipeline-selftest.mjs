@@ -179,6 +179,8 @@ for (const [name, checks] of [
   }
   const internal = await verifyStory({ story: { title: "The bank cut its policy rate to 3%.", body: quote }, sources: evidence, chatWith: checkerReply([{ id: 1, verdict: "contradicted", source: 0, quote, class: "internal" }, { id: 2, verdict: "supported", source: 1, quote }]) });
   check("the story remains evidence for its own internal contradiction", internal.checks[0].status, "confirmed");
+  const turned = await verifyStory({ story: { title: "The bank cut its policy rate to 3%." }, sources: evidence, chatWith: checkerReply([{ id: 1, verdict: "contradicted", source: 1, quote, class: "direction" }]) });
+  check("a rise told as a fall is an error to repair, not a remark", [turned.checks[0].class, turned.checks[0].status], ["direction", "confirmed"]);
   // Two slips of form are read in the safe direction, not refused with the whole reading (2026-12-23: a piece scored 10 was
   // held after three readings, refused for a sum «supported» by the story itself and a question headline without a row).
   const read = async (story, rows) => {

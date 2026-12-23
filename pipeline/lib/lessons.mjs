@@ -34,7 +34,7 @@ const PRECHECK_PATH = path.join(process.cwd(), "pipeline", "state", "precheck.js
 export const MAX_ACTIVE = 10;
 /** The most the writer ever reads: about 1,300 words. Past it, examples go first, then the least seen lessons. */
 export const MAX_BLOCK_CHARS = 8000;
-const CLASSES = ["figure", "period", "scope", "actor", "attribution", "hedge", "cause", "superlative", "term", "internal", "other"];
+const CLASSES = ["figure", "direction", "period", "scope", "actor", "attribution", "hedge", "cause", "superlative", "term", "internal", "other"];
 
 async function readJson(file, fallback) {
   try {

@@ -55,7 +55,7 @@ export async function judge({ draft, notes = null, writerSources, checkSources, 
     drift: confirmed.filter((c) => c.status === "drift").length,
     // Severity, the secondary measure (the statistics review, 2026-09-25): a wrong figure, period, scope or actor 3,
     // hedge, attribution, cause, term or superlative 2, anything else 1; in the headline or the lede, double.
-    severity: confirmed.reduce((n, c) => n + (["figure", "period", "scope", "actor"].includes(c.class) ? 3 : ["hedge", "attribution", "cause", "term", "superlative"].includes(c.class) ? 2 : 1) * (["title", "lede"].includes(c.field) ? 2 : 1), 0),
+    severity: confirmed.reduce((n, c) => n + (["figure", "direction", "period", "scope", "actor"].includes(c.class) ? 3 : ["hedge", "attribution", "cause", "term", "superlative"].includes(c.class) ? 2 : 1) * (["title", "lede"].includes(c.field) ? 2 : 1), 0),
     // What the fact-check cannot prove wrong: a claim no source makes. If the lessons made the writer add those, the
     // error count would not show it, so the share is watched beside it.
     notFound: v.counts.notFound + v.counts.noEvidence,
