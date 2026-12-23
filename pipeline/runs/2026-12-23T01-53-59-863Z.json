@@ -1,0 +1,117 @@
+{
+  "mode": "explainer",
+  "run": 51221911186,
+  "startedAt": "2026-12-23T01:48:56.877Z",
+  "durationSec": 303,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟",
+      "section": "explainers",
+      "outcome": "published",
+      "slug": "turkey-minimum-wage-rise-effect-on-prices-1b61c9",
+      "title": "قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟",
+      "score": 9,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 12,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 230107,
+    "completionTokens": 38555,
+    "cacheReadTokens": 91164,
+    "costUsd": 1.4352,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 12
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 11692,
+        "read": 0,
+        "out": 1786,
+        "usd": 0.0825
+      },
+      "planner": {
+        "calls": 1,
+        "in": 22958,
+        "read": 0,
+        "out": 6289,
+        "usd": 0.2406
+      },
+      "writer": {
+        "calls": 2,
+        "in": 27467,
+        "read": 36496,
+        "out": 11657,
+        "usd": 0.3778
+      },
+      "desk": {
+        "calls": 5,
+        "in": 39679,
+        "read": 54668,
+        "out": 14515,
+        "usd": 0.4996
+      },
+      "critic": {
+        "calls": 2,
+        "in": 37147,
+        "read": 0,
+        "out": 4308,
+        "usd": 0.2347
+      }
+    }
+  },
+  "log": [
+    "[01:48:56] newsroom start mode=explainer limit=4 dry-run=false",
+    "[01:49:14] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1300 in=8340 read=0 out=1696 attempt=1 ms=16308",
+    "[01:49:14] explainer question: رفعت تركيا الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟ (Wage cost pass-through to prices (cost-push inflation)); opens on \"تركيا ترفع الحد الأدنى للأجور 30% في 2027 بما يقارب التضخم السنوي\"",
+    "[01:50:04] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2229 in=22958 read=0 out=6289 attempt=1 ms=50167",
+    "[01:50:04] explainer plan: نسبة الزيادة تصيب جزءاً واحداً من كلفة السلعة هو الأجور، فيصل إلى السعر منها بقدر حصة هذا الجزء، ثم بقدر ما يحمّله البائع للمشتري.",
+    "[01:50:04]   plan step 1: زيادة الأجر 30% لا تعني زيادة كل ما يدفعه المنتج 30%، فالأجر بند واحد في فاتورته. → كم ترتفع كلفة السلعة إذا ارتفعت أجور من يصنعونها 30%؟",
+    "[01:50:04]   plan step 2: الليرات التسع تفترض أن كل عامل يتقاضى الحد الأدنى، وهي زيادة في كلفة البائع قبل أن تكون زيادة في السعر. → هل تقع الليرات التسع كلها، وهل يدفعها المشتري كلها؟",
+    "[01:50:04]   plan step 3: بعض هذه القوى يخفض الأثر وبعضها يرفعه، ولا يجمع مثال السلعة الواحدة حصيلتها، أما بيانات الأسعار في الاقتصاد كله فتقيسها. → كم تضيف زيادة 30% إلى الأسعار في الاقتصاد التركي كله؟",
+    "[01:50:04]   plan leaves out: قيمة الأجر بالدولار (نحو 710 دولارات) وتجاوزه 700 دولار للمرة الأولى: تخص سعر الصرف لا انتقال الكلفة",
+    "[01:50:04]   plan leaves out: كلفة الغذاء (نحو 39,508 ليرات) والنفقات الأساسية (أكثر من 128 ألف ليرة) في تقدير «تورك إيش»: تجيب عن كفاية الأجر لا عن أ",
+    "[01:50:04]   plan leaves out: رفع الدعم الشهري لأصحاب العمل بنحو 79% إلى 44.10 دولار لكل عامل من 24.70 دولار: يخفف الكلفة فعلاً، لكنه مبلغ صغير قياساً",
+    "[01:50:04]   plan leaves out: توقع البنك المركزي تراجع التضخم إلى 21% بنهاية 2027: يفتح سؤالاً آخر عن القوة الشرائية للأجر",
+    "[01:50:04]   plan leaves out: نسبتا الزيادة السابقتان، 30% في 2025 و27% في 2026",
+    "[01:50:04]   plan leaves out: توقعات «جي بي مورغان تشيس» وهالوك بورومتشكجي لنسبة الزيادة",
+    "[01:50:04]   plan leaves out: عمل لجنة تحديد الأجور واحتمال تعديل إضافي في منتصف 2027",
+    "[01:50:04]   plan leaves out: وقف خفض الفائدة والتمويل بسعر 39% بدلاً من 36% وهبوط الاحتياطيات وأزمة صناديق الاستثمار",
+    "[01:50:04]   plan leaves out: ارتفاع أسعار الطاقة وصراعات الشرق الأوسط: من أسباب التضخم الأخرى، وتكفي الإشارة إلى وجود أسباب أخرى",
+    "[01:50:04] headline's premise narrowed to its stories: «رفعت تركيا الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟» → «قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟»",
+    "[01:50:53] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3440 in=13358 read=18248 out=6286 attempt=1 ms=49573",
+    "[01:50:57] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3352 read=0 out=90 attempt=1 ms=2871",
+    "[01:50:57] data chart: inflation trend TUR (The piece asks how far a 30% wage rise feeds into Turkish prices, and Turkey's inflation path is the measure it uses to answer.)",
+    "[01:51:21] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=804 in=19609 read=0 out=3208 attempt=1 ms=23775",
+    "[01:51:21] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[01:51:21] desk \"قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟\": rewrote lede, body",
+    "[01:51:21] checks explainer \"قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟\": 458 words, 1 issues, 3 warnings",
+    "[01:51:21]   · worked example dropped: ungrounded values 3. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.",
+    "[01:51:21]   · diagram dropped: ungrounded values 109, 70, 100",
+    "[01:51:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1931 in=18165 read=0 out=2317 attempt=1 ms=19938",
+    "[01:51:41] critic explainer: publish score=9 issues=1",
+    "[01:51:41]   · أرقام لا تظهر في المصادر: 20, 2.4, 3.6. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[01:51:41]   · تحسين اختياري لا يمنع النشر: عبارة «ثم إن العامل الذي زاد أجره يشتري أكثر» مطلقة، مع أن المقدمة تذكر أن الزيادة تكاد تطابق التضخم السنوي (30.1% في نوفمبر)، فقد ",
+    "[01:52:22] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2559 in=14109 read=18248 out=5371 attempt=1 ms=40530",
+    "[01:52:51] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1576 in=5799 read=13667 out=4168 attempt=1 ms=29316",
+    "[01:53:04] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=232 in=4120 read=13667 out=1829 attempt=1 ms=12785",
+    "[01:53:04] desk: body accepted on the second try",
+    "[01:53:04] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,body] rejected=[]",
+    "[01:53:04] desk \"قررت تركيا رفع الحد الأدنى للأجور 30%، فهل تزيد الأسعار بالقدر نفسه؟\": rewrote title, subtitle, lede, body",
+    "[01:53:04] last desk pass for 1 fault(s): الوصف الفرعي يقول ما ليس عليه الجواب («لا يصل إلى الأسعار سو",
+    "[01:53:27] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1052 in=5941 read=13667 out=3264 attempt=1 ms=23267",
+    "[01:53:42] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=441 in=4210 read=13667 out=2046 attempt=1 ms=14558",
+    "[01:53:42] desk: body accepted on the second try",
+    "[01:53:42] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[01:53:42] desk \"قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟\": rewrote subtitle, body",
+    "[01:53:42] last desk pass: clean",
+    "[01:53:59] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1435 in=18982 read=0 out=1991 attempt=1 ms=17548",
+    "[01:53:59] critic (second pass) explainer: publish score=9",
+    "[01:53:59] published explainer \"قررت تركيا رفع الحد الأدنى للأجور 30%، فهل ترفع الزيادة الأسعار بالقدر نفسه؟\" -> turkey-minimum-wage-rise-effect-on-prices-1b61c9"
+  ]
+}
