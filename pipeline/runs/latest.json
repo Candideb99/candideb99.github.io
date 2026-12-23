@@ -1,8 +1,8 @@
 {
-  "mode": "news",
-  "run": 51294547712,
-  "startedAt": "2026-12-23T09:11:22.401Z",
-  "durationSec": 42,
+  "mode": "reports",
+  "run": 51314852619,
+  "startedAt": "2026-12-23T10:56:51.562Z",
+  "durationSec": 1,
   "published": 0,
   "refreshed": 0,
   "report": [],
@@ -18,10 +18,7 @@
     "byRole": {}
   },
   "log": [
-    "[09:11:22] newsroom start mode=news limit=4 dry-run=false",
-    "[09:11:22] lessons: version 81, 10 active, read by the desk notes and the writer",
-    "[09:12:04] candidates: 7 price-service items left out (gold, dollar and share price tables)",
-    "[09:12:04] candidates: 1334 fresh unseen items",
-    "[09:12:04] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
+    "[10:56:51] newsroom start mode=reports limit=4 dry-run=false",
+    "[10:56:52] reports: daily budget spent (cap 15 news stories in 24 hours); new editions wait for the next run"
   ]
 }
