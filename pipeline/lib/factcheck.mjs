@@ -122,6 +122,9 @@ const NEGATIONS = new Set([
   "not", "no", "never", "without", "neither", "nor", "cannot", "t",
 ]);
 
+/** How many of the words that deny an Arabic text has; «لا يزال» and «ما زال» deny nothing. */
+export const negationsIn = (text) => tokens(String(text ?? "").replace(/(?:لا|لم|ما)\s+[يت]?ز[اَ]?ل[\p{L}\p{M}]*/gu, " ")).filter((w) => NEGATIONS.has(w)).length;
+
 export function quoteFound(quote, text) {
   const q = tokens(quote);
   if (q.length < 4 && !(q.length >= 2 && q.some((t) => /\d/.test(t)))) return false;

@@ -54,6 +54,8 @@ Each of these was paid for; the notes have the cases.
 
 - When the owner points at a bad story or picture, trace it through the run log to the step that made it and say which it is: a bug, a rule of ours, or supply (the free libraries, the sources). Most turned out to be our own rules.
 - Reproduce a fault before fixing it, and pin the fix with a self-test that fails on the old code (`scripts/*-selftest.mjs`, all in the gate).
+- A figure is its sign, scale and unit, never its digits alone: compare figures through `writtenFigures()` and `sameFigure()` (util.mjs). Most of the money and arithmetic faults of November and December were digits compared bare.
+- A test runs the code; one that searches the source for a line is the last resort. Arithmetic is tested on made-up inputs from a fixed seed (`codex-dec23-selftest.mjs`), the newsroom app's page by pressing its buttons (`desk-page-selftest.mjs`: a new button that sends joins its list).
 - Before writing a style or picture rule, count the pattern over the published archive, and for Arabic style in the real desks' copy. A rule that can be met the cheap way will be: «no bridges between paragraphs» produced bare openings, «a paragraph under the wrong subhead moves» produced a subhead per paragraph.
 - An example in a prompt is copied. Use real lines on other subjects, and never quote the bad sentence you are trying to stop.
 - One dry run is one draw: writers and judges vary between runs. Say n=1 when it is.

@@ -81,8 +81,13 @@ four first. They bind every agent, Codex included.
 ## What you may do without asking
 
 Run the pipeline in dry-run mode, fix a broken run, tighten a check that is demonstrably letting a
-false fact through (show the case), improve the Arabic rules, add tests. Keep `npm run check` and
-`npm run build` at zero errors.
+false fact through (show the case), improve the Arabic rules, add tests.
+
+Before you hand work over, `node scripts/gate.mjs` must pass: it runs every self-test, `astro check`,
+the build and the built site's checks (`npm run check` and `npm run build` are only two of its parts).
+Read its own exit code, never a piped one, and never start it while another gate or build runs in the
+same checkout. A fix for a fault comes with a test that runs the code and fails on the version before;
+a test that only searches the source for a line proves nothing about what the code does.
 
 ## What needs the owner's explicit yes
 
@@ -92,5 +97,7 @@ no outside authors; the paper's own voice is قراءات خازندار), pushi
 
 ## How the site publishes
 
-`git push pages rebuild:main` from this machine; GitHub Pages builds `main`. Never force-push. Never
+A push to `main` of the `pages` remote publishes: Cloudflare Pages builds the live site
+(khazendar.pages.dev) and GitHub Pages its mirror. The cloud newsroom commits to `main` on its own
+schedule, so sync first (`scripts/sync.mjs`). Never force-push. Never
 commit `.env` or any key. Scratch files go in the system temp folder, not the project.

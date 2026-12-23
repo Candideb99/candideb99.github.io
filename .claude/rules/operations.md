@@ -2,6 +2,7 @@
 paths:
   - "scripts/newsroom/**"
   - "scripts/newsroom-selftest.mjs"
+  - "scripts/desk-page-selftest.mjs"
   - "OPEN_CONTROL_ROOM.cmd"
   - "scripts/{control-room,desk-chat,desk-git,desk-lib,sync,gate,gate-hook,gate-files,news-clock,news-clock-selftest,cadence,contact-selftest}.mjs"
   - "functions/**"

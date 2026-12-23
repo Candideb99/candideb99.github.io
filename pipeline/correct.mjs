@@ -36,11 +36,11 @@ import { chat } from "./lib/llm.mjs";
 import { extractArticle } from "./lib/extract.mjs";
 import { WRITER_SYSTEM } from "./lib/write.mjs";
 import { WHY_POLICY } from "./lib/editorial.mjs";
-import { arabicRatio, normalizeDigits, ungroundedNumbers } from "./lib/util.mjs";
+import { arabicRatio, figureName, movesTurned, sameFigure, ungroundedAdditions, writtenFigures } from "./lib/util.mjs";
 import { ARTICLES_DIR } from "./lib/article.mjs";
 import { boxFacts } from "./lib/keyfacts.mjs";
 import { fixNames } from "./lib/copydesk.mjs";
-import { loadSources } from "./lib/factcheck.mjs";
+import { loadSources, negationsIn } from "./lib/factcheck.mjs";
 
 const args = process.argv.slice(2);
 const option = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? "";
@@ -84,7 +84,7 @@ You are now the corrections editor. A reader or an audit has reported an error i
 const FIELDS = ["title", "subtitle", "lede", "whyItMatters", "body"];
 const sentencesOf = (t) => String(t ?? "").split(/(?<=[.؟!])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
 // Read through the house spelling table, which writes the decimal point: a «2,22» set right as «2.22» is the same figure.
-const numbersOf = (t) => (normalizeDigits(fixNames(String(t ?? ""))).match(/\d[\d.,]*\d|\d/g) ?? []).map((n) => n.replace(/[.,]+$/, "").replace(/,(?=\d{3}(?!\d))/g, ""));
+const spelled = (t) => fixNames(String(t ?? ""));
 
 /**
  * The story's sources as the fact-check reads them (lib/factcheck.mjs loadSources(), one reader for both since
@@ -198,14 +198,13 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
       if (title && title !== String(visuals.table.title ?? "").trim()) nextVisuals.table = { ...visuals.table, title };
     }
   }
-  const had = new Set(numbersOf(text(before)));
-  const added = [...new Set(numbersOf(text(after)).filter((n) => !had.has(n)))];
   // The note and a table's new title are printed too: a figure there is held to the same sources, the report and what the
   // story itself said (the note names the old figure). Neither was read until 2026-12-22 (Codex).
-  const printed = numbersOf([LANGUAGE || WHY ? "" : note, nextVisuals.table !== visuals.table ? nextVisuals.table?.title : ""].join("\n"));
-  const known = new Set([...had, ...numbersOf([visuals.table?.title, ...(visuals.table?.rows ?? []).flat()].join("\n"))]);
-  const held = [...new Set([...added, ...printed.filter((n) => !known.has(n))])];
-  const ungrounded = held.length ? ungroundedNumbers(held.join(" "), [...sources.map((s) => `${s.title}\n${s.text}`), issue]) : [];
+  const had = spelled(text(before));
+  const grounds = [...sources.map((s) => `${s.title}\n${s.text}`), issue];
+  const printed = [LANGUAGE || WHY ? "" : note, nextVisuals.table !== visuals.table ? nextVisuals.table?.title : ""].join("\n");
+  const known = [had, visuals.table?.title, ...(visuals.table?.rows ?? []).flat()].join("\n");
+  const ungrounded = [...new Set([...ungroundedAdditions(had, spelled(text(after)), grounds), ...ungroundedAdditions(known, spelled(printed), grounds)])];
   if (ungrounded.length) problems.push(`figures neither in the sources nor in the report: ${ungrounded.join(", ")}`);
   const heads = (t) => (String(t).match(/^## .*$/gm) ?? []).length;
   if (TRIMMING ? heads(after.body) > heads(before.body) : heads(before.body) !== heads(after.body)) problems.push("the subheads changed");
@@ -221,12 +220,16 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
   if (WHY && (nextVisuals.table !== visuals.table || nextVisuals.chart !== visuals.chart)) problems.push("a rewrite of «لماذا يهمّ» touched the table or the chart");
   // A language fix moves no figure and touches only the sentences the slip stands in.
   if (LANGUAGE) {
-    const kept = new Set(numbersOf(text(after)));
-    const lost = [...had].filter((n) => !kept.has(n));
-    if (added.length || lost.length) problems.push(`a language fix moved figures (${[...added, ...lost].slice(0, 4).join(", ")})`);
+    const [was, now] = [had, spelled(text(after))].map((t) => writtenFigures(t));
+    const moved = [...now.filter((n) => !was.some((w) => sameFigure(w, n))), ...was.filter((w) => !now.some((n) => sameFigure(w, n)))].map(figureName);
+    // Read with their sign, scale and unit (writtenFigures()): the digits alone let 5% become −5%, «5 ملايين دولار» or
+    // «5 نقاط مئوية», and nothing read the words, so «ارتفعت 5%» could come back as «تراجعت 5%» (Codex, 2026-12-23).
+    if (moved.length) problems.push(`a language fix moved figures (${[...new Set(moved)].slice(0, 4).join(", ")})`);
     // …nor their order, nor the table or the chart: with every figure still somewhere in the story, sales up 20% and
     // profit down 10% could change places and the chart go, with no note and no stamp (2026-11-23).
-    else if (numbersOf(text(before)).join(" ") !== numbersOf(text(after)).join(" ")) problems.push("a language fix changed the order of the figures");
+    else if (was.length !== now.length || was.some((w, i) => !sameFigure(w, now[i]))) problems.push("a language fix changed the order of the figures");
+    if (movesTurned(text(before), text(after))) problems.push("a language fix turned a rise into a fall, or a fall into a rise");
+    if (negationsIn(text(before)) !== negationsIn(text(after))) problems.push("a language fix added or took away a negation");
     if (nextVisuals.table !== visuals.table || nextVisuals.chart !== visuals.chart) problems.push("a language fix touched the table or the chart");
   }
   if (arabicRatio(after.body) < 0.5) problems.push("the body is not Arabic");

@@ -58,20 +58,34 @@ var closeMenus=function(){document.querySelectorAll('details.menu[open]').forEac
 
 // ---- messages from the site's contact form (functions/api/contact.js keeps them, /messages reads them)
 var MSGS=null,MSG_TOPIC={correction:'Correction',suggestion:'Note or suggestion',business:'Ads and partnerships',other:'Other'};
-var msgSeen=function(){try{return localStorage.getItem('desk-msgs-seen')||''}catch(e){return ''}};
-var MSG_SEEN_AT=msgSeen();
-function msgBadge(){var b=document.getElementById('n-msgs');if(!b)return;var seen=msgSeen();var n=MSGS&&MSGS.messages?MSGS.messages.filter(function(m){return m.at>seen}).length:0;b.textContent=n;b.style.display=n?'':'none'}
+// Read is kept for each message: one time for all of them cannot say that the corrections were read and the business
+// ones were not, so reading them subject by subject never brought the count down (Codex, 2026-12-23). What the old time
+// had marked read stays read.
+var MSG_READ=null;
+function msgsRead(){
+  var kept=MSG_READ||[];
+  try{kept=kept.concat(JSON.parse(localStorage.getItem('desk-msgs-read')||'[]'))}catch(e){}
+  return MSG_READ=kept.filter(function(k,i){return kept.indexOf(k)===i});
+}
+function msgUnread(read){var before='';try{before=localStorage.getItem('desk-msgs-seen')||''}catch(e){}return function(m){return m.at>before&&read.indexOf(m.key)<0}}
+var MSG_READ_AT_OPEN=msgsRead();
+function msgBadge(){var b=document.getElementById('n-msgs');if(!b)return;var n=MSGS&&MSGS.messages?MSGS.messages.filter(msgUnread(msgsRead())).length:0;b.textContent=n;b.style.display=n?'':'none'}
 // Opening the pane marks what is there as read; the dots stay on the ones that were new until the next visit.
 // A click on the rail shows the pane twice (the click, then the address's change): only the first is an opening.
 var MSG_OPEN=false;
-function openMessages(){if(MSG_OPEN)return;MSG_OPEN=true;MSG_SEEN_AT=msgSeen();renderMessages();loadMessages(false)}
+function openMessages(){if(MSG_OPEN)return;MSG_OPEN=true;MSG_READ_AT_OPEN=msgsRead();renderMessages();loadMessages(false)}
 // Read is what was shown: with one subject chosen, a new message under another is not on the screen, and it was marked
 // read with the rest and lost its count and its dot (Codex, 2026-12-22). It stays counted until its subject is shown.
-function msgsShown(){
-  if(!MSGS||!MSGS.messages||!MSGS.messages.length||!document.getElementById('pane-messages').classList.contains('on'))return;
-  var topic=document.getElementById('msgs-topic').value,seen=msgSeen();
-  if(topic&&MSGS.messages.some(function(m){return m.at>seen&&(m.topic||'other')!==topic}))return;
-  if(MSGS.messages[0].at>seen){try{localStorage.setItem('desk-msgs-seen',MSGS.messages[0].at)}catch(e){}}
+function msgsShown(list){
+  if(!list.length||!document.getElementById('pane-messages').classList.contains('on'))return;
+  var read=msgsRead(),fresh=list.filter(msgUnread(read)).map(function(m){return m.key});
+  if(!fresh.length)return;
+  read=read.concat(fresh);
+  // A key whose message is gone is dropped only in bulk: the host's list can miss a message for a minute, and one read
+  // would come back as new.
+  if(read.length>1000){var there=MSGS.messages.map(function(m){return m.key});read=read.filter(function(k){return there.indexOf(k)>=0})}
+  MSG_READ=read;
+  try{localStorage.setItem('desk-msgs-read',JSON.stringify(read))}catch(e){}
 }
 function loadMessages(manual){
   if(manual)document.getElementById('msgs-when').textContent='Checking…';
@@ -99,12 +113,13 @@ function renderMessages(){
   if(MSGS.error){bar.style.display='flex';document.getElementById('msgs-when').textContent='';setHtml(box,'<p class="empty">'+esc(MSGS.error)+'</p>');return}
   var all=MSGS.messages||[],topic=document.getElementById('msgs-topic').value;
   var list=topic?all.filter(function(m){return (m.topic||'other')===topic}):all;
-  msgsShown();msgBadge();
+  msgsShown(list);msgBadge();
+  var fresh=msgUnread(MSG_READ_AT_OPEN);
   bar.style.display='flex';count.style.display=all.length?'':'none';count.textContent=all.length;
   document.getElementById('msgs-when').textContent='Checked '+new Date(MSGS.checkedAt||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
   setHtml(box,list.length?list.map(function(m){
     var t=m.topic||'other',subject='Re: '+(m.storyTitle||'your message to Khazendar');
-    return '<div class="msg'+(m.at>MSG_SEEN_AT?' fresh':'')+'">'+
+    return '<div class="msg'+(fresh(m)?' fresh':'')+'">'+
       '<div class="who"><b>'+esc(m.name||'No name given')+'</b>'+(m.email?'<a href="mailto:'+esc(m.email)+'?subject='+encodeURIComponent(subject)+'">'+esc(m.email)+'</a>':'<span class="m">no reply address</span>')+'<span class="chip '+esc(t)+'">'+esc(MSG_TOPIC[t]||t)+'</span><span class="m">'+esc(fmtStory(m.at))+(m.country?' · '+esc(m.country):'')+'</span></div>'+
       (m.story?'<p class="about">About <a href="'+esc(LIVE_URL+'/articles/'+m.story+'/')+'" target="_blank">'+esc(m.storyTitle||m.story)+'</a></p>':'')+
       '<p class="text'+(rtl(m.message)?' rtl':'')+'" dir="auto">'+esc(m.message)+'</p>'+
@@ -215,17 +230,19 @@ async function refresh(manual = false) {
 }
 // The cloud's state as last read, kept in this browser: the band shows it, and its Pause or Resume, the moment the desk
 // opens, while GitHub is asked again (that took up to a minute on 2026-12-20, with no button until it came back).
-var CLOUD=null,CLOUD_SET_AT=0,CLOUD_PENDING='',REVIEW_SHOWN=null;
+var CLOUD=null,CLOUD_SET_AT=0,CLOUD_PENDING='',REVIEW_SHOWN=null,CLOUD_HEARD=false;
 try{CLOUD=JSON.parse(localStorage.getItem('desk-cloud')||'null')}catch(e){}
 function cloudStatus(cloud) {
   if (cloud && cloud.known !== false) { CLOUD = cloud; PAUSED = Boolean(cloud.paused); try { localStorage.setItem('desk-cloud', JSON.stringify({ known: true, paused: cloud.paused, review: cloud.review })); } catch (e) {} }
   const known = cloud && cloud.known !== false;
   // The setting's own box shows the cloud's setting before it can be applied: it opened on «Publish automatically»
   // whatever the cloud did, and Apply pressed before GitHub had answered sent that (Codex, 2026-12-22). A choice he is
-  // making is left as it is.
+  // making is left as it is. The state kept from the last visit is shown and cannot be applied: it may be weeks old, and
+  // Apply sent it over what GitHub holds now (Codex, 2026-12-23).
   const review = known ? (cloud.review ? '1' : '0') : '';
   if (REVIEW_SHOWN !== review) { byId('reviewSel').value = review; REVIEW_SHOWN = review; }
-  byId('reviewSel').disabled = byId('apply-review').disabled = !known;
+  byId('reviewSel').disabled = byId('apply-review').disabled = !known || !CLOUD_HEARD;
+  byId('reviewSel').title = CLOUD_HEARD ? '' : 'Waiting for GitHub to confirm the setting';
   const paused = known && cloud.paused;
   const label = CLOUD_PENDING || (!known ? 'Unknown' : paused ? 'Paused' : cloud.review ? 'Approval required' : 'Automatic');
   byId('auto').className = 'auto' + ((!known || paused || cloud.review) ? ' off' : '');
@@ -354,9 +371,16 @@ function renderChecks(s){
 function draft(a){var writer=(a.models&&a.models.writer)?String(a.models.writer).split('→').pop().trim().split('/').pop():'';return '<div class="draft">'+(a.image?'<img src="'+esc(a.image)+'" alt="">':'<div class="noimg">no photo</div>')+'<div><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><div class="meta">'+esc(SECTION[a.section]||a.section)+' · '+esc(KIND[a.kind]||a.kind)+' · '+scoreTag(a.score)+' '+esc(a.verdict)+(a.hasChart?' · chart':'')+(a.hasTable?' · table':'')+' · '+a.sources.length+' sources'+(a.committed?' · from the cloud':'')+(writer?' · <span style="opacity:0.75" title="Writer: '+esc(a.models.writer)+'">'+esc(writer)+'</span>':'')+'</div><div class="acts"><button class="quiet sm" data-file="'+esc(a.file)+'" onclick="openPreview(this.dataset.file)">Read it</button><button class="go sm" data-file="'+esc(a.file)+'" onclick="publish(this.dataset.file,this)">Publish</button><button class="danger sm" data-file="'+esc(a.file)+'" data-slug="'+esc(a.slug)+'" onclick="discard(this.dataset.file,this.dataset.slug,this)">Discard</button></div></div></div>'}
 let filterRange = null;
 function renderLive(){
-  // The months the stories were published in (the list had offered only "any month", 2026-10-31).
-  var mEl=document.getElementById('f-month');
-  if(mEl&&mEl.options.length<2){LIVE.map(function(a){return a.publishedAt.slice(0,7)}).filter(function(m,i,all){return /^\d{4}-\d\d$/.test(m)&&all.indexOf(m)===i}).sort().reverse().forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=new Date(m+'-15').toLocaleDateString('en-GB',{month:'long',year:'numeric'});mEl.appendChild(o)})}
+  // The months the stories were published in (the list had offered only "any month", 2026-10-31), read again whenever a
+  // month comes or goes: filled once, a desk left open past the 1st never offered the new one (Codex, 2026-12-23).
+  var mEl=document.getElementById('f-month'),months=LIVE.map(function(a){return a.publishedAt.slice(0,7)}).filter(function(m,i,all){return /^\d{4}-\d\d$/.test(m)&&all.indexOf(m)===i}).sort().reverse();
+  if(mEl&&mEl.getAttribute('data-months')!==months.join()){
+    var chosen=mEl.value;
+    while(mEl.options.length>1)mEl.removeChild(mEl.options[1]);
+    months.forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=new Date(m+'-15').toLocaleDateString('en-GB',{month:'long',year:'numeric'});mEl.appendChild(o)});
+    mEl.setAttribute('data-months',months.join());
+    mEl.value=months.indexOf(chosen)>=0?chosen:'';
+  }
   var sec=document.getElementById('f-section').value,kind=document.getElementById('f-kind').value,month=document.getElementById('f-month').value,where=document.getElementById('f-where').value,q=document.getElementById('f-q').value.trim().toLowerCase();
   var rows=LIVE.filter(function(a){const key = dayKey(new Date(a.publishedAt)); if (filterRange && (key < filterRange.from || key > filterRange.to)) return false; var front=onFront(a);return (!sec||a.section===sec)&&(!kind||a.kind===kind)&&(!month||a.publishedAt.slice(0,7)===month)&&(!where||(where==='front'?front:!front))&&(!q||(a.title+' '+a.subtitle).toLowerCase().indexOf(q)>=0)});
   document.getElementById('f-count').textContent=rows.length===LIVE.length?LIVE.length+' stories':rows.length+' of '+LIVE.length;
@@ -554,6 +578,7 @@ function loadHealth(){var asked=Date.now();fetch('/health').then(function(r){ret
   // GitHub did not answer (no network, or gh signed out): the cloud's state is unknown, and is said to be. Until
   // 2026-11-10 the desk then read «Publishes on its own» and «The daily editor: switched off» off its own defaults.
   var known=cloud.known!==false;
+  CLOUD_HEARD = cloud.known !== false;
   cloudStatus(cloud);
   var provSummary = [];
   for (var k in providers) {
@@ -640,7 +665,7 @@ function loadHealth(){var asked=Date.now();fetch('/health').then(function(r){ret
       (h.editorReal ? dot(h.editorReal.working, 'The daily editor is actually doing work', 'its last run took ' + h.editorReal.seconds + 's' + (h.editorReal.working ? '' : ' — a real round takes minutes')) : '') +
       '';
   }
-}).catch(function(err){ if (!CLOUD_PENDING) cloudStatus(null); byId('deploy-light').textContent='Could not check deployment';console.error('Health fetch failed:', err); });}
+}).catch(function(err){ CLOUD_HEARD = false; if (!CLOUD_PENDING) cloudStatus(null); byId('deploy-light').textContent='Could not check deployment';console.error('Health fetch failed:', err); });}
 loadHealth();
 // The deploy light was read once a page load; it is read again every five minutes, except while Settings is open, whose
 // fields the same answer fills (an unsaved choice would be reset).

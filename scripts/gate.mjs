@@ -136,6 +136,15 @@ const wholeReview = spawnSync(process.execPath, [path.join("scripts", "codex-dec
 if (wholeReview.status !== 0) fail("the review of 22 December (scripts/codex-dec22-selftest.mjs)", wholeReview.stdout + wholeReview.stderr);
 console.log(`[ok] the review of 22 December stays fixed: verdicts, signs, corrections, the second look, the desk (${seconds(t)})`);
 
+// Codex's review of 23 December, with 6,000 made-up figures and sums; and the desk's own page, run whole and its buttons
+// pressed: until then no test ran it, and every button that says «…ing» had thrown for a day behind a passing gate.
+t = Date.now();
+const figures = spawnSync(process.execPath, [path.join("scripts", "codex-dec23-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (figures.status !== 0) fail("the review of 23 December (scripts/codex-dec23-selftest.mjs)", figures.stdout + figures.stderr);
+const deskPage = spawnSync(process.execPath, [path.join("scripts", "desk-page-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (deskPage.status !== 0) fail("the desk's page (scripts/desk-page-selftest.mjs)", deskPage.stdout + deskPage.stderr);
+console.log(`[ok] figures keep their unit, sign and direction, and the desk's page answers its buttons (${seconds(t)})`);
+
 // 1c-2. The economic calendar's readers decide the institutions' own markup correctly (scripts/calendar-selftest.mjs,
 // 2026-11-15): a vote on paper had been stored as a rate decision and a day's events ran out of the order of their hours.
 t = Date.now();

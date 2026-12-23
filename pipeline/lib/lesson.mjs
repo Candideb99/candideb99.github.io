@@ -15,7 +15,7 @@
  * «وحدات نقدية» to be machine writing.
  */
 import { PER_UNIT, isPercentUnit, pointsIn } from "../../src/lib/worked.mjs";
-import { rangeUnits, normalizeDigits, ungroundedNumbers } from "./util.mjs";
+import { moneyOf, movePrinted, normalizeDigits, ungroundedNumbers, whoseMoney } from "./util.mjs";
 
 /**
  * A label at most `max` characters, cut at a word and never inside brackets: the first test lesson printed «…لو توقفت
@@ -135,11 +135,73 @@ const plainInvention = (v, op) => roundIllustration(v) || (/^(?:difference|chang
 /** The step in an effect's unit, from «لكل» to the end; captured alone, a measure prices are told by. */
 const PER_STEP = /\s+(?:لكل|عن كل|مقابل كل)\s+(?:(برميل|طن|أونصة|أوقية|ميغاواط|كيلوواط|سهم|متر|قدم|لتر|غالون|فرد|شخص|عامل|سنة|عام|شهر|يوم)(?=\s|$)(?:\s+(?!لكل|عن كل|مقابل كل)\S+)*?(?=\s+(?:لكل|عن كل|مقابل كل)|$)|.*$)/g;
 
-const UNIT_SCALES = [[/(?:^|\s)(?:آلاف|ألف)(?=\s|$)/, 1e3], [/(?:^|\s)(?:ملايين|مليون)(?=\s|$)/, 1e6], [/(?:^|\s)(?:مليارات|مليار)(?=\s|$)/, 1e9], [/(?:^|\s)(?:تريليونات|تريليون)(?=\s|$)/, 1e12]];
-/** A unit's scale word and what is left of it: «مليار دولار» is 1e9 of «دولار». */
+const UNIT_SCALES = [[/(?<!\S)(?:آلاف|ألف)(?:اً|ًا|ا)?(?!\S)/, 1e3], [/(?<!\S)(?:ملايين|مليون)(?:اً|ًا|ا)?(?!\S)/, 1e6], [/(?<!\S)(?:مليارات|مليار)(?:اً|ًا|ا)?(?!\S)/, 1e9], [/(?<!\S)(?:تريليونات|تريليون)(?:اً|ًا|ا)?(?!\S)/, 1e12]];
+const PER_WORD = /(?:^|\s)(?:لكل|عن كل|مقابل كل)\s|\s?\/\s?|\s(?=لل?(?:ألف|مليون|مليار)(?:\s|$))/;
+/** The same in a result's unit, where any «للـ» counts too: «دولار للبرميل»، «مليار جنيه للنقطة المئوية». */
+const FOR_EACH = /(?:^|\s)(?:لكل|عن كل|مقابل كل)\s+|\s?\/\s?|\sل(?=ل?(?:ألف|مليون|مليار)(?:\s|$))|\sلل(?=[\u0600-\u06ff])/;
+/**
+ * A unit's scale and what is left of it: «مليار دولار» is 1e9 of «دولار». A scale after «لكل» counts what the amount is for:
+ * a price in «دولار لكل مليون وحدة حرارية» is a millionth of a dollar for each unit, never a million dollars (2026-12-23).
+ */
 function scaleOf(unit) {
-  for (const [word, factor] of UNIT_SCALES) if (word.test(unit)) return { factor, base: unit.replace(word, " ").replace(/\s+/g, " ").trim() };
-  return { factor: 1, base: String(unit ?? "").trim() };
+  const [head, ...rest] = String(unit ?? "").trim().split(PER_WORD);
+  const read = (words) => UNIT_SCALES.reduce((s, [word, factor]) => (word.test(s.base) ? { factor: s.factor * factor, base: s.base.replace(word, " ").replace(/\s+/g, " ").trim() } : s), { factor: 1, base: words.trim() });
+  const { factor, base } = read(head);
+  return { factor: factor / (rest.length ? read(rest.join(" ").replace(/(?<!\S)لل?(?=ألف|مليون|مليار)/, "")).factor : 1), base };
+}
+
+/** What a unit counts: a rate and its size in percent, or an amount with its scale, its thing and its currency. */
+function measureOf(unit) {
+  const rate = isPercentUnit(unit) ? 1 : pointsIn(unit);
+  return rate ? { rate: true, factor: rate, base: "", money: null } : { rate: false, ...scaleOf(unit), money: moneyOf(String(unit ?? "").split(PER_WORD)[0]) };
+}
+
+/**
+ * The two terms of a ratio or a share on the scales their units give, and the scale of the result's own unit: 500 million
+ * dollars over 2 billion is a quarter whatever each calls its currency, 25 basis points are a twentieth of 5%, and 500
+ * million over 5 factories is 100 when the result is said in millions. Until 2026-12-23 only two units alike to the letter
+ * were put on one scale: «مليون دولار» of «مليار دولار أمريكي» came to 25,000%, and points were never set against a
+ * percentage at all (Codex). Returns `{ raw, operands, unit }`, the operands as the working prints them (on the smaller of
+ * the two scales), or the reason there is no such sum: two currencies, a part that is a rate of a whole that is an amount.
+ */
+function onOneScale(op, [a, b], givenUnit) {
+  const [x, y] = [a.unit, b.unit].map(measureOf);
+  if (op === "share") {
+    if (x.rate !== y.rate && (x.rate ? y : x).base && ((x.rate ? y : x).money || AMOUNT_UNIT.test((x.rate ? b : a).unit))) return { reason: `«${a.unit}» من «${b.unit}» ليست حصة: حدّا share من جنس واحد؛ ونسبة من مبلغ لها percent_of` };
+    if (x.money && y.money && (x.money !== y.money || (whoseMoney(a.unit) && whoseMoney(b.unit) && whoseMoney(a.unit) !== whoseMoney(b.unit)))) return { reason: `«${a.unit}» و«${b.unit}» عملتان: حوّل إحداهما أولاً` };
+  }
+  // «مليون دولار لكل نقطة أساس»: what the result is said in, and the one thing it is said for.
+  const [head, ...one] = givenUnit.split(FOR_EACH);
+  const each = one.join(" ").match(/^\s*(\d+(?:\.\d+)?(?![\d.]))?\s*(.*)$/);
+  const [r, said] = [measureOf(head), one.length ? measureOf(each[2]) : null];
+  // «دولار للسهم» over a yield in percent: the share is the dividend's own, not what the result is worked out for.
+  const per = said && !(y.rate && !said.rate) ? { ...said, factor: said.factor * Number(each[1] ?? 1) } : null;
+  let [unit, up, down] = [givenUnit, 1, 1];
+  let hundredth = 1;
+  if (op === "share") [up, down] = [x.factor, y.factor];
+  else {
+    // 40 billion dollars over 100 are 400 million dollars, and barrels over tonnes are no percentage: what is one is a share.
+    if (isPercentUnit(head) && ((a.unit && !x.rate) || (y.money && !one.length))) return { reason: `«${a.unit}» على «${b.unit}» ليست نسبة مئوية: للحصة share وحدّاها من جنس واحد بوحدتيهما` };
+    if (!givenUnit && !x.rate && y.rate && (x.money || AMOUNT_UNIT.test(a.unit))) return { reason: "مبلغ مقسوم على نسبة: اكتب وحدة النتيجة" };
+    if (x.money && x.money === y.money && r.money && !per && !PER_WORD.test(a.unit) && !PER_WORD.test(b.unit) && x.base.split(/\s/).length === y.base.split(/\s/).length) return { reason: `مبلغ مقسوم على مبلغ بالعملة نفسها نتيجته عدد («مثل»، «مرة»)، لا «${givenUnit}»` };
+    const alike = x.rate !== y.rate ? false : x.rate || (x.money && x.money === y.money) || !x.base !== !y.base ? Boolean(a.unit && b.unit) : x.base.split(/\s/)[0] === y.base.split(/\s/)[0];
+    if (!givenUnit && x.rate === y.rate && x.factor !== y.factor && !alike && y.factor !== 1) return { reason: "حدّان بمقياسين مختلفين: اكتب وحدة كل حد ووحدة النتيجة" };
+    if (!givenUnit && !alike) unit = a.unit;
+    // A figure with no unit of its own is on the result's scale, and nothing says how a count in millions stands to it.
+    if (!a.unit && givenUnit && !y.rate && y.factor !== 1) return { reason: "اكتب وحدة الحد الأول" };
+    up = !a.unit || (!givenUnit && !alike) ? 1 : x.factor / (r.rate === x.rate || !r.rate ? r.factor : 1);
+    // An amount over its rate is the whole it was a part of: 30 billion over 20% are 150 billion, never 1.5. Over points it
+    // is what each point costs, and years over a rate (72 ÷ 6) are years.
+    if (!per && !x.rate && y.rate && isPercentUnit(b.unit) && (x.money || AMOUNT_UNIT.test(a.unit))) hundredth = 100;
+    else if (per) down = per.rate === y.rate ? y.factor / per.factor : 1;
+    else if (!y.rate) down = y.factor;
+    else down = x.rate && !r.rate ? y.factor : 1;
+  }
+  const small = hundredth > 1 ? 1 : Math.min(up, down);
+  const tidy = (v) => Number(v.toPrecision(12));
+  const operands = [tidy((a.value * up) / small), tidy((b.value * (down / hundredth)) / small)];
+  const changed = operands[0] !== a.value || operands[1] !== b.value;
+  return { raw: WORKED_OPS[op].compute(operands), operands: changed ? operands : null, unit };
 }
 
 /** A unit that only counts how often a rate applies: years, quarters, times. Any other unit is an amount of something. */
@@ -165,7 +227,7 @@ function multiply(terms, givenUnit) {
   const unitIsRate = isPercentUnit(givenUnit) || pointsIn(givenUnit) > 0;
   // Amounts of something multiply their scales too: two million barrels at 80 dollars are 160 million dollars.
   const scale = product(terms.map((t) => scaleOf(t.unit).factor));
-  const badScale = () => amounts.length > 0 && scaleOf(givenUnit).factor !== scale && { reason: `وحدة النتيجة «${givenUnit}» لا تحمل مقياس الحدود (ألف أو مليون أو مليار)` };
+  const badScale = () => amounts.length > 0 && Math.abs(scaleOf(givenUnit).factor / scale - 1) > 1e-6 && { reason: `وحدة النتيجة «${givenUnit}» لا تحمل مقياس الحدود (ألف أو مليون أو مليار)` };
   if (!n) return badScale() || { raw: product(terms.map((t) => t.value)), unit: givenUnit };
   if (points.filter(Boolean).length > 1) return { reason: "حدّان بالنقاط لا يُضرب أحدهما في الآخر" };
   const inPercent = terms.map((t, i) => (points[i] ? Number((t.value * points[i]).toFixed(8)) : t.value));
@@ -202,8 +264,11 @@ function settleWorked(w) {
   const no = (reason) => ({ reason });
   const named = opOf(w.op);
   if (!named) return no(`«${text(w.op, 30)}» ليست من العمليات المذكورة في op؛ اختر واحدة منها: ${Object.keys(WORKED_OPS).join("، ")}`);
-  if (named !== w.op) w = { ...w, op: named };
-  const op = WORKED_OPS[named];
+  // A ratio of two amounts of one thing, asked for in percent, is their share: 40 of 100 billion had printed «0.4%».
+  const [first, second] = (Array.isArray(w.terms) ? w.terms : []).map((t) => measureOf(t?.unit));
+  const asShare = named === "ratio" && isPercentUnit(text(w.result?.unit, 30)) && second && w.terms.every((t) => text(t?.unit, 40)) && first.rate === second.rate && first.money === second.money && (first.rate || first.money || first.base === second.base);
+  if (asShare || named !== w.op) w = { ...w, op: asShare ? "share" : named };
+  const op = WORKED_OPS[w.op];
   // An invented money unit («وحدة نقدية») is no unit (the owner, 2026-10-23, called pieces priced in it machine writing; the
   // first Ibn Khaldun dry run of 2026-11-20 used it): the figure stands without one.
   const unitOf = (u) => (/^وحد(?:ة|ات) نقدية$/.test(text(u, 30)) ? "" : text(u, 30));
@@ -235,15 +300,13 @@ function settleWorked(w) {
   if (w.op === "scaled" && (!terms[0].unit || terms[1].unit !== terms[2].unit)) return no("حدود scaled ثلاثة: الأثر المقدَّر بوحدته، ثم التغيّر الذي قُدِّر له الأثر، ثم التغيّر الفعلي، والأخيران بوحدة واحدة");
   // A rate put on another basis is a percentage, and one an economy can have: a level or an index has no such form.
   if (op.rate && (!rateFirst || Math.abs(terms[0].value) >= 100)) return no("حدّ هذه العملية معدل نمو بوحدة %");
-  // A share or a ratio of two amounts of one thing written on two scales («500 مليون دولار» of «2 مليار دولار») is
-  // computed on one: divided as written, 500 ÷ 2 × 100 gave 25,000% where the answer is 25% (2026-11-23). The working
-  // prints the figures on that one scale too (`operands`): «500 ÷ 2 × 100 = 25%» was a false line under a true result
-  // (Codex, 2026-11-24).
-  const scaled = (w.op === "ratio" || w.op === "share") ? terms.map((t) => ({ ...scaleOf(t.unit), value: t.value })) : null;
-  const convert = scaled && scaled[0].base === scaled[1].base && scaled[0].factor !== scaled[1].factor;
-  const unitScale = convert ? Math.min(scaled[0].factor, scaled[1].factor) : 1;
-  const operands = convert ? scaled.map((s) => Number(((s.value * s.factor) / unitScale).toFixed(6))) : product?.operands ?? null;
-  const raw = product ? product.raw : op.compute(convert ? scaled.map((s) => s.value * s.factor) : terms.map((t) => t.value));
+  // A share or a ratio of two amounts written on two scales («500 مليون دولار» of «2 مليار دولار») is computed on one:
+  // divided as written, 500 ÷ 2 × 100 gave 25,000% where the answer is 25% (2026-11-23). The working prints the figures on
+  // that one scale too (`operands`): «500 ÷ 2 × 100 = 25%» was a false line under a true result (Codex, 2026-11-24).
+  const quotient = w.op === "ratio" || w.op === "share" ? onOneScale(w.op, terms, unitOf(w.result?.unit ?? "")) : null;
+  if (quotient?.reason) return no(quotient.reason);
+  const operands = (quotient ?? product)?.operands ?? null;
+  const raw = quotient ? quotient.raw : product ? product.raw : op.compute(terms.map((t) => t.value));
   if (raw === null || !Number.isFinite(raw)) return no("لا نتيجة لهذه الحدود");
   // Nothing falls by more than the whole of itself: a share too small for the figures is a wrong assumption.
   if (w.op === "weighted_part" && (raw < -100 || (raw > 100 && terms.some((t) => /انكماش|هبوط|تراجع|انخفاض|نقص/.test(t.label))))) return no(`الحصة ${terms[2].value}% أصغر من أن تحتمل هذه الأرقام: الجزء لا يهبط بأكثر من 100%`);
@@ -260,8 +323,8 @@ function settleWorked(w) {
   const formula = op.words ?? text(w.formula, 200);
   const unit = op.percent
     ? "%"
-    : product
-      ? product.unit
+    : product || quotient
+      ? (product ?? quotient).unit
       : w.op === "percent_of" || w.op === "scaled" || w.op === "real_value"
         ? terms[w.op === "percent_of" ? 1 : 0].unit
         : unitOf(w.result?.unit ?? (op.sameUnit ? terms[0].unit : ""));
@@ -287,8 +350,6 @@ function varied(w, terms) {
     .filter((v) => Number.isFinite(v.result));
 }
 
-/** A move of a quarter, half or three quarters of a point, as the stories say it in letters. */
-const POINT_WORDS = [[0.25, /ربع نقطة/], [0.5, /نصف نقطة/], [0.75, /ثلاثة أرباع (?:ال)?نقطة/]];
 /**
  * Whether the stories print a move in points under its other names: «25 نقطة أساس» and «ربع نقطة مئوية» are 0.25. The yen
  * lesson's first example (19 December) was dropped for a 0.25 its two stories gave both ways.
@@ -296,12 +357,7 @@ const POINT_WORDS = [[0.25, /ربع نقطة/], [0.5, /نصف نقطة/], [0.75,
 export function pointsTold(value, unit, sourceTexts) {
   const size = pointsIn(unit) || (isPercentUnit(unit) ? 1 : 0);
   if (!size || !Number.isFinite(value)) return false;
-  const points = Math.abs(value) * size;
-  const near = (x) => Math.abs(x - points) < 1e-6;
-  return sourceTexts.some((t) => {
-    const told = rangeUnits(t);
-    return POINT_WORDS.some(([v, re]) => near(v) && re.test(told)) || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:نقطة|نقاط)\s+(?:ال)?أساس/g)].some((m) => near(Number(m[1]) / 100)) || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:نقطة|نقاط)\s+(?:ال)?مئوية/g)].some((m) => near(Number(m[1])));
-  });
+  return movePrinted(Math.abs(value) * size, sourceTexts);
 }
 
 /** What each side gives to the whole's change in a weighted_part sum: the rest's points, and the part's. */

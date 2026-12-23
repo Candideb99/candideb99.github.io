@@ -2,6 +2,7 @@
 paths:
   - "scripts/newsroom/**"
   - "scripts/newsroom-selftest.mjs"
+  - "scripts/desk-page-selftest.mjs"
   - "OPEN_CONTROL_ROOM.cmd"
   - "scripts/{control-room,desk-chat,desk-git,desk-lib,sync,gate,gate-hook,gate-files,news-clock,news-clock-selftest,cadence,contact-selftest}.mjs"
   - "functions/**"
@@ -25,3 +26,5 @@ Continues operations.md (full). Dated entries; where two differ, the later one s
 - **The libraries GitHub flagged, updated**, 2026-12-23 (the owner: "Update them", on seventeen notices over nine libraries). `npm audit fix` on a copy of the two package files, never `--force`: its answer for two of them was an Astro of a year ago and a linkedom of 2020. What a parent package still asks for in an old version is held in package.json's `overrides`: domutils under htmlparser2 (linkedom, which reads every source's page), css-select and css-what under svgo, phin under potrace's image reader. npm keeps an old pin in the lock file whatever an override says, until that parent's entries are taken out of the lock and it is resolved again. Take an override out when its parent asks for the safe version itself. Astro went 7.4.2 → 7.5.3 and Vite 8.3.5 → 8.4.5; `npm audit` reads 0.
   - Checked beside the versions before: 31 source pages and 21 feeds, saved once and read by both (text, title, photographs, links, dates, PDFs), no difference; the logo tracer's path the same to the byte; the Linux install the cloud uses resolves.
   - A worktree whose `node_modules` is a junction to the main folder's must lose the junction (`cmd /c rmdir`) before `npm ci` runs in it, or the install empties the main folder's packages. After such an update is merged, the main folder needs its own `npm ci`, with the newsroom app closed.
+- **The desk's page is pressed in a test**, 2026-12-23 (Codex's review of that day found three faults on it, and no test had ever run it). `scripts/desk-page-selftest.mjs` runs index.html with its real scripts on a stand-in page and server and presses the eleven buttons that send something, each held to the address it should call. A new one joins its list. It fails on the versions with the fault it was written for (10 of 18 checks on 185ec87b, whose «…ing» buttons were all dead). It draws nothing: what a page looks like still needs a browser.
+  - What it holds from that day: a message read under one subject leaves the others unread, so the count on the tab is of messages, not of visits; the month list follows the stories; «Apply» waits until GitHub has said what the cloud's setting is.

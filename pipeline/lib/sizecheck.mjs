@@ -19,7 +19,7 @@
 import { chat } from "./llm.mjs";
 import { quoteFound, storySentences } from "./factcheck.mjs";
 import { countriesNamed } from "./regions.mjs";
-import { normalizeDigits, scaledCounts } from "./util.mjs";
+import { moneyOf, normalizeDigits, scaledCounts } from "./util.mjs";
 
 /** A total worth the question. Smaller ones are a company's or a town's, and the material rarely bounds them. */
 export const LARGE = 1e9;
@@ -108,19 +108,28 @@ const SCALE_WORDS = [
   [1e12, /^(?:تريليون|(?:trillions?|trn|tn|trilyon)\b)/i],
 ];
 /**
- * Whether `quote` prints `value`: a number with a scale word after it is that many thousands, millions or billions and
+ * Where `quote` prints `value`: a number with a scale word after it is that many thousands, millions or billions and
  * nothing else, and one without is itself. A figure read on the wrong scale would make a true total look impossible, so
- * «4.5 مليون» is 4,500,000 and never 4,500, and a table headed «in millions» proves nothing here.
+ * «4.5 مليون» is 4,500,000 and never 4,500, and a table headed «in millions» proves nothing here. Returns each place it
+ * does, and what stands beside the figure there: a percent sign, a currency.
  */
-function prints(quote, value) {
+function printed(quote, value) {
   const text = normalizeDigits(quote).replace(/٫/g, ".").replace(/٬/g, ",");
-  return [...text.matchAll(/\d[\d,]*(?:\.\d+)?/g)].some((m) => {
+  return [...text.matchAll(/\d[\d,]*(?:\.\d+)?/g)].flatMap((m) => {
     const n = Number(m[0].replace(/,/g, ""));
+    const before = text.slice(0, m.index);
     const after = text.slice(m.index + m[0].length).replace(/^[\s-]+/, "");
-    const scale = SCALE_WORDS.find(([, word]) => word.test(after))?.[0] ?? 1;
-    return n > 0 && same(n * scale, value);
+    const [scale, word] = SCALE_WORDS.find(([, w]) => w.test(after)) ?? [1, null];
+    if (!(n > 0 && same(n * scale, value))) return [];
+    const unit = word ? after.replace(word, "").trim() : after;
+    return [{ percent: scale === 1 && (PERCENT_AFTER.test(after) || /[%٪]\s?$/.test(before)), money: currencyIn(before.slice(-4), unit.slice(0, 30)) }];
   });
 }
+/** A percentage's sign or word right after its figure, in the languages the sources come in; Turkish writes it before. */
+const PERCENT_AFTER = /^(?:[%٪]|(?:في|ب)\s?الم(?:ئة|ائة)|per\s?cent|pct\b|percentage|pour cent|por ?cien?to|por cento|per cento|prozent|процент|درصد)/i;
+/** The currency a figure is printed in, by the sign before it or the word after it; null where neither says. */
+const CURRENCIES = [["دولار", /\$\s?$|\bUSD\s?$/i, /^(?:US\s+)?(?:dollars?|USD)\b/i], ["يورو", /€\s?$|\bEUR\s?$/i, /^(?:euros?|EUR|€)(?![\p{L}])/iu], ["جنيه", /£\s?$|\b(?:GBP|EGP)\s?$/i, /^(?:pounds?|GBP|EGP)\b/i], ["ريال", /\b(?:SAR|QAR|SR)\s?$/i, /^(?:(?:Saudi|Qatari)\s+)?(?:riyals?|SAR|QAR)\b/i], ["درهم", /\bAED\s?$|\bDhs?\.?\s?$/i, /^(?:UAE\s+)?(?:dirhams?|AED)\b/i], ["دينار", /\bKWD\s?$|\bIQD\s?$/i, /^(?:(?:Kuwaiti|Iraqi|Bahraini|Jordanian)\s+)?(?:dinars?|KWD|IQD)\b/i], ["ليرة", /₺\s?$/, /^(?:lira|liras|TL)(?![\p{L}])/iu], ["روبية", /₹\s?$|\bRs\.?\s?$/i, /^(?:rupees?|INR)\b/i], ["ين", /¥\s?$|\bJPY\s?$/i, /^(?:yen|JPY)\b/i], ["يوان", /\b(?:CNY|RMB)\s?$/i, /^(?:yuan|renminbi)\b/i], ["روبل", /₽\s?$/, /^(?:rubles?|roubles?|руб)/i]];
+const currencyIn = (before, after) => CURRENCIES.find(([, sign, word]) => sign.test(before) || word.test(after))?.[0] ?? moneyOf(after.match(/^(?:من\s+)?[\p{L}\p{M}]+/u)?.[0]);
 
 /**
  * The model's answer on one total, judged by code. `texts` are the texts its quotes may come from. Returns the most the
@@ -133,7 +142,8 @@ export function judgeTotal(answer, sentence, texts) {
   const inputs = Array.isArray(answer.inputs) ? answer.inputs : [];
   if (!inputs.length || inputs.length > 4) return { impossible: false, why: `${inputs.length} inputs` };
   let most = 1;
-  let printed = 0;
+  const moneys = [];
+  let read = 0;
   let periods = 0;
   const working = [];
   for (const input of inputs) {
@@ -148,13 +158,23 @@ export function judgeTotal(answer, sentence, texts) {
     const value = Number(input?.value);
     const quote = String(input?.quote ?? "");
     if (!Number.isFinite(value) || value <= 0) return { impossible: false, why: "an input is no figure" };
-    if (!prints(quote, value)) return { impossible: false, why: `the words quoted for ${value} do not print it` };
+    const places = printed(quote, value);
+    if (!places.length) return { impossible: false, why: `the words quoted for ${value} do not print it` };
+    // The model names the unit, and a hundredth of a price makes any total impossible: a percentage is one only where its
+    // words print it so («50 dollars», called "%", had divided the most a total could be by a hundred; Codex, 2026-12-23).
+    const percent = /^%|percent/i.test(String(input.unit ?? "").trim());
+    if (percent && !places.some((p) => p.percent)) return { impossible: false, why: `the words quoted for ${value} print no percentage` };
     if (!texts.some((t) => quoteFound(quote, t))) return { impossible: false, why: `the words quoted for ${value} stand nowhere` };
-    printed += 1;
-    most *= /^%|percent/i.test(String(input.unit ?? "").trim()) ? value / 100 : value;
+    read += 1;
+    const money = places.map((p) => p.money).find(Boolean) ?? currencyIn("", String(input.unit ?? "").trim());
+    if (!percent && money) moneys.push(money);
+    most *= percent ? value / 100 : value;
     working.push(`${value.toLocaleString("en-US")} ${String(input.unit ?? "").trim()}`.trim());
   }
-  if (!printed) return { impossible: false, why: "no printed input" };
+  if (!read) return { impossible: false, why: "no printed input" };
+  // A total in rupees over inputs in dollars alone is no comparison; an exchange rate among them names the total's currency.
+  const inMoney = moneyOf(scaledCounts(sentence.text).find((c) => same(c.value * c.scale, total))?.unit);
+  if (inMoney && moneys.length && !moneys.includes(inMoney)) return { impossible: false, why: `the total is in another currency (${inMoney}) than its inputs (${moneys.join(", ")})` };
   if (total <= most * MARGIN) return { impossible: false, why: `it fits: at most ${Math.round(most).toLocaleString("en-US")}`, most };
   return { impossible: true, most, total, working: `${working.join(" × ")} = ${Math.round(most).toLocaleString("en-US")}` };
 }
@@ -210,10 +230,20 @@ export async function sizeCheck({ story, sources, existing = [], board = null, l
   try {
     shown = await ask();
     if (shown.length) {
-      const again = await ask();
-      const agreed = shown.filter((f) => again.some((g) => same(g.judged.total, f.judged.total)));
+      let again = await ask();
+      // Shown twice means the same sentence twice: a company's revenue and its debt may both be five billion, and one
+      // reading's word on the debt had confirmed the other's on the revenue (Codex, 2026-12-23). A figure the headline
+      // and the body both print may be shown in one of them by a reading: a third settles every sentence the two left open.
+      const both = (list, f) => list.find((g) => g.sentence === f.sentence && same(g.judged.total, f.judged.total));
+      const agreed = shown.filter((f) => both(again, f));
+      const open = [...shown.filter((f) => !both(again, f) && again.some((g) => same(g.judged.total, f.judged.total))), ...again.filter((g) => !both(shown, g) && shown.some((f) => same(f.judged.total, g.judged.total)))];
+      if (open.length) {
+        const third = await ask();
+        agreed.push(...open.filter((f) => both(third, f)));
+        again = [...again, ...third];
+      }
       for (const f of shown) if (!agreed.includes(f)) log(`size check: «${f.sentence.text.slice(0, 90)}» shown impossible once and not again; it stands`);
-      shown = agreed.map((f) => ({ ...f, telling: f.telling ?? again.find((g) => g.telling && same(g.judged.total, f.judged.total))?.telling ?? null }));
+      shown = agreed.map((f) => ({ ...f, telling: f.telling ?? both(again, f)?.telling ?? again.find((g) => g.telling && same(g.judged.total, f.judged.total))?.telling ?? null }));
     }
   } catch (error) {
     if (error.meta?.quota || error.meta?.status === 401) throw error;

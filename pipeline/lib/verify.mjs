@@ -1,6 +1,6 @@
 import { chat } from "./llm.mjs";
 import { EDITORIAL_CRAFT, EDITORIAL_READER_CHECK, NEWS_DEPTH, NEWS_FLOOR, SHORT_STORY, followUpCriticBrief } from "./editorial.mjs";
-import { arabicRatio, normalizeDigits, overlappingPhrases, phraseOverlap, rangeUnits, refersBack, sentenceUnits, suspiciousLatinWords, ungroundedNumbers, wordCount } from "./util.mjs";
+import { ARABIC_COUNTS, ENGLISH_COUNTS, MONEY, MONEY_WORD, arabicRatio, moneyOf, movesIn, normalizeDigits, overlappingPhrases, phraseOverlap, rangeUnits, refersBack, sentenceUnits, suspiciousLatinWords, ungroundedNumbers, wordCount } from "./util.mjs";
 import { STITCH, STRUCTURE, styleIssues, titleEcho } from "./style.mjs";
 import { labelLine, unlabelledOutlets } from "./outlets.mjs";
 import { quoteFound } from "./factcheck.mjs";
@@ -227,7 +227,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     // The cells that are a figure and nothing else, none of them trivial, as a chart's values are: beside its unit's
     // column a bare 12 or 27 passed for a day or a small count (Codex, 2026-12-22). The row's own label and a column of
     // days, ranks or years are read with the rest, as before.
-    const bad = grounded ? [...new Set([...ungroundedNumbers(tableNumbers, sourceTexts, { ignoreYears: false }), ...ungroundedNumbers(figureCells(draft.table).join(" "), sourceTexts, { ignoreYears: false, everyFigure: true }).filter((n) => !["1", "2"].includes(n) && !sourceTexts.some((t) => COUNT_WORDS[n]?.test(t)))])] : [];
+    const bad = grounded ? [...new Set([...ungroundedNumbers(tableNumbers, sourceTexts, { ignoreYears: false }), ...ungroundedCells(figureCells(draft.table), sourceTexts)])] : [];
     if (bad.length || !grounded) {
       warnings.push(`table dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
       draft.table = null;
@@ -445,9 +445,6 @@ const REPORTS = /(?<![\p{L}\p{M}])[وف]?(?:بحسب|وفق|وفقاً|وفقا|
 const MOVED = /^و?(?:ارتفع|صعد|قفز|هبط|تراجع|انخفض|وصل|رفع|خفض|خفّض|زاد|أغلق|استقر|تجاوز)ت?(?![\p{L}\p{M}])/u;
 const ON_CONDITION = /(?<![\p{L}\p{M}])[وف]?(?:إذا|لو|إن|حين|حينما|عندما|كلما|متى|حتى|ريثما)\s+(?:ما\s+)?(?:بلغ|سجّ?ل)ت?(?![\p{L}\p{M}])/gu;
 const reports = (text) => REPORTS.test(text.replace(ON_CONDITION, " "));
-/** A currency as written, and the one name it is compared by. */
-const MONEY = { "ريال": "ريال", "دولار": "دولار", "جنيه": "جنيه", "درهم": "درهم", "دراهم": "درهم", "دينار": "دينار", "دنانير": "دينار", "يورو": "يورو", "سنت": "سنت", "ليرة": "ليرة", "ليرات": "ليرة", "ين": "ين", "يوان": "يوان", "روبية": "روبية", "روبيات": "روبية", "شيكل": "شيكل", "قرش": "قرش", "قروش": "قرش" };
-const MONEY_WORD = `(?:ال)?(${Object.keys(MONEY).sort((x, y) => y.length - x.length).join("|")})(?:ات|اً|ًا|ا|ين|ان)?(?![\\p{L}\\p{M}])`;
 const COUNTED = { "ألف": 1e3, "آلاف": 1e3, "مليون": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
 /** «1.2 مليون ريال»، «92 سنتاً»; and «150 ألفاً،» with its currency left unsaid (money null). Never a count of homes or a day of يناير. */
 const SUM_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:(?:[وفبل]{1,2}|[وفبل]?ال)ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)\\s+(?:(${Object.keys(COUNTED).join("|")})(اً|ًا|ا)?(?![\\p{L}\\p{M}])(?:\\s+${MONEY_WORD}|(?<=اً|ًا|ا)(?=\\s*(?:[،؛.:؟)]|$)))|${MONEY_WORD})`, "gu");
@@ -460,8 +457,6 @@ export function sumsIn(text) {
     ...[...t.matchAll(SUM_IN_WORDS)].map((m) => ({ raw: "", value: COUNTED[m[1]] * (m[2] ? 2 : 1), money: MONEY[m[3]] })),
   ].filter((a) => a.value > 0);
 }
-/** The currency a figure's unit names («مليون ريال»، «دولار للبرميل»), or null. */
-const moneyOf = (unit) => MONEY[String(unit ?? "").match(new RegExp(`(?<![\\p{L}\\p{M}])${MONEY_WORD}`, "u"))?.[1]] ?? null;
 const RATE_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s*[%٪]/g;
 /**
  * What an example's amounts come to at the rates told with them: each amount with a rate of it added, taken off or alone, and
@@ -533,7 +528,13 @@ export function exampleIn(body) {
       if (!going) continue;
       const printed = sumsIn(sentence).filter((a) => a.raw);
       const sums = exampleSums(amounts, `${said.join("\n")}\n${workedOn.join("\n")}\n${sentence}`, [...since, ...printed], { inWords: SUM_IN_LETTERS.test(`${workedOn.join("\n")}\n${sentence}`) });
-      const told = printed.filter((a) => sums.worked(a.value, a.money));
+      // «فإذا رفع السعر 6 ليرات، دفع المشتري ثلثي الزيادة»: the example goes on from a new whole amount of its own money, no
+      // larger than those it has, moved by it in the condition itself. It had passed as a day of the month (2026-12-23). A level
+      // («إذا بلغ سعر الدولار 48 جنيهاً») is a claim about the market, not a step of the example.
+      const condition = sentence.split(/[،,]\s/)[0];
+      const { up, down } = movesIn(condition);
+      const supposes = its && !named && up + down === 1 && !/(?<![\p{L}])(?:إلى|عند|كما|بحسب|وفق)(?![\p{L}])/u.test(condition) ? sumsIn(condition).filter((a) => a.raw && a.money && Number.isInteger(a.value) && amounts.some((own) => own.money === a.money && own.value >= a.value)).slice(0, 1) : [];
+      const told = printed.filter((a) => sums.worked(a.value, a.money) || supposes.some((s) => s.raw === a.raw));
       if (its || told.some((a) => !sums.own(a.value, a.money))) {
         workedOn.push(sentence);
         since.push(...told);
@@ -961,14 +962,26 @@ function validateReaderCheck(check) {
 /** A cell that is a figure and nothing else («27»، «+4.2%»، «(1.5)»); a header whose column holds days, ranks or years. */
 const FIGURE_CELL = /^[+\-−–(]?\s*[$€£¥]?\d[\d.,]*\s*[%٪]?\)?$/;
 const NO_FIGURES = /^(?:ال)?(?:(?:تاريخ|موعد|مرتبة|ترتيب|مركز)(?=\s|$)|(?:يوم|سنة|عام|شهر|رقم)$)/;
-/** The small counts as the sources say them in words («ثلاث ناقلات»، «ranked third»): a cell of 3 stands on either. One and two are not asked for: Arabic writes them inside the noun («بحّارين»). */
-const COUNT_WORDS = [null, null, null, "ثلاث|ثالث|three|third", "أربع|رابع|four", "خمس|خامس|five|fifth", "ست|سادس|six", "سبع|سابع|seven", "ثمان|ثامن|eight", "تسع|تاسع|nine|ninth", "عشر|عاشر|ten", "أحد عشر|إحدى عشرة|حادي عشر|eleven", "اثن\\S* عشر|ثاني عشر|twel"]
-  .map((w) => w && new RegExp(`(?<![\\p{L}])[وفبلك]?(?:ال|لل)?(?:${w})`, "iu"));
+const UNITS_IN_WORDS = ARABIC_COUNTS.slice(3, 10).join("|");
+/**
+ * The small counts as the sources say them in words («ثلاث ناقلات»، «ranked third»): a cell of 3 stands on either. One and
+ * two are not asked for: Arabic writes them inside the noun («بحّارين»). The word whole, and not a part of a larger number:
+ * read by its opening, "sixteen" stood for 6, «ستتراجع» too, and Wednesday, «الأربعاء», for 4 (Codex, 2026-12-23).
+ */
+const COUNT_WORDS = ENGLISH_COUNTS.map((english, n) => {
+  if (!english) return null;
+  const alone = n > 10 ? "" : n === 10 ? `(?<!(?:${UNITS_IN_WORDS}|أحد|إحدى|حادي|حادية|اثنا|اثني|اثنتا|اثنتي|ثاني|ثانية)\\s+(?:ال)?)` : "";
+  const more = "(?!\\s+(?:(?:ال)?عشرة?|م(?:ئة|ائة)|و(?:ال)?(?:عشر|ثلاث|أربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين))(?![\\p{L}]))";
+  return new RegExp(`(?<![\\p{L}])(?<!(?:مئة|مائة|مئتان|مئتين|ألف)\\s+)${alone}[وفبلك]{0,2}(?:ال|لل)?(?:${ARABIC_COUNTS[n]})(?:اً|ًا|ا)?(?![\\p{L}])${n > 10 ? "" : more}|(?<![\\p{L}])(?<!(?:twen|thir|for|fif|six|seven|eigh|nine)ty[\\s-])(?:${english})(?![\\p{L}])(?!\\s+hundred)`, "iu");
+});
+const plainWords = (t) => String(t).replace(/[\u064B-\u0652\u0640]/g, "");
 /** A table's cells that are bare figures, its first column (the rows' names) left out. */
 export function figureCells(table) {
   const named = (table?.columns ?? []).map((c) => NO_FIGURES.test(String(c ?? "").trim()));
   return (table?.rows ?? []).flatMap((row) => row.filter((cell, i) => i > 0 && !named[i] && FIGURE_CELL.test(normalizeDigits(String(cell ?? "").trim()).replace(/٫/g, ".").replace(/٬/g, ","))).map(String));
 }
+/** Those of a table's bare figures that no source prints, in digits or, for a small count, in words. */
+export const ungroundedCells = (cells, sourceTexts) => ungroundedNumbers(cells.join(" "), sourceTexts, { ignoreYears: false, everyFigure: true }).filter((n) => !["1", "2"].includes(n) && !sourceTexts.some((t) => COUNT_WORDS[n]?.test(plainWords(t))));
 
 /** Words of falling and of rising, in the languages the sources come in; the Arabic is read without its vowel marks. */
 const DOWNWARD = /\b(?:f[ae]ll|fallen|falling|drop|declin|decreas|down|los[est]|deficit|shortfall|gap|shr[aiu]nk|contract|slip|slid|plung|plummet|tumbl|crash|collaps|lower|cut|reduc|negative|minus|below|less|outflow|sell|sold|slump|retreat|eas(?:ed|es|ing)|s[aiu]nk|dip|shed|weak|worse|off\s+\d|baiss|recul|chut|d[ée]ficit|perte|düş|gerile|azal|kayb|zarar|açı[kğ]|küçül|ca[yií]|queda|baj[óa]|perd|turun|sank|fiel|rückgang|verlust|gesunken|cal[oa])|сниз|упал|паден|сокра|потер|убыт|дефицит|تراجع|نخفض|نخفاض|هبط|هبوط|خسر|خسار|خسائر|عجز|نكمش|نكماش|سالب|سلبي|أقل|أدنى|أضعف|ضعف|نزول|نزل|تدن|تقلص|قلص|ناقص|خفض|بيع|تخارج|نزوح|هوى|يهوي|هوت|تهاو|انهار|ينهار|انهيار|فجوة|تباطؤ|تباطأ|فقد|کاهش|افت/i;

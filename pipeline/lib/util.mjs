@@ -419,8 +419,76 @@ function unitBoundNumbers(text) {
     out.add(token);
     if (token.includes(".")) out.add(token.replace(/\.?0+$/, ""));
   }
+  // The plurals too: with «مليون» alone in the list above, «5 ملايين دولار» had read as a day of the month (2026-12-23).
+  for (const f of writtenFigures(text)) if (f.kind || f.scale !== 1) out.add(String(f.value));
   return out;
 }
+
+/** The small counts in letters, as patterns, by their number; a third of something is no count of three. */
+export const ARABIC_COUNTS = [null, null, null, "ثلاثة?|ثالثة?", "أربعة?|رابعة?", "خمسة?|خامسة?", "ستة?|سادسة?", "سبعة?|سابعة?", "ثمان(?:ية?)?|ثامنة?", "تسعة?|تاسعة?", "عشرة?|عاشرة?", "(?:أحد|إحدى|حادي|حادية)\\s+عشرة?", "(?:اثنا|اثني|اثنتا|اثنتي|ثاني|ثانية)\\s+عشرة?"];
+const ORDINAL = "(?<!(?<!\\p{L})(?:an?|one|two|three|four)[\\s-])";
+export const ENGLISH_COUNTS = [null, null, null, `three|${ORDINAL}third`, `four|${ORDINAL}fourth`, `five|${ORDINAL}fifth`, "six(?:th)?", "seven(?:th)?", "eighth?", "nine|ninth", "ten(?:th)?", "eleven(?:th)?", "twelve|twelfth"];
+/** What a scale is called in a source, English and Arabic, so that a count in letters stands only for the same thing. */
+const SCALE_SAID = { 1e3: ["thousand", "آلاف|ألفا?"], 1e6: ["millions?", "ملايين|مليونا?"], 1e9: ["billions?", "مليارات|مليارا?"], 1e12: ["trillions?", "تريليونات|تريليونا?"] };
+/** The same in the other languages the feeds come in, each count with its own language's scales, after no longer number («yirmi beş milyon», «cinco mil millones»). */
+const ABROAD = [
+  { after: "(?:yirmi|otuz|kırk|elli|altmış|yetmiş|seksen|doksan|yüz|on)\\s+", counts: ["bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz", "on", "on bir", "on iki"], scales: { 1e3: "bin", 1e6: "milyon", 1e9: "milyar", 1e12: "trilyon" } },
+  { after: "(?:\\p{L}+[aei]nta y|\\p{L}*ciento)\\s+", counts: ["un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"], scales: { 1e3: "mil(?!\\s+mill)", 1e6: "millón|millones", 1e9: "mil millones", 1e12: "billón|billones" } },
+  { after: "(?:(?:vinte|\\p{L}+[aei]nta) e|cento e)\\s+", counts: ["um", "dois|duas", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez", "onze", "doze"], scales: { 1e3: "mil(?!\\s+mil)", 1e6: "milhão|milhões", 1e9: "bilhão|bilhões|mil milhões", 1e12: "trilhão|trilhões" } },
+  { after: "(?:vingt|trente|quarante|cinquante|soixante|cent)[\\s-]+", counts: ["un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"], scales: { 1e3: "mille", 1e6: "millions?", 1e9: "milliards?", 1e12: "billions?" } },
+  { after: "cento\\s+", counts: ["un", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici"], scales: { 1e3: "mila", 1e6: "milione|milioni", 1e9: "miliardo|miliardi", 1e12: "bilione|bilioni" } },
+  { after: "hundert\\s+", counts: ["eine?", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"], scales: { 1e3: "tausend", 1e6: "million(?:en)?", 1e9: "milliarden?", 1e12: "billion(?:en)?" } },
+  { after: "(?:\\p{L}+(?:дцать|десят)|сорок|девяносто|сто)\\s+", counts: ["один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять", "десять"], scales: { 1e3: "тысяч\\p{L}*", 1e6: "миллион\\p{L}*", 1e9: "миллиард\\p{L}*", 1e12: "триллион\\p{L}*" } },
+];
+const RATE_SAID = { "%": ["per\\s?cent", "(?:في|ب)\\s?الم(?:ئة|ائة)"], points: ["percentage[\\s-]points?", "(?:نقاط|نقطة)\\s+(?:ال)?مئوية"], basis: ["basis[\\s-]points?", "(?:نقاط|نقطة)\\s+(?:ال)?أساس"], point: ["points?", "(?:نقاط|نقطة)(?!\\s+(?:ال)?(?:مئوية|أساس))"] };
+const MONEY_ABROAD = { "ريال": "riyals?|rials?", "دولار": "dollars?", "جنيه": "pounds?", "درهم": "dirhams?", "دينار": "dinars?", "يورو": "euros?", "سنت": "cents?", "ليرة": "liras?|pounds?", "ين": "yen", "يوان": "yuan|renminbi", "روبية": "rupees?|rupiah", "شيكل": "shekels?", "قرش": "piast(?:er|re)s?", "روبل": "rou?bles?", "فرنك": "francs?" };
+/** A move of a quarter, half, three quarters or the whole of a point, as the sources say it in letters. */
+const POINT_SAID = "[\\s-](?:of\\s+)?(?:an?\\s+|one\\s+)?(?:(?:percentage[\\s-])?point|per\\s?cent)";
+const POINT_WORDS = [[0.25, new RegExp(`ربع نقطة|(?<!three[\\s-])quarter${POINT_SAID}`, "i")], [0.5, new RegExp(`نصف نقطة|(?<!and[\\s-]a[\\s-])half${POINT_SAID}`, "i")], [0.75, new RegExp(`ثلاثة أرباع (?:ال)?نقطة|three[\\s-]quarters?${POINT_SAID}`, "i")], [1, /نقطة مئوية (?:واحدة|كاملة)|(?<![\p{L}\d.])(?:(?:a|one)\s+)?(?:full|one)[\s-](?:percentage[\s-])?point/iu]];
+/**
+ * Whether a source prints a move of so many percentage points under another of its names: «25 نقطة أساس», «ربع نقطة مئوية»,
+ * "0.25 percentage points" and "a quarter-point cut" are one move.
+ */
+export const movePrinted = (points, sources) => {
+  const near = (x) => Math.abs(x - points) < 1e-6;
+  return sources.some((source) => {
+    const told = rangeUnits(source);
+    return POINT_WORDS.some(([v, re]) => near(v) && re.test(told))
+      || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)(?:\s*(?:نقطة|نقاط)\s+(?:ال)?أساس|[\s-]?(?:basis[\s-]points?|bps?)(?![\p{L}]))/giu)].some((m) => near(Number(m[1]) / 100))
+      || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)(?:\s*(?:نقطة|نقاط)\s+(?:ال)?مئوية|[\s-]?(?:of\s+a\s+)?percentage[\s-]points?|\s?%|\s+per\s?cent(?![\p{L}])|\s+(?:في|ب)\s?الم(?:ئة|ائة))/giu)].some((m) => near(Number(m[1])));
+  });
+};
+/**
+ * Whether a source says a small count in letters, of the same unit: «6 ملايين» stands on "six million" and «ستة ملايين»,
+ * «5 مليارات» on «بين خمسة وستة مليارات», «2 مليار» on «ملياري»; never on "six weeks", "twenty-six million", «ستة وعشرين
+ * مليوناً» or "six billionaires", and «1%» not on "a percentage" (a review of the first version, the same day). A number of cents
+ * stands on its part of the dollar too («25 سنتاً» on "$0.25"), and points on their other names.
+ */
+function saidOtherwise(f, sources) {
+  if (/^(?:سنت|قرش)$/.test(f.kind) && f.scale === 1) {
+    const part = String(f.value / 100).replace(/^0/, "0?").replace(".", "\\.");
+    const printed = new RegExp(`[$€£]\\s?${part}0?(?!\\d)|(?<![\\d.,])${part}0?\\s+(?:${MONEY_WORD}|(?:US\\s+)?(?:${Object.values(MONEY_ABROAD).join("|")})(?!\\p{L}))`, "iu");
+    if (sources.some((s) => printed.test(rangeUnits(s)))) return true;
+  }
+  if (/^(?:points|basis)$/.test(f.kind) && f.scale === 1 && movePrinted(f.kind === "basis" ? f.value / 100 : f.value, sources)) return true;
+  if (!Number.isInteger(f.value) || f.value < 1 || f.value > 12) return false;
+  const scaled = f.scale !== 1;
+  const [abroad, arabic] = scaled ? SCALE_SAID[f.scale] ?? [] : RATE_SAID[f.kind] ?? [MONEY_ABROAD[f.kind], `(?:${Object.keys(MONEY).filter((k) => MONEY[k] === f.kind).join("|")})(?:ات|اً|ا)?`];
+  if (!abroad) return false;
+  const [en, ar] = [f.value === 1 ? (scaled ? "(?<!(?:half|of)[\\s-]+)an?|(?<!half[\\s-]+)one" : "one") : f.value === 2 ? "two" : ENGLISH_COUNTS[f.value], ARABIC_COUNTS[f.value]];
+  const stem = f.value === 2 && (scaled ? ARABIC_SCALE_STEM[f.scale] : f.kind);
+  const forms = [
+    `(?<!(?:hundred(?:\\s+and)?|(?:twen|thir|for|fif|six|seven|eigh|nine)ty)[\\s-])(?:${en})(?:\\s+(?:to|or|and)\\s+(?:${ENGLISH_COUNTS.slice(3).join("|")}))?[\\s-]+(?:${abroad})`,
+    ar && `(?<!(?:مئة|مائة|مئتان|مئتين|ألف${f.value === 10 ? `|${UNITS_IN_LETTERS}` : ""})\\s+)[وفبلك]{0,2}(?:ال)?(?:${ar})(?:\\s+(?:و|إلى\\s+|أو\\s+)(?:${ARABIC_COUNTS.slice(3, 11).join("|")}))?\\s+(?:${arabic})`,
+    ...(scaled ? ABROAD.filter((l) => l.counts[f.value - 1] && l.scales[f.scale]).map((l) => `(?<!(?<!\\p{L})${l.after})(?:${l.counts[f.value - 1]})\\s+(?:${l.scales[f.scale]})`) : []),
+    // «ملياري دولار» are two; «45 ملياراً» and «ثلاثين مليونا» are not.
+    stem && `(?<![\\d%]\\s*|(?:ون|ين|عشرة?)\\s+)[وفبلك]?(?:ال)?${stem.replace(/ة$/, "ت")}(?:ي|${scaled ? "ا|" : ""}ان|ين)`,
+  ].filter(Boolean);
+  const said = new RegExp(`(?<!\\p{L})(?:${forms.join("|")})(?!\\p{L})`, "iu");
+  return sources.some((s) => said.test(String(s ?? "").replace(/ا\u064B|\u064Bا/g, "").replace(/[\u064B-\u0652\u0640]/g, "")));
+}
+const UNITS_IN_LETTERS = "(?:ثلاث|أربع|خمس|ست|سبع|ثماني?|تسع)ة?|أحد|إحدى|حادي|حادية|اثنا|اثني|اثنتا|اثنتي|ثاني|ثانية";
+const ARABIC_SCALE_STEM = { 1e3: "ألف", 1e6: "مليون", 1e9: "مليار", 1e12: "تريليون" };
 
 /**
  * «من 90.61 إلى 93.63 دولار»، «ما بين 80 و120 نقطة أساس»: the first figure of a range has the unit its second is written with
@@ -451,6 +519,138 @@ export function scaledCounts(text) {
     const token = m[1].replace(/,/g, "");
     return { token, value: Number(token), scale: ARABIC_SCALES[m[2]], decimals: (token.split(".")[1] ?? "").length, unit: m[3] ?? "" };
   });
+}
+
+/** The currencies the desks write, by their forms after a figure. */
+export const MONEY = { "ريال": "ريال", "دولار": "دولار", "جنيه": "جنيه", "درهم": "درهم", "دراهم": "درهم", "دينار": "دينار", "دنانير": "دينار", "يورو": "يورو", "سنت": "سنت", "ليرة": "ليرة", "ليرات": "ليرة", "ين": "ين", "يوان": "يوان", "روبية": "روبية", "روبيات": "روبية", "شيكل": "شيكل", "قرش": "قرش", "قروش": "قرش", "روبل": "روبل", "فرنك": "فرنك" };
+export const MONEY_WORD = `(?:ال)?(${Object.keys(MONEY).sort((x, y) => y.length - x.length).join("|")})(?:ات|اً|ًا|ا|ين|ان)?(?![\\p{L}\\p{M}])`;
+/** The currency a unit names, or null. */
+export const moneyOf = (unit) => MONEY[String(unit ?? "").match(new RegExp(`(?<![\\p{L}\\p{M}])${MONEY_WORD}`, "u"))?.[1]] ?? null;
+const WHOSE_MONEY = "امريكي|اميركي|كندي|استرالي|نيوزيلندي|سنغافوري|تايواني|سعودي|قطري|عماني|يمني|ايراني|اماراتي|مغربي|مصري|سوداني|استرليني|كويتي|بحريني|اردني|عراقي|جزائري|تونسي|ليبي|صربي|تركي|سوري|لبناني|هندي|باكستاني|اندونيسي|سويسري|روسي";
+/** Whose currency a unit says it is («دولار كندي»), "" where it does not say: «مليار دولار صادرات مصرية» are dollars. */
+export const whoseMoney = (unit) => nationOf(String(unit ?? "").match(new RegExp(`(?<![\\p{L}\\p{M}])${MONEY_WORD}\\s+([\\p{L}\\p{M}]+)`, "u"))?.[2]);
+const nationOf = (word) => {
+  const m = String(word ?? "").replace(/[أإآ]/g, "ا").replace(/[\u064B-\u0652\u0640]/g, "").match(new RegExp(`(?<![\\p{L}])(${WHOSE_MONEY})(?:ة|ا)?(?![\\p{L}])`, "u"))?.[1] ?? "";
+  return /^ام[ري]/.test(m) ? "امريكي" : m;
+};
+
+const SCALE_AFTER = new RegExp(`^\\s+(${[...new Set(Object.keys(ARABIC_SCALES))].sort((x, y) => y.length - x.length).join("|")})(?![\\p{L}\\p{M}])`, "u");
+const MONEY_AFTER = new RegExp(`^\\s*(?:من\\s+)?${MONEY_WORD}`, "u");
+const MONEY_SIGN = { "$": "دولار", "€": "يورو", "£": "جنيه" };
+/**
+ * The figures of an Arabic text as its reader takes them: the digits with their sign, their scale word and what they count
+ * (a percentage, percentage points, basis points, points of an index, a currency), in the order they stand. Every guard on
+ * a rewrite had compared the digits alone, so «5%» could come back as «−5%», «5 ملايين دولار» or «5 نقاط مئوية» (Codex,
+ * 2026-12-23, of the language fix; the copy desk's guard and the repair before publication did the same). The forms of
+ * one unit are one: «في المئة» is «%», «ملايين» is «مليون», «46%-» is «−46%», «3-5%» is three per cent to five. `way` is
+ * where the words beside the figure send it: −1 a fall (or its own minus sign), 1 a rise, 0 when they do not say; `level`
+ * whether it is where the move ends («إلى 5%»); `of` what they say moves, since a loss that rises and a profit that falls are no contradiction.
+ */
+export function writtenFigures(text) {
+  const t = rangeUnits(String(text ?? "").replace(/[\u200E\u200F\u2066-\u2069\u064C-\u0652\u0640]/g, "")).replace(/(\d\s+)الف(?![\p{L}\p{M}])/gu, "$1ألف");
+  const figures = [...t.matchAll(/(?<![\d.,])\d[\d,]*(?:\.\d+)?/g)].map((m) => {
+    const before = t.slice(0, m.index);
+    let rest = t.slice(m.index + m[0].length);
+    const token = m[0].replace(/,/g, "");
+    // A minus touches its figure and follows no other («3 -5%» is a range, «مصر – 4.7%» a dash); at the end of a line it
+    // may stand after the percent sign, and «سالب 10.8%»، «التدفقات السلبية 5.4 مليار» say it in a word.
+    const minus = (/(?:^|[\s(:،«"|])[-−–‑][$€£]?$/u.test(before) && !/[\d%٪]\s*[-−–‑][$€£]?$/u.test(before)) || /^\s?[%٪][-−](?!\s*\d)/.test(rest) || /(?<![\p{L}])(?:ال)?(?:سالب|سلبي)[اة]?\s+$/u.test(before);
+    let scale = 1;
+    for (let word = rest.match(SCALE_AFTER); word; word = rest.match(SCALE_AFTER)) {
+      scale *= ARABIC_SCALES[word[1]];
+      rest = rest.slice(word[0].length);
+    }
+    const points = rest.match(/^\s+(?:ال)?(?:نقطة|نقاط)(?:\s+(?:ال)?(مئوية|أساس))?(?![\p{L}\p{M}])/u);
+    const money = rest.match(MONEY_AFTER);
+    const kind = /^\s?[%٪]|^\s+(?:في|ب)\s?الم(?:ئة|ائة)(?![\p{L}\p{M}])/u.test(rest) || /(?:^|[\s(])[%٪]$/.test(before) ? "%"
+      : points ? { "مئوية": "points", "أساس": "basis" }[points[1]] ?? "point"
+        : money ? MONEY[money[1]] : MONEY_SIGN[(before.match(/[$€£]$/) ?? rest.match(/^\s?[$€£]/))?.[0].trim()] ?? "";
+    // The American dollar is the dollar.
+    const whose = money ? nationOf(rest.slice(money[0].length).match(/^\s+[\p{L}\p{M}]+/u)?.[0]).replace("امريكي", "") : "";
+    return { token, value: Number(token), minus, scale, kind, whose, at: m.index, end: m.index + m[0].length };
+  });
+  for (const [i, f] of figures.entries()) {
+    const next = figures[i + 1];
+    if (next && !f.kind && f.scale === 1 && (next.kind || next.scale !== 1) && /^\s?[-–—]\s?$/.test(t.slice(f.end, next.at)) && !/^(?:19|20)\d\d$/.test(f.token)) Object.assign(f, { kind: next.kind, scale: next.scale, whose: next.whose });
+  }
+  return figures.map((f, i) => {
+    const last = figures.slice(0, i).findLast((g) => g.kind || g.scale !== 1);
+    const beside = wayBeside(t.slice(last?.end ?? 0, f.at), t.slice(f.end));
+    const level = /(?<![\p{L}])(?:إلى|عند|فوق|دون|تحت|مستوى)\s+(?:[\p{L}]+\s+)?[$€£]?$/u.test(t.slice(0, f.at));
+    return { ...f, ...beside, level, ...(f.minus ? { way: -1 } : {}) };
+  });
+}
+/** One figure's name: its sign, digits, scale and unit. */
+export const figureName = (f) => `${f.minus ? "−" : ""}${f.value}${f.scale === 1 ? "" : ` × ${f.scale}`}${f.kind ? ` ${f.kind}` : ""}${f.whose ? ` ${f.whose}` : ""}`;
+
+/**
+ * The figures `after` prints and `before` did not, that stand in no source: a figure is new when its digits are, or when
+ * they come back with a unit they did not have. Read in the text itself, so «27%» is a percentage and «27 أكتوبر» a day:
+ * the corrections and the repair before publication had joined the bare digits, and every whole number up to 31 passed as
+ * a day (Codex, 2026-12-23, of the corrections).
+ */
+export function ungroundedAdditions(before, after, sources) {
+  const was = writtenFigures(before);
+  const digits = new Set(was.map((f) => f.value));
+  const names = new Set(was.map((f) => figureName({ ...f, whose: "" })));
+  const fresh = writtenFigures(after).filter((f) => !digits.has(f.value) || ((f.kind || f.scale !== 1) && !names.has(figureName({ ...f, whose: "" }))));
+  if (!fresh.length) return [];
+  const missing = new Set(ungroundedNumbers(after, sources).map(Number));
+  return [...new Set(fresh.filter((f) => missing.has(f.value)).map((f) => f.token))];
+}
+
+const MOVES = /(?<![\p{L}])[وفبلسك]{0,2}(?:ال)?(?:((?:ا|[يتن]|م)نخف|[يتن]?خفض|تخفيض|[يتن]?تراجع|متراجع|[يتن]?هبط|هبوط|هابط|(?:ا|[يتن]|م)نكما?ش|[يتن]?تقلص|متقلص|[يتن]?قلص|تقليص|[يتن]?نزل(?!اء)|نزول|[يتن]?خسر(?=[تهو]?(?![\p{L}])))|(?:ا|[يتن]|م)رتف|[يتن]?رفع|[يتن]?صعد|صعود|صاعد|زاد|زياد|[يتن]زيد|[يتن]زداد|ازداد|ازدياد|متزايد|نما(?![\p{L}])|نمت(?![\p{L}])|نمو(?![ذر])|[يت]نمو(?!ي)|[يتن]?قفز|[يتن]?كسب(?=[تهو]?(?![\p{L}])))[\p{L}]*/gu;
+/** «فقد السهم 5%» is a loss; «فقد ارتفع السهم» opens on a particle, so the bare word counts only before what can lose. */
+const LOST = /(?<![\p{L}])(?:[وف]?(?:فقدت|فقدوا|[يت]فقد)(?![\p{L}])|[و]?فقد(?=\s+(?:ال(?!ذي|تي)|سهم|مؤشر|خام|برنت|سعر|عقد)\p{L}*)|[وف]?(?:[يت]?هوى|هوت|[يت]هوي|[يت]?تهاو|(?:ا|[يت])نهار|انهيار|(?:ا|[يت])نزلق|انزلاق)[\p{L}]*)/gu;
+/** How many words of rising and of falling an Arabic text has; «نمو سالب» is a fall. */
+export function movesIn(text) {
+  const out = { up: 0, down: 0 };
+  const t = String(text ?? "").replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/(?<![\p{L}])([وفبلك]{0,2}(?:ال)?)نموا?\s+(?:ال)?(?:سالبا?|سلبيا?)(?![\p{L}])/gu, "$1انكماش");
+  for (const m of t.matchAll(MOVES)) out[m[1] ? "down" : "up"] += 1;
+  out.down += (t.match(LOST) ?? []).length;
+  return out;
+}
+/** Words after which a move says nothing of the figure's own: the pace of one, or one denied. */
+const NO_WAY = /(?<![\p{L}])(?:[وفبل]{0,2}(?:ال)?(?:[يت]?ت?باط[ؤئأا]|[يت]?تسارع)[\p{L}]*|[وف]?(?:لم|لن|لا|ليس|ليست|بدون)(?![\p{L}])|[وفب]?(?:عدم|بدلا)(?![\p{L}])|من دون(?![\p{L}])|دون (?=أن|ان)|[وفبل]{0,2}(?:ال)?وتيرة(?=\s+(?:ال)?(?:نمو|توسع|صعود|ارتفاع|هبوط|تراجع|انكماش)))/u;
+/** A clause that says why or beside what, set between commas: its move is not the figure's after it. */
+const ASIDE = /^\s*[وف]?(?:رغم|برغم|بالرغم|مع|بعد|بسبب|نتيجة|جراء|بفعل|بفضل|وسط|بدعم|بضغط|إثر|عقب|على خلفية|مدفوع|مدعوم|في ظل|بالتزامن|في حين|فيما|بينما|قبل|منذ)/u;
+/** Nouns that stand before what moves («سعر النفط»، «سهم الشركة»): the word after them names it too. */
+const HEADS = /^(?:سعر|اسعار|سهم|اسهم|خام|صافي|اجمالي|قيمة|حجم|عدد|مؤشر|معدل|مستوى|بيان)$/;
+const plainWord = (w) => w.replace(/^[وف]?(?:بال|كال|لل|ال)/, "");
+/** What a clause says moves: the first noun after its word of moving, and the next where that one only leads to it. */
+function movedThing(clause) {
+  const t = clause.replace(/[\u064B-\u0652\u0640«»"]/g, "").replace(/[أإآ]/g, "ا");
+  const at = [t.search(MOVES), t.search(LOST)].filter((i) => i >= 0).sort((a, b) => a - b)[0];
+  if (at === undefined) return [];
+  const words = (t.slice(at).match(/[\p{L}]+/gu) ?? []).slice(1).filter((w) => !/^(?:في|من|الى|عن|على|عند|ب?نسبة|بنحو|نحو|بواقع|قدر\p{L}*|بلغ\p{L}*|حاد\p{L}*|طفيف\p{L}*|سنوي\p{L}*|قد|ان|بمقدار|بقيمة)$/u.test(w)).map(plainWord);
+  return words.length ? words.slice(0, HEADS.test(words[0]) ? 2 : 1) : [];
+}
+/** Which way the words beside a figure send it: the nearest clause before it, in its sentence, that has a word of moving, when all of them go one way; or the noun right after it («20% نمواً»). */
+function wayBeside(before, after) {
+  const clauses = before.split(/[.!؟?](?:\s|$)|\n/).at(-1).split(/[،؛:()]/);
+  for (let i = clauses.length - 1; i >= 0; i -= 1) {
+    const clause = clauses[i];
+    if (i && i < clauses.length - 1 && ASIDE.test(clause)) continue;
+    const { up, down } = movesIn(clause);
+    if (NO_WAY.test(clause.replace(/[\u064B-\u0652\u0640]/g, ""))) return { way: 0, of: [] };
+    if (up || down) return { way: up && down ? 0 : up ? 1 : -1, of: movedThing(clause) };
+  }
+  const noun = after.match(/^\s*(?:%|(?:في|ب)\s?الم(?:ئة|ائة))?\s*([\p{L}\p{M}]+)([^.،؛\n]*)/u);
+  if (noun && /^(?:نمو|ارتفاع|زيادة|صعود|تراجع|انخفاض|هبوط|انكماش|تقلص)/.test(noun[1])) { const { up } = movesIn(noun[1]); return { way: up ? 1 : -1, of: movedThing(noun[1] + noun[2]) }; }
+  return { way: 0, of: [] };
+}
+/**
+ * Whether two figures go opposite ways, of the same thing as far as their clauses name one: «ارتفعت الخسائر» and «خسرت
+ * الشركة» are one news, and so are a level come down to and a rise of as much («يقلّص مكاسبه إلى 17%»، «بارتفاع 17%»).
+ */
+export const turned = (a, b) => a.way * b.way < 0 && (sameThing(a, b) || (a.level === b.level && (!a.of.length || !b.of.length)));
+export const sameThing = (a, b) => a.of.some((x) => b.of.some((y) => x.startsWith(y) || y.startsWith(x)));
+/** Whether two figures are one figure said alike: a minus sign may give way to a word of falling («−0.1%», «تراجع 0.1%»), and a rise is never a fall. */
+export const sameFigure = (a, b) => figureName({ ...a, minus: false }) === figureName({ ...b, minus: false }) && (a.minus === b.minus || (a.way < 0 && b.way < 0)) && !turned(a, b);
+/** Whether a rewording turned a rise into a fall or the reverse: a word of one way gone and one of the other come in. */
+export function movesTurned(before, after) {
+  const [a, b] = [movesIn(before), movesIn(after)];
+  return (b.up < a.up && b.down > a.down) || (b.up > a.up && b.down < a.down);
 }
 
 /** Whether «`count` + its scale word» is `whole` as the desks round it: 455,758 is «456 ألف», never «456 مليون». */
@@ -519,6 +719,8 @@ export function ungroundedNumbers(text, sources, { ignoreYears = true, everyFigu
   const stated = sources.some((s) => /\b(?:thousands|millions|billions|000s?)\b|\((?:000|mn|m|bn)\)|بال?آلاف|بال?ملايين|بال?مليون|بال?ألف|ألف (?:ريال|جنيه|درهم|دينار|دولار)/i.test(String(s ?? "")));
   const readings = (v) => (stated || v < 10000 || v % 1000 === 0 ? [v, v * 1e3, v * 1e6, v * 1e9] : [v]);
   const wrongScale = new Set(scaledCounts(text).filter((c) => !direct.has(c.token) && !values.some((v) => readings(v).some((r) => roundsTo(c, r)))).map((c) => c.token));
+  const inUnits = writtenFigures(text).filter((f) => f.kind || f.scale !== 1);
+  const otherwise = (value) => { const same = inUnits.filter((f) => f.value === value); return same.length > 0 && same.every((f) => saidOtherwise(f, sources)); };
   for (const n of extractNumbers(text)) {
     const value = Number(n);
     if (!Number.isFinite(value)) continue;
@@ -529,7 +731,7 @@ export function ungroundedNumbers(text, sources, { ignoreYears = true, everyFigu
     // A zero is no figure to find: a series' «0» is often a source's «unchanged» or «flat».
     if (everyFigure && value === 0) continue;
     if (wrongScale.has(n) && !thresholds.has(n)) {
-      missing.push(n);
+      if (!otherwise(value)) missing.push(n);
       continue;
     }
     if (expanded.has(n) || expanded.has(String(value)) || thresholds.has(n)) continue;
@@ -538,7 +740,7 @@ export function ungroundedNumbers(text, sources, { ignoreYears = true, everyFigu
       const pv = Number(p);
       return Number.isFinite(pv) && pv !== 0 && Math.abs(pv - value) / Math.abs(pv) < 0.005;
     });
-    if (!tolerant) missing.push(n);
+    if (!tolerant && !otherwise(value)) missing.push(n);
   }
   return [...new Set(missing)];
 }

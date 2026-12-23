@@ -23,8 +23,9 @@
 import { chat } from "./llm.mjs";
 import { correctionIssue, quoteFound, verifyStory } from "./factcheck.mjs";
 import { WRITER_SYSTEM } from "./write.mjs";
-import { arabicRatio, normalizeDigits, refersBack, sentenceUnits, ungroundedNumbers, writeJsonAtomic } from "./util.mjs";
+import { arabicRatio, refersBack, sentenceUnits, ungroundedAdditions, writeJsonAtomic } from "./util.mjs";
 import { fixNames } from "./copydesk.mjs";
+import { figureCells, ungroundedCells } from "./verify.mjs";
 import { sizeCheck } from "./sizecheck.mjs";
 
 export const MAX_REPAIRS = 3;
@@ -46,7 +47,6 @@ export const checkSourcesOf = (sources) =>
 
 const FIELDS = ["title", "subtitle", "lede", "whyItMatters", "body"];
 const sentencesOf = (t) => String(t ?? "").split(/(?<=[.؟!])\s+|\n+/).map((s) => s.trim()).filter(Boolean);
-const numbersOf = (t) => (normalizeDigits(String(t ?? "")).match(/\d[\d.,]*\d|\d/g) ?? []).map((n) => n.replace(/[.,]+$/, "").replace(/,(?=\d{3}(?!\d))/g, ""));
 const prose = (d) => [...FIELDS.map((f) => d[f] ?? ""), ...(d.keyFacts ?? []).map((k) => `${k.label} ${k.value}`)].join("\n");
 const heads = (t) => (String(t ?? "").match(/^## .*$/gm) ?? []).length;
 const short = (error) => String(error?.message ?? error).split("\n")[0].slice(0, 160);
@@ -111,9 +111,14 @@ ${tableWrong ? `The table's wrong cells are fixed in "table": the same columns a
     }
   }
   const tableText = (d) => (tableWrong ? (d.table?.rows ?? []).flat().join("\n") : "");
-  const had = new Set(numbersOf(`${prose(before)}\n${tableText(before)}`));
-  const added = [...new Set(numbersOf(`${prose(after)}\n${tableText(after)}`).filter((n) => !had.has(n)))];
-  const ungrounded = added.length ? ungroundedNumbers(added.join(" "), sources.map((s) => `${s.title}\n${s.text}`)) : [];
+  // Read where they stand, with their units: joined as bare digits, a repair's «27%» passed for a day of the month
+  // (2026-12-23). A changed cell that is a figure and nothing else is held whatever its size: its unit is the column's.
+  const grounds = sources.map((s) => `${s.title}\n${s.text}`);
+  const hadCells = tableWrong ? figureCells(draft.table) : [];
+  const ungrounded = [...new Set([
+    ...ungroundedAdditions(`${prose(before)}\n${tableText(before)}`, `${prose(after)}\n${tableText(after)}`, grounds),
+    ...(cells ? ungroundedCells(figureCells(after.table).filter((cell) => !hadCells.includes(cell)), grounds) : []),
+  ])];
   if (ungrounded.length) problems.push(`figures that stand in no source: ${ungrounded.join(", ")}`);
   if (heads(before.body) !== heads(after.body)) problems.push("the subheads changed");
   if (arabicRatio(after.body) < 0.5) problems.push("the body is not Arabic");

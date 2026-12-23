@@ -16,7 +16,7 @@
  */
 import { chat, reusedSystem } from "./llm.mjs";
 import { EDITORIAL_CRAFT } from "./editorial.mjs";
-import { arabicRatio, normalizeDigits, roundsTo, scaledCounts, wordCount } from "./util.mjs";
+import { arabicRatio, figureName, movesIn, normalizeDigits, roundsTo, sameThing, scaledCounts, turned, wordCount, writtenFigures } from "./util.mjs";
 import { fixNames } from "./spellings.mjs";
 import { ARAB_OUTLET_NAMES, BANNED, WRITER_ONLY, contentWords, styleIssues } from "./style.mjs";
 
@@ -289,6 +289,34 @@ export function fieldGuard(field, before, after, { floor } = {}) {
   return { ok: true };
 }
 
+/** Words by which a sentence says a figure is a fall or below zero, so that its minus sign may go. */
+const BELOW_ZERO = /خسار|خسائر|عجز|سالب|سلبي|دون الصفر|تحت الصفر/;
+/**
+ * A figure of the story that a rewrite gives another meaning, or null: the same digits as a percentage where the story
+ * has points, in millions where it has none, with a minus it never had, or rising where the story has it only fall. The guard had read digits alone, so all of these passed (2026-12-23, found
+ * beside Codex's report on the language fix). Each needs the story to say the contrary: a figure it prints anywhere without
+ * a unit, or in sentences that go both ways, decides nothing.
+ */
+export function changedMeaning(before, after) {
+  const told = writtenFigures(before);
+  // «ارتفعت المبيعات 20% وتراجعت الأرباح 10%» come back with the two figures in each other's place.
+  const changedPlaces = (f, own) => own.every((o) => o.way * f.way < 0) && told.some((g) => g.kind === f.kind && g.value !== f.value && sameThing(g, f) && now.some((h) => h.value === g.value && own.some((o) => sameThing(h, o))));
+  const clash = (f, o) => f.scale !== o.scale || (f.kind && o.kind && f.kind !== o.kind && !(/^(?:points|point|basis)$/.test(f.kind) && /^(?:points|point|basis)$/.test(o.kind) && [f.kind, o.kind].includes("point"))) || (f.whose && o.whose && f.whose !== o.whose);
+  const now = writtenFigures(after);
+  for (const f of now) {
+    const own = told.filter((o) => o.value === f.value);
+    if (!own.length) continue;
+    if ((f.kind || f.scale !== 1) && own.every((o) => (o.kind || o.scale !== 1) && clash(f, o))) return `${figureName(own[0])} → ${figureName(f)}`;
+    if (f.minus && own.every((o) => !o.minus && o.way >= 0)) return `${figureName(own[0])} → ${figureName(f)}`;
+    if ((f.kind || f.scale !== 1) && f.way && (own.every((o) => turned(o, f)) || changedPlaces(f, own))) return `${figureName(own[0])}: a ${f.way > 0 ? "fall" : "rise"} told as a ${f.way > 0 ? "rise" : "fall"}`;
+  }
+  for (const s of sentencesOf(after)) {
+    const bare = writtenFigures(s).filter((f) => f.kind || f.scale !== 1).find((f) => !f.minus && told.some((o) => o.value === f.value) && told.filter((o) => o.value === f.value).every((o) => o.minus));
+    if (bare && !movesIn(s).down && !BELOW_ZERO.test(s)) return `−${figureName(bare)} → ${figureName(bare)}`;
+  }
+  return null;
+}
+
 const STORY_FIELDS = ["title", "subtitle", "lede", "whyItMatters", "body"];
 const storyText = (d) => STORY_FIELDS.map((f) => String(d[f] ?? "")).join("\n");
 
@@ -342,6 +370,11 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
     const invented = [...misScaled, ...tokens.filter((t) => !known(t, tokens)), ...latinTokens(after).filter((t) => !had.latin.has(t)), ...dualsOf(after).filter((t) => !had.duals.has(t))];
     if (invented.length) {
       rejected.push({ field: f, reason: `numbers changed (${[...new Set(invented)].slice(0, 4).join("، ")})`, proposal: f === "body" ? undefined : after });
+      continue;
+    }
+    const turned = changedMeaning(before, after);
+    if (turned) {
+      rejected.push({ field: f, reason: `a figure changed its meaning (${turned})`, proposal: f === "body" ? undefined : after });
       continue;
     }
     accepted[f] = after;

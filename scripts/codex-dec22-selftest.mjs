@@ -170,7 +170,7 @@ await check("a story's place is the first part of the live front page that links
   await check("no name of the desk's page is a function and a variable at once", functions.filter((n) => variables.includes(n)), []);
   const link = app.match(/^var link=(function\(u\)\{.*\});?$/m)?.[1];
   await check("a source that is a story of ours opens on the live site", () => { const f = Function("LIVE_URL", `return ${link.replace(/;$/, "")}`)("https://live.example"); return ["/articles/oil/", "https://a.example/x", "javascript:alert(1)", "//evil.example/"].map(f); }, ["https://live.example/articles/oil/", "https://a.example/x", "#", "#"]);
-  await check("the review setting shows the cloud's own, and a message filtered out of sight stays unread (source lines)", has("scripts/newsroom/app.js", "if (REVIEW_SHOWN !== review)", "if(topic&&MSGS.messages.some(", /msgsShown\(\);msgBadge\(\)/), []);
+  // The review setting and the unread messages were held here by their source lines; desk-page-selftest.mjs runs them.
 }
 await check("the cloud is given the thinking budget the desk sets, in every step that calls the model", (source(".github/workflows/newsroom.yml").match(/KHAZENDAR_THINKING_BUDGET: \$\{\{ vars\.KHAZENDAR_THINKING_BUDGET \|\| '-1' \}\}/g) ?? []).length, 3);
 
