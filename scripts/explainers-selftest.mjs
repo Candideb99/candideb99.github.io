@@ -6,13 +6,16 @@
  */
 import { readFileSync } from "node:fs";
 import { assumedResults, contributions, diagramFaults, groundWorked, lessonResults, normalizeDiagram, normalizeWorked, pointsTold, workedRefusal } from "../pipeline/lib/lesson.mjs";
-import { cutToSources, programmaticChecks } from "../pipeline/lib/verify.mjs";
+import { cutToSources, programmaticChecks, sumsIn } from "../pipeline/lib/verify.mjs";
 import { structural, styleIssues, titleEcho } from "../pipeline/lib/style.mjs";
 import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { olderNews } from "../pipeline/lib/article.mjs";
+import { keepDataChart, writeWeekly } from "../pipeline/lib/write.mjs";
+import { marketWeek } from "../pipeline/lib/weekly.mjs";
+import { figuresInStories } from "../pipeline/lib/select.mjs";
 import { buildDataChart, halfYears, readBis } from "../pipeline/lib/datacharts.mjs";
 import { drawFigure, partsInPoints } from "../src/lib/figures.mjs";
-import { workingOf } from "../src/lib/worked.mjs";
+import { counted, workingOf } from "../src/lib/worked.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
 
 let failed = 0;
@@ -142,6 +145,73 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
     [normalizeWorked(price(94, 92))?.result.value, normalizeWorked(price(94.37, 92)), normalizeWorked({ ...price(94, 92, { assumed: true }), hypothetical: false })], [2, null, null]);
 }
 
+// ------------------------------------------------------------------ an example worked on in a later section
+// The Saudi expropriation lesson of 2026-12-23: a house of a million riyals supposed in one section, what its owner is paid
+// and keeps in the next, and a figure of the two, all "in no source". The text lost its amounts, the page its figure.
+{
+  const sources = [{ url: "https://x.com/a", title: "نزع الملكية", text: "تحتسب اللائحة التعويض بالقيمة السوقية مضافاً إليها 20% من هذه القيمة." }];
+  const opened = "## الأول\n\nولنأخذ مثالاً مفترضاً: بيت قيمته السوقية مليون ريال، ولا يقبل صاحبه أن يبيعه بأقل من 1.15 مليون ريال.\n\n## الثاني\n\n";
+  const piece = (body, diagram = null) => ({ title: "لماذا يحصل المالك على 20% فوق سعر السوق؟", subtitle: "", lede: "تحتسب اللائحة التعويض بالقيمة السوقية مضافاً إليها 20%.", body, keyFacts: [], worked: null, diagram });
+  const faults = (body) => programmaticChecks(piece(body), sources, { explainer: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).length + (cutToSources(piece(body), sources, { news: false, explainer: true })?.cut.length ?? 0);
+  const workedOn = `${opened}فإذا عُوّض بمليون ريال خسر 150 ألف ريال. ومع زيادة الـ20% يتسلم 1.2 مليون ريال، فيبقى له 50 ألفاً.`;
+  check("an example's own sums are said in the next section", faults(workedOn), 0);
+  check("a wrong sum, a count of homes, an amount repeated alone, a report and a price that moved are claims still",
+    ["ومع زيادة الـ20% يتسلم 1.3 مليون ريال.", "وستنزع الهيئة ملكية 150 ألف وحدة سكنية.", "ويباع البيت في الرياض بنحو 1.15 مليون ريال.", "وبلغ متوسط التعويض 1.2 مليون ريال، بحسب الهيئة.", "وارتفع متوسط الأسعار إلى 1.2 مليون ريال."].map((s) => faults(opened + s)), [2, 2, 2, 2, 2]);
+  const gap = (low, high, unit) => ({ type: "gap", title: "سعر السوق وما يُدفع", caption: "الزيادة", section: 1, unit, low: "سعر السوق", high: "التعويض", points: [{ label: "البيت", low, high, gap: high - low }] });
+  const drawn = (g) => { const d = piece(workedOn, g); programmaticChecks(d, sources, { explainer: true }); return d.diagram && Boolean(d.diagram.supposed); };
+  check("the example's two amounts are drawn and marked as supposed; another amount and a rate are not", [gap(1000000, 1200000, "ريال"), gap(1, 1.2, "مليون ريال"), gap(1000000, 1350000, "ريال"), gap(10, 12, "%")].map(drawn), [true, true, null, null]);
+}
+
+// The review of the same night, each case one it walked through the first version of the rule.
+{
+  const sources = [{ url: "https://x.com/a", title: "نزع الملكية", text: "تحتسب اللائحة التعويض بالقيمة السوقية مضافاً إليها 20% من هذه القيمة. ويعمل في القطاع 30% من السكان و70% من الشركات، والمؤشر عند 100." }];
+  const opened = "## الأول\n\nولنفترض أن بيتاً قيمته السوقية مليون ريال، ولا يقبل صاحبه بأقل من 1.15 مليون ريال، وتضاف إليه 20%.\n\n## الثاني\n\n";
+  const piece = (body, diagram = null) => ({ title: "لماذا يحصل المالك على 20% فوق سعر السوق؟", subtitle: "", lede: "تحتسب اللائحة التعويض بالقيمة السوقية مضافاً إليها 20%.", body, keyFacts: [], worked: null, diagram });
+  const refused = (body) => programmaticChecks(piece(body), sources, { explainer: true }).issues.some((i) => i.startsWith("أرقام لا تظهر"));
+  check("an example's sum told as the world's is refused: a sale, an estimate, a source, a year, another currency, a contrast", [
+    "ويباع البيت المتوسط في الرياض بنحو 1.2 مليون ريال، ويدفع المشتري 150 ألف ريال رسوماً.", "وتقدّر الهيئة متوسط السعر بنحو 1.2 مليون ريال.", "ويبلغ متوسط السعر 1.2 مليون ريال وفقا للهيئة.",
+    "وفي 2025 دفع المشترون 1.2 مليون ريال في المتوسط.", "ويشتري المصنع في مثالنا إسمنتاً بنحو 1.2 مليون دولار شهرياً.", "وعلى خلاف المثال المفترض، يباع البيت المتوسط بنحو 3.7 مليون ريال، وترتفع الأسعار 14% سنوياً.",
+    "وفي المثال المفترض يتسلم المالك 1.35 مليون ريال.", "ويتسلم المالك في مثالنا 1.2 مليون ريال. وبنت الهيئة 1,200 وحدة."].map((s) => refused(opened + s)), Array(8).fill(true));
+  check("the example named, or a condition, and what follows in its paragraph, are the example's", [
+    "وفي مثالنا يتسلم المالك 1.2 مليون ريال، فيبقى له 50 ألفاً.", "ويعوَّض المالك في المثال بـ1.2 مليون ريال.", "فإذا عُوّض بمليون ريال خسر 150 ألف ريال. ومع زيادة الـ20% يتسلم 1.2 مليون ريال."].map((s) => refused(opened + s)), [false, false, false]);
+  check("a day of يناير, a length, a count of workers and a number said in words are no amounts", sumsIn("في 15 يناير قيس 20 سنتيمتراً، ويعمل ألف عامل، ومعه خمسين ألف ريال ومليون ونصف مليون ريال، ودفع ١٫٢ مليون ريال").map((a) => [a.value, a.money]), [[1200000, "ريال"]]);
+  const parts = (unit, whole, a, b) => ({ type: "parts", title: "الثمن وما يتكون منه", caption: "الرسوم", section: 1, unit, whole: { label: "الثمن", value: whole }, parts: [{ label: "الأرض", value: a }, { label: "البناء", value: b }] });
+  const lira = "## الأول\n\nولنفترض أن سلعة تكلف 100 ليرة، منها 30 ليرة أجور و70 ليرة لما عداها.";
+  const mark = (body, g) => { const d = piece(body, g); programmaticChecks(d, sources, { explainer: true }); return d.diagram && Boolean(d.diagram.supposed); };
+  check("a figure of the example is marked though its numbers stand in the stories as rates; barrels, points and another currency are not its unit", [mark(lira, parts("ليرة", 100, 30, 70)), mark(lira, parts("مليون برميل", 109, 39, 70)), mark(lira, parts("نقطة أساس", 109, 39, 70)), mark(opened, { type: "gap", title: "السعران", caption: "", section: 1, unit: "مليون دولار", low: "السوق", high: "التعويض", points: [{ label: "البيت", low: 1, high: 1.2 }] })], [true, null, null, null]);
+  const first = piece(lira, parts("ليرة", 100, 30, 70));
+  programmaticChecks(first, sources, { explainer: true });
+  programmaticChecks({ ...first, body: "## الأول\n\nنص بلا مثال." }, sources, { explainer: true });
+  check("a copy checked without the example leaves the draft's figure its mark", first.diagram?.supposed, true);
+  const chained = cutToSources(piece("## الأول\n\nولنفترض أن بيتاً ثمنه مليون ريال.\n\n## الثاني\n\nوفي مثالنا يدفع المشتري رسماً نسبته 7%. فيصبح ثمنه عليه 1.07 مليون ريال. والرسم على المشتري."), sources, { news: false, explainer: true });
+  check("a cut goes on until nothing hangs on what it took", [chained?.cut.length, chained?.draft.body.endsWith("والرسم على المشتري.")], [2, true]);
+}
+
+// ------------------------------------------------------------------ an effect told for each 10%, on a rise of 30%
+// Turkey's minimum wage, 2026-12-23: «1.2 × 3» was refused (no story prints 3), and with it the answer, 2.4 to 3.6 points; so was
+// the drawing of the lesson's own example, a cost of 109 lira made of 39 and 70.
+{
+  const texts = ["رفعت تركيا الحد الأدنى للأجور 30%. وخلصت دراسة إلى أن كل زيادة نسبتها 10% ترفع التضخم بما يتراوح بين 0.8 و1.2 نقطة مئوية. وتموّل البنوك بسعر 39%."];
+  const sum = (more = {}) => ({ title: "ما تضيفه الزيادة إلى التضخم", formula: "الأثر = 1.2 × 3", op: "scaled", terms: [{ label: "أثر كل 10%", value: 1.2, unit: "نقطة مئوية" }, { label: "الزيادة التي قُدِّر لها", value: 10, unit: "%" }, { label: "الزيادة المقررة", value: 30, unit: "%" }], result: { label: "ما يضاف إلى التضخم", unit: "" }, vary: [0.8], section: 3, ...more });
+  const held = groundWorked(normalizeWorked(sum()), texts).worked;
+  check("the effect on the rise that happened, both ends of the study's range, and its working", [held?.result, held?.vary, workingOf(held)], [{ label: "ما يضاف إلى التضخم", unit: "نقطة مئوية", value: 3.6 }, [{ value: 0.8, result: 2.4 }], "1.2 × 30 ÷ 10 = 3.6"]);
+  check("both results may be said in the text; an end of the range no story gives is not printed", [lessonResults(held), groundWorked(normalizeWorked(sum({ vary: [0.5] })), texts).worked?.vary ?? null], [[3.6, 2.4], null]);
+  check("a step and a change in two units are refused, and «× 3» is told its form", [normalizeWorked(sum({ terms: sum().terms.map((x, i) => (i === 2 ? { ...x, unit: "ليرة" } : x)) })), /scaled/.test(groundWorked(normalizeWorked(sum({ op: "product", vary: null, terms: [sum().terms[0], { label: "عدد الأمثال", value: 3, unit: "" }] })), texts).reason ?? "")], [null, true]);
+  const times = (effect, step, taken, unit = "نقطة مئوية") => { const w = normalizeWorked(sum({ vary: null, terms: [{ label: "الأثر", value: effect, unit }, { label: "لكل", value: step, unit: "%" }, { label: "الفعلي", value: taken, unit: "%" }] })); return w && workingOf(w); };
+  check("the line it prints is true, and the step is not said twice", [times(5, 10, 25), times(3, 10, 45), times(1.2, 10, 30, "نقطة مئوية لكل 10%"), normalizeWorked(sum({ terms: [{ label: "الأثر", value: 1.2, unit: "نقطة مئوية لكل 10%" }, ...sum().terms.slice(1)] }))?.result.unit], ["5 × 25 ÷ 10 = 12.5", "3 × 45 ÷ 10 = 13.5", "1.2 × 30 ÷ 10 = 3.6", "نقطة مئوية"]);
+  const inBasis = ["رفعت تركيا الحد الأدنى للأجور 30%، وترفع كل زيادة قدرها 10% التضخم ما بين 80 و120 نقطة أساس."];
+  check("a range in basis points keeps its other end; a title that says an end no story gives is refused with it", [groundWorked(normalizeWorked(sum()), inBasis).worked?.vary, groundWorked(normalizeWorked(sum({ vary: [0.5], title: "من 1.5 إلى 3.6 نقطة" })), texts).worked], [[{ value: 0.8, result: 2.4 }], null]);
+  const carried = normalizeWorked({ title: "ما يبقى للتاجر", formula: "الربح = سعر البيع − سعر الشراء − كلفة النقل", op: "difference", terms: [{ label: "برنت", value: 93.63, unit: "دولار" }, { label: "الأمريكي", value: 84.43, unit: "دولار" }, { label: "النقل", value: 8, unit: "دولار", assumed: true }], result: { label: "ربح البرميل", unit: "دولار" } });
+  check("a margin after two costs is one difference of three terms", [carried?.result.value, carried && workingOf(carried)], [1.2, "93.63 − 84.43 − 8 = 1.2"]);
+  const body = "## الأول\n\nولنفترض أن سلعة تكلف 100 ليرة، منها 30 ليرة أجور و70 ليرة لكل ما عداها. إذا ارتفعت الأجور 30% صارت 39 ليرة، فتبلغ الكلفة 109 ليرات.";
+  const drawn = (whole, wages, unit = "ليرة") => {
+    const d = { title: "هل ترفع الزيادة الأسعار بالقدر نفسه؟", subtitle: "", lede: "رفعت تركيا الحد الأدنى للأجور 30%.", body, keyFacts: [], worked: null, diagram: { type: "parts", title: "كلفة السلعة بعد الزيادة", caption: "تزيد الأجور وحدها", section: 1, unit, whole: { label: "الكلفة", value: whole }, parts: [{ label: "الأجور", value: wages }, { label: "ما عداها", value: whole - wages }] } };
+    programmaticChecks(d, [{ url: "https://x.com/a", title: "الأجور", text: texts[0] }], { explainer: true });
+    return d.diagram && Boolean(d.diagram.supposed);
+  };
+  check("the example's cost is drawn from its parts; other amounts and percentages are not", [drawn(109, 39), drawn(120, 45), drawn(109, 39, "%")], [true, null, null]);
+}
+
 // ------------------------------------------------------------------ material and data
 {
   const story = (slug, days, importance = 6, more = {}) => ({ slug, kind: "news", publishedAt: new Date(Date.UTC(2026, 11, 19) - days * 86400000).toISOString(), quality: { importance }, ...more });
@@ -155,13 +225,111 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   check("half-years back from the last month both have", halfYears(read, ["JP", "US"]), ["2026-05", "2026-11"]);
 }
 
+// ------------------------------------------------------------------ an analysis argued from figures, not from guesses
+// 2026-12-23: the drones and the missile-warning radar (two figures, nine guesses in 544 words), and the Egyptian subsidy, whose last
+// section was three possible futures.
+{
+  const story = "بلغ معدل الفقر 36.6% في 2023-2024 بعد 33.5% في البحث السابق، وقدّره الجهاز بنحو 46.9% من دون الدعم. ".repeat(9);
+  const about = (body) => (styleIssues({ title: "الدعم يحدّ من الفقر في مصر", subtitle: "", lede: "ارتفع معدل الفقر في مصر إلى 36.6%.", body, keyFacts: [], whyItMatters: "" }, { kind: "analysis" }).warnings ?? []).map((w) => (/عبارات ترجيح/.test(w) ? "guesses" : /جمل تبدأ بشرط/.test(w) ? "conditions" : null)).filter(Boolean);
+  const guesses = "وقد يعجز الرادار عن رصد المسيّرات. وربما تحتاج المواقع إلى وسائل أقرب. ويُرجَّح أن ترتفع الكلفة. وقد تبقى الحقول مكشوفة. ومن المحتمل أن تتأخر الصفقة. وقد يتغير الطلب.";
+  const forks = "## ثلاثة مسارات\n\nإذا رُبطت التحويلات بأسعار الغذاء احتفظت الأسر بقدرتها. وإذا رُبطت بالتضخم العام توقفت النتيجة على الفجوة. أما إذا بقيت ثابتة خفضت الأسر إنفاقها.";
+  check("six guesses in a short argument go back; the same figures without them do not", [about(`${story}\n\n${guesses}`), about(story)], [["guesses"], []]);
+  check("one or two guesses, and «قد» before a past verb, are a writer's own", about(`${story}\n\nوقد أعلن الجهاز الأرقام، وقد ترتفع النسبة إن زاد الغلاء. وقد بلغ التضخم ذروته، وقد تراجع بعدها، وقد تجاوزت الأسعار ضعفها، وقد تقلص الدعم، وقد تضاعفت الكلفة.`), []);
+  const opening = (lede) => programmaticChecks({ title: "صعود الليرة السورية يرفع قيمة إيرادات «زين» المنتظرة وكلفة إنفاقها المحلي", subtitle: "", lede, body: story, whyItMatters: "", keyFacts: [] }, [], { analysis: true }).warnings.filter((w) => /مقدمة التحليل/.test(w)).length;
+  check("an opening of the week's facts goes back for the argument; one that says it stays", [
+    "وقّعت «زين سورية» الثلاثاء رخصة المشغّل الثاني باستثمارات معلنة تتجاوز 800 مليون دولار، من دون موعد نهائي لإطلاق خدماتها. وجاء التوقيع بعد أيام من هبوط الدولار في السوق الموازية من نحو 158 ليرة إلى 138 ليرة للمبيع السبت.",
+    "وقّعت «زين سورية» الثلاثاء رخصة المشغّل الثاني بعد أيام من صعود الليرة السورية. ويزيد صعودها ما ستساويه إيرادات الشركة بالدولار، لكنه يرفع منذ الآن كلفة كل ما تنفقه محلياً."].map(opening), [1, 0]);
+  const past = "وقد نما الاقتصاد. وقد نشرت الهيئة الأرقام. وقد تحسّن الدخل. وقد تبيّن الأثر. وقد تغيّر المؤشر. وفقد نحو 5% من قيمته. وقد تعافى الطلب. وقد نجحت الخطة.";
+  check("verbs in the past are told, not guessed; «إذاً» and «إنّ» open no condition", [about(`${story}\n\n${past}`), about(`${story}\n\n## قسم\n\nإذاً، ارتفع المعدل. إنّ تراجع الدخل واضح. وإن تكلفة الغذاء زادت كثيراً.`)], [[], []]);
+  check("a section of possible futures goes back; one condition does not", [about(`${story}\n\n${forks}`), about(`${story}\n\nإذا رُبطت التحويلات بأسعار الغذاء احتفظت الأسر بقدرتها.`)], [["conditions"], []]);
+  check("the figures an analysis rests on stand in its stories", figuresInStories(["معدل الفقر 36.6%", "46.9%", "46.9%", "12.4%", "ارتفاع كبير"], [{ title: "الفقر", body: story, keyFacts: [] }]), ["معدل الفقر 36.6%", "46.9%"]);
+  check("one figure under two names is one, and a scale the story does not write is another figure", figuresInStories(["معدل الفقر 36.6%", "نسبة الفقر 36.6%", "38 مليار فقير", "38 مليون فقير"], [{ title: "الفقر 36.6%", body: "ويبلغ عدد الفقراء 38 مليون فقير." }]), ["معدل الفقر 36.6%", "38 مليون فقير"]);
+}
+
+// ------------------------------------------------------------------ an analysis works out its own differences
+// Basra, 2026-12-23: the drop in shipments that eats the day's gain, its one argument from figures, was cut as "in no source", and
+// «وبالحساب نفسه لا يمحوها إلا…» stood on the page with no sum before it.
+{
+  const sources = [{ url: "https://x.com/b", title: "برنت", text: "صعد برنت إلى 93.63 دولار للبرميل، من 90.61 دولار عند الإغلاق السابق، وزاد نحو 10 دولارات خلال أسبوع. وارتفع معدل الفقر إلى 36.6% من 33.5%." }];
+  const piece = (body) => ({ title: "هجمات البصرة تهدد مكسب العراق", subtitle: "", lede: "صعد برنت إلى 93.63 دولار للبرميل.", body, whyItMatters: "", keyFacts: [] });
+  const refused = (body) => programmaticChecks(piece(body), sources, { analysis: true }).issues.some((i) => i.startsWith("أرقام لا تظهر"));
+  check("a difference and a percentage of two of the stories' figures stand when the paragraph prints all three", [
+    "وصعد السعر من 90.61 إلى 93.63 دولار، أي 3.02 دولار.", "فالسعر صعد من 90.61 دولار إلى 93.63 دولار، ويمحو المكسب تراجع في الشحنات نسبته 3.2%.", "وارتفع المعدل من 33.5% إلى 36.6%، أي 3.1 نقطة مئوية."].map(refused), [false, false, false]);
+  check("a wrong one, one whose figures stand in another paragraph, a mix of kinds and an invented base do not", [
+    "فالسعر صعد من 90.61 دولار إلى 93.63 دولار، ويمحو المكسب تراجع نسبته 4.7%.", "وصعد السعر من 90.61 دولار إلى 93.63 دولار.\n\nويمحو المكسب تراجع نسبته 3.2%.", "وارتفع المعدل من 33.5% إلى 36.6%، أي 3.1 دولار.", "وصعد السعر من 88.20 دولار إلى 93.63 دولار، أي 5.43 دولار."].map(refused), [true, true, true, true]);
+  // Amounts of a thing, a share and a multiple (the second test piece of that night, on Majnoon and West Qurna 2).
+  const oil = [{ url: "https://x.com/o", title: "حقول العراق", text: "ينتج العراق 4.5 مليون برميل يومياً ويسعى إلى 10 ملايين. وتبلغ طاقة الحقلين 1.8 مليون برميل يومياً. ويملك الأسطول 56 طائرة، ومنها 15 طائرة مستأجرة، وفي الميناء 9 ناقلات. وبلغت الإيرادات 3.2 مليار دولار ثم 4.1 مليار دولار." }];
+  const lost = (body) => programmaticChecks({ ...piece(body), title: "حقلان لا يكفيان العراق", lede: "تبلغ طاقة الحقلين 1.8 مليون برميل يومياً." }, oil, { analysis: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).map((i) => i.match(/المصادر: ([^ء-ي]+)\./)?.[1]);
+  check("so do an amount of oil or planes, one whose unit is left out, a share, a multiple and the step after", [
+    "يحتاج العراق للانتقال من 4.5 مليون برميل يومياً إلى 10 ملايين إلى 5.5 مليون إضافية. ويعطي الحقلان 1.8 مليون برميل يومياً، فيبقى نحو 3.7 مليون.", "وتعادل طاقة الحقلين، وهي 1.8 مليون برميل يومياً، 40% من 4.5 مليون برميل تنتجها البلاد.",
+    "ومن 56 طائرة تستأجر الشركة 15 طائرة، فتملك 41 طائرة.", "وزادت الإيرادات من 3.2 مليار دولار إلى 4.1 مليار، أي 0.9 مليار دولار.", "والهدف، وهو 10 ملايين برميل يومياً، يعادل 5.6 أضعاف طاقة الحقلين البالغة 1.8 مليون برميل."].map(lost), [[], [], [], [], []]);
+  check("a wrong one, a thing taken from another and barrels told in dollars do not", ["ويعطي الحقلان 1.8 مليون برميل يومياً من 10 ملايين، فيبقى نحو 7.6 مليون برميل.", "وفي الأسطول 56 طائرة، وفي الميناء 15 ناقلة، والفارق 41.5 طائرة.", "ومن 10 ملايين برميل يعطي الحقلان 1.8 مليون برميل، والباقي 8.2 مليون دولار."].map((b) => lost(b).length), [1, 1, 1]);
+  const cut = cutToSources(piece("ويمحو المكسب تراجع نسبته 4.7% في الشحنات.\n\nأما الأسبوع فهامشه أوسع. وبالحساب نفسه لا يمحوه إلا تراجع أكبر. والسعر عند 93.63 دولار."), sources, { news: false, analysis: true });
+  const same = cutToSources(piece("ويمحو المكسب تراجع نسبته 4.7% في الشحنات. ويسهل على بغداد تأخير الناقلات. وبالحساب نفسه يحتاج الأسبوع إلى تراجع أكبر. والسعر عند 93.63 دولار."), sources, { news: false, analysis: true });
+  const method = cutToSources(piece("ويمحو المكسب تراجع نسبته 4.7% في الشحنات.\n\nوبالطريقة نفسها هوجمت ناقلة ثانية. والسعر عند 93.63 دولار."), sources, { news: false, analysis: true });
+  check("in its own paragraph too; «وبالطريقة نفسها» is no sum", [same?.draft.body.trim(), method?.draft.body.trim()], ["ويسهل على بغداد تأخير الناقلات. والسعر عند 93.63 دولار.", "وبالطريقة نفسها هوجمت ناقلة ثانية. والسعر عند 93.63 دولار."]);
+  check("«وبالحساب نفسه» goes with the sum it points to", cut?.draft.body.trim(), "أما الأسبوع فهامشه أوسع. والسعر عند 93.63 دولار.");
+}
+
+// ------------------------------------------------------------------ a value and its unit, as Arabic counts
+// The lesson on Iraq's contracts, 2026-12-23: «10 مليون برميل يومياً» in the sum under «10 ملايين» in the text, and «2,130» over «2130».
+check("a value's unit is counted as Arabic counts it", [
+  [10, "مليون برميل يومياً"], [4.5, "مليون برميل يومياً"], [25, "مليون برميل"], [93, "دولار للبرميل"], [93.63, "دولار للبرميل"], [5, "نقطة مئوية"], [200, "دولار"], [105, "دولار"], [2130, "جنيه للفرد شهرياً"], [12500, "عامل"], [10, "درهم إماراتي"], [25, "درهم إماراتي"], [36.6, "%"], [-3, "نقطة أساس"], [15, "مليار درهم إماراتي"], [7, ""], [3, "غيغاواط"],
+].map(([v, u]) => counted(v, u)), ["10 ملايين برميل يومياً", "4.5 مليون برميل يومياً", "25 مليون برميل", "93 دولاراً للبرميل", "93.63 دولار للبرميل", "5 نقاط مئوية", "200 دولار", "105 دولارات", "2130 جنيهاً للفرد شهرياً", "12,500 عامل", "10 دراهم إماراتية", "25 درهماً إماراتياً", "36.6%", "−3 نقاط أساس", "15 مليار درهم إماراتي", "7", "3 غيغاواط"]);
+
+// ------------------------------------------------------------------ the week's review
+{
+  // Its table is computed from the board's closes, where it had repeated the figures of its own paragraphs.
+  const now = Date.parse("2026-12-23T12:00:00Z");
+  const week = (from, to, more = {}) => ({ decimals: 2, history: [{ d: "2026-12-14", c: from }, { d: "2026-12-15", c: from }, { d: "2026-12-22", c: to }], ...more });
+  const quotes = [
+    { id: "brent", ...week(80, 88) },
+    { id: "gold", ...week(3700, 3607.3) },
+    { id: "spx", ...week(7000, 7000) },
+    { id: "usdegp", ...week(54, 53.77) },
+    { id: "us10y", ...week(4.839, 5.011, { decimals: 3, changeMode: "abs" }) },
+  ];
+  // The Saudi index's record has no close from 23 November to 17 December: three weeks are no week.
+  const hole = { id: "tasi", decimals: 2, history: [{ d: "2026-11-23", c: 9937.26 }, { d: "2026-12-17", c: 9831.03 }, { d: "2026-12-22", c: 9889.85 }] };
+  const market = marketWeek({ quotes: [...quotes, hole, { id: "dfm", stale: true, ...week(6900, 6830) }, { id: "egx30", decimals: 1, history: [{ d: "2026-12-07", c: 50000 }, { d: "2026-12-14", c: 50100 }] }] }, now);
+  check("the week's table: the last close and its move in seven days, a yield in basis points; a hole, a stale price and an old one left out",
+    market?.table.rows.map((r) => r.slice(1)), [["88.00", "+10.0%"], ["3607.30", "−2.5%"], ["7000.00", "0.0%"], ["53.77", "−0.4%"], ["5.011", "+17 نقطة أساس"]]);
+  check("four prices are no table", marketWeek({ quotes: quotes.slice(0, 4) }, now), null);
+
+  const event = (i) => `أعلنت وزارة المالية في الدولة ${["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة"][i]} أن صادراتها بلغت ${i + 11}.5 مليار دولار في نوفمبر، بعد أن رفعت الموانئ طاقتها وعادت السفن إلى مسارها المعتاد عبر المضيق. وقالت الوزارة إن العقود الجديدة مع المشترين في آسيا تفسر معظم الزيادة، وإن الشحنات تكفي الطلب حتى نهاية الشتاء.`;
+  const articles = Array.from({ length: 6 }, (_, i) => ({ slug: `s${i}`, kind: "news", section: "economy", title: `صادرات الدولة ${i + 1}`, lede: event(i), body: event(i), tags: ["الصادرات"], publishedAt: "2026-12-20T10:00:00Z" }));
+  const filler = "وتدفع الشركات المستوردة ثمن القمح والوقود بالدولار، فتزيد كلفة الشحن على البضاعة قبل أن تصل إلى الميناء، ثم يحمّلها التاجر على السعر الذي يدفعه المشتري في السوق المحلية. ";
+  const answer = (over = {}) => ({
+    claim: "ادعاء", title: "حصاد الأسبوع: المستورد العربي يدفع أكثر لشحن القمح والوقود", subtitle: "الصادرات زادت في ست دول والكلفة على المشتري", slug: "x",
+    lede: "زادت صادرات ست دول هذا الأسبوع، وبلغت في الأولى 11.5 مليار دولار، ويدفع المستورد العربي كلفة الشحن.",
+    events: Array.from({ length: 6 }, (_, i) => ({ stories: [i + 1], paragraph: event(i) })), region: `${filler.repeat(3)}\n\n${filler.repeat(2)}`, ahead: filler.repeat(2), why_it_matters: filler, tags: ["حصاد الأسبوع", "الصادرات", "الشحن"], regions: ["عالمي"], image_queries: ["cargo ship", "grain port"], ...over,
+  });
+  const write = async (data) => {
+    try {
+      return (await writeWeekly({ articles, calendarText: "", market, date: "2026-12-25", log: () => {}, chatWith: async ({ validate }) => { validate(data); return { data, model: "offline" }; } })).draft;
+    } catch (error) {
+      return error.message;
+    }
+  };
+  const draft = await write(answer());
+  check("the review's three parts stand under the site's subheads, its headline without the kicker, its table code's", [draft.title, (String(draft.body).match(/^## .+$/gm) ?? []), draft.table?.title, draft.dataTable], ["المستورد العربي يدفع أكثر لشحن القمح والوقود", ["## أبرز ما جرى", "## ما يعنيه للمنطقة", "## ما ننتظره الأسبوع المقبل"], "الأسواق في سبعة أيام", true]);
+  const twice = answer();
+  twice.events[5] = { stories: [2, 6], paragraph: event(5) };
+  check("one event told in two paragraphs is asked again", await write(twice), "events 2 and 6 both tell story 2: one event is one paragraph");
+  check("a reviser's own table never replaces it", keepDataChart(draft, { title: "x", table: { title: "أرقام الأسبوع", columns: ["أ"], rows: [["1"]] } }).table.title, "الأسواق في سبعة أيام");
+  const seen = programmaticChecks({ ...draft }, [{ title: "قصص الأسبوع", text: articles.map((a) => a.body).join("\n"), summary: "", lang: "ar" }], { minWords: 0, weekly: true });
+  check("its table is not dropped for figures its stories do not print", [seen.warnings.some((w) => w.startsWith("table dropped")), seen.issues.filter((i) => i.includes("أرقام لا تظهر"))], [false, []]);
+}
+
 // ------------------------------------------------------------------ what the prompts and the run carry
 {
   const [run, write, select] = ["../pipeline/run.mjs", "../pipeline/lib/write.mjs", "../pipeline/lib/select.mjs"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8"));
   check("the reviser of a lesson is shown the operations and figures it may answer with", /"worked" and "diagram" take these fields[\s\S]{0,80}\$\{LESSON_SCHEMA\}/.test(write), true);
   check("a lesson's construction findings reach its revision and its mend", /startsWith\(WORKED_LOST\)\)\.concat\(structural\(c\.warnings\)\)/.test(run), true);
   check("a hub piece's revision and mend lose three faulty sentences at most, not the whole round of corrections", [(run.match(/= sentenceCut\(/g) ?? []).length, (run.match(/= sentenceCut\([^\n]*max: 3/g) ?? []).length], [4, 2]);
+  check("the week's review is written from its news by weight, then its analyses, the order its sources are printed in", /weekStories\(existing\)\.sort\(\(x, y\) => \(x\.kind === "analysis"\) - \(y\.kind === "analysis"\)\)/.test(run), true);
   check("an analysis is chosen with what it adds", /"adds" is empty/.test(select), true);
+  check("and with what its answer is counted in and three figures, which its writer is given", [/"measure" is empty/.test(select), /found < ANALYSIS_FIGURES/.test(select), /WHAT THE ANSWER IS COUNTED IN: \$\{topic\.measure\}/.test(write), /Frame every forecast as a scenario/.test(write)], [true, true, true, false]);
 }
 
 if (failed) {

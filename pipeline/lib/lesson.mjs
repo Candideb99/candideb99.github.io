@@ -15,7 +15,7 @@
  * «وحدات نقدية» to be machine writing.
  */
 import { PER_UNIT, isPercentUnit, pointsIn } from "../../src/lib/worked.mjs";
-import { normalizeDigits, ungroundedNumbers } from "./util.mjs";
+import { rangeUnits, normalizeDigits, ungroundedNumbers } from "./util.mjs";
 
 /**
  * A label at most `max` characters, cut at a word and never inside brackets: the first test lesson printed «…لو توقفت
@@ -49,7 +49,9 @@ const sectionOf = (v) => {
 
 /** The operations a worked example may carry: how many terms, the sign printed between them, and the result. */
 export const WORKED_OPS = {
-  difference: { terms: [2, 2], sign: "−", sameUnit: true, compute: ([a, b]) => a - b },
+  // Three at most: a price, less the other price, less what carrying it costs (2026-12-23). The lesson on Brent and American
+  // crude wrote that sum in its first draft and was told the operation takes two.
+  difference: { terms: [2, 3], sign: "−", sameUnit: true, compute: ([a, ...rest]) => rest.reduce((s, x) => s - x, a) },
   sum: { terms: [2, 6], sign: "+", sameUnit: true, compute: (t) => t.reduce((s, x) => s + x, 0) },
   ratio: { terms: [2, 2], sign: "÷", compute: ([a, b]) => (b ? a / b : null) },
   share: { terms: [2, 2], sign: "÷", percent: true, compute: ([a, b]) => (b ? (a / b) * 100 : null) },
@@ -75,6 +77,10 @@ export const WORKED_OPS = {
   // One part of a whole, from the whole's change and the rest's (2026-12-22): «اقتصاد إيران انكمش 10.8% ومن دون النفط 4%
   // فقط، فكم هوى نفطها؟» (18 December) had no form to put its answer in. The writer worked it in the text, rightly (38% if
   // oil was a fifth, 72% if a tenth), the checks took every figure out, and the piece ran without answering its headline.
+  // An effect told for one step of a cause, for the step taken (2026-12-23): Turkey's minimum wage rose 30%, and a study of its
+  // central bank gives 0.8 to 1.2 points of inflation for each 10%. The writer multiplied by 3, a figure no story prints; the
+  // sum and «2.4 إلى 3.6» were refused and the lesson answered «less than an eighth of the rise».
+  scaled: { terms: [3, 3], decimals: 2, words: "الأثر = الأثر المقدَّر × التغيّر الفعلي ÷ التغيّر الذي قُدِّر له الأثر", compute: ([effect, step, taken]) => (step ? (effect * taken) / step : null) },
   weighted_part: { terms: [3, 3], percent: true, words: "تغيّر الجزء = تغيّر الباقي + (تغيّر الكل − تغيّر الباقي) ÷ حصة الجزء من الكل", compute: ([whole, rest, share]) => (share > 0 && share < 100 ? rest + (whole - rest) / (share / 100) : null) },
 };
 
@@ -87,7 +93,7 @@ const OP_ALIASES = {
   subtract: "difference", subtraction: "difference", minus: "difference", gap: "difference", spread: "difference",
   add: "sum", addition: "sum", plus: "sum", divide: "ratio", division: "ratio", quotient: "ratio",
   multiply: "product", multiplication: "product", times: "product", percentage_change: "change", percent_change: "change", growth: "change",
-  weighted_residual: "weighted_part",
+  weighted_residual: "weighted_part", per_step: "scaled", proportional: "scaled", scale: "scaled", rule_of_three: "scaled",
 };
 const opOf = (name) => {
   const op = String(name ?? "").trim();
@@ -212,6 +218,9 @@ function settleWorked(w) {
   const rateFirst = isPercentUnit(terms[0].unit);
   if (w.op === "percent_of" && (!rateFirst || AMOUNT_UNIT.test(terms[0].unit))) return no("أول حدّي percent_of النسبة، بوحدة %");
   if (w.op === "weighted_part" && !terms.every((t) => isPercentUnit(t.unit))) return no("حدود weighted_part الثلاثة نسب بوحدة %: تغيّر الكل، ثم تغيّر الباقي، ثم حصة الجزء");
+  // «نقطة مئوية لكل 10%» names the step a second time, and the result is not for each 10%.
+  if (w.op === "scaled" && terms[0]) terms[0].unit = terms[0].unit.replace(/\s+(?:لكل|عن كل|مقابل كل)\s+(?:زيادة\s+)?[\d٠-٩%٪].*$/, "");
+  if (w.op === "scaled" && (!terms[0].unit || terms[1].unit !== terms[2].unit)) return no("حدود scaled ثلاثة: الأثر المقدَّر بوحدته، ثم التغيّر الذي قُدِّر له الأثر، ثم التغيّر الفعلي، والأخيران بوحدة واحدة");
   // A rate put on another basis is a percentage, and one an economy can have: a level or an index has no such form.
   if (op.rate && (!rateFirst || Math.abs(terms[0].value) >= 100)) return no("حدّ هذه العملية معدل نمو بوحدة %");
   // A share or a ratio of two amounts of one thing written on two scales («500 مليون دولار» of «2 مليار دولار») is
@@ -239,8 +248,8 @@ function settleWorked(w) {
     ? "%"
     : product
       ? product.unit
-      : w.op === "percent_of"
-        ? terms[1].unit
+      : w.op === "percent_of" || w.op === "scaled"
+        ? terms[w.op === "scaled" ? 0 : 1].unit
         : unitOf(w.result?.unit ?? (op.sameUnit ? terms[0].unit : ""));
   const result = { label: text(w.result?.label, 80), unit, value: round(raw, decimals) };
   if (!title || !formula || !result.label) return no("ينقص المثال عنوان أو صيغة أو اسم للنتيجة");
@@ -251,10 +260,11 @@ function settleWorked(w) {
 /**
  * The same sum under one or two other values of its one assumed term, each result computed here (2026-12-22): how far an
  * answer rests on what was assumed is half of what such a sum teaches. A value that is not round, repeats the first or gives
- * no result is left out.
+ * no result is left out. A `scaled` sum with nothing assumed may give the other end of the effect's own range («بين 0.8 و1.2
+ * نقطة»), a figure the stories print (groundWorked() holds it to them).
  */
 function varied(w, terms) {
-  const at = terms.findIndex((t) => t.assumed);
+  const at = w.op === "scaled" && !terms.some((t) => t.assumed) ? 0 : terms.findIndex((t) => t.assumed);
   if (at < 0 || terms.filter((t) => t.assumed).length > 1 || !Array.isArray(w.vary)) return [];
   // A reviser sends back what it was shown, the value with its result: the value is read, the result computed again.
   const values = [...new Set(w.vary.map((v) => num(v?.value ?? v)))].filter((v) => v !== null && v !== terms[at].value).slice(0, 2);
@@ -275,7 +285,7 @@ export function pointsTold(value, unit, sourceTexts) {
   const points = Math.abs(value) * size;
   const near = (x) => Math.abs(x - points) < 1e-6;
   return sourceTexts.some((t) => {
-    const told = normalizeDigits(String(t ?? ""));
+    const told = rangeUnits(t);
     return POINT_WORDS.some(([v, re]) => near(v) && re.test(told)) || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:نقطة|نقاط)\s+(?:ال)?أساس/g)].some((m) => near(Number(m[1]) / 100)) || [...told.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(?:نقطة|نقاط)\s+(?:ال)?مئوية/g)].some((m) => near(Number(m[1])));
   });
 }
@@ -295,6 +305,17 @@ export function assumedResults(worked) {
 }
 
 /**
+ * A `scaled` sum's other end of the range, kept only when the stories print it («بين 0.8 و1.2 نقطة», or 80 and 120 basis
+ * points): before anything else is held to the sum, since a title may say both ends («من 1.5 إلى 3.6 نقطة»).
+ */
+export function groundVary(worked, sourceTexts) {
+  if (worked?.op !== "scaled" || !worked.vary || worked.hypothetical || worked.terms.some((t) => t.assumed)) return worked;
+  const { vary, ...rest } = worked;
+  const told = vary.filter((v) => !ungroundedNumbers(String(v.value), sourceTexts, { ignoreYears: false, everyFigure: true }).length || pointsTold(v.value, worked.terms[0].unit, sourceTexts));
+  return told.length ? { ...rest, vary: told } : rest;
+}
+
+/**
  * A worked example held to the stories (verify.mjs, and the reviser's own answer in write.mjs): every figure it gives as
  * theirs, read as a chart's values are, and the words it prints. `{ worked }` when it stands, `{ worked: null, reason }`
  * when it does not. A probability or a share written as a fraction (0.804) where the stories print the percentage (80.4%) is
@@ -302,8 +323,10 @@ export function assumedResults(worked) {
  * checks then dropped the corrected example for a figure in no story. A figure the stories give that multiplies a
  * percentage with no unit of its own cannot be computed safely (half a point, or half of it?), so its unit is asked for.
  */
-export function groundWorked(worked, sourceTexts, computed = lessonResults(worked).join(" ")) {
+export function groundWorked(given, sourceTexts, results = null) {
+  let worked = groundVary(given, sourceTexts);
   if (!worked || worked.hypothetical) return { worked: worked ?? null };
+  const computed = results ?? lessonResults(worked).join(" ");
   const unknown = (value) => ungroundedNumbers(String(value), sourceTexts, { ignoreYears: false, everyFigure: true }).length > 0;
   const hundred = (v) => Number((v * 100).toFixed(6));
   const asPercent = (t) => !t.assumed && !t.unit && Math.abs(t.value) > 0 && Math.abs(t.value) < 1 && unknown(t.value) && !unknown(hundred(t.value));
@@ -313,7 +336,9 @@ export function groundWorked(worked, sourceTexts, computed = lessonResults(worke
   }
   const told = worked.terms.filter((t) => !t.assumed && unknown(t.value) && !pointsTold(t.value, t.unit, sourceTexts)).map((t) => t.value);
   const bad = [...new Set([...told, ...ungroundedNumbers(lessonText(worked), [...sourceTexts, computed, assumedResults(worked).join(" ")])])];
-  if (bad.length) return { worked: null, reason: `ungrounded values ${bad.join(", ")}` };
+  // «1.2 × 3» for a rise of 30% where the study speaks of each 10%: the 3 is the two stories' figures divided, and has its own form.
+  const times = worked.op === "product" && worked.terms.find((t) => !t.unit && t.value > 1 && told.includes(t.value));
+  if (bad.length) return { worked: null, reason: `ungrounded values ${bad.join(", ")}${times ? `؛ إن كان ${times.value} ناتج قسمة رقمين من القصص (أثر مذكور لكل 10% وتغيّر بلغ 30%) فاستعمل scaled بحدوده الثلاثة` : ""}` };
   const bare = worked.op === "product" && worked.terms.some((t) => isPercentUnit(t.unit) || pointsIn(t.unit)) && worked.terms.find((t) => !t.unit && !t.assumed && !pureNumber(t));
   if (bare) return { worked: null, reason: `«${bare.label}» (${bare.value}) بلا وحدة: اكتب وحدته (نقطة مئوية، سنوات)` };
   return { worked };
@@ -525,14 +550,28 @@ export function lessonNumbers(part) {
 /**
  * The figure's values the stories do not give (verify.mjs), each a reason to drop it. Two are theirs though not printed: a
  * level one printed move away from its neighbour («رفع الفائدة 25 نقطة أساس إلى 1.5%» gives 1.25%, the level before), and a
- * part of a whole the worked example computed from its assumed share, which marks the figure `assumed`.
+ * part of a whole the worked example computed from its assumed share, which marks the figure `assumed`. A third is the example the
+ * text supposes (`supposed`: `gives(value, unit)` and `told(value, unit)`, verify.mjs), in the example's own currency: a price and
+ * what is paid for it, a cost of 109 lira made of 39 and 70. The page says whose amounts they are (the figure is marked
+ * `supposed`), unless the stories tell every one of them as money: Brent's two prices stay the market's when a lesson's
+ * trader buys at one of them; a 39 beside a story's rate of 39% stays the example's.
  */
-export function diagramFaults(diagram, worked, sourceTexts) {
+export function diagramFaults(diagram, worked, sourceTexts, supposed = null) {
   const unknown = (v) => ungroundedNumbers(String(v), sourceTexts, { ignoreYears: false, everyFigure: true }).length > 0;
+  if (diagram) delete diagram.supposed;
+  if (supposed && (diagram?.type === "gap" || diagram?.type === "parts")) {
+    const { factor } = scaleOf(diagram.unit);
+    const sums = lessonNumbers(diagram).map((v) => Math.abs(v) * factor);
+    if (sums.length && sums.every((v) => supposed.gives(v, diagram.unit)) && !sums.every((v) => supposed.told(v, diagram.unit))) {
+      diagram.supposed = true;
+      return [];
+    }
+  }
   if (diagram?.type === "gap") {
     const levels = (side) => diagram.points.map((p) => p[side]);
     const moved = (v, side) => levels(side).some((other) => other !== v && !unknown(other) && pointsTold(round(other - v, 4), "نقطة مئوية", sourceTexts));
-    return [...new Set(["low", "high"].flatMap((side) => levels(side).filter((v) => unknown(v) && !(/^(?:%|نقطة|نقاط)/.test(diagram.unit) && moved(v, side)))))];
+    const bad = [...new Set(["low", "high"].flatMap((side) => levels(side).filter((v) => unknown(v) && !(/^(?:%|نقطة|نقاط)/.test(diagram.unit) && moved(v, side)))))];
+    return bad;
   }
   if (diagram?.type === "parts") {
     // By size, whatever the sign: a fall is told as «انكمش 10.8» in one part of a page and as −10.8 in another.
@@ -583,7 +622,7 @@ export function partLabels(part) {
  */
 export function lessonResults(...parts) {
   // A result that rests on an assumed term is an illustration's, said in the text as one («لو…»), as a hypothetical's is.
-  return parts.flatMap((p) => (p && !p.hypothetical && !(p.terms ?? []).some((t) => t.assumed) ? [p.result?.value, p.net, p.equilibrium?.price, p.equilibrium?.quantity, ...(p.points ?? []).map((q) => q.gap), ...(p.assumed ? [] : (p.parts ?? []).filter((q) => q.rest).map((q) => q.value))] : [])).filter((v) => Number.isFinite(v));
+  return parts.flatMap((p) => (p && !p.hypothetical && !p.supposed && !(p.terms ?? []).some((t) => t.assumed) ? [p.result?.value, ...(p.op === "scaled" ? (p.vary ?? []).map((v) => v.result) : []), p.net, p.equilibrium?.price, p.equilibrium?.quantity, ...(p.points ?? []).map((q) => q.gap), ...(p.assumed ? [] : (p.parts ?? []).filter((q) => q.rest).map((q) => q.value))] : [])).filter((v) => Number.isFinite(v));
 }
 
 /**
@@ -629,7 +668,7 @@ export function textArithmetic(draft) {
     const near = (x, c) => Math.abs(x - c.v) <= Math.max(0.5 * 10 ** -c.d, 0.005 * Math.abs(c.v));
     let relation = null;
     for (const a of figures) for (const b of figures) for (const c of figures) {
-      if (relation || a === b || b === c || a === c || c.v === a.v || c.v === b.v || [a.v, b.v].some((v) => v === 0 || v === 1 || v === 100) || said.some((r) => near(r, c)) || [a, b, c].every((x) => own.some((v) => near(v, x)))) continue;
+      if (relation || a === b || b === c || a === c || c.v === a.v || c.v === b.v || a.v === b.v || c.v === 100 || [a.v, b.v].some((v) => v === 0 || v === 1 || v === 100) || said.some((r) => near(r, c)) || [a, b, c].every((x) => own.some((v) => near(v, x)))) continue;
       if (near(a.v * b.v, c)) relation = `${a.raw} × ${b.raw} = ${c.raw}`;
       else if (near(a.v / b.v, c)) relation = `${a.raw} ÷ ${b.raw} = ${c.raw}`;
       else if (near((a.v / b.v) * 100, c)) relation = `${a.raw} ÷ ${b.raw} × 100 = ${c.raw}`;
@@ -668,10 +707,10 @@ export function keepLessonParts(before, after) {
 
 /** The schema lines the explainer writer fills (write.mjs EXPLAINER_SCHEMA). */
 // Every label is short (at most six words): the page prints them beside their figures, and a long one is cut (text()).
-export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two or three terms multiplied: a sensitivity applied to a change, a yearly rate on an amount over a number of years; every % is computed as a hundredth part, so a probability or a share stays the % the material prints, never a fraction, and every term but a sensitivity carries its unit: نقطة مئوية, سنوات, a currency) | "per_quarter" (one term: an annualised growth rate in %, as America publishes its quarter; the site computes the growth inside the quarter, compounding undone) | "annualized" (one term: one quarter's growth in %; the site computes the yearly rate it makes if kept up for four quarters) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit) | "weighted_part" (how far one part of a whole moved, from three terms in %, in this order: the whole's change, the change of the rest, the part's share of the whole, usually "assumed"; the site computes rest + (whole − rest) ÷ share), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change, recovery, per_quarter, annualized and weighted_part it is %; percent_of takes the amount's)"}, "vary": null or, when exactly one term is "assumed", one or two other round values for it: the site works the same sum under each, so the reader sees how far the answer rests on the assumption, "hypothetical": false, which is true ONLY when every number is made up to illustrate, each small and round (the two values a difference or a change compares may be near whole numbers of two figures, a price before and after); a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
+export const LESSON_SCHEMA = `"worked": null or {"title": "Arabic: what the sum answers, as a short phrase", "formula": "Arabic: the formula in words, with = and the operation, as a textbook writes it («الربح = الإيرادات − التكاليف»)", "op": "difference" (the first term less one other, or less two) | "sum" | "ratio" | "share" | "change" | "recovery" (recovery: the rise, in percent, that brings a level back after a fall; its one term is the fall in percent as the material prints it, and the site computes fall ÷ (100 − fall) × 100: a base effect's lesson rests on it) | "product" (two or three terms multiplied: a sensitivity applied to a change, a yearly rate on an amount over a number of years; every % is computed as a hundredth part, so a probability or a share stays the % the material prints, never a fraction, and every term but a sensitivity carries its unit: نقطة مئوية, سنوات, a currency) | "per_quarter" (one term: an annualised growth rate in %, as America publishes its quarter; the site computes the growth inside the quarter, compounding undone) | "annualized" (one term: one quarter's growth in %; the site computes the yearly rate it makes if kept up for four quarters) | "percent_of" (a percentage of an amount: the rate first, in %, then the amount; the site computes amount × rate ÷ 100 in the amount's unit) | "weighted_part" (how far one part of a whole moved, from three terms in %, in this order: the whole's change, the change of the rest, the part's share of the whole, usually "assumed"; the site computes rest + (whole − rest) ÷ share) | "scaled" (an effect the material gives for one step of a cause, for the step actually taken, from three terms in this order: the effect in its unit, the step it was estimated for, the step taken, the last two in one unit; the site computes effect × taken ÷ step; when the effect is a range, the other end goes in "vary"), "terms": [{"label": "Arabic, at most six words: what the figure is", "value": a number exactly as in the material, "unit": "Arabic unit", "assumed": true ONLY on a value the material does not give and the sum needs (a sensitivity, a share), made up as a round number (0.1, 0.5, 2, 10) beside the material's real figures; the page marks it as an assumption}], "result": {"label": "Arabic, at most six words: what the result is", "unit": "Arabic unit (for share, change, recovery, per_quarter, annualized and weighted_part it is %; percent_of takes the amount's)"}, "vary": null or, under "scaled", the other end of the effect's range, or, when exactly one term is "assumed", one or two other round values for it: the site works the same sum under each, so the reader sees how far the answer rests on the assumption, "hypothetical": false, which is true ONLY when every number is made up to illustrate, each small and round (the two values a difference or a change compares may be near whole numbers of two figures, a price before and after); a what-if worked on the stories' real figures stays false, "section": the number of the subheaded step whose question it answers (1, 2 or 3)}. Its result is what the headline's question asks for, or the size that answers it (how large a move a cause of this size makes), never a by-product of the mechanism worked out the other way round. Any figure you compute goes here, so the page shows its formula and working; never a computed result in the text alone,
   "diagram": null or ONE figure, chosen by what the reader has to SEE (every label in Arabic and in the reader's words, at most six words; no number in a label unless the stories print it). Two levels that stay apart or close up (two countries' rates, a price here and there, before and after): "gap". What a total is made of, or which part made most of a move: "parts". A price that moves on news before the thing itself happens: "path". A price set by buyers and sellers, when who buys or who sells is what changed: "supply_demand" or "schedule". A trade-off or a relation the field has named: "curve". Money going in and out: "flows". A sequence of events: "chain", last. Supply and demand fits any price, so it is right only when the piece's own answer is that buyers or sellers changed; when the answer is a difference, a share or a date, the figure shows that.
-   {"type": "gap", "title": "...", "unit": "Arabic unit", "low": "Arabic: whose level is the lower one", "high": "Arabic: whose is the higher", "points": [1-3 of {"label": "Arabic: the moment or the case («قبل القرارين»)", "low": number, "high": number}], "caption": "one Arabic sentence: what the distance does and why it matters"}: two levels of ONE measure that stand apart from each other (never a total beside the same total without one of its parts, which is "parts"), each a figure the stories print or the level just before a move they print; the site draws them side by side and computes the distance
-   or {"type": "parts", "title": "...", "unit": "Arabic unit", "whole": {"label": "Arabic", "value": number}, "parts": [2-4 of {"label": "Arabic", "value": number, or null for the ONE part the site finds as what is left}], "caption": "..."}: a total and what made it, all moving one way; under a "weighted_part" sum the parts are what each side gave to the total (the rest's change × its share, and what is left)
+   {"type": "gap", "title": "...", "unit": "Arabic unit", "low": "Arabic: whose level is the lower one", "high": "Arabic: whose is the higher", "points": [1-3 of {"label": "Arabic: the moment or the case («قبل القرارين»)", "low": number, "high": number}], "caption": "one Arabic sentence: what the distance does and why it matters"}: two levels of ONE measure that stand apart from each other (never a total beside the same total without one of its parts, which is "parts"), each a figure the stories print, the level just before a move they print, or an amount of the example the text supposes (the page says so); the site draws them side by side and computes the distance
+   or {"type": "parts", "title": "...", "unit": "Arabic unit", "whole": {"label": "Arabic", "value": number}, "parts": [2-4 of {"label": "Arabic", "value": number, or null for the ONE part the site finds as what is left}], "caption": "..."}: a total and what made it, all moving one way; the amounts may be those of the example the text supposes (what a thing costs and what the cost is made of); under a "weighted_part" sum the parts are what each side gave to the total (the rest's change × its share, and what is left)
    or {"type": "path", "shape": "priced_in" (moves at the news and stays when the event comes) | "gradual" (moves a little with each sign, there by the time the event comes) | "overshoot" (jumps past where it will settle, then drifts back) | "fade" (moves at the news and gives it back when the event comes or fails), "direction": "up" | "down", "title": "...", "y": "Arabic: what is priced", "news": "Arabic: the news that moved it", "event": "Arabic: the thing expected", "level": "Arabic name of the level it settles at" (overshoot only), "caption": "..."}: a price over time, no numbers
    or {"type": "supply_demand", "title": "...", "price": "Arabic: the vertical axis, the price of the thing traded", "quantity": "Arabic: the horizontal axis", "supply": "Arabic name of the supply curve", "demand": "Arabic name of the demand curve", and EXACTLY ONE mechanism: "shift": "demand_up" | "demand_down" | "supply_up" | "supply_down" (with "shift2" for the other curve when both move), OR "control": {"kind": "floor" | "ceiling", "label": "Arabic: the price a rule holds above the market's (floor) or below it (ceiling), as the stories name it", "gap": "Arabic: what the gap between the quantities is (a surplus, a shortage, or what the stories call it)"}, OR "wedge": {"kind": "tax" | "subsidy", "label": "Arabic: the tax or subsidy as the stories name it", "lost": "Arabic: the trades it costs, if the default «صفقات ضائعة» does not fit"}, "caption": "one Arabic sentence: what happens and what follows"}
    or {"type": "schedule", "title": "...", "price": "Arabic axis name", "quantity": "Arabic axis name", "price_unit": "...", "quantity_unit": "...", "rows": [3-8 rows of {"price": number, "demand": number, "supply": number}, demand falling and supply rising as the price rises], "hypothetical": true only for whole numbers made up to illustrate (otherwise every number is one the stories print), "caption": "..."}: the site plots it and computes where the curves meet

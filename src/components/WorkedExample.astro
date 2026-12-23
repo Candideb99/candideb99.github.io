@@ -7,7 +7,7 @@
  * understand)").
  */
 import { isolateNumbers } from "@lib/bidi";
-import { figure as fmt, workingOf } from "@lib/worked.mjs";
+import { counted, workingOf } from "@lib/worked.mjs";
 
 interface Term {
   label: string;
@@ -19,7 +19,7 @@ interface Props {
   worked: {
     title: string;
     formula: string;
-    op: "difference" | "sum" | "ratio" | "share" | "change" | "recovery" | "product" | "percent_of" | "per_quarter" | "annualized" | "weighted_part";
+    op: "difference" | "sum" | "ratio" | "share" | "change" | "recovery" | "product" | "percent_of" | "per_quarter" | "annualized" | "weighted_part" | "scaled";
     terms: Term[];
     operands?: number[];
     result: { label: string; value: number; unit?: string };
@@ -29,7 +29,7 @@ interface Props {
 }
 const { worked } = Astro.props;
 
-const withUnit = (v: number, unit = "") => (unit === "%" ? `${fmt(v)}%` : unit ? `${fmt(v)} ${unit}` : fmt(v));
+const withUnit = (v: number, unit = "") => counted(v, unit);
 // The working reads as its formula above it reads, from the right, in the line of an Arabic page, each figure isolated
 // as every figure on the site is (isolateNumbers()). Until 2026-11-20 the whole working was one left-to-right run, the
 // mirror of its formula: the market price stood on the right of the formula's subtraction and on the left of the
@@ -41,7 +41,7 @@ const working = workingOf(worked);
 // under the result, so the reader knows which figure is real (2026-11-24).
 const assumed = !worked.hypothetical && worked.terms.some((t) => t.assumed);
 // The same sum with the assumption changed (2026-12-22): how far the answer rests on it.
-const free = worked.terms.find((t) => t.assumed);
+const free = worked.terms.find((t) => t.assumed) ?? (worked.op === "scaled" ? worked.terms[0] : undefined);
 ---
 
 <figure class="worked" aria-labelledby="worked-title">
@@ -66,7 +66,7 @@ const free = worked.terms.find((t) => t.assumed);
   </p>
   {free && worked.vary?.map((v) => (
     <p class="worked__vary">
-      <span set:html={isolateNumbers(`لو كان الافتراض ${withUnit(v.value, free.unit)}`)} />
+      <span set:html={isolateNumbers(`${free.assumed ? "لو كان الافتراض" : "وعند الطرف الآخر للتقدير،"} ${withUnit(v.value, free.unit)}`)} />
       <strong set:html={isolateNumbers(withUnit(v.result, worked.result.unit))} />
     </p>
   ))}

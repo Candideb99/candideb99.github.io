@@ -41,8 +41,10 @@ function latinNode(text) {
     children,
   };
 }
+/** A figure of two groups or more («2023-2024»، «2026/27») stays on one line (2026-12-23; see src/lib/bidi.ts). */
+const RANGED = /\d[%٪\s]*[\/:\-–]\s?\d/;
 function numberNode(text) {
-  return { type: "element", tagName: "bdi", properties: { dir: "ltr" }, children: [{ type: "text", value: text.replace(/^-/, "−") }] };
+  return { type: "element", tagName: "bdi", properties: { dir: "ltr", ...(RANGED.test(text) ? { className: ["nb"] } : {}) }, children: [{ type: "text", value: text.replace(/^-/, "−") }] };
 }
 
 function walk(node) {

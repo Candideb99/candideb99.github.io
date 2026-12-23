@@ -238,10 +238,12 @@ export function canonicalUrl(raw) {
  * What a run report keeps of its log (GitHub keeps the whole of it for ninety days). The last 150 lines until 2026-12-22:
  * a news round's picture searches come last and fill them, so of the rounds of 17-20 December none kept the editor's
  * choices or a story's checks, and why a story was lost could not be read. Now the last 220 lines of the work and the
- * last 80 of the picture desk's, in their order; the feeds' lines and a busy library's retries are left out.
+ * last 80 of the picture desk's, in their order; the feeds' counts and a busy library's retries are left out. A feed that
+ * could not be read stays (2026-12-23): six sites had refused every round since 18 December (HTTP 403 and 405 to GitHub's
+ * machines, all six from the same hour), and no report said so.
  */
 export function keptLog(lines, { work = 220, pictures = 80 } = {}) {
-  const shown = lines.map((l, i) => [i, l, /\] (?:image: |commons |openverse |pexels |unsplash )|role=vision|effort=xhigh/i.test(l)]).filter(([, l]) => !/\] feed |; asked again$/.test(l));
+  const shown = lines.map((l, i) => [i, l, /\] (?:image: |commons |openverse |pexels |unsplash )|role=vision|effort=xhigh/i.test(l)]).filter(([, l]) => !/\] feed \S+: (?:\d+ |a web page under)|; asked again$/.test(l));
   const last = (picture, n) => shown.filter(([, , p]) => p === picture).slice(-n);
   return [...last(false, work), ...last(true, pictures)].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
 }
@@ -419,6 +421,13 @@ function unitBoundNumbers(text) {
   }
   return out;
 }
+
+/**
+ * «من 90.61 إلى 93.63 دولار»، «ما بين 80 و120 نقطة أساس»: the first figure of a range has the unit its second is written with
+ * (2026-12-23). Returns the text with that unit said twice, for whoever reads figures with their units.
+ */
+const RANGE = /((?:من|بين)\s+(?:نحو\s+)?\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)\d[\d,]*(?:\.\d+)?\s*(%|(?:(?:ألف|آلاف|مليون|ملايين|مليار|مليارات)\s+)?(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\u0600-\u06ff]*(?:\s+(?:أساس|مئوية))?)(?![\u0600-\u06ff]))/g;
+export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, "$1 $2 ");
 
 const ARABIC_SCALES = { "ألف": 1e3, "ألفا": 1e3, "ألفاً": 1e3, "آلاف": 1e3, "مليون": 1e6, "مليونا": 1e6, "مليوناً": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارا": 1e9, "ملياراً": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
 const SCALED_COUNT = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s+(ألفاً|ألفا|ألف|آلاف|مليوناً|مليونا|مليون|ملايين|مليارات|ملياراً|مليارا|مليار|تريليونات|تريليون)(?![\u0600-\u06ff])(?:\s+(?:من\s+)?([\u0600-\u06ff]+))?/g;

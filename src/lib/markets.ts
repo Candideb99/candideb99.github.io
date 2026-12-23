@@ -28,7 +28,8 @@ export interface Quote {
   /** A closing yield from a state's daily file (pipeline/lib/yields.mjs): dated by its session, with no time of day. */
   endOfDay?: boolean;
   /** Daily closes, oldest first, up to a year of sessions (`HISTORY_SESSIONS`, pipeline/lib/quotes.mjs). */
-  history: { d: string; c: number }[];
+  /** `b`, on a session a future passed to its next contract in: the new contract's close of the session before. */
+  history: { d: string; c: number; b?: number }[];
 }
 
 export interface Board {

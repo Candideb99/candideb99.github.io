@@ -36,6 +36,7 @@ import { ARTICLES_DIR } from "./article.mjs";
 import { extractNumbers, fingerprint, normalizeDigits, sourceNumbers, ungroundedNumbers } from "./util.mjs";
 import { loadSnapshot, snapshotSource } from "./snapshots.mjs";
 import { MARKET_QUOTE_URL } from "./quotes.mjs";
+import { WEEK_TABLE } from "./weekly.mjs";
 
 /** The kinds a second look can check: each rests on sources it can read again. Explainers carry none by design,
  *  and a paper reading's one source is usually a PDF the extractor cannot read back. */
@@ -63,7 +64,9 @@ export function storySentences(story) {
     if (l.startsWith("|")) push("body", l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim()).filter(Boolean).join(" · "));
     else for (const s of split(l.replace(/^[-*>]\s+/, ""))) push("body", s);
   }
-  if (story.table?.rows?.length) {
+  // The week's market table is computed from the board's closes (lib/weekly.mjs): no source of the review prints it, and
+  // the second look, which reads the review's own stories, could only find it wrong.
+  if (story.table?.rows?.length && !story.dataTable && story.table.title !== WEEK_TABLE) {
     const cols = story.table.columns ?? [];
     for (const row of story.table.rows) push("table", row.map((cell, i) => (cols[i] ? `${cols[i]}: ${cell}` : cell)).join(" · "));
   }
@@ -73,7 +76,10 @@ export function storySentences(story) {
 /** A sentence carrying a figure, a superlative, an attribution or a cause must be checked; the rest may be skipped. */
 const MUST_CHECK = /\d|[٠-٩]|أكبر|أعلى|أدنى|أقل|أكثر|أول|آخر|قياسي|الأسرع|أسرع|غير مسبوق|قال|قالت|ذكر|ذكرت|أعلن|أعلنت|أفاد|أفادت|توقع|توقعت|أكد|أكدت|بحسب|وفق|نقل|بسبب|نتيجة|إثر|أدى|أدت|يعود إلى|جراء/;
 export function mustCheck(sentence) {
-  return sentence.field !== "title" ? MUST_CHECK.test(sentence.text) : true;
+  // A headline that only asks («لماذا تنتج الشركات بعض ما تحتاج إليه بنفسها؟») states nothing: the reading rightly passed it
+  // by and was refused for it (2026-12-23).
+  if (sentence.field === "title" && !/[؟?]\s*$/.test(sentence.text)) return true;
+  return MUST_CHECK.test(sentence.text);
 }
 
 /** Letters, digits and decimal points only (a percent sign, Latin or Arabic, is a separator), in a form both scripts' spelling variants share. */
@@ -219,7 +225,8 @@ const SYSTEM = `You are the fact-checker of خازندار, an Arabic economics 
 
 const CLASSES = ["figure", "period", "scope", "actor", "attribution", "hedge", "cause", "superlative", "term", "internal", "other"];
 
-function prompt(sentences, sources) {
+/** `only`: the sentences an earlier reading of the same story passed over (verifyStory()). */
+function prompt(sentences, sources, only = null) {
   const material = sources
     .map((s) => `[${s.n}] ${s.name} — "${s.title}"${s.publishedAt ? ` — published ${String(s.publishedAt).slice(0, 10)}` : ""}\n${s.text || `(this page could not be read again: ${s.reason}; only its headline above is known)`}`)
     .join("\n\n");
@@ -230,7 +237,8 @@ ${material}
 THE STORY, sentence by sentence (number, field, text)
 ${story}
 
-TASK
+TASK${only ? `
+An earlier reading of this story passed over ${only.length === 1 ? `sentence ${only[0]}` : `sentences ${only.join(", ")}`}. The others are checked: return a row for ${only.length === 1 ? "that one" : "those"} alone, by the rules below. One of them that only asks, defines or leads on, and states no fact and no figure, takes the verdict "no_fact" and no quote.` : ""}
 Check every sentence that states a fact: a figure, a date or period, a named person, institution or company, what someone said or decided, a comparison or superlative, a cause or consequence, a forecast. Skip only a sentence that states no fact.
 For each sentence you check:
 1. "claim": restate what it claims in English, precisely: each figure with its unit, period and scope; the actor; the direction; whether it is a fact, an estimate or a forecast, and whose.
@@ -244,7 +252,8 @@ For each sentence you check:
    Sources may disagree. When one source supports the claim and another conflicts with it, the verdict is "conflict", with the conflicting sentence as the quote: the story followed one of them, and that is not its error.
    A claim that was right when the source was written and has since been overtaken by later events is not an error: judge what the sources say, not what happened afterwards.
    A sentence that contradicts ANOTHER SENTENCE OF THE STORY (the box against the body, the headline against the lede) is "contradicted" with "source": 0 and that other story sentence, verbatim, as the quote.
-   ARITHMETIC IS CHECKED, NOT TRUSTED. When the story prints a figure computed from others it also prints (an average, a sum, a difference, a share, a multiple), recompute it from those figures. If it is wrong, the verdict is "contradicted", class internal, "source": 0, quoting the story sentence that gives the inputs, even when a source prints the same wrong result: a news outlet's own arithmetic is not evidence (a story averaged three index moves of 2.03, 2.2 and -1.9 as 0.6, copying its source; the average is 0.78).
+   ARITHMETIC IS CHECKED, NOT TRUSTED. When the story prints a figure computed from others it also prints (an average, a sum, a difference, a share, a multiple), recompute it from those figures. If it is right, it is "supported" by the source sentence that gives its inputs: quote that sentence. If it is wrong, the verdict is "contradicted", class internal, "source": 0, quoting the story sentence that gives the inputs, even when a source prints the same wrong result: a news outlet's own arithmetic is not evidence (a story averaged three index moves of 2.03, 2.2 and -1.9 as 0.6, copying its source; the average is 0.78).
+   THE STORY IS NO SOURCE FOR ITSELF: "source": 0 goes with "contradicted" alone.
    A SHARE KEEPS ITS BASE: 1.5% of all listed shares is not 1.5% of all listed companies; a different base is "contradicted", class scope.
    ONE OUTLET'S SOURCES ARE NOT ANOTHER'S: «المصدران»، «المصادر»، "the sources" must be the sources of the outlet the story names for them; a claim that one outlet's sources made, credited to another outlet's sources or to sources the story never introduced, is "contradicted", class attribution.
 4. For "contradicted" only: "correction", one English sentence saying what is right according to the quote, and "class", one of ${CLASSES.join(", ")}.
@@ -262,13 +271,45 @@ Answer with one JSON object:
  * the old reading had left «unverified» into confirmed errors, which changes what a pair counts.
  */
 export const CHECKER_VERSION = createHash("sha1")
-  .update([SYSTEM, prompt.toString(), tokens.toString(), quoteFound.toString(), [...NEGATIONS].join(","), validateChecks.toString(), verifyStory.toString(), getActiveProvider(), getActiveModel()].join(" | "))
+  .update([SYSTEM, prompt.toString(), tokens.toString(), quoteFound.toString(), [...NEGATIONS].join(","), settleRows.toString(), passedOver.toString(), validateChecks.toString(), verifyStory.toString(), getActiveProvider(), getActiveModel()].join(" | "))
   .digest("hex")
   .slice(0, 10);
 
+/** A sentence given two rows is judged by the stricter: one of its claims may stand and the other not. */
+const STRICTNESS = ["contradicted", "conflict", "not_found", "supported"];
+
+/**
+ * Reads two slips of form in the safe direction instead of refusing the whole reading for them (2026-12-23: a piece the
+ * critic had scored 10 was held, its reading refused three times over a minute each: a sum the story works out was
+ * "supported" by the story itself, twice, and a headline that only asks had no row).
+ * - The story is no evidence for itself: a sentence it "supports" has no source, "not_found".
+ * - A sentence with two rows keeps the stricter one.
+ * An unknown verdict or number, or a self-quoted "conflict", is still refused and asked again.
+ */
+function settleRows(checks) {
+  const rows = [];
+  for (const check of checks) {
+    const own = check && check.source !== null && check.source !== undefined && check.source !== "" && Number(check.source) === 0;
+    const row = own && ["supported", "not_found"].includes(check.verdict) ? { ...check, verdict: "not_found", source: null, quote: "" } : check;
+    const twin = rows.findIndex((r) => r?.id !== undefined && Number(r.id) === Number(row?.id));
+    if (twin < 0 || ![rows[twin].verdict, row.verdict].every((v) => STRICTNESS.includes(v))) rows.push(row);
+    else if (STRICTNESS.indexOf(row.verdict) < STRICTNESS.indexOf(rows[twin].verdict)) rows[twin] = row;
+  }
+  return rows;
+}
+
+/**
+ * How many factual sentences a reading may pass over and keep its other rows (they are asked for by themselves,
+ * verifyStory()): three, or a fifth of them. A reading that leaves out more is read again whole.
+ */
+function passedOver(factual) {
+  return Math.max(3, Math.ceil(factual / 5));
+}
+
 /** Malformed answers must take the normal schema retry path, never disappear into a clean result. */
-function validateChecks(data, sentences) {
+function validateChecks(data, sentences, only = null) {
   if (!data || !Array.isArray(data.checks)) throw new Error("no checks array");
+  data.checks = settleRows(data.checks);
   if (!data.checks.length && sentences.some(mustCheck)) throw new Error("no sentence was checked");
   const seen = new Set();
   for (const check of data.checks) {
@@ -276,11 +317,15 @@ function validateChecks(data, sentences) {
     if (!["number", "string"].includes(typeof check?.id) || !Number.isInteger(id) || id < 1 || id > sentences.length) throw new Error("invalid checked sentence id");
     if (seen.has(id)) throw new Error(`duplicate checked sentence id ${id}`);
     seen.add(id);
+    // Asked about by itself, a sentence with no figure may state no fact: MUST_CHECK is a list of words.
+    if (only && check.verdict === "no_fact" && !/[\d٠-٩]/.test(sentences[id - 1].text)) continue;
     if (!["supported", "contradicted", "conflict", "not_found"].includes(check.verdict)) throw new Error(`invalid verdict for sentence ${id}`);
     if (check.source !== null && check.source !== undefined && check.source !== "" && Number(check.source) === 0 && check.verdict !== "contradicted") throw new Error("the story itself can prove only an internal contradiction, never external support");
   }
-  const missing = sentences.filter((sentence) => mustCheck(sentence) && !seen.has(sentence.id)).map((sentence) => sentence.id);
-  if (missing.length) throw new Error(`unchecked factual sentence ids: ${missing.join(", ")}`);
+  const wanted = sentences.filter((sentence) => (only ? only.includes(sentence.id) : mustCheck(sentence)));
+  const missing = wanted.filter((sentence) => !seen.has(sentence.id)).map((sentence) => sentence.id);
+  if (missing.length && (only || missing.length > passedOver(wanted.length))) throw new Error(`unchecked factual sentence ids: ${missing.join(", ")}`);
+  return missing;
 }
 
 /**
@@ -290,14 +335,28 @@ function validateChecks(data, sentences) {
 export async function verifyStory({ story, sources, log = () => {}, chatWith = chat }) {
   const sentences = storySentences(story);
   const storyText = sentences.map((s) => s.text).join("\n");
-  const { data, model } = await chatWith({
+  const ask = (only = null) => chatWith({
     role: "checker",
     system: SYSTEM,
-    user: prompt(sentences, sources),
+    user: prompt(sentences, sources, only),
     timeoutMs: 480000,
     log,
-    validate: (d) => validateChecks(d, sentences),
+    validate: (d) => { validateChecks(d, sentences, only); },
   });
+  const { data, model } = await ask();
+  // A reading that passes over a sentence or two keeps its other rows, and only those are asked for. The whole story was
+  // read again for one missing row until 2026-12-23, a minute and a half each time, and three such answers held a piece
+  // the critic had scored 10.
+  const missing = validateChecks(data, sentences);
+  const factless = new Set();
+  if (missing.length) {
+    log(`  fact-check: ${missing.length === 1 ? "a sentence" : `${missing.length} sentences`} passed over, asked for again (${missing.join(", ")})`);
+    for (const row of (await ask(missing)).data.checks) {
+      if (!missing.includes(Number(row.id))) continue;
+      if (row.verdict === "no_fact") factless.add(Number(row.id));
+      else data.checks.push(row);
+    }
+  }
   // A source's headline is its text too: a page that cannot be read again still has the headline the feed gave.
   const readable = sources.map((s) => ({ ...s, all: [s.title, s.text].filter(Boolean).join("\n") }));
   const pool = readable.map((s) => s.all);
@@ -348,7 +407,7 @@ export async function verifyStory({ story, sources, log = () => {}, chatWith = c
     });
   }
   const count = (s) => checks.filter((c) => c.status === s).length;
-  const unchecked = sentences.filter((s) => mustCheck(s) && !seen.has(s.id)).map((s) => s.text);
+  const unchecked = sentences.filter((s) => mustCheck(s) && !seen.has(s.id) && !factless.has(s.id)).map((s) => s.text);
   return {
     model,
     checks,

@@ -15,7 +15,7 @@
  * carried Anthropic's profitable quarter (it was reported during the outage of 1-17 October), while it did carry the
  * 2025 loss that pointed the writer the wrong way. A wrong match is an earlier event stitched into today's story.
  */
-import { INSTRUMENTS, withChange, yahooQuote } from "./quotes.mjs";
+import { INSTRUMENTS, datedContracts, withChange, yahooQuote } from "./quotes.mjs";
 
 /** The words that name each instrument in a headline or a report's title. */
 const NAMES = {
@@ -190,8 +190,7 @@ export function quoteLine(inst, q, now = Date.now()) {
  * 110.36, already January's contract, beside its sources' December figures (about 114.5, a peak of 117, a 6% weekly gain),
  * two contracts in one story. Gold, silver, copper and wheat roll between active months the wires name less strictly.
  */
-const MONTHLY_FUTURES = { brent: "BZ", wti: "CL", natgas: "NG" };
-const MONTH_CODES = "FGHJKMNQUVXZ";
+const MONTHLY_FUTURES = new Set(["brent", "wti", "natgas"]);
 
 /**
  * Which delivery month the continuous series holds (the contract whose price it repeats), and the nearer contract when
@@ -199,11 +198,7 @@ const MONTH_CODES = "FGHJKMNQUVXZ";
  * null when no contract repeats the series' price.
  */
 async function deliveryMonths(inst, q, { now, fetchQuote }) {
-  const start = new Date(now);
-  const candidates = [1, 2, 3].map((k) => {
-    const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + k, 1));
-    return { symbol: `${MONTHLY_FUTURES[inst.id]}${MONTH_CODES[d.getUTCMonth()]}${String(d.getUTCFullYear()).slice(2)}.NYM`, delivery: `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}` };
-  });
+  const candidates = datedContracts(inst.symbol, now).map(({ symbol, year, month }) => ({ symbol, delivery: `${MONTHS[month]} ${year}` }));
   const quotes = [];
   for (const c of candidates) {
     try {
@@ -243,7 +238,7 @@ export async function marketData({ story, sources = [], now = Date.now(), fetchQ
   for (const inst of instruments) {
     try {
       const q = withChange(inst, await fetchQuote(inst.symbol));
-      const near = MONTHLY_FUTURES[inst.id] ? await deliveryMonths(inst, q, { now, fetchQuote }) : null;
+      const near = MONTHLY_FUTURES.has(inst.id) ? await deliveryMonths(inst, q, { now, fetchQuote }) : null;
       lines.push(quoteLine(inst, near ? { ...q, delivery: near.tracked } : q, now));
       if (near?.nearer) lines.push(quoteLine(inst, near.nearer, now));
     } catch (error) {

@@ -20,7 +20,7 @@ import { fetchFeed, zonedDate } from "../pipeline/lib/feeds.mjs";
 import { lessonRuleOk, loadLessons } from "../pipeline/lib/lessons.mjs";
 import { fetchPublic, privateAddress, refersBack, restoredFigures, sentenceUnits, sourceNumbers, ungroundedNumbers, writeJsonAtomic } from "../pipeline/lib/util.mjs";
 import { loadSnapshot, saveSnapshot } from "../pipeline/lib/snapshots.mjs";
-import { loadSources, quoteFound, settleChanged, settleDrift, verifyStory } from "../pipeline/lib/factcheck.mjs";
+import { loadSources, quoteFound, settleChanged, settleDrift, storySentences, verifyStory } from "../pipeline/lib/factcheck.mjs";
 import { extractArticle, readArticleHtml } from "../pipeline/lib/extract.mjs";
 import { labelLine, outletLabels, quotedOutletsBlock, unlabelledOutlets } from "../pipeline/lib/outlets.mjs";
 import { instrumentsOf, macroMarketOf, marketData, repeatsInstrument } from "../pipeline/lib/context.mjs";
@@ -152,8 +152,8 @@ for (const [name, checks] of [
   ["missing sentence", [{ verdict: "supported" }]],
   ["boolean sentence", [{ id: true, verdict: "supported" }]],
   ["unknown verdict", [{ id: 1, verdict: "looks fine" }]],
-  ["self-cited support", [{ id: 1, verdict: "supported", source: 0, quote: "عنوان" }]],
-  ["duplicate sentence", [{ id: 1, verdict: "supported" }, { id: 1, verdict: "contradicted" }]],
+  ["a conflict quoted from the story itself", [{ id: 1, verdict: "conflict", source: 0, quote: "عنوان" }]],
+  ["two rows, one of no known verdict", [{ id: 1, verdict: "supported" }, { id: 1, verdict: "fine" }]],
 ]) {
   const result = await precheck({ draft, sources, verify: (options) => verifyStory({ ...options, chatWith: checkerReply(checks) }) });
   check(`malformed checker response (${name}) cannot count as clean`, [result.ok, /could not run/.test(result.held ?? "")], [false, true]);
@@ -179,6 +179,65 @@ for (const [name, checks] of [
   }
   const internal = await verifyStory({ story: { title: "The bank cut its policy rate to 3%.", body: quote }, sources: evidence, chatWith: checkerReply([{ id: 1, verdict: "contradicted", source: 0, quote, class: "internal" }, { id: 2, verdict: "supported", source: 1, quote }]) });
   check("the story remains evidence for its own internal contradiction", internal.checks[0].status, "confirmed");
+  // Two slips of form are read in the safe direction, not refused with the whole reading (2026-12-23: a piece scored 10 was
+  // held after three readings, refused for a sum «supported» by the story itself and a question headline without a row).
+  const read = async (story, rows) => {
+    try {
+      return (await verifyStory({ story, sources: evidence, chatWith: checkerReply(rows) })).checks.map((c) => [c.id, c.status]);
+    } catch (error) {
+      return error.message;
+    }
+  };
+  const own = { title: "The bank raised its rate to 3%.", body: "That is 1 point above 2%." };
+  const good = { id: 1, verdict: "supported", source: 1, quote };
+  check("a sentence the story «supports» by itself has no source, and the reading stands", await read(own, [good, { id: 2, verdict: "supported", source: 0, quote: "The bank raised its rate to 3%." }]), [[1, "supported"], [2, "not_found"]]);
+  const wrong = { id: 2, verdict: "contradicted", source: 1, quote, class: "figure" };
+  for (const rows of [[{ id: 2, verdict: "supported", source: 1, quote }, wrong], [wrong, { id: 2, verdict: "supported", source: 1, quote }]]) {
+    check("of a sentence's two rows the stricter stands, whichever came first", await read({ title: own.title, body: "The rate is now 3% lower." }, [good, ...rows]), [[1, "supported"], [2, "confirmed"]]);
+  }
+  const asks = { title: "لماذا تنتج الشركات بعض ما تحتاج إليه بنفسها؟", body: "The policy rate rose to 3%." };
+  check("a headline that only asks needs no row", await read(asks, [{ id: 2, verdict: "supported", source: 1, quote }]), [[2, "supported"]]);
+  check("…but one that asks about a figure does, as does one that states", [await read({ ...asks, title: "الفائدة 3%، فلماذا؟" }, [{ id: 2, verdict: "supported", source: 1, quote }]), await read({ ...asks, title: "المركزي يرفع الفائدة" }, [{ id: 2, verdict: "supported", source: 1, quote }])], ["unchecked factual sentence ids: 1", "unchecked factual sentence ids: 1"]);
+}
+{
+  // A reading that passes over a sentence or two keeps its rows, and those are asked for by themselves (2026-12-23: the
+  // whole story had been read again for one row, three times, and the piece held).
+  const quote = "The bank raised its policy rate to 3%.";
+  const evidence = [{ n: 1, name: "Central bank", title: "Rate decision", text: quote }];
+  const story = { title: "The bank raised its rate to 3%.", body: "The rate rose to 3%. وهذا قول آخر عن القرار. The rate is 3% now." };
+  const read = async (answers, of = story) => {
+    const prompts = [];
+    const logs = [];
+    try {
+      const v = await verifyStory({
+        story: of,
+        sources: evidence,
+        log: (line) => logs.push(line),
+        chatWith: async ({ user, validate }) => {
+          const data = { checks: answers[Math.min(prompts.length, answers.length - 1)].map((id) => (typeof id === "object" ? id : { id, verdict: "supported", source: 1, quote })) };
+          prompts.push(user);
+          validate(data);
+          return { data, model: "offline-checker" };
+        },
+      });
+      return { ids: v.checks.map((c) => c.id), unchecked: v.unchecked.length, prompts, logs };
+    } catch (error) {
+      return { error: error.message, prompts, logs };
+    }
+  };
+  const mended = await read([[1, 2], [3, 4]]);
+  check("a reading that passes over two sentences keeps its rows, and only those two are asked for", [mended.ids, mended.unchecked, mended.prompts.length, /passed over sentences 3, 4\./.test(mended.prompts[1] ?? ""), /passed over/.test(mended.prompts[0]), /2 sentences passed over/.test(mended.logs.join())], [[1, 2, 3, 4], 0, 2, true, false, true]);
+  const wordOnly = await read([[1, 2, 4], [{ id: 3, verdict: "no_fact" }]]);
+  check("a sentence asked for by itself may be found to state no fact", [wordOnly.ids, wordOnly.unchecked, wordOnly.error], [[1, 2, 4], 0, undefined]);
+  const figure = await read([[1, 2, 3], [{ id: 4, verdict: "no_fact" }]]);
+  check("…never one that prints a figure, and never in the first reading", [/invalid verdict for sentence 4/.test(figure.error ?? ""), /invalid verdict for sentence 3/.test((await read([[1, 2, { id: 3, verdict: "no_fact" }, 4]])).error ?? "")], [true, true]);
+  check("passed over twice, the check has not been made", /unchecked factual sentence ids: 4/.test((await read([[1, 2, 3], [1, 2, 3]])).error ?? ""), true);
+  const long = { title: story.title, body: Array.from({ length: 9 }, (_, i) => `The rate was ${i + 1}% then.`).join(" ") };
+  check("a reading that leaves out more than three of ten is read again whole", [/unchecked factual sentence ids: 7, 8, 9, 10/.test((await read([[1, 2, 3, 4, 5, 6]], long)).error ?? ""), (await read([[1, 2, 3, 4, 5, 6, 7], [8, 9, 10]], long)).ids?.length], [true, 10]);
+  // The week's market table is code's (lib/weekly.mjs): no source of the review prints it.
+  const table = { title: "الأسواق في سبعة أيام", columns: ["السوق", "آخر سعر", "التغير"], rows: [["خام برنت", "89.22", "+8.2%"]] };
+  const rows = (of) => storySentences({ title: "عنوان", ...of }).filter((s) => s.field === "table").length;
+  check("the week's market table is not read against the review's stories, in the draft or in the published file; any other table is", [rows({ table }), rows({ table: { ...table, title: "الأسعار" }, dataTable: true }), rows({ table: { ...table, title: "الأسعار" } })], [0, 0, 1]);
 }
 {
   const versionFor = (provider, model) => spawnSync(process.execPath, ["--input-type=module", "-e", "import { CHECKER_VERSION } from './pipeline/lib/factcheck.mjs'; console.log(CHECKER_VERSION)"], {
@@ -852,9 +911,10 @@ check(
 }
 {
   const { keptLog } = await import("../pipeline/lib/util.mjs");
-  const lines = ["[1] editor selected 4 stories", "[1] feed bbc: 3 fresh items", ...Array.from({ length: 300 }, (_, i) => `[2] image: dropped "${i}"`), "[2] commons is busy (x); asked again", "[2] llm ok role=critic effort=xhigh", "[3] reject weekly"];
+  const lines = ["[1] editor selected 4 stories", "[1] feed bbc: 3 fresh items", "[1] feed youm7: a web page under the plain name; read under the declared name", "[1] feed kontan: HTTP 403", ...Array.from({ length: 300 }, (_, i) => `[2] image: dropped "${i}"`), "[2] commons is busy (x); asked again", "[2] llm ok role=critic effort=xhigh", "[3] reject weekly"];
   const kept = keptLog(lines);
-  check("a run report keeps the work's lines however many photographs were turned down, in their order", [kept[0], kept.at(-1), kept.length, kept.some((l) => /feed |asked again/.test(l))], ["[1] editor selected 4 stories", "[3] reject weekly", 82, false]);
+  check("a run report keeps the work's lines however many photographs were turned down, in their order", [kept[0], kept.at(-1), kept.length, kept.some((l) => /asked again/.test(l))], ["[1] editor selected 4 stories", "[3] reject weekly", 83, false]);
+  check("of the feeds' lines it keeps those of a feed that could not be read", kept.filter((l) => /\] feed /.test(l)), ["[1] feed kontan: HTTP 403"]);
   const { parse } = await import("yaml");
   const flows = readdirSync(new URL("../.github/workflows/", import.meta.url)).filter((f) => f.endsWith(".yml"));
   const broken = flows.filter((f) => { try { return !parse(readFileSync(new URL(`../.github/workflows/${f}`, import.meta.url), "utf8")).jobs; } catch { return true; } });
@@ -1635,9 +1695,9 @@ if (spawnSync("git", ["--version"]).status === 0) {
     );
     const small = W("ratio", [T(2), T(200)]);
     const tiny = W("share", [T(3), T(7500)]);
-    check("a small result keeps two significant figures, in the code and on the page", [small?.result.value, small && workingOf(small), tiny?.result.value, tiny && workingOf(tiny)], [0.01, "2 ÷ 200 = 0.01", 0.04, "3 ÷ 7,500 × 100 = 0.04%"]);
+    check("a small result keeps two significant figures, in the code and on the page", [small?.result.value, small && workingOf(small), tiny?.result.value, tiny && workingOf(tiny)], [0.01, "2 ÷ 200 = 0.01", 0.04, "3 ÷ 7500 × 100 = 0.04%"]);
     const scales = W("share", [T(500, "مليون دولار"), T(2, "مليار دولار")]);
-    check("a share on two scales prints its working on one", [scales?.result.value, scales?.operands, scales && workingOf(scales)], [25, [500, 2000], "500 ÷ 2,000 × 100 = 25%"]);
+    check("a share on two scales prints its working on one", [scales?.result.value, scales?.operands, scales && workingOf(scales)], [25, [500, 2000], "500 ÷ 2000 × 100 = 25%"]);
     const invented = { title: "لماذا؟", subtitle: "", lede: "ليد.", body: "فقرة.", keyFacts: [], tags: [], regions: [], whyItMatters: "", chart: null, table: null, worked: W("sum", [T(21, "ريال"), T(7, "ريال")]), diagram: null };
     const real = { ...invented, worked: W("sum", [T(21, "ريال"), T(7, "ريال")]) };
     programmaticChecks(invented, [{ title: "s", text: "ارتفعت الأسعار 3% في أكتوبر." }], { minWords: 0, explainer: true });
@@ -1665,7 +1725,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
       [P([[80.4, "%"], [0.5, "نقطة مئوية"], years], "%"), 0.8, "%", "80.4% × 0.5% × 2 = 0.8%"],
       [P([[80.4, "%"], [50, "نقطة أساس"]]), 40.2, "نقطة أساس", "80.4% × 50 = 40.2"],
       [P([[80.4, "%"], [50, "نقطة أساس"], years], "%"), 0.8, "%", "80.4% × 0.5% × 2 = 0.8%"],
-      [P([[5, "%"], [1250, "ريال"]]), 62.5, "ريال", "5% × 1,250 = 62.5"],
+      [P([[5, "%"], [1250, "ريال"]]), 62.5, "ريال", "5% × 1250 = 62.5"],
       [P([[5, "% سنوياً"], [200, "ريال"], [3, "سنوات"]]), 30, "ريال", "5% × 200 × 3 = 30"],
       [P([[12, "%"], [200, "عامل"]]), 24, "عامل", "12% × 200 = 24"],
       [P([[0.1, "نقطة مئوية لكل 1%"], [8.6, "%"]], "نقطة مئوية"), 0.86, "نقطة مئوية", "0.1 × 8.6% = 0.86%"],
@@ -1930,6 +1990,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
   check("«من قِبل» before a quoted name is the calque", passiveAgent("رُفع التصنيف من قِبل «موديز» الأسبوع الماضي."), true);
   check("«من قبل» meaning before, at a clause's end, is good Arabic", passiveAgent("لم تبلغ البورصة هذا المستوى من قبل."), false);
   check("«من قبل أن» is good Arabic", passiveAgent("ارتفع السهم من قبل أن يبدأ الطرح."), false);
+  check("so is «من قبل» before a word that names no agent; an agent after it, و or not, is the calque still", ["صار يشتري أقل مما كان يشتريه من قبل بالراتب نفسه.", "وكان الدخل يكفيه من قبل ولم يعد يكفيه.", "ويدفع الرسم كما كان يدفعه من قبل في وسط المدينة.", "اعتُمدت الخطة من قبل وزارة المالية.", "بيعت الحصة من قبل بنوك أجنبية."].map(passiveAgent), [false, false, false, true, true]);
   const withBox = { ...brief, title: naturalTitle, subtitle: "برنت يحقق مكاسب أسبوعية بنسبة 4.9%", keyFacts: [{ label: "مكاسب برنت الأسبوعية", value: "4.9%" }] };
   const dekFault = (d) => programmaticChecks(d, [{ text: "Brent 110, weekly gain 4.9%." }], { minWords: 0 }).issues.some((i) => i.startsWith("الوصف الفرعي"));
   check("a dek may develop a figure in the story's numeric sidebar", dekFault(withBox), false);
@@ -2445,6 +2506,25 @@ if (spawnSync("git", ["--version"]).status === 0) {
     "شراكة [Apple] & غوغل", "شركة [Johnson & Johnson] الأمريكية", "فارق [Brent - WTI] اتسع", "أرباح [e&] ترتفع",
     "بعنوان [(The Market for Lemons: Quality Uncertainty)]. وكان", "كتابه [(Capitalism, Socialism and Democracy)] عام", "شركة [Apple]: أعلنت", "أسهم [Apple]، وغوغل",
   ]);
+  // A range is one figure on one line (2026-12-23: the front page's lead broke «في 2023-2024» after the dash, and its first
+  // line ended on «-2023»); a plain figure and a word carry no such mark.
+  const { headline: setHeadline } = await import(new URL("../src/lib/bidi.ts", import.meta.url).href);
+  const kept = (html) => [...html.matchAll(/<bdi dir="ltr" class="nb">([^<]*)<\/bdi>/g)].map((m) => m[1].replace(/\u00a0/g, " "));
+  const bodyKept = (text) => {
+    const tree = { type: "root", children: [{ type: "element", tagName: "p", children: [{ type: "text", value: text }] }] };
+    isolate()(tree);
+    return tree.children[0].children.filter((n) => n.properties?.className?.includes("nb")).map((n) => n.children[0].value);
+  };
+  const ranged = "معدل الفقر في مصر يرتفع إلى 36.6% في 2023-2024 بعد فائدة عند 3.75% – 4% في العام 2026/27";
+  check("a range of figures stays on one line, in a headline and in the text", [kept(setHeadline(ranged)), bodyKept(ranged)], [["2023-2024", "3.75% – 4%", "2026/27"], ["2023-2024", "3.75% – 4%", "2026/27"]]);
+  // A number and what it counts stay together, before the word that leads to them (2026-12-23, «تعتزم شراء 56 / طائرة»); a
+  // year, a percentage, a particle and another figure are nothing it counts.
+  const { holdPhrases } = await import(new URL("../src/lib/bidi.ts", import.meta.url).href);
+  check("a headline's number is held with its noun, a scale with its unit, and never with what it does not count", [
+    "الخطوط الجزائرية تعتزم شراء 56 طائرة في أكبر طلبية بتاريخها", "إثيوبيا تطالب مصر بـ22.5 مليار دولار تعويضاً", "الاستحواذ على 120 مليون برميل من النفط", "معدل الفقر يرتفع إلى 36.6% في 2024 بعد تضخم", "العقوبات تشمل 9 و6 شركات أخرى هذا العام", "السوق في 2027 تنتظر قراراً جديداً",
+  ].map((t) => holdPhrases(t).split(" ").filter((x) => /\u00a0/.test(x)).map((x) => x.replace(/\u00a0/g, "_"))), [
+    ["شراء_56_طائرة", "في_أكبر_طلبية"], ["بـ22.5_مليار_دولار"], ["120_مليون_برميل", "من_النفط"], ["إلى_36.6%", "في_2024", "بعد_تضخم"], ["تشمل_9", "و6_شركات"], ["في_2027"],
+  ]);
   const patterns = (file) => [...readFileSync(file, "utf8").matchAll(/const (NUMBER_SRC|LATIN_SRC) = (String\.raw`[^`]+`)/g)].map((m) => m.slice(1).join("="));
   check("the headlines' isolation (bidi.ts) uses the article bodies' patterns", patterns("src/lib/bidi.ts"), patterns("src/lib/rehype-isolate-numbers.mjs"));
   // The search page prints results with its own copy of isolateNumbers(), fed the site's pattern (2026-11-09: escaped
@@ -2789,6 +2869,9 @@ if (spawnSync("git", ["--version"]).status === 0) {
       `<p>آخر تحديث <time datetime="2026-11-24T06:37:41Z" data-relative>${board}</time></p><span class="agenda__day ui" data-agenda-day="2026-11-25">${day}</span><span class="day__near">${near}</span><h2 id="p" class="module__head">${head}</h2><table><tr class="is-stale"><th>برنت${price}</th></tr></table><a class="q q--stale" href="/x/">برنت${price}</a>`;
     check("the site check finds what the build's clock wrote, a module headed «الآن» and an undated old price", clockFaults(built("الآن", "غداً", "اليوم", "الأسعار الآن", "")).length, 3);
     check("and passes dates, day names and a dated old price", clockFaults(built("24 نوفمبر 2026، 08:37", "الأربعاء 25 نوفمبر", "", "الأسعار", `<time datetime="x">سعر 21 نوفمبر</time>`)), []);
+    // A day a few weeks off needs no year, across New Year too; one a year off does (2026-12-23).
+    const { dayLabel } = await import(new URL("../src/lib/calendar.ts", import.meta.url).href);
+    check("the calendar rail names a near day without its year", [dayLabel("2027-01-21", "2026-12-23"), dayLabel("2026-12-30", "2026-12-23"), dayLabel("2027-12-21", "2026-12-23")], ["الخميس 21 يناير", "الأربعاء 30 ديسمبر", "الثلاثاء 21 ديسمبر 2027"]);
     const { stamp } = await import(new URL("../src/lib/format.ts", import.meta.url).href);
     check("a time is written as its date, with the hour where asked", [stamp("2026-11-24T06:37:41Z"), stamp("2026-11-24T06:37:41Z", { hour: true }), stamp("")], ["24 نوفمبر 2026", "24 نوفمبر 2026، 08:37", ""]);
   }
@@ -2996,6 +3079,8 @@ if (spawnSync("git", ["--version"]).status === 0) {
   // (5) The China factory explainer (the owner, 2026-10-31: "feels like this article is badly written"): a list of
   // questions and answers, a dek and a body built on what things are not, and Reuters' forecast in its glossary.
   const { styleIssues, negativeTurns } = await import("../pipeline/lib/style.mjs");
+  // «وتعمل كذلك في أفريقيا» was handed back as «يعمل كـ» (Maroc Telecom, 2026-12-23): the ك of «كذلك»، «كل»، «كما» and «كبير» is the word's own.
+  check("the ك of «كذلك» is no calque after «تعمل»; «تعمل كمستشار» is", ["وتعمل كذلك في أفريقيا.", "تعمل كل شركة وحدها.", "وهو عمل كبير.", "يعمل كما كان.", "تعمل كمستشار للحكومة."].map((body) => styleIssues({ title: "عنوان", subtitle: "", lede: "", body, whyItMatters: "", keyFacts: [] }, { kind: "news" }).warnings.some((i) => i.includes("لا الكاف"))), [false, false, false, false, true]);
   // «قام ب» and «لعب دور» from a word's start, their future and purpose forms included (a review of 2026-10-31).
   const calque = (body) => styleIssues({ title: "عنوان", subtitle: "", lede: "", body, whyItMatters: "", keyFacts: [] }, { kind: "news" }).issues.some((i) => /سيقوم ب|لتقوم ب|سيلعب دور/.test(i));
   check("«سيقوم بزيارة», «لتقوم بدور» and «سيلعب دوراً» are the calques; «الأرقام بعد» is not", [calque("وسيقوم بزيارة الرياض الأسبوع المقبل."), calque("وأُنشئت الهيئة لتقوم بدور الرقيب."), calque("وسيلعب دوراً في التمويل."), calque("وجاءت الأرقام بعد إعلان البيانات.")], [true, true, true, false]);
@@ -3382,6 +3467,64 @@ if (spawnSync("git", ["--version"]).status === 0) {
   );
   // The lines: a Sunday point is dropped from a weekday market's record and kept in the Saudi index's and bitcoin's.
   const inst = (id) => INSTRUMENTS.find((i) => i.id === id);
+  // Yahoo's continuous futures pass to the next contract, and the board measured the new one from the old one's close
+  // (2026-12-23, Yahoo's own figures of that morning: Brent −4.7% for −2.4%, TTF right as it stood, its feed's previous
+  // close the settlement of the quote's own session).
+  {
+    const { boardPrev, datedContracts } = await import("../pipeline/lib/quotes.mjs");
+    const { marketWeek } = await import("../pipeline/lib/weekly.mjs");
+    const days = ["2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22"];
+    const bars = (closes, hour = "05:00:00") => closes.map((c, i) => [`${days[i]}T${hour}Z`, c]);
+    // `answers`: the symbol's one-day and longer ranges; anything else is a contract Yahoo does not list.
+    const ask = async (symbol, answers, opts) => {
+      const asked = [];
+      globalThis.fetch = async (url) => {
+        const name = decodeURIComponent(String(url).match(/chart\/([^?]+)/)[1]);
+        asked.push(name);
+        const a = answers[name];
+        if (!a) return new Response("{}", { status: 404 });
+        return new Response(JSON.stringify(chart(a.meta, String(url).includes("range=1d") ? a.today : a.bars)), { status: 200, headers: { "content-type": "application/json" } });
+      };
+      try {
+        const q = await yahooQuote(symbol, opts);
+        return { prev: q.prev, from: q.prevFrom, mark: q.history.at(-1).b ?? null, asked: new Set(asked).size, q };
+      } finally {
+        globalThis.fetch = realFetch;
+      }
+    };
+    const future = (price, time, chartPreviousClose) => ({ instrumentType: "FUTURE", exchangeTimezoneName: "America/New_York", regularMarketPrice: price, time, chartPreviousClose });
+    const at = "2026-12-23T08:51:00Z";
+    const brent = { meta: future(89.22, at, 91.34), today: [[at, 89.22]], bars: [...bars([86.18, 89.66, 90.02, 90.61, 93.9]), [at, 89.22]] };
+    const february = { meta: future(91.55, at, 93.9), bars: [...bars([86.18, 89.66, 90.02, 90.61, 93.9]), [at, 91.55]] };
+    const march = { meta: future(89.22, at, 91.34), bars: [...bars([84.6, 87.71, 87.8, 88.59, 91.34]), [at, 89.22]] };
+    const passed = await ask("BZ=F", { "BZ=F": brent, "BZG27.NYM": february, "BZH27.NYM": march });
+    check("a future that passed to its next contract moves from that contract's own close, and the record says so", [passed.prev, passed.from, passed.mark], [91.34, "contract", 91.34]);
+    const night = "2026-12-22T14:29:00Z";
+    const ttf = { meta: future(69.79, night, 70.093), today: [[night, 69.79]], bars: [...bars([67.001, 69.794, 71.694, 68.42]), [night, 69.79]] };
+    const next = { meta: future(69.7, night, 70.003), bars: [...bars([66.846, 69.583, 71.533, 68.332]), [night, 69.7]] };
+    const settled = await ask("TTF=F", { "TTF=F": ttf, "TTFF27.NYM": ttf, "TTFG27.NYM": next });
+    check("…and one that did not keeps its bars, whatever the feed calls its previous close", [settled.prev, settled.from, settled.mark], [68.42, "bars", null]);
+    const silent = await ask("BZ=F", { "BZ=F": brent });
+    const remembered = await ask("BZ=F", { "BZ=F": brent }, { known: [{ d: "2026-12-23", c: 90.72, b: 91.34 }] });
+    check("…when no contract answers there is no move, unless the record already knows the change", [silent.prev, silent.from, remembered.prev, remembered.from], [null, null, 91.34, "contract"]);
+    // The market shut: the one-day range is the new, empty day, and the feed's previous close the quote's own.
+    const shut = { ...brent, meta: { ...brent.meta, chartPreviousClose: 89.22 }, today: [] };
+    const weekend = await ask("BZ=F", { "BZ=F": shut }, { known: [{ d: "2026-12-23", c: 89.22, b: 91.34 }] });
+    const story = await ask("BZ=F", { "BZ=F": shut, "BZG27.NYM": february, "BZH27.NYM": march });
+    check("…and a change is not forgotten while the market is shut, by the board or by a story", [weekend.prev, weekend.asked, story.prev], [91.34, 1, 91.34]);
+    const ordinary = await ask("CL=F", { "CL=F": { meta: future(82.5, at, 84.34), today: [[at, 82.5]], bars: [...bars([78.34, 81.51, 81.25, 81.94, 84.34]), [at, 82.5]] } });
+    check("…an ordinary day asks for no other contract", [ordinary.prev, ordinary.from, ordinary.asked], [84.34, "bars", 1]);
+    check("the contracts looked at are the next ones each market trades", [datedContracts("BZ=F", Date.parse(at)), datedContracts("SI=F", Date.parse(at)), datedContracts("^GSPC", Date.parse(at))].map((l) => l.map((c) => c.symbol)), [["BZF27.NYM", "BZG27.NYM", "BZH27.NYM"], ["SIZ26.CMX", "SIH27.CMX", "SIK27.CMX"], []]);
+    const now = Date.parse("2026-12-24T09:00:00Z");
+    const kept = mergeHistory(inst("brent"), mergeHistory(inst("brent"), [], passed.q.history, passed.q, now), [...bars([86.18, 89.66, 90.02, 90.61, 93.9]).map(([d, c]) => ({ d: d.slice(0, 10), c })), { d: "2026-12-23", c: 89.6 }, { d: "2026-12-24", c: 90 }], { price: 90, session: "2026-12-24" }, now);
+    const back = mergeHistory(inst("brent"), passed.q.history, [{ d: "2026-12-23", c: 93.2 }], { price: 93.2, session: "2026-12-23" }, now);
+    check("the record keeps the mark as the bars are read again, and drops it when the session itself takes it back", [kept.filter((p) => p.b).map((p) => [p.d, p.c, p.b]), back.filter((p) => p.b).length], [[["2026-12-23", 89.6, 91.34]], 0]);
+    // The week's table follows the price through the change: 86.18 to 93.90, then 91.34 to 89.22.
+    const flat = (id, decimals = 2) => ({ id, decimals, history: [...days, "2026-12-23"].map((d) => ({ d, c: 100 })) });
+    const week = marketWeek({ quotes: [{ id: "brent", decimals: 2, history: passed.q.history }, flat("gold"), flat("dfm"), flat("spx"), flat("usdegp")] }, Date.parse("2026-12-23T12:00:00Z"));
+    check("the week's move passes from one contract to the next, never from one's price to the other's", [week.table.rows[0].slice(1), /يُقارن بسعر الأسبوع الماضي/.test(week.text)], [["89.22", "+6.4%"], true]);
+    check("the Egyptian index's hourly prices fill a hole in its record", [inst("egx30").seed, boardPrev(inst("egx30"), { price: 50609.3, prev: 50414, prevFrom: "unchecked", session: "2026-12-22", history: [{ d: "2026-12-22", c: 50609.3 }], seed: [{ d: "2026-12-20", c: 50376 }, { d: "2026-12-21", c: 50414.2 }] }, { history: [{ d: "2026-12-20", c: 50376.3 }] })], [true, { prev: 50414, history: [{ d: "2026-12-21", c: 50414.2 }, { d: "2026-12-22", c: 50609.3 }] }]);
+  }
   const days = (history) => history.map((p) => p.d);
   check(
     "a market's line holds only the days it trades",
@@ -4049,7 +4192,7 @@ process.stdin.on("end", () => {
   const readsOut = (body, kind) => structural(styleIssues({ title: "دراسة: الري الليلي يوفر ثلث المياه", subtitle: "", lede: "يوفر الري الليلي ثلث المياه، بحسب باحثَين في جامعة زراعية.", body: body.join("\n\n"), whyItMatters: "", keyFacts: [] }, { kind }).warnings).filter((w) => w.includes("صفوف جدول")).length;
   check("a reading that reads its paper's table out goes back, as a news story does; one row among prose passes", [readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "paper"), readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "news"), readsOut([plainRow, tableRow, plainRow, plainRow, plainRow], "paper")], [1, 1, 0]);
   check("the critic of a reading asks for what its writer is told: figures chosen, the earlier series not read out", /paper: \{[\s\S]*Are its figures chosen\? Paragraphs that read out the paper's earlier series/.test(readFileSync("pipeline/lib/verify.mjs", "utf8")), true);
-  check("a reading's construction findings reach its revision, as an analysis's do", /kind === "analysis" \|\| kind === "paper" \? structural/.test(runSource), true);
+  check("a reading's construction findings reach its revision, as an analysis's and the week's review's do", /kind === "analysis" \|\| kind === "paper" \|\| kind === "weekly" \? structural/.test(runSource), true);
 }
 
 if (failed) {

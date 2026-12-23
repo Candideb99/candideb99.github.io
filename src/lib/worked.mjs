@@ -4,11 +4,42 @@
  */
 
 /**
- * A figure as the site prints it: Western digits, a true minus, no more decimals than it has (up to four, as a small
- * result keeps two significant figures: lib/lesson.mjs resultDecimals(); at two, 0.004 printed as 0).
+ * A figure as a lesson prints it: Western digits, a true minus, no more decimals than it has (up to four, as a small
+ * result keeps two significant figures: lib/lesson.mjs resultDecimals(); at two, 0.004 printed as 0), and a comma from
+ * five digits on, as the text beside it writes («2130 جنيهاً» over a bar marked «2,130», 2026-12-23; 194 of the 223
+ * four-digit counts in the archive carry none).
  */
 export function figure(v) {
-  return v.toLocaleString("en-US", { maximumFractionDigits: 4 }).replace(/^-/, "−");
+  return v.toLocaleString("en-US", { maximumFractionDigits: 4, useGrouping: "min2" }).replace(/^-/, "−");
+}
+
+/** A unit's first word after 3 to 10 of it, and after 11 to 99: «10 دولارات»، «93 دولاراً». */
+const AFTER_COUNT = new Map([
+  ["مليون", "ملايين"], ["مليار", "مليارات"], ["تريليون", "تريليونات"], ["ألف", "آلاف"],
+  ["دولار", "دولارات", "دولاراً"], ["جنيه", "جنيهات", "جنيهاً"], ["ريال", "ريالات", "ريالاً"], ["درهم", "دراهم", "درهماً"], ["دينار", "دنانير", "ديناراً"], ["سنت", "سنتات", "سنتاً"], ["ليرة", "ليرات"], ["روبية", "روبيات"], ["ين", "ينات", "يناً"],
+  ["نقطة", "نقاط"], ["برميل", "براميل", "برميلاً"], ["طن", "أطنان", "طناً"], ["متر", "أمتار", "متراً"], ["كيلومتر", "كيلومترات", "كيلومتراً"], ["لتر", "لترات", "لتراً"], ["غالون", "غالونات", "غالوناً"], ["قدم", "أقدام", "قدماً"], ["وحدة", "وحدات"], ["أونصة", "أونصات"],
+  ["عامل", "عمال", "عاملاً"], ["موظف", "موظفين", "موظفاً"], ["شخص", "أشخاص", "شخصاً"], ["أسرة", "أسر"], ["وظيفة", "وظائف"], ["سهم", "أسهم", "سهماً"], ["شركة", "شركات"], ["طائرة", "طائرات"], ["سفينة", "سفن"], ["ناقلة", "ناقلات"], ["سيارة", "سيارات"], ["مرة", "مرات"],
+  ["سنة", "سنوات"], ["عام", "أعوام", "عاماً"], ["شهر", "أشهر", "شهراً"], ["أسبوع", "أسابيع", "أسبوعاً"], ["يوم", "أيام", "يوماً"], ["ساعة", "ساعات"], ["دقيقة", "دقائق"],
+].map(([one, few, many]) => [one, { few, many: many ?? one }]));
+
+/**
+ * A value with its unit, as Arabic counts: «10 ملايين برميل يومياً»، «5 نقاط مئوية»، «93 دولاراً للبرميل»، «2130 جنيهاً للفرد»; a
+ * decimal and a round hundred keep the unit as it is («93.63 دولار»، «200 دولار»). A lesson's sum had printed «10 مليون برميل
+ * يومياً» under a text that said «10 ملايين» (2026-12-23). A percentage takes its sign beside the digits.
+ */
+export function counted(v, unit = "") {
+  const u = String(unit ?? "").trim();
+  if (!u) return figure(v);
+  if (u.startsWith("%")) return `${figure(v)}${u}`;
+  const [first, ...rest] = u.split(/\s+/);
+  const forms = AFTER_COUNT.get(first);
+  const size = Math.abs(v);
+  const last = Number.isInteger(size) ? size % 100 : 0;
+  const count = !forms ? "" : last >= 3 && last <= 10 ? "few" : last >= 11 ? "many" : "";
+  if (!count) return `${figure(v)} ${u}`;
+  // An adjective agrees with what it follows: «10 دراهم إماراتية»، «25 درهماً إماراتياً».
+  const adjective = rest.length && /[\p{L}]{3,}ي$/u.test(rest[0]) ? (count === "few" ? `${rest[0]}ة` : forms.many !== first ? `${rest[0]}اً` : rest[0]) : rest[0];
+  return [figure(v), forms[count], ...(rest.length ? [adjective, ...rest.slice(1)] : [])].join(" ");
 }
 
 /**
@@ -45,7 +76,7 @@ export function workingOf(worked) {
   const r = figure(worked.result.value);
   const resultPct = isPercentUnit(worked.result.unit) ? "%" : "";
   switch (worked.op) {
-    case "difference": return `${a} − ${b} = ${r}`;
+    case "difference": return `${values.map(operand).join(" − ")} = ${r}`;
     case "sum": return `${worked.terms.map((t) => operand(t.value)).join(" + ")} = ${r}`;
     case "ratio": return `${a} ÷ ${b} = ${r}`;
     // A product prints a percentage with its sign, so «10% × 5 = 50%» and «8.6% × 0.2 = 1.72%» read true as they stand;
@@ -70,6 +101,7 @@ export function workingOf(worked) {
     }
     // The rest's change, and what the whole moved beyond it carried by the part's share alone.
     case "weighted_part": return `${b} + (${a} − ${b}) ÷ ${operand(values[2])}% = ${r}%`;
+    case "scaled": return `${a} × ${operand(values[2])} ÷ ${b} = ${r}${resultPct}`;
     case "recovery": return `${a} ÷ (100 − ${a}) × 100 = ${r}%`;
     default: return `(${b} − ${a}) ÷ ${a} × 100 = ${r}%`;
   }

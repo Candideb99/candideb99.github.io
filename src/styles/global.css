@@ -423,8 +423,8 @@ bdi:has(> .mark-dir) { white-space: nowrap; }
   .cards > *:first-child { border-top: 0; padding-top: 0.2rem; }
 }
 
-/* Isolated Latin runs inside Arabic text: short ones never break across lines. */
-bdi.latin--short, bdi.latin .nb { white-space: nowrap; }
+/* Isolated Latin runs inside Arabic text: short ones never break across lines; nor does a range («2023-2024»). */
+bdi.latin--short, bdi.latin .nb, bdi.nb { white-space: nowrap; }
 
 /* ----- Columns with rules between them ----- */
 .cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: 0; row-gap: 1.5rem; }

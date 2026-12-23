@@ -217,7 +217,7 @@ const ogImage = new URL(image ?? "/og-default.png", site.url).toString();
             if (diff < 0 || room === 0) continue;
             room--;
             var d = new Date(date + "T12:00:00Z");
-            var label = diff === 0 ? "اليوم" : diff === 1 ? "غداً" : DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + (date.slice(0, 4) === todayIso.slice(0, 4) ? "" : " " + d.getUTCFullYear());
+            var label = diff === 0 ? "اليوم" : diff === 1 ? "غداً" : DAYS[d.getUTCDay()] + " " + d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + (Math.abs(diff) <= 182 ? "" : " " + d.getUTCFullYear());
             if (days[i].textContent !== label) days[i].textContent = label;
           }
           var box = list && list.closest(".agenda");

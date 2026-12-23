@@ -20,7 +20,7 @@ const RIGHT = 600;
 const GREEN = "var(--chart-1)";
 const BLUE = "var(--chart-2)";
 
-const fmt = (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 }).replace(/^-/, "−");
+const fmt = (v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2, useGrouping: "min2" }).replace(/^-/, "−");
 const r1 = (v) => Math.round(v * 10) / 10;
 
 /** The axes every figure but the value curve shares, with their names. */

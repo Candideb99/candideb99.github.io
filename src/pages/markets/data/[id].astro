@@ -47,10 +47,13 @@ const dayMove = (i: number) => {
   // Nor has a session whose one before it is missing: past ten days it is a hole in the record, not a holiday (the
   // Saudi index's move of 17 December was taken from 23 November).
   if (!prev || Date.parse(closes[i].d) - Date.parse(prev.d) > 10 * 864e5) return null;
-  const v = q.changeMode === "abs" ? closes[i].c - prev.c : prev.c ? ((closes[i].c - prev.c) / Math.abs(prev.c)) * 100 : 0;
+  // The session a future passed to its next contract in moves from that contract's own close (`b`, 2026-12-23).
+  const from = closes[i].b ?? prev.c;
+  const v = q.changeMode === "abs" ? closes[i].c - from : from ? ((closes[i].c - from) / Math.abs(from)) * 100 : 0;
   const text = Math.abs(v).toFixed(2);
   return { dir: /^[0.]+$/.test(text) ? "flat" : v > 0 ? "up" : "down", text: (/^[0.]+$/.test(text) ? "" : v > 0 ? "+" : "−") + text + (q.changeMode === "abs" ? "" : "%") };
 };
+const passed = closes.filter((p) => Number.isFinite(p.b)).map((p) => formatShortDate(`${p.d}T12:00:00Z`)).reverse();
 // Stories whose headline names the instrument, as a whole word: «النفط» in a headline is not Brent's page's business,
 // «برنت» is. Two or more, or the module is left out. The names include the newsroom's own (lib/instrument-news.mjs,
 // 2026-11-20): it calls the Saudi index «الأسهم السعودية» and the Egyptian «البورصة المصرية».
@@ -115,7 +118,7 @@ const description = `${q.name}${q.note ? ` (${q.note})` : ""}: السعر وال
       )}
     </div>
 
-    <p class="note ui">المصدر: {SOURCE_NAMES[q.source] ?? board.source}؛ {q.endOfDay ? "عائد الإغلاق كما تنشره الجهة في يوم العمل التالي" : "أسعار مؤجّلة"} وللاطلاع لا للتداول. الإغلاق هو آخر سعر في جلسة السوق نفسها{q.group === "commodities" ? "، والعقد هو أقرب عقد آجل" : ""}.</p>
+    <p class="note ui">المصدر: {SOURCE_NAMES[q.source] ?? board.source}؛ {q.endOfDay ? "عائد الإغلاق كما تنشره الجهة في يوم العمل التالي" : "أسعار مؤجّلة"} وللاطلاع لا للتداول. الإغلاق هو آخر سعر في جلسة السوق نفسها{q.group === "commodities" ? "، والعقد هو أقرب عقد آجل" : ""}.{passed.length > 0 && ` وقد انتقل السعر إلى العقد التالي في ${passed.join(" و")}، فتغيُّر تلك الجلسة محسوب من إغلاق العقد الجديد في الجلسة السابقة.`}</p>
 
     {news.length >= 2 && (
       <section class="inst__news" aria-labelledby="inst-news-head">

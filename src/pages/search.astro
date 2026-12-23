@@ -218,7 +218,7 @@ const browse = Object.entries(TOPICS)
       return String(text == null ? "" : text).split(RUN).map(function (piece, i) {
         if (piece === undefined || piece === "") return "";
         if (i % 3 === 0) return escape(piece);
-        if (i % 3 === 2) return '<bdi dir="ltr">' + escape(piece).replace(/^-/, "−") + "</bdi>";
+        if (i % 3 === 2) return '<bdi dir="ltr"' + (/\d[%٪\s]*[\/:\-–]\s?\d/.test(piece) ? ' class="nb"' : "") + ">" + escape(piece).replace(/^-/, "−") + "</bdi>";
         var parts = latinParts(piece);
         var core = escape(parts[1]);
         var cls = core.trim().split(/\s+/).length <= 3 ? ' class="latin latin--short"' : ' class="latin"';

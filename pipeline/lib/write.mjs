@@ -10,9 +10,7 @@ import { cleanTags, storyText as taggedText } from "./tags.mjs";
 import { labelLine, quotedOutletsBlock } from "./outlets.mjs";
 import { fixNames } from "./copydesk.mjs";
 import { contentWords } from "./style.mjs";
-import { readFileSync } from "node:fs";
-import path from "node:path";
-import { arabicRatio, domainOf, normalizeDigits, overlappingPhrases, truncate, ungroundedNumbers, wordCount } from "./util.mjs";
+import { arabicRatio, normalizeDigits, overlappingPhrases, truncate, ungroundedNumbers, wordCount } from "./util.mjs";
 import { keepLessonParts, LESSON_SCHEMA, WORKED_OPS, normalizeDiagram, normalizeWorked, workedFault, workedRefusal } from "./lesson.mjs";
 
 const HOUSE_STYLE = `HOUSE STYLE (the practice of the Arabic economics desks: الشرق الأوسط، الاقتصادية، الشرق بلومبرغ، CNBC عربية، الجزيرة)
@@ -71,7 +69,7 @@ export const WRITER_SYSTEM = `You are the senior economics correspondent of خا
 
 ${HOUSE_STYLE}`;
 
-const ANALYST_SYSTEM = `You are the senior analyst of خازندار (Khazendar), an Arabic-language economics and business publication for educated readers across the Arab world. You write Khazendar's signed house analysis (تحليل): not a news report and not an explainer, but an argued reading of what Khazendar's own recent reporting means, for whom, and what could happen next. You use only the facts and figures in the material supplied; you never invent numbers, quotes or sources; and every forecast is framed as a scenario with the conditions that would trigger it, never asserted as fact. You state the argument positively, as a columnist at the FT or الشرق الأوسط would, never against a claim nobody made («لا… وحده»، «ليس… بل»). No first person.
+const ANALYST_SYSTEM = `You are the senior analyst of خازندار (Khazendar), an Arabic-language economics and business publication for educated readers across the Arab world. You write Khazendar's signed house analysis (تحليل): not a news report and not an explainer, but an argued reading of what Khazendar's own recent reporting means, for whom, and what could happen next. You use only the facts and figures in the material supplied; you never invent numbers, quotes or sources; and a forecast, where the argument needs one, is marked as one and says what it depends on, never asserted as fact. You argue from figures: a step the material's numbers carry is stated plainly, and a guess never stands in for one. You state the argument positively, as a columnist at the FT or الشرق الأوسط would, never against a claim nobody made («لا… وحده»، «ليس… بل»). No first person.
 
 ${HOUSE_STYLE}`;
 
@@ -480,7 +478,7 @@ An editor found the following problems. Fix every one of them strictly using the
 ${settledNote}${lessonNote}PROBLEMS
 ${issues.map((i, n) => `${n + 1}. ${i}`).join("\n")}
 
-Return the complete corrected ${short ? "story" : "article"} as one JSON object with the same keys as before (${short ? "title, subtitle, slug, lede, body, tags, regions, image_queries" : `title, subtitle, slug, lede, body, key_facts, why_it_matters, ${news ? "why_basis, " : ""}tags, regions, image_queries${draft.chart || draft.table ? ", chart, table" : ""}${draft.worked || draft.diagram || kind === "explainer" ? ", worked, diagram" : ""}`}).${kind === "explainer" ? `
+Return the complete corrected ${short ? "story" : "article"} as one JSON object with the same keys as before (${short ? "title, subtitle, slug, lede, body, tags, regions, image_queries" : `title, subtitle, slug, lede, body, key_facts, why_it_matters, ${news ? "why_basis, " : ""}tags, regions, image_queries${draft.chart || (draft.table && !draft.dataTable) ? ", chart, table" : ""}${draft.worked || draft.diagram || kind === "explainer" ? ", worked, diagram" : ""}`}).${kind === "explainer" ? `
 "worked" and "diagram" take these fields, operations and figure types and no others:
 {${LESSON_SCHEMA}}` : ""}`;
   const { data, model } = await chat({
@@ -518,7 +516,9 @@ Return the complete corrected ${short ? "story" : "article"} as one JSON object 
  * checked clean at 11:56 on 2026-11-07, dropped after the revision; the owner, the next day, had expected graphs).
  */
 export function keepDataChart(before, after) {
-  return before?.dataChart && before.chart ? { ...after, chart: before.chart, dataChart: true } : after;
+  const kept = before?.dataChart && before.chart ? { ...after, chart: before.chart, dataChart: true } : after;
+  // So is the week's market table (lib/weekly.mjs), whatever the reviser sends back for it.
+  return before?.dataTable && before.table ? { ...kept, table: before.table, dataTable: true } : kept;
 }
 
 /** `kind` decides what the key-facts box keeps (lib/keyfacts.mjs): figures only, except an explainer's glossary. */
@@ -798,6 +798,7 @@ HOW TO WRITE IT
 - THE HEADLINE is THE QUESTION as the reader would ask it: polish its words, never change what it asks or widen what it takes as given; it stays through every revision. THE LEDE: the fact from the first story, with its figure and its day or date, then the puzzle it leaves; never the answer, never a definition. THE DEK: the short answer in one plain sentence.
 - TERMS, two at most: the thing first in plain words, with people doing something; then, once, its name in the Arabic that Arab universities and central banks use, its English in parentheses. The relation that defines it only when the answer uses that relation; how it is measured, and what the measure misses, only when the answer turns on it. A name is one a first textbook lists in its index; an idea with no such name stays in plain words, and none is coined. Every sentence has a concrete subject and a verb, never a chain of abstract nouns.
 - FIGURES: only the stories' facts a step needs, exactly as they give them; never an invented currency unit. Every figure you compute is the worked example's: the text says its result once, with what it means for the question and what it holds under, and works no sum of its own.
+- AN EXAMPLE YOU INVENT opens on «ولنفترض» with all its amounts in that paragraph. A later sentence that uses them or works them on says it is the example's («في مثالنا يدفع المشتري…»), so no reader takes an invented amount for a reported one; without those words the figure is cut as unsourced.
 - THE WORKED EXAMPLE ("worked"): the one calculation the answer rests on, its result the size the headline asks about, never a by-product of the mechanism worked the other way round; the stories' figures exactly as given, a value they do not give as one round term marked "assumed", with "vary" for one or two others when the answer moves much with it; "hypothetical" only when every number is round and made up; null when no calculation is the answer.
 - THE FIGURE ("diagram"): what the reader has to see to believe the answer, picked by the list in the schema. The site computes every distance, remainder, difference and equilibrium. null when no figure helps.
 - NEVER RETELL the news story: the reader has read it.
@@ -953,10 +954,10 @@ const ANALYSIS_MAX_TOKENS = 12000;
 
 const ANALYSIS_SCHEMA = `{
   "title": "Arabic title, 35-85 characters: what the analysis found, stated as a plain claim in the reader's everyday words, as the published analyses do («الفائدة الأمريكية تحرّك جرام الذهب في مصر أكثر من الجنيه»، «اضطراب هرمز يثقل التوسعة القطرية أكثر من الخام السعودي»، «رفع الفائدة في مصر رهان على الأموال الأجنبية تدفع الموازنة ثمنه»). Never a question: the answer is the headline, and questions are the explainers' (the owner, 2026-11-01, called an analysis titled as a question badly written and confusing). Never a term the piece has to explain to the reader (say what it is: the gap between what crude costs and what the refineries sell). ONE idea: two countries only when the piece compares them on one measure. Its subject is who gains or loses, or the price that moves (a country, a company, households, a price), doing what the finding says in the plain words of the news: never a figure of speech in which a thing acts as a person, and never two news items set side by side without the finding that joins them (the owner, 2026-11-07, found such a headline weird and the piece hard to understand). No clickbait",
-  "subtitle": "Arabic dek: one sentence (max 160 chars) carrying the central claim of the analysis in concrete words, in at most 22 words, who pays or gains what, never an abstract chain of nouns that names no one, and one idea: never a second development joined with «فيما» or «بينما»",
+  "subtitle": "Arabic dek: one sentence (max 160 chars) carrying the central claim of the analysis in concrete words, in at most 22 words and two figures, who pays or gains what, never an abstract chain of nouns that names no one, and one idea: never a second development joined with «فيما» or «بينما»",
   "slug": "english-kebab-case-slug-4-to-7-words",
   "lede": "Opening paragraph, 2-3 sentences, under 60 words: the argument stated plainly and anchored in the one fact of this week it starts from; the other facts wait for the body",
-  "body": "Markdown. ONE ARGUMENT, the headline's: every paragraph is a step toward it and follows from the one before. A related story enters only as evidence for a step, in the sentence that needs it; what it reports beside that stays out, however good its figures, and a story that turns out not to bear on the claim is not used at all. Never a section that tells another of the week's stories. First one or two paragraphs (no subhead) that complete the argument; then its development in the order the argument needs: what changed (from the related stories, attributed as they attribute it), who gains and who pays (concrete: countries, sectors, companies, households), and what could turn it (a scenario only where the stories show a real fork, with what would trigger it), all in prose. At most three '## ' subheads, each a step of the argument stated as a claim or the reader's next question; never the labels ما الذي تغيّر، من يربح ومن يخسر، السيناريوهات، ما الذي نراقبه. End on the next dated decision or release the stories name, or the last fact the argument needs; never a list of things to watch. Say the argument's reading once, where it stands, and each step as what the stories show; hedge only what they do not show, each hedge in its own words, never a chain of conditions («فإذا… فإنه…») or the same «الأرجح» again and again. Every gain or loss holds from the side it names: a smaller premium in a seller's price is the seller's loss. Lede and body together 500-700 words. Paragraphs separated by blank lines; no bullet lists.",
+  "body": "Markdown. ONE ARGUMENT, the headline's: every paragraph is a step toward it and follows from the one before. A related story enters only as evidence for a step, in the sentence that needs it; what it reports beside that stays out, however good its figures, and a story that turns out not to bear on the claim is not used at all. Never a section that tells another of the week's stories. First one or two paragraphs (no subhead) that complete the argument; then its development in the order the argument needs: what changed (from the related stories, attributed as they attribute it), who gains and who pays (concrete: countries, sectors, companies, households), and what could turn it (where the stories show a real fork: one or two sentences, with what would trigger it, never a section of possible futures one after another), all in prose. At most three '## ' subheads, each a step of the argument stated as a claim or the reader's next question; never the labels ما الذي تغيّر، من يربح ومن يخسر، السيناريوهات، ما الذي نراقبه. End on the next dated decision or release the stories name, or the last fact the argument needs; never a list of things to watch. Say the argument's reading once, where it stands, and each step as what the stories show; hedge only what they do not show, each hedge in its own words, never a chain of conditions («فإذا… فإنه…») or the same «الأرجح» again and again. Every gain or loss holds from the side it names: a smaller premium in a seller's price is the seller's loss. Lede and body together 500-700 words. Paragraphs separated by blank lines; no bullet lists.",
   "key_facts": [{"label": "short Arabic label (2-5 words)", "value": "a figure exactly as it appears in the supplied material, e.g. 108 دولاراً or 2.5%"}],
   "why_it_matters": "One Arabic paragraph (30-60 words): the one consequence the argument leads to, stated plainly as Khazendar's reading; not a summary of the analysis, never the region as a formula, never open with «يعكس/يمثل/يُعدّ»",
   "tags": ["3-5 Arabic tags: institutions, countries, sectors, indicators"],
@@ -1003,9 +1004,9 @@ MATERIAL: خازندار's own recent reporting (use only this material; every f
 ${relatedArticles.map(relatedBlock).join("\n\n")}
 
 TASK
-Write the analysis for خازندار. State the argument in the first two paragraphs, then develop it in the order the argument needs, with no fixed sections. The material is where the evidence comes from, not a list to cover: an analysis that goes through its stories one after another is a roundup, and four of the sixteen published since October were (2026-11-11). The editor's theme and angle are direction only: where the material does not support a part of them, drop that part rather than inventing support. Attribute facts as the material attributes them (the original institution or outlet), never to vague "reports". Do not add facts, figures or quotations from memory; if the material lacks a number, say so or leave it out. Restate the facts in fresh sentences of your own; do not copy sentences from the material. Frame every forecast as a scenario with its trigger; never assert what will happen. A consequence or causal link that the material does not itself report is Khazendar's reading: state it hedged (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one) and in proportion to the evidence, never as established fact, and never generalise one country's figure to a whole region. The title states the question or a claim the material supports; it must not overstate.
+Write the analysis for خازندار. State the argument in the first two paragraphs, then develop it in the order the argument needs, with no fixed sections. The material is where the evidence comes from, not a list to cover: an analysis that goes through its stories one after another is a roundup, and four of the sixteen published since October were (2026-11-11). The editor's theme and angle are direction only: where the material does not support a part of them, drop that part rather than inventing support. Attribute facts as the material attributes them (the original institution or outlet), never to vague "reports". Do not add facts, figures or quotations from memory; if the material lacks a number, say so or leave it out. Restate the facts in fresh sentences of your own; do not copy sentences from the material. Never assert what will happen: a forecast is one sentence with what it depends on, and the piece needs one or two of them, not a section that goes through what follows if this happens and if that does. Where the material gives a figure, argue from the figure; you may work out one yourself, only the difference between two of its figures, that difference as a percentage or one as a share of the other, with both printed in the same paragraph («من 90.61 إلى 93.63 دولار، أي 3.02 دولار»), and it is worth more than a paragraph of guesses. Never an amount of your own to show it on (a bill of a thousand, a family of five), which no story carries: the percentage says it for every amount; a paragraph that holds only what might be is left out, and the piece is better shorter. A consequence or causal link that the material does not itself report is Khazendar's reading: state it hedged (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one) and in proportion to the evidence, never as established fact, and never generalise one country's figure to a whole region. The title states a claim the material supports; it must not overstate.
 LENGTH: 500-700 words in the lede and body together. A draft under 450 words is sent back; one that needs 800 is telling a second story.
-${topic.adds ? `WHAT IT ADDS, which no story above says and the reader has not read: ${topic.adds}. The headline and the first two paragraphs carry this, never the news story's own finding said again. A forecaster's or a bank's own argument, reported in one of these stories, is evidence, not the analysis.\n` : ""}Return one JSON object exactly in this shape:
+${topic.measure ? `WHAT THE ANSWER IS COUNTED IN: ${topic.measure}. The figures it rests on: ${topic.figures.join("؛ ")}. Each step of the argument brings one of these or another of the material's to bear on the answer.${topic.joins ? ` What the other story changes in it: ${topic.joins}` : ""}\n` : ""}${topic.adds ? `WHAT IT ADDS, which no story above says and the reader has not read: ${topic.adds}. The headline and the first two paragraphs carry this, never the news story's own finding said again. A forecaster's or a bank's own argument, reported in one of these stories, is evidence, not the analysis.\n` : ""}Return one JSON object exactly in this shape:
 ${ANALYSIS_SCHEMA}`;
   // An analysis without tags is still an analysis: fall back to the related stories' own tags.
   const fallbackTags = [...new Set(relatedArticles.flatMap((a) => a.tags ?? []))].slice(0, 5);
@@ -1088,24 +1089,11 @@ ${FEATURE_SCHEMA}`;
   return { draft: normalizeDraft(data), model };
 }
 
-/** Word bounds of the week's review (lede + body): the brief asks for 750-1100; the validator tolerates a margin. */
-export const WEEKLY_WORDS = { minWords: 550, maxWords: 1600, target: 850 };
-
-/** The Arabic name of the feed a story's first source came from (sources.json), else its domain. */
-const FEED_NAMES = (() => {
-  try {
-    const { sources } = JSON.parse(readFileSync(path.join(process.cwd(), "pipeline", "sources.json"), "utf8"));
-    return new Map(sources.map((s) => [domainOf(s.url), s.name]));
-  } catch {
-    return new Map();
-  }
-})();
-function sourceLabel(a) {
-  const domain = domainOf(a.sourceUrls?.[0] ?? "");
-  if (!domain) return "خازندار";
-  for (const [d, name] of FEED_NAMES) if (d && (domain === d || domain.endsWith("." + d) || d.endsWith("." + domain))) return name;
-  return domain;
-}
+/**
+ * Word bounds of the week's review (lede + body): the brief asks for 550-750. It asked for 750-1100 until 2026-12-23, two
+ * paragraphs of them saying in what order the events stood, which every critic sent back.
+ */
+export const WEEKLY_WORDS = { minWords: 450, maxWords: 1100, target: 650 };
 
 /** The full text of a story, as the material one weekly paragraph is written from and checked against. */
 function storyText(a) {
@@ -1131,129 +1119,111 @@ export function weeklyParagraphFault(paragraph, storyText) {
   return null;
 }
 
-/**
- * Writes the week's review in two stages, so no figure can wander between stories: first one
- * paragraph per story, each written with that story alone in view and checked against it; then
- * the frame (title, lede, opening, the regional reading, the week ahead from the calendar) written
- * over those paragraphs, whose numbers are the only numbers it may use. The body is assembled here,
- * and the table of the week's figures is built from the paragraphs' own figures.
- */
-export async function writeWeekly({ articles, calendarText, date, log }) {
-  const top = articles.slice(0, 8);
-  const parts = [];
-  let model = null;
-  for (const [i, a] of top.entries()) {
-    const text = storyText(a);
-    const user = `STORY ${i + 1} of the week (خازندار's own reporting; use only this text)
-"${a.title}" (section ${a.section}; published ${String(a.publishedAt ?? "").slice(0, 10)})
-${text}
-
-TASK
-Write ONE Arabic paragraph of 40-70 words, two or three sentences, for Khazendar's weekly review (حصاد الأسبوع): what happened and, when the story states it, why or what it led to, with the two or three figures the event turns on, each with its unit and exactly the precision the story prints (108.44 stays 108.44), and the institution or outlet this story names for them, in the story's own verbs and direction. A reader of the review wants the week, not each story again: the story's other figures, its breakdowns and its secondary detail stay in the story. No cause, motive or consequence the story does not state. Short sentences, one idea each, none over 30 words; Khazendar's calm register. Restate in fresh sentences; do not copy the story's sentences. Then name the story's single most telling figure.
-Return JSON: {"paragraph": "<the paragraph>", "figure": {"label": "<Arabic label naming the indicator, its place and its period, 3-7 words, e.g. برنت، إغلاق الجمعة or توقعات النمو الفرنسي لعام 2026>", "value": "<the figure exactly as in the story, with its unit>"}}`;
-    const { data, model: m } = await chat({
-      role: "desk",
-      system: ANALYST_SYSTEM,
-      user,
-      temperature: 0.3,
-      maxTokens: 2500,
-      log,
-      validate: (d) => {
-        const para = String(d?.paragraph ?? "").trim();
-        const fault = weeklyParagraphFault(para, text);
-        if (fault) throw new Error(fault);
-        const fig = d?.figure;
-        const value = String((typeof fig === "string" ? fig : fig?.value) ?? d?.value ?? "").trim();
-        if (value && /\d/.test(value) && ungroundedNumbers(value, [text]).length) throw new Error("figure.value not in the story");
-      },
-    });
-    model = m;
-    const fig = data.figure;
-    const value = String((typeof fig === "string" ? fig : fig?.value) ?? data.value ?? "").trim();
-    const label = String((typeof fig === "object" && fig ? fig.label : data.label) ?? "").trim();
-    parts.push({ article: a, paragraph: String(data.paragraph).trim(), figure: value && /\d/.test(value) && label ? { label, value, source: sourceLabel(a) } : null });
-    log(`weekly paragraph ${i + 1}/${top.length}: ${wordCount(parts[i].paragraph)} words (${m})`);
-  }
-
-  const paragraphs = parts.map((p) => p.paragraph);
-  const material = parts.map((p, i) => `PARAGRAPH ${i + 1} (from "${p.article.title}", ${p.article.section}):\n${p.paragraph}`).join("\n\n");
-  const frameUser = `WEEKLY REVIEW: THE FRAME
-Today (UTC): ${date}. خازندار publishes its review of the week (حصاد الأسبوع) every Friday. The developments below are already written, one paragraph each, strongest first; they will be printed as they are under the subhead "أبرز ما جرى". You write everything around them.
-
-THE WEEK'S DEVELOPMENTS (use only these; every figure, name and date you use must appear in them)
-${material}
-
-CALENDAR: the dated decisions and releases of the coming days, from the institutions' own schedules (the only source for the week-ahead section)
-${calendarText || "(none)"}
-
-TASK
-Return one JSON object:
-{
-  "title": "Arabic, 40-90 characters: the two or three developments that defined the week, each with the verb and figure its paragraph uses, never a stronger verb; no 'حصاد الأسبوع:' before them, which the site prints above every headline of this kind",
-  "subtitle": "one Arabic sentence (max 170 chars): what the week changed for Arab economies, hedged where it is a reading",
-  "slug": "week-in-review-${date}",
-  "lede": "the opening paragraph, at most 45 words: the week's thread, anchored in its two biggest facts from the paragraphs",
-  "opening": "one or two more Arabic paragraphs (120-200 words) that complete the opening and say how the developments rank; no new figures",
-  "region": "two or three Arabic paragraphs (180-280 words) under 'ما يعنيه للمنطقة': what the week's developments mean for Gulf, Egyptian and wider Arab economies; a consequence the paragraphs do not state is Khazendar's reading, hedged (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one), never asserted, never a one-country figure generalised; no new figures",
-  "ahead": "one or two Arabic paragraphs (90-160 words) under 'ما ننتظره الأسبوع المقبل': the calendar's dated events, each with its date as the calendar gives it, and what each could change for the developments above; only the calendar's events and dates",
-  "why_it_matters": "one Arabic paragraph (40-90 words): the one consequence of the week that matters most, stated plainly; not a summary of the week, never open with «يعكس/يمثل/يُعدّ»",
+const WEEKLY_SCHEMA = `{
+  "claim": "one Arabic sentence, not printed and written first: what this week changed for people, companies or budgets in the Arab countries, who gains or pays, and how much where the material says; the headline, the dek and the lede each carry a part of it",
+  "title": "Arabic, 35-85 characters: the claim in the reader's everyday words, a statement whose subject is who gains or pays, or the price that moves, as the published analyses do («الفائدة الأمريكية تحرّك جرام الذهب في مصر أكثر من الجنيه»، «اضطراب هرمز يثقل التوسعة القطرية أكثر من الخام السعودي»). Never a question, never a story's own headline said again, never two developments side by side; without 'حصاد الأسبوع' before it, which the site prints above it",
+  "subtitle": "Arabic dek: one sentence of at most 22 words with the week's fact or figure that bears the claim out, one idea, never a second development joined with «فيما» or «بينما»",
+  "slug": "english-kebab-case-slug-4-to-7-words",
+  "lede": "at most 45 words: the week's heaviest fact with its figure, then the claim in plain words",
+  "events": [{"stories": [the numbers of the stories this event is told from], "paragraph": "Arabic, 40-65 words in two or three sentences: what happened, the two or three figures it turns on with their unit and exactly the precision the story prints, the institution or outlet the story names for them, and why it happened or what it led to when a story says so"}],
+  "region": "two or three Arabic paragraphs, 130-210 words in all, printed under 'ما يعنيه للمنطقة'",
+  "ahead": "one Arabic paragraph, 40-80 words, printed under 'ما ننتظره الأسبوع المقبل'",
+  "why_it_matters": "one Arabic paragraph (30-60 words): the one consequence of the week that matters most to a reader's money, work or prices, stated plainly and not in the body's words; never a summary of the week, never open with «يعكس/يمثل/يُعدّ»",
   "tags": ["حصاد الأسبوع", "then 3-4 Arabic tags: institutions, countries, sectors"],
   "regions": ["1-3 region names, only from: ${REGION_NAMES}"],
   ${HUB_IMAGE_QUERIES}
-}
-Short sentences, one idea each, none over 30 words. Paragraphs separated by blank lines. No bullet lists, no subheads (they are added by the desk).`;
-  const grounding = [...paragraphs, calendarText || ""];
-  const { data: frame, model: frameModel } = await chat({
-    role: "desk",
+}`;
+
+/**
+ * Writes the week's review in one hand, over the week's stories, the paper's own analyses of them, the markets' week
+ * (lib/weekly.mjs) and the calendar.
+ *
+ * Until 2026-12-23 it was nine calls: a paragraph for each of the eight strongest stories, each written with that story
+ * alone in view, and a frame written over those paragraphs. The test of that day showed what that cost. An analysis
+ * weighs half a point more than the story it was written from, so both stood among the eight and two events were told
+ * twice; the frame, which had not seen the stories, had a central bank that had raised its rate in October heading for a
+ * cut; and it was asked for a headline of two or three developments, for the order they rank in and for what each release
+ * could change, which the checks and the critic then took out. The reader's week is one page by one writer who has read
+ * it all: the body is assembled here, so its three parts stand, and an event is told once.
+ */
+export async function writeWeekly({ articles, calendarText, market = null, date, log, chatWith = chat }) {
+  const news = articles.filter((a) => a.kind !== "analysis");
+  const readings = articles.filter((a) => a.kind === "analysis");
+  const texts = articles.map(storyText);
+  const user = `BRIEF: THE WEEK'S REVIEW (حصاد الأسبوع), published every Friday. Today (UTC): ${date}.
+Its reader followed little of the week. In three minutes he knows what happened, what it means for the economies of his region, and what is due next.
+
+STORIES OF THE WEEK, خازندار's own reporting, the heaviest first by the newsroom's own weight:
+${news.map(relatedBlock).join("\n\n")}
+
+${readings.length ? `KHAZENDAR'S ANALYSES OF THE WEEK, already published. They have worked out what some of these events mean; the part on the region draws on them, with their figures:
+${readings.map((a, i) => relatedBlock(a, news.length + i)).join("\n\n")}
+
+` : ""}${market ? `THE MARKETS IN SEVEN DAYS, computed from the closes; the site prints them as a table under the text, so the text uses one or two of them at most, where they carry the claim:
+${market.text}
+
+` : ""}CALENDAR, the dated decisions and releases of the coming days, from the institutions' own schedules (the only source for the part on the coming week):
+${calendarText || "(none)"}
+
+HOW TO WRITE IT
+- Use only this material: every figure, date, name and quotation comes from it, as it prints them and attributed as it attributes them. A figure is said once in the whole piece, where it does its work.
+- EVENTS: six to eight, the heaviest for an Arab reader first, each told once. Two stories of one event, or an event and what followed it, are one paragraph told from both. A paragraph opens on its own news, the country, the company or the price, and is joined to the one before only where the facts join them. The paragraphs never say where they stand in the review or why one comes before another. What a story carries beside its event stays in the story.
+- WHAT IT MEANS (region): each paragraph takes one consequence of the week for one place or one kind of reader (an exporter, an importer, a budget, a household, a company) and argues it from the material's facts, the two or three consequences that weigh most, never one for every event in turn. Where an analysis has worked it out, say it with its figure. A consequence the material does not state is hedged once, where it begins, then written plainly. Read an institution's next step from its last ones as the stories report them, and keep the direction of every figure. Never one country's figure for the whole region.
+- THE COMING WEEK (ahead): the calendar's dated events, each with its date, the body behind it and what it measures or decides, and for one or two of them which development above it bears on, hedged. Nothing about what markets or investors expect, and nothing the calendar does not date.
+- The desks' Arabic: short sentences, one idea each, none over 30 words; no bullet lists, no subheads (the site's own are added), nothing about the review itself.
+LENGTH: 550-750 words in the lede, the events, the region and the coming week together. Shorter is better than a fact that carries nothing.
+
+Return one JSON object exactly in this shape:
+${WEEKLY_SCHEMA}`;
+  const { data, model } = await chatWith({
+    role: "writer",
     system: ANALYST_SYSTEM,
-    user: frameUser,
+    user,
     temperature: 0.35,
-    maxTokens: 6000,
+    maxTokens: ANALYSIS_MAX_TOKENS,
+    timeoutMs: 600000,
     log,
     validate: (d) => {
-      for (const key of ["title", "subtitle", "lede", "opening", "region", "ahead", "why_it_matters"]) {
-        if (!d?.[key] || typeof d[key] !== "string" || !d[key].trim()) throw new Error(`${key} missing`);
+      for (const key of ["title", "subtitle", "lede", "region", "ahead", "why_it_matters"]) if (typeof d?.[key] !== "string" || !d[key].trim()) throw new Error(`${key} missing`);
+      if (!Array.isArray(d.events) || d.events.length < 5) throw new Error("events: six to eight paragraphs, each {stories, paragraph}");
+      const told = new Map();
+      for (const [i, event] of d.events.entries()) {
+        const fault = weeklyParagraphFault(event?.paragraph, texts.join("\n\n"));
+        if (fault) throw new Error(`event ${i + 1}: ${fault}`);
+        for (const n of Array.isArray(event.stories) ? event.stories.map(Number) : []) {
+          if (told.has(n)) throw new Error(`events ${told.get(n)} and ${i + 1} both tell story ${n}: one event is one paragraph`);
+          told.set(n, i + 1);
+        }
       }
-      if (wordCount(d.lede) > 60) throw new Error(`lede ${wordCount(d.lede)} words (max 45)`);
-      const title = String(d.title).trim();
-      if (title.length < 20 || title.length > 92) throw new Error(`title ${title.length} chars (40-90): name two or three developments, briefly`);
-      if (String(d.subtitle).trim().length > 200) throw new Error("subtitle over 170 chars");
-      const free = [d.lede, d.opening, d.region, d.ahead, d.why_it_matters, d.subtitle, d.title].join("\n");
-      const missing = ungroundedNumbers(free, grounding);
-      if (missing.length) throw new Error(`frame numbers not in the paragraphs or calendar: ${missing.join(", ")}`);
+      ensureTags(d, ["حصاد الأسبوع", ...new Set(news.flatMap((a) => a.tags ?? []))].slice(0, 5));
+      validateDraft(assembleWeekly(d, market, date), WEEKLY_WORDS);
     },
   });
+  const draft = normalizeDraft(assembleWeekly(data, market, date));
+  if (draft.table) draft.dataTable = true;
+  return { draft, model };
+}
 
-  const body = [
-    String(frame.opening).trim(),
-    "## أبرز ما جرى",
-    ...paragraphs,
-    "## ما يعنيه للمنطقة",
-    String(frame.region).trim(),
-    "## ما ننتظره الأسبوع المقبل",
-    String(frame.ahead).trim(),
-  ].join("\n\n");
-  // The box (and the week's table of figures) holds figures only: a date named as a story's figure stays out.
-  const figures = parts.filter((p) => p.figure && isFigure(p.figure.value, p.figure.label));
-  const draft = {
+/** The review's three parts under the site's own subheads, with the week's market table, which is code's. */
+function assembleWeekly(d, market, date) {
+  const paragraphs = d.events.slice(0, 8).map((e) => String(e.paragraph).trim());
+  return {
     // The site prints «حصاد الأسبوع» above the headline (kindLabel()), so the headline does not open with it: forced in
     // here, the review of 30 October read «حصاد الأسبوع» twice in a row on every page that listed it (the audit of 31
     // October).
-    title: String(frame.title).trim().replace(/^حصاد الأسبوع\s*[:：،-]\s*/, ""),
-    subtitle: String(frame.subtitle).trim(),
+    title: String(d.title).trim().replace(/^حصاد الأسبوع\s*[:：،-]\s*/, ""),
+    subtitle: String(d.subtitle).trim(),
     slug: `week-in-review-${date}`,
-    lede: String(frame.lede).trim(),
-    body,
-    key_facts: figures.slice(0, 6).map((p) => ({ label: p.figure.label, value: p.figure.value })),
-    why_it_matters: String(frame.why_it_matters).trim(),
-    tags: Array.isArray(frame.tags) && frame.tags.length ? frame.tags : ["حصاد الأسبوع", ...new Set(top.flatMap((a) => a.tags ?? []))].slice(0, 5),
-    regions: frame.regions,
-    image_queries: frame.image_queries,
+    lede: String(d.lede).trim(),
+    body: ["## أبرز ما جرى", ...paragraphs, "## ما يعنيه للمنطقة", d.region.trim(), "## ما ننتظره الأسبوع المقبل", d.ahead.trim()].join("\n\n"),
+    key_facts: [],
+    why_it_matters: d.why_it_matters.trim(),
+    tags: d.tags,
+    regions: d.regions,
+    image_queries: d.image_queries,
     chart: null,
-    table: figures.length >= 5 ? { title: "أرقام الأسبوع", source: "من تغطية خازندار هذا الأسبوع", columns: ["المؤشر", "القيمة"], rows: figures.map((p) => [p.figure.label, p.figure.value]) } : null,
+    table: market?.table ?? null,
   };
-  validateDraft(draft, WEEKLY_WORDS);
-  return { draft: normalizeDraft(draft), model: frameModel || model };
 }
 
 /** Authors a reading names one by one; above it, the first «وزملاؤه». Every reading published to November had four or fewer. */

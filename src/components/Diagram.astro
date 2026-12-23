@@ -22,15 +22,14 @@
  */
 import { isolateNumbers } from "@lib/bidi";
 import { VIEW, drawFigure, partsInPoints } from "@lib/figures.mjs";
+import { counted, figure } from "@lib/worked.mjs";
 
 interface Props {
   diagram: any;
 }
 const { diagram } = Astro.props;
 
-function fmt(v: number): string {
-  return v.toLocaleString("en-US", { maximumFractionDigits: 4 }).replace(/^-/, "−");
-}
+const fmt = (v: number): string => figure(v);
 
 // The graph templates: what figures.mjs returns, drawn as SVG below.
 const drawn = drawFigure(diagram);
@@ -43,16 +42,19 @@ const sch = diagram.type === "schedule" ? diagram : null;
 const fl = diagram.type === "flows" ? diagram : null;
 const maxFlow = fl ? Math.max(...fl.inflows.map((f: any) => f.value), ...fl.outflows.map((f: any) => f.value), 1) : 1;
 const width = (v: number) => `${Math.max(6, (v / maxFlow) * 100).toFixed(1)}%`;
-const withUnit = (v: number) => (fl?.unit ? `${fmt(v)} ${fl.unit}` : fmt(v));
+const withUnit = (v: number) => counted(v, fl?.unit);
 
 // A gap and a total's parts: rows of bars on one scale, each { label, value, from, tone } with `from` where it starts.
 type Bar = { label: string; value: string; from: number; size: number; tone: "a" | "b" | "gap" | "whole" };
 const gp = diagram.type === "gap" ? diagram : null;
 const pt = diagram.type === "parts" ? diagram : null;
 const barUnit: string = diagram.unit ?? "";
-const say = (v: number) => (barUnit.startsWith("%") ? `${fmt(v)}${barUnit}` : barUnit ? `${fmt(v)} ${barUnit}` : fmt(v));
+// A long unit is said once over the bars, as the charts say theirs: «جنيه للفرد شهرياً» after each of three figures broke
+// over two lines on a phone (2026-12-23).
+const unitOnce = Boolean((gp || pt) && barUnit.length > 12 && !barUnit.startsWith("%"));
+const say = (v: number) => counted(v, unitOnce ? "" : barUnit);
 // The distance between two percentages is in points, never in percent.
-const sayGap = (v: number) => (barUnit.startsWith("%") ? `${fmt(v)} نقطة مئوية` : say(v));
+const sayGap = (v: number) => (barUnit.startsWith("%") ? counted(v, "نقطة مئوية") : say(v));
 const groups: { head: string; bars: Bar[] }[] = gp
   ? gp.points.map((p: any) => ({
       head: gp.points.length > 1 || p.label !== gp.title ? p.label : "",
@@ -175,6 +177,7 @@ const pct = (v: number) => `${((v / barTop) * 100).toFixed(2)}%`;
 
   {groups.length > 0 && (
     <div class="levels">
+      {unitOnce && <p class="levels__unit ui">الوحدة: <span set:html={isolateNumbers(barUnit)} /></p>}
       {groups.map((g) => (
         <div class="levels__group">
           {g.head && <p class="levels__head ui" set:html={isolateNumbers(g.head)} />}
@@ -187,6 +190,7 @@ const pct = (v: number) => `${((v / barTop) * 100).toFixed(2)}%`;
           ))}
         </div>
       ))}
+      {(gp?.supposed || pt?.supposed) && <p class="diagram__note ui">مبالغ المثال المفترض في الشرح، لا أسعار معلنة.</p>}
       {pt?.assumed && <p class="diagram__note ui">إسهام كل جزء محسوب على الحصة المفترضة في المثال المحسوب، لا رقم معلن.</p>}
     </div>
   )}
@@ -270,6 +274,7 @@ const pct = (v: number) => `${((v / barTop) * 100).toFixed(2)}%`;
 
   /* Two levels and their distance, a total and its parts: one row a bar, its name above, its figure at the end. */
   .levels { display: grid; gap: 1.1rem; margin-top: 0.9rem; }
+  .levels__unit { margin-block: -0.6rem -0.5rem; font-size: var(--fs-sm); color: var(--ink-3); }
   .levels__head { padding-bottom: 0.25rem; border-bottom: 1px solid var(--rule); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-2); }
   /* The figures' column is one width in every row, or each bar would be drawn on a scale of its own and the distance would
      not start where the lower level ends (seen in the first screenshots, 2026-12-22). */

@@ -1,11 +1,11 @@
 import { chat } from "./llm.mjs";
 import { EDITORIAL_CRAFT, EDITORIAL_READER_CHECK, NEWS_DEPTH, NEWS_FLOOR, SHORT_STORY, followUpCriticBrief } from "./editorial.mjs";
-import { arabicRatio, normalizeDigits, overlappingPhrases, phraseOverlap, refersBack, sentenceUnits, suspiciousLatinWords, ungroundedNumbers, wordCount } from "./util.mjs";
+import { arabicRatio, normalizeDigits, overlappingPhrases, phraseOverlap, rangeUnits, refersBack, sentenceUnits, suspiciousLatinWords, ungroundedNumbers, wordCount } from "./util.mjs";
 import { STITCH, STRUCTURE, styleIssues, titleEcho } from "./style.mjs";
 import { labelLine, unlabelledOutlets } from "./outlets.mjs";
 import { quoteFound } from "./factcheck.mjs";
 import { fixNames } from "./copydesk.mjs";
-import { HYPOTHESIS, assumedResults, diagramFaults, groundWorked, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
+import { HYPOTHESIS, assumedResults, diagramFaults, groundVary, groundWorked, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
 
 /** The checks' warning for a sum worked in an explainer's text with no worked example (2026-11-24; run.mjs routes it). */
 export const TEXT_SUM = "حساب في المتن:";
@@ -31,6 +31,9 @@ const WEEKLY_SECTIONS = [
   { name: "ما يعنيه للمنطقة", test: /ما يعنيه للمنطقة|ماذا يعني للمنطقة|للاقتصادات العربية/ },
   { name: "ما ننتظره الأسبوع المقبل", test: /ما ننتظره|الأسبوع المقبل|ما نراقبه/ },
 ];
+
+/** The most words a week's review runs, lede and body (its brief asks for 550-750, lib/write.mjs). */
+export const WEEKLY_MAX_WORDS = 820;
 
 /** The four sections of «في العمق», the weekly in-depth piece (2026-09-24), matched loosely against its "## " subheads. */
 const FEATURE_SECTIONS = [
@@ -95,7 +98,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   // The house's Arabic: banned calques and fillers force a revision; texture faults are warnings the desk reads.
   // The names each source goes by, so a story that names one outlet in sentence after sentence is sent back.
   const sourceNames = sources.flatMap((s) => [s.sourceName ?? s.name, s.sourceNameEn ?? s.nameEn]).filter(Boolean);
-  const style = styleIssues(draft, { kind: explainer ? "explainer" : analysis || weekly || feature ? "analysis" : paper ? "paper" : "news", sources: sourceNames, latin: false });
+  const style = styleIssues(draft, { kind: explainer ? "explainer" : analysis || weekly || feature ? "analysis" : paper ? "paper" : "news", roundup: weekly || feature, sources: sourceNames, latin: false });
   issues.push(...style.issues);
   warnings.push(...style.warnings);
   // Whose voice (lib/outlets.mjs; the owner, 2026-10-25): a state, ministry, pro-government or opposition outlet is
@@ -132,8 +135,8 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     const missing = FEATURE_SECTIONS.filter((s) => !s.test.test(subheads)).map((s) => s.name);
     if (missing.length) issues.push(`بنية «في العمق» ناقصة؛ العناوين الفرعية المطلوبة (بصيغة "## ") غير موجودة: ${missing.join("، ")}. أضفها بهذا الترتيب: كيف وصلنا إلى هنا، بالأرقام، ما الذي يعنيه للمنطقة، الأسئلة المفتوحة.`);
   } else if (weekly) {
-    if (words < 600) issues.push(`حصاد الأسبوع قصير جداً (${words} كلمة)؛ يجب ألا يقل عن 750 كلمة. وسّع الفقرات من المواد المرفقة دون اختراع أرقام.`);
-    else if (words > 1200) warnings.push(`long weekly review: ${words} words`);
+    if (words < 450) issues.push(`حصاد الأسبوع قصير جداً (${words} كلمة)؛ يجب ألا يقل عن 550 كلمة. وسّع الفقرات من المواد المرفقة دون اختراع أرقام.`);
+    else if (words > WEEKLY_MAX_WORDS) warnings.push(`${STRUCTURE} حصاد الأسبوع ${words} كلمة وحدّه 750؛ احذف ما يحمله الخبر إلى جانب حدثه، وما قيل مرتين، وكل نتيجة لا تخص القارئ العربي.`);
     const subheads = (draft.body.match(/^##\s+.+$/gm) ?? []).join("\n");
     const missing = WEEKLY_SECTIONS.filter((s) => !s.test.test(subheads)).map((s) => s.name);
     if (missing.length) issues.push(`بنية حصاد الأسبوع ناقصة؛ العناوين الفرعية المطلوبة (بصيغة "## ") غير موجودة: ${missing.join("، ")}. أضفها بهذا الترتيب: أبرز ما جرى، ما يعنيه للمنطقة، ما ننتظره الأسبوع المقبل.`);
@@ -165,7 +168,11 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   // The lesson's parts (lib/lesson.mjs): a real worked example's figures and a flow diagram's values come from the
   // stories, as a chart's do; a part that does not is dropped, never the piece. Its result is computed by code.
   // Its printed words are held too, as a chart's title and labels are; a figure there may also be what code computed.
+  // The check writes on the figure (whose amounts they are, the part it found as what is left), and drafts share theirs with
+  // their copies: checked with its text changed, a mend that was then refused had taken the mark off the draft that ran.
+  if (draft.diagram) draft.diagram = structuredClone(draft.diagram);
   if (draft.worked && !draft.worked.hypothetical) {
+    if (grounded) draft.worked = groundVary(draft.worked, sourceTexts);
     const held = grounded ? groundWorked(draft.worked, sourceTexts, computedFigures(draft)) : { worked: null, reason: "explainers carry no source data" };
     draft.worked = held.worked;
     if (held.reason) draft.workedRefused = held.reason;
@@ -180,7 +187,15 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     const computed = computedFigures(draft);
     // Every figure, as a chart's values: joined without their units, a whole number up to 31 passed as a day or a small
     // count (Codex, 2026-11-24); the worked example's are read the same way (groundWorked()).
-    const bad = grounded ? [...diagramFaults(draft[key], draft.worked, sourceTexts), ...ungroundedNumbers(words, [...sourceTexts, computed, assumedResults(draft.worked).join(" ")])] : [];
+    // The text's invented example may be drawn, its amounts and what they come to; the page says so (2026-12-23).
+    const example = exampleIn(draft.body);
+    const sums = example.amounts.length ? exampleSums(example.amounts, `${example.said}\n${draft.title}\n${draft.lede}`) : null;
+    const reported = sums ? sourceTexts.flatMap((s) => sumsIn(s)) : [];
+    const supposed = sums && {
+      gives: (v, unit) => Boolean(moneyOf(unit)) && sums.worked(v, moneyOf(unit)),
+      told: (v, unit) => reported.some((a) => a.money === moneyOf(unit) && Math.abs(a.value - v) <= 1e-6 * v),
+    };
+    const bad = grounded ? [...diagramFaults(draft[key], draft.worked, sourceTexts, supposed), ...ungroundedNumbers(words, [...sourceTexts, computed, assumedResults(draft.worked).join(" "), ...(sums ? sumsIn(words).filter((a) => a.raw && sums.worked(a.value, a.money)).map((a) => a.raw) : [])])] : [];
     if (bad.length || !grounded) {
       warnings.push(`diagram dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
       draft[key] = null;
@@ -206,7 +221,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
       draft.chart = null;
     }
   }
-  if (draft.table) {
+  if (draft.table && !draft.dataTable) {
     const tableNumbers = [draft.table.title, ...draft.table.columns, ...draft.table.rows.flat()].join(" ");
     // The cells that are a figure and nothing else, none of them trivial, as a chart's values are: beside its unit's
     // column a bare 12 or 27 passed for a day or a small count (Codex, 2026-12-22). The row's own label and a column of
@@ -229,10 +244,10 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     // An explainer's text may say its worked example's result once, which code computed from grounded figures.
     const missing = explainer
       ? [...new Set([...[draft.title, draft.subtitle, draft.lede, draft.whyItMatters].flatMap((line) => ungroundedNumbers(line ?? "", heldBy(line ?? ""))), ...lessonMissing(draft.body, heldBy)])]
-      : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts);
+      : ungroundedNumbers(`${prose}\n${factsText}`, analysis ? [...sourceTexts, derivedFigures(draft, sourceTexts)] : sourceTexts);
     // Any figure the sources do not carry forces a revision; the reviser removes or corrects it.
     if (missing.length) {
-      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.`);
+      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.${explainer && exampleIn(draft.body).amounts.length ? " وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة المثال نفسها." : ""}${analysis ? " ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة." : ""}`);
     }
     // An explainer keeps to its researcher's plan (write.mjs planExplainer, 2026-11-08): a figure in its text that no
     // step of the plan carries comes from a fact the plan left out, as gold's fall in value did in two test pieces
@@ -250,9 +265,9 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   // An analysis whose headline is a news story's own said again (2026-12-22): 4 of the 24 since 30 October share half their
   // headline's words, five or more, with a story of the four days before («البنوك السعودية تقود هبوط «تاسي» دون 10 آلاف نقطة مع
   // امتداد بيع «وول ستريت»»). To its revision, never a rejection.
-  if (analysis) {
+  if (analysis || weekly) {
     const echo = titleEcho(draft.title, newsTitles);
-    if (echo) warnings.push(`${STRUCTURE} عنوان التحليل يعيد عنوان خبر منشور («${echo}»)؛ العنوان والفقرتان الأوليان تقول ما وصل إليه التحليل ولا يقوله الخبر: من يدفع، أو ما الذي يتغيّر، أو أي سبب يغلب.`);
+    if (echo) warnings.push(`${STRUCTURE} عنوان ${weekly ? "حصاد الأسبوع" : "التحليل"} يعيد عنوان خبر منشور («${echo}»)؛ العنوان والفقرتان الأوليان تقول ما وصل إليه التحليل ولا يقوله الخبر: من يدفع، أو ما الذي يتغيّر، أو أي سبب يغلب.`);
   }
   // A sum worked in the text that no worked example shows (lib/lesson.mjs textArithmetic(), 2026-11-24): the reader
   // gets a result and not how it was reached; beside a worked example, a second sum. A warning that goes, as «خارج الخطة» does, to the revision and the
@@ -403,18 +418,65 @@ const underAssumption = (line, worked) => (ASSUMING.test(line) ? assumedResults(
  * sentence that reports (a source named, a weekday, or one opening on what a price did): there an example's figure is a
  * claim like any other. «إذا بلغ السعر» and «حين سجّل» report nothing; «حتى لو» and «كما لو» open no example, though
  * their own paragraph is read as the hypothesis it is; «على سبيل المثال» names a case of the news, not ours.
- * Returns { supposed: the indexes of the lines that are the example, figures(line, index): what else a line may say }.
+ * Since 2026-12-23 a later section may work the example on, where code can do the same sum: the lesson on the Saudi 20% over a
+ * house's market value supposed a house of a million riyals and an owner who asks 1.15, and its next section said what he
+ * is paid (1.2 million) and keeps (50 thousand). All three were "in no source": the text lost its amounts («لو زاد المشتري على
+ * المليون عُشره لباع») and the figure was thrown away. The sentence has to say it is the example's («في مثالنا», or a
+ * condition), or follow one that does in its paragraph, and the sum has to be money of the example's own currency that
+ * exampleSums() comes to: the first version read whole lines, and a review of the same night walked «ويباع البيت المتوسط في
+ * الرياض بنحو 1.2 مليون ريال» through it. «المثال المفترض» names the example the text opened; it opens none.
+ * Returns { supposed: the indexes of the lines that are the example, figures(sentence, index): what else a sentence may say,
+ * amounts: the example's own sums of money, said: what the example's rates are read from }.
  */
-const EXAMPLE_LABEL = /(?<![\p{L}\p{M}])(?:[وفب]?(?:ال)?(?:مثال|أرقام|أسعار|حالة))\s+(?:ال)?(?:افتراضي|توضيحي|متخيَّ?ل)(?:ة|اً|ًا)?(?![\p{L}\p{M}])/u;
-const EXAMPLE_NAMED = /(?<![\p{L}\p{M}])(?<!سبيل )[وفبل]?(?:في |ب)?(?:هذا )?المثال(?![\p{L}\p{M}])/u;
+const EXAMPLE_LABEL = /(?<![\p{L}\p{M}])(?:[وفب]?(?:ال)?(?:مثال(?:اً|ًا)?|أرقام|أسعار|حالة))\s+(?:ال)?(?:افتراضي|توضيحي|متخيَّ?ل|مفترض)(?:ة|اً|ًا)?(?![\p{L}\p{M}])/u;
+const EXAMPLE_NAMED = /(?<![\p{L}\p{M}])(?<!سبيل )[وفبل]?(?:في |ب)?(?:هذا )?(?:المثال|مثالنا)(?![\p{L}\p{M}])/u;
+/** «على خلاف المثال»، «خلافاً لمثالنا»: what follows is the world, not the example. */
+const AGAINST_EXAMPLE = /(?:خلاف|عكس|نقيض|بعيد|مقارن|قياس)[\p{L}\p{M}]*\s+(?:عن\s+|إلى\s+|ب|ل)?(?:هذا\s+)?(?:ال|ل)?مثال/u;
 const EXAMPLE_GOES_ON = /^(?:و|ف)?(?:أما )?(?:إذا|لو|إن (?:كان|بقي|ارتفع|هبط|صعد|زاد|بلغ|رفع|خفض)ت?)(?![\p{L}\p{M}])/u;
-const REPORTS = /(?<![\p{L}\p{M}])[وف]?(?:بحسب|وفق|وفقاً|حسب|أفاد|أفادت|أعلن|أعلنت|سجّ?ل|سجّ?لت|أظهرت|أظهر|قال|قالت|ذكر|ذكرت|بلغ|بلغت|يوم الاثنين|الاثنين (?:الماضي|المقبل)|الأحد|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|أمس|في تعاملات)(?![\p{L}\p{M}])/u;
+const REPORTS = /(?<![\p{L}\p{M}])[وف]?(?:بحسب|وفق|وفقاً|وفقا|حسب|أفاد|أفادت|أعلن|أعلنت|سجّ?ل|سجّ?لت|أظهرت|أظهر|قال|قالت|ذكر|ذكرت|بلغ|بلغت|[يت]قدّ?ر|يوم الاثنين|الاثنين (?:الماضي|المقبل)|الأحد|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت|أمس|في تعاملات|(?:في|عام|خلال) (?:عام )?20\d\d)(?![\p{L}\p{M}\d])/u;
 const MOVED = /^و?(?:ارتفع|صعد|قفز|هبط|تراجع|انخفض|وصل|رفع|خفض|خفّض|زاد|أغلق|استقر|تجاوز)ت?(?![\p{L}\p{M}])/u;
 const ON_CONDITION = /(?<![\p{L}\p{M}])[وف]?(?:إذا|لو|إن|حين|حينما|عندما|كلما|متى|حتى|ريثما)\s+(?:ما\s+)?(?:بلغ|سجّ?ل)ت?(?![\p{L}\p{M}])/gu;
 const reports = (text) => REPORTS.test(text.replace(ON_CONDITION, " "));
+/** A currency as written, and the one name it is compared by. */
+const MONEY = { "ريال": "ريال", "دولار": "دولار", "جنيه": "جنيه", "درهم": "درهم", "دراهم": "درهم", "دينار": "دينار", "دنانير": "دينار", "يورو": "يورو", "سنت": "سنت", "ليرة": "ليرة", "ليرات": "ليرة", "ين": "ين", "يوان": "يوان", "روبية": "روبية", "روبيات": "روبية", "شيكل": "شيكل", "قرش": "قرش", "قروش": "قرش" };
+const MONEY_WORD = `(?:ال)?(${Object.keys(MONEY).sort((x, y) => y.length - x.length).join("|")})(?:ات|اً|ًا|ا|ين|ان)?(?![\\p{L}\\p{M}])`;
+const COUNTED = { "ألف": 1e3, "آلاف": 1e3, "مليون": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
+/** «1.2 مليون ريال»، «92 سنتاً»; and «150 ألفاً،» with its currency left unsaid (money null). Never a count of homes or a day of يناير. */
+const SUM_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:[وفبل]{1,2}ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)\\s+(?:(${Object.keys(COUNTED).join("|")})(اً|ًا|ا)?(?![\\p{L}\\p{M}])(?:\\s+${MONEY_WORD}|(?<=اً|ًا|ا)(?=\\s*(?:[،؛.:؟)]|$)))|${MONEY_WORD})`, "gu");
+/** «مليون ريال» with no figure before it, in digits or in words: «خمسين ألف ريال» and «مليون ونصف مليون ريال» are not read. */
+const SUM_IN_WORDS = new RegExp(`(?<![\\p{L}\\p{M}])(?<!(?:\\d|(?:مئة|مائة|مئتي|مئتا|نصف|ربع|ثلث|بضعة|بضع|عدة|ثلاثة|أربعة|خمسة|ستة|سبعة|ثمانية|تسعة|عشرة|عشر|عشرون|عشرين|[\\p{L}]+ون|[\\p{L}]+ين))\\s*)(?:[وفبل]{1,2})?(ألف|مليون|مليار)(ي|ا)?\\s+${MONEY_WORD}`, "gu");
+export function sumsIn(text) {
+  const t = normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",");
+  return [
+    ...[...t.matchAll(SUM_TOLD)].map((m) => ({ raw: m[0].trim(), value: Number(m[1].replace(/,/g, "")) * (COUNTED[m[2]] ?? 1), money: MONEY[m[4] ?? m[5]] ?? null })),
+    ...[...t.matchAll(SUM_IN_WORDS)].map((m) => ({ raw: "", value: COUNTED[m[1]] * (m[2] ? 2 : 1), money: MONEY[m[3]] })),
+  ].filter((a) => a.value > 0);
+}
+/** The currency a figure's unit names («مليون ريال»، «دولار للبرميل»), or null. */
+const moneyOf = (unit) => MONEY[String(unit ?? "").match(new RegExp(`(?<![\\p{L}\\p{M}])${MONEY_WORD}`, "u"))?.[1]] ?? null;
+const RATE_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s*[%٪]/g;
+/**
+ * What an example's amounts come to at the rates told with them: each amount with a rate of it added, taken off or alone, and
+ * the distance between any two, inside one currency. A sum found here is the example's own, and rightly worked; one whose
+ * currency the sentence leaves out is read in any the example has.
+ */
+export function exampleSums(amounts, ratesText) {
+  const rates = [...new Set([...normalizeDigits(String(ratesText ?? "")).replace(/٫/g, ".").matchAll(RATE_TOLD)].map((m) => Number(m[1])))].filter((r) => r > 0 && r <= 100).slice(0, 5);
+  const by = new Map();
+  for (const { value, money } of amounts) by.set(money, [...(by.get(money) ?? []), value]);
+  const worked = new Map([...by].map(([money, values]) => {
+    const levels = [...new Set(values)].flatMap((a) => [a, ...rates.flatMap((r) => [a * (1 + r / 100), a * (1 - r / 100), (a * r) / 100])]);
+    return [money, [...levels, ...levels.flatMap((a) => levels.map((b) => Math.abs(a - b)))]];
+  }));
+  const among = (sets) => (v, money = null) => v > 0 && [...sets].some(([m, values]) => (money === null || m === money) && values.some((a) => Math.abs(a - v) <= 1e-6 * v));
+  return { own: among(by), worked: among(worked) };
+}
 export function exampleIn(body) {
   const supposed = new Set();
+  const amounts = [];
+  const later = new Map();
   const said = [];
+  const workedOn = [];
   const own = new Map();
   let section = null;
   let after = false;
@@ -427,7 +489,8 @@ export function exampleIn(body) {
       continue;
     }
     if (/^\|/.test(line)) continue;
-    const opens = HYPOTHESIS.test(line.replace(/(?<![\p{L}\p{M}])[وف]?(?:حتى|كما)\s+لو(?![\p{L}\p{M}])/gu, " ")) || EXAMPLE_LABEL.test(line);
+    const label = line.match(EXAMPLE_LABEL)?.[0] ?? "";
+    const opens = HYPOTHESIS.test(line.replace(/(?<![\p{L}\p{M}])[وف]?(?:حتى|كما)\s+لو(?![\p{L}\p{M}])/gu, " ")) || Boolean(label && !(supposed.size && /^[وفب]?ال/.test(label)));
     if (!opens && HYPOTHESIS.test(line)) {
       supposed.add(i);
       after = false;
@@ -436,18 +499,108 @@ export function exampleIn(body) {
     if (opens || (after && EXAMPLE_GOES_ON.test(line) && !reports(line))) {
       supposed.add(i);
       said.push(line);
+      amounts.push(...sumsIn(line).filter((a) => a.money));
       section = opens ? line : `${section}\n${line}`;
       after = true;
       continue;
     }
     after = false;
     if (section) own.set(i, section);
+    if (!amounts.length) continue;
+    // Sentence by sentence: one that is the example's (named, or a condition) says its sums and its own amounts; one that
+    // follows it in the paragraph says them when it works at least one sum on. An amount repeated alone is a claim, as before.
+    let going = false;
+    for (const sentence of sentenceUnits(raw).map((s) => s.trim())) {
+      const claims = reports(sentence) || MOVED.test(sentence) || /متوسط/.test(sentence) || AGAINST_EXAMPLE.test(sentence);
+      const its = !claims && (EXAMPLE_NAMED.test(sentence) || EXAMPLE_GOES_ON.test(sentence));
+      going = its || (going && !claims);
+      if (!going) continue;
+      const sums = exampleSums(amounts, `${said.join("\n")}\n${workedOn.join("\n")}\n${sentence}`);
+      const told = sumsIn(sentence).filter((a) => a.raw && sums.worked(a.value, a.money));
+      if (its || told.some((a) => !sums.own(a.value, a.money))) {
+        workedOn.push(sentence);
+        if (told.length) later.set(`${i}|${sentence}`, told.map((a) => a.raw).join("\n"));
+      }
+    }
   }
   const all = said.join("\n");
   return {
     supposed,
-    figures: (text, i) => (reports(text) ? "" : EXAMPLE_NAMED.test(text) ? all : MOVED.test(text.trim()) ? "" : own.get(i) ?? ""),
+    amounts,
+    said: [all, ...workedOn].join("\n"),
+    figures: (text, i) => {
+      const s = text.trim();
+      if (reports(s) || AGAINST_EXAMPLE.test(s)) return "";
+      const sums = later.get(`${i}|${s}`) ?? "";
+      if (EXAMPLE_NAMED.test(s)) return `${all}\n${sums}`;
+      return MOVED.test(s) ? "" : [own.get(i) ?? "", sums].join("\n");
+    },
   };
+}
+
+/**
+ * What a quantity counts, by the forms the desks write it in. A figure whose sentence leaves the unit out («من الزيادة المطلوبة
+ * البالغة 5.5 مليون») is read with the unit of the other.
+ */
+const THINGS = new Map([
+  ["برميل", "براميل"], ["طن", "أطنان"], ["متر", "أمتار"], ["قدم", "أقدام"], ["كيلومتر", "كيلومترات"], ["كيلوواط"], ["ميغاواط"], ["غيغاواط"], ["تيراواط"], ["وحدة", "وحدات"], ["أونصة", "أونصات"], ["لتر", "لترات"], ["فدان", "أفدنة"], ["هكتار", "هكتارات"],
+  ["وظيفة", "وظائف"], ["عامل", "عمال"], ["موظف", "موظفين"], ["مسافر", "مسافرين"], ["راكب", "ركاب"], ["سائح", "سياح"], ["زائر", "زوار"], ["شخص", "أشخاص"], ["نسمة"], ["أسرة", "أسر"], ["مشترك", "مشتركين"],
+  ["طائرة", "طائرات"], ["سفينة", "سفن"], ["ناقلة", "ناقلات"], ["سيارة", "سيارات"], ["مركبة", "مركبات"], ["حاوية", "حاويات"], ["سهم", "أسهم"], ["شركة", "شركات"], ["عقد", "عقود"], ["مشروع", "مشاريع"], ["فرع", "فروع"], ["منزل", "منازل"],
+].flatMap((forms) => forms.flatMap((form) => [[form, forms[0]], [`ال${form}`, forms[0]]])));
+const QUANTITY_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:[وفبل]{1,2}ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s+(${Object.keys(COUNTED).join("|")})(?:اً|ًا|ا)?(?![\\p{L}\\p{M}]))?(?:\\s+([\\p{L}\\p{M}]+))?`, "gu");
+const IS_MONEY = new RegExp(`^${MONEY_WORD}`, "u");
+const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|أضعاف|ضعفاً|ضعف)(?![\p{L}\p{M}])/gu;
+
+/** The figures a paragraph prints, each with its family (an amount of money or of a thing, a rate, points, a multiple), its kind and its last digit's worth. */
+function figuresTold(paragraph) {
+  const text = normalizeDigits(rangeUnits(paragraph)).replace(/٫/g, ".").replace(/٬/g, ",");
+  const digits = (raw) => Number(raw.replace(/,/g, ""));
+  const figure = (raw, scale, family, kind) => ({ raw, value: digits(raw) * scale, family, kind, near: 0.5 * scale * 10 ** -(raw.split(".")[1] ?? "").length });
+  const money = sumsIn(text).filter((a) => a.raw && a.money).map((a) => {
+    const raw = a.raw.match(/\d[\d,.]*/)[0];
+    return figure(raw, a.value / digits(raw), "amount", a.money);
+  });
+  const things = [...text.matchAll(QUANTITY_TOLD)].flatMap(([, raw, scale, word]) => {
+    const kind = THINGS.get((word ?? "").replace(/(?:اً|ًا)$/, "")) ?? "";
+    return IS_MONEY.test(word ?? "") || (!scale && !kind) ? [] : [figure(raw, COUNTED[scale] ?? 1, "amount", kind)];
+  });
+  const rates = [...text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(%|(?:نقطة|نقاط|نقطتين)(?: مئوية| أساس)?(?![\p{L}\p{M}]))/gu)].map((m) => figure(m[1], 1, m[2] === "%" ? "rate" : / أساس$/.test(m[2]) ? "basis" : "points", ""));
+  return [...money, ...things, ...rates, ...[...text.matchAll(TIMES_TOLD)].map((m) => figure(m[1], 1, "times", ""))].filter((f) => Number.isFinite(f.value) && f.value > 0);
+}
+
+/**
+ * The figures an analysis works out itself, as text: the distance between two of the stories' figures of one kind (two rates,
+ * two sums in one currency, two amounts of oil), that distance as a percentage of either, or one as a share or a multiple of
+ * the other, where the paragraph prints them all (2026-12-23). An analysis had no such right: that night's on Basra worked out
+ * that a 3.2% fall in shipments eats the day's rise in the price (90.61 to 93.63 dollars), its one argument from figures, and
+ * the last cut took it out as "in no source"; the one on Egypt's poverty lost «3.1 نقطة» between 33.5% and 36.6%. A test
+ * piece two hours later asked how much of the 5.5 million barrels a day Iraq lacks two fields can give (1.8 million) and lost
+ * its answer, 3.7 million, and the fields' 40% of today's output: the first version knew money and rates only. A figure worked
+ * out so may give the next (10 less 4.5, less 1.8). The first two have to be the stories'; the critic and the fact-check read
+ * whether the comparison means anything.
+ */
+export function derivedFigures(draft, sourceTexts) {
+  const out = new Set();
+  for (const paragraph of `${draft.lede ?? ""}\n${draft.body ?? ""}\n${draft.whyItMatters ?? ""}`.split(/\n+/)) {
+    if (/^\s*[#|]/.test(paragraph)) continue;
+    const all = figuresTold(paragraph);
+    const alike = (a, b) => a.kind === b.kind || !a.kind || !b.kind;
+    const stands = new Set(all.filter((f) => ["amount", "rate"].includes(f.family) && !ungroundedNumbers(f.family === "rate" ? `${f.raw}%` : f.raw, sourceTexts, { ignoreYears: false, everyFigure: true }).length));
+    const comesTo = (f) => [...stands].some((a) => [...stands].some((b) => {
+      if (a.family !== b.family || !alike(a, b) || a.value <= b.value) return false;
+      const gap = a.value - b.value;
+      const near = (v) => Math.abs(v - f.value) <= f.near + 1e-9 * f.value;
+      if (f.family === "rate") return near((gap / a.value) * 100) || near((gap / b.value) * 100) || (a.family === "amount" && near((b.value / a.value) * 100));
+      if (a.family === "rate") return (f.family === "points" && near(gap)) || (f.family === "basis" && near(gap * 100));
+      return (f.family === "amount" && alike(f, a) && alike(f, b) && near(gap)) || (f.family === "times" && near(a.value / b.value));
+    }));
+    for (let round = 0; round < 2; round += 1) {
+      const worked = all.filter((f) => !stands.has(f) && comesTo(f));
+      for (const f of worked) out.add(f.raw);
+      for (const f of worked) if (["amount", "rate"].includes(f.family)) stands.add(f);
+    }
+  }
+  return [...out].join(" ");
 }
 /** The figures of an explainer's body that neither its sources nor its example carry, line by line. */
 const lessonMissing = (body, held) => {
@@ -474,8 +627,23 @@ export const CUTTABLE = /أرقام لا تظهر في المصادر|خبر ث�
  * hypothesis is the critic's, and its terms box is not read.
  * Returns { draft, cut: [the sentences removed] } or null.
  */
-export function cutToSources(draft, sources, { news = true, explainer = false } = {}) {
+export function cutToSources(draft, sources, as) {
+  // Until nothing more goes: a sentence cut may take with it what the next one's sum was worked from (2026-12-23).
+  const cut = [];
+  let now = draft;
+  for (let pass = 0; pass < 3; pass += 1) {
+    const once = cutOnce(now, sources, as);
+    if (!once) break;
+    now = once.draft;
+    cut.push(...once.cut);
+  }
+  return cut.length ? { draft: now, cut } : null;
+}
+/** «وبالحساب نفسه…»: a sum worked as the one before it was, in whichever paragraph that stood. */
+const SAME_SUM = /(?<![\p{L}\p{M}])[وف]?(?:ب|وفق |حسب )(?:هذا )?(?:ال)?(?:حساب|معادلة)\s+(?:نفسه|نفسها|ذاته|ذاتها|السابق|السابقة|هذا|هذه)(?![\p{L}\p{M}])/u;
+function cutOnce(draft, sources, { news = true, explainer = false, analysis = false } = {}) {
   const sourceTexts = [...sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`), ...(explainer ? [computedFigures(draft)] : [])];
+  if (analysis) sourceTexts.push(derivedFigures(draft, sourceTexts));
   const example = explainer ? exampleIn(draft.body) : null;
   const prose = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters].join("\n\n");
   const factsText = explainer ? "" : (draft.keyFacts ?? []).map((f) => `${f.label} ${f.value}`).join("\n");
@@ -503,13 +671,15 @@ export function cutToSources(draft, sources, { news = true, explainer = false } 
       // A sentence that points back at one just cut («وهذه الزيادة…») builds on the figure that went: it goes with it
       // (2026-10-28, util.mjs refersBack), within its paragraph.
       let cutLast = false;
+      // «وبالحساب نفسه لا يمحوها إلا…» stood on the page two paragraphs under a sum the cut had taken (2026-12-23).
+      const sumGone = () => cut.some((s) => /\d/.test(normalizeDigits(s)));
       for (const sentence of sentencesIn(line)) {
         if (stitches && STITCH.test(sentence)) {
           // The second event runs from its joint to the end of the paragraph.
           cut.push(sentencesIn(line).slice(sentencesIn(line).indexOf(sentence)).join(" "));
           break;
         }
-        cutLast = (missing.size > 0 && ungrounded(sentence, body && example ? example.figures(sentence, i) : "")) || (cutLast && refersBack(sentence));
+        cutLast = (missing.size > 0 && ungrounded(sentence, body && example ? example.figures(sentence, i) : "")) || (cutLast && refersBack(sentence)) || (SAME_SUM.test(sentence) && sumGone());
         if (cutLast) cut.push(sentence);
         else out.push(sentence);
       }
@@ -583,9 +753,9 @@ Judge it as a short story: never ask for a developed report, more words, subhead
   },
   weekly: {
     material:
-      "(the week's review, حصاد الأسبوع: the sources below are خازندار's own stories of the last seven days, plus Khazendar's economic calendar of the coming days. A roundup of the week's SEPARATE developments is this piece's form: do not fault it for covering unrelated developments, and do not ask for a link between them. Judge each paragraph against its own story: every figure, date, name and quotation must trace to a story, with that story's own verb and direction; the section ما ننتظره الأسبوع المقبل must use only the calendar's dates and events.)",
-    facts: "Every number, date, name and quotation in the draft: does it trace to one of the supplied stories or to the calendar, with the same magnitude, unit, direction and period, and attributed to the institution that story names? A figure rounded as its own story's headline rounds it (108 for 108.44) is not an error, and neither is a faithful paraphrase (مليوني برميل for 2 مليون برميل; أكثر من 6 دولارات when the story says 6.06 dollars, above 6 for the first time); an error is a changed magnitude, direction, period, unit, actor or attribution, or a claim no story makes. Is every row of the table a figure that appears in one story? List only real errors, each with the story that contradicts it.",
-    check: "Does each development read as its own story reports it, with no cause, motive or consequence the story does not state? Is the piece ranked by weight rather than by date, with the heaviest development first? Is the coming-week section limited to the calendar's dated events? Does the Arabic read as the economics desks write it: short sentences, one idea each, the desks' attribution forms, no translationese? SCORING for this kind: the score follows the real errors found under point 1 and the unsupported claims under this point: none means 8 or more; one or two, corrected by the revision, means 6 or 7; style points alone never take a review below 6; three or more real errors mean revise, and invented facts mean reject.",
+      "(the week's review, حصاد الأسبوع: the sources below are خازندار's own stories of the last seven days, plus Khazendar's economic calendar of the coming days. A roundup of the week's SEPARATE developments is this piece's form: do not fault it for covering unrelated developments, and do not ask for a link between them. Judge each paragraph against its own story: every figure, date, name and quotation must trace to a story, with that story's own verb and direction; the section ما ننتظره الأسبوع المقبل must use only the calendar's dates and events. Some of the sources are خازندار's own analyses of the week: what they worked out may be said again here, with their figures and their hedges.)",
+    facts: "Every number, date, name and quotation in the draft: does it trace to one of the supplied stories or to the calendar, with the same magnitude, unit, direction and period, and attributed to the institution that story names? A figure rounded as its own story's headline rounds it (108 for 108.44) is not an error, and neither is a faithful paraphrase (مليوني برميل for 2 مليون برميل; أكثر من 6 دولارات when the story says 6.06 dollars, above 6 for the first time); an error is a changed magnitude, direction, period, unit, actor or attribution, or a claim no story makes. List only real errors, each with the story that contradicts it.",
+    check: "Does the headline say what the week adds up to, a plain claim the paragraphs bear out, rather than one story's own news or two developments side by side? Is any event told twice, or any figure? Do the paragraphs tell the week, or the review's own order? Does each development read as its own story reports it, with no cause, motive or consequence the story does not state? Is the piece ranked by weight rather than by date, with the heaviest development first? Does each consequence in ما يعنيه للمنطقة rest on a story's or an analysis's facts, hedged once where no source states it, and keep the direction the stories give (a bank that has been raising its rate is not heading for a cut)? Is the coming-week section limited to the calendar's dated events? A clause saying what a release measures, or, hedged, which of the week's developments it bears on, is legitimate there; what markets expect is not. Does the Arabic read as the economics desks write it: short sentences, one idea each, the desks' attribution forms, no translationese? SCORING for this kind: the score follows the real errors found under point 1 and the unsupported claims under this point: none means 8 or more; one or two, corrected by the revision, means 6 or 7; style points alone never take a review below 6; three or more real errors mean revise, and invented facts mean reject.",
   },
   feature: {
     material:
@@ -596,8 +766,8 @@ Judge it as a short story: never ask for a developed report, more words, subhead
   analysis: {
     material:
       "(analysis: the sources below are خازندار's own published stories; every figure, date, name and quotation in the draft must trace to them. Interpretation is the genre: Khazendar's own reading of consequences is legitimate when it is clearly framed as a reading (يرجّح، قد، من المحتمل) and stays within what the stories support; it is a fault when asserted as fact or when it contradicts the stories.)",
-    facts: "Every number, date, name and quotation in the draft: does it trace to the supplied stories? List each unsupported or altered item. Causal reasoning is judged under point 3.",
-    check: "Is the argument coherent from the opening to its end, and does the piece answer its own question? Is it stated positively, or built against a claim nobody made («لا… وحده»، «ليس… بل»)? Does «لماذا يهمّ» agree with the body (a box that contradicts the body is a real error)? Is every causal claim either reported by the stories or clearly framed as a hedged reading, never asserted as fact and never attributed to the site? Is every forecast framed as a scenario with a stated trigger? Does it avoid a template (the labels ما الذي تغيّر، من يربح ومن يخسر، السيناريوهات، ما الذي نراقبه; a closing list of things to watch)? Is each economic term used in the sense Arab economics desks give it (رفع الدعم means removing a subsidy, never raising it)? Is the headline a plain claim whose subject is who gains or loses or the price that moves, never a figure of speech in which a thing acts as a person or two news items set side by side, and is the dek one idea? Does it say something the news stories below do not: when its headline and first two paragraphs give a story's own finding again, or the forecaster's own argument as that story reported it, it is «إعادة رواية الخبر:», naming the story and the step the stories leave open that the piece could take (2026-12-19: Fitch's Gulf report, told the day before, was told again as an analysis)? Are its two facts joined by a cause the stories give, or only by the week (a rate decision in one country and a bank's note on tanker rents are «موضوعان:», asking for the one the headline needs)? Is it told in 500-700 words? Is it ONE argument: a section or a paragraph that tells another of the week's stories rather than a step toward the headline's claim is «خارج الحجة:», naming it and asking for it to be cut down to the fact the argument needs (four of the sixteen analyses since late October went through their stories one after another, 2026-11-11)? Does it say each inference once, plainly, rather than chain hedged inferences (the same «الأرجح» again and again, «فإذا… فإنه…»)? Does every gain or loss hold from the side it names (a smaller premium in a seller's price is the seller's loss, not a gain)? (The owner, 2026-11-07, found an analysis with all four faults hard to understand.)",
+    facts: "Every number, date, name and quotation in the draft: does it trace to the supplied stories? A difference, a share or a percentage the paragraph works out from two of their figures printed beside it is sound when the arithmetic is right and the two are comparable: check it, and never ask for it to be removed for being computed. List each unsupported or altered item. Causal reasoning is judged under point 3.",
+    check: "Does the lede say what the piece found, or only the week's facts? Is the argument coherent from there to its end, and does the piece answer its own question? Is it stated positively, or built against a claim nobody made («لا… وحده»، «ليس… بل»)? Does «لماذا يهمّ» agree with the body (a box that contradicts the body is a real error)? Is every causal claim either reported by the stories or clearly framed as a hedged reading, never asserted as fact and never attributed to the site? Is a forecast marked as one and said once with what it depends on, never a section of possible futures one after another? Is the argument carried by the stories' figures, or by guesses («قد»، «ربما») where a figure or a fact should stand (a paragraph of guesses is cut, never turned into assertions)? Does it avoid a template (the labels ما الذي تغيّر، من يربح ومن يخسر، السيناريوهات، ما الذي نراقبه; a closing list of things to watch)? Is each economic term used in the sense Arab economics desks give it (رفع الدعم means removing a subsidy, never raising it)? Is the headline a plain claim whose subject is who gains or loses or the price that moves, never a figure of speech in which a thing acts as a person or two news items set side by side, and is the dek one idea? Does it say something the news stories below do not: when its headline and first two paragraphs give a story's own finding again, or the forecaster's own argument as that story reported it, it is «إعادة رواية الخبر:», naming the story and the step the stories leave open that the piece could take (2026-12-19: Fitch's Gulf report, told the day before, was told again as an analysis)? Are its two facts joined by a cause the stories give, or only by the week (a rate decision in one country and a bank's note on tanker rents are «موضوعان:», asking for the one the headline needs)? Is it told in 500-700 words? Is it ONE argument: a section or a paragraph that tells another of the week's stories rather than a step toward the headline's claim is «خارج الحجة:», naming it and asking for it to be cut down to the fact the argument needs (four of the sixteen analyses since late October went through their stories one after another, 2026-11-11)? Does it say each inference once, plainly, rather than chain hedged inferences (the same «الأرجح» again and again, «فإذا… فإنه…»)? Does every gain or loss hold from the side it names (a smaller premium in a seller's price is the seller's loss, not a gain)? (The owner, 2026-11-07, found an analysis with all four faults hard to understand.)",
   },
 };
 
@@ -614,7 +784,7 @@ export async function critique({ draft, sources, explainer = false, idea = false
 ${[rubric.material, material || (explainer ? "" : "(no sources supplied)")].filter(Boolean).join("\n\n")}
 
 DRAFT ARTICLE (JSON)
-${JSON.stringify({ title: draft.title, subtitle: draft.subtitle, lede: draft.lede, body: draft.body, key_facts: draft.keyFacts, why_it_matters: draft.whyItMatters, ...(news ? { why_basis: draft.whyBasis ?? [] } : {}), chart: draft.dataChart ? `(a chart of official data, filled by code from ${draft.chart?.source ?? "the IMF or the World Bank"}; not in the sources, and not to be judged against them)` : draft.chart, table: draft.table, ...(draft.worked ? { worked: draft.worked } : {}), ...(draft.diagram ? { diagram: draft.diagram } : {}) }, null, 2)}
+${JSON.stringify({ title: draft.title, subtitle: draft.subtitle, lede: draft.lede, body: draft.body, key_facts: draft.keyFacts, why_it_matters: draft.whyItMatters, ...(news ? { why_basis: draft.whyBasis ?? [] } : {}), chart: draft.dataChart ? `(a chart of official data, filled by code from ${draft.chart?.source ?? "the IMF or the World Bank"}; not in the sources, and not to be judged against them)` : draft.chart, table: draft.dataTable ? "(the markets' week, computed by code from the closing prices; not to be judged)" : draft.table, ...(draft.worked ? { worked: draft.worked } : {}), ...(draft.diagram ? { diagram: draft.diagram } : {}) }, null, 2)}
 
 CHECK
 1. ${rubric.facts}

@@ -79,7 +79,7 @@ const worked = z
   .object({
     title: z.string(),
     formula: z.string(),
-    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "per_quarter", "annualized", "weighted_part"]),
+    op: z.enum(["difference", "sum", "ratio", "share", "change", "recovery", "product", "percent_of", "per_quarter", "annualized", "weighted_part", "scaled"]),
     // One term for a recovery (the fall it undoes, lib/lesson.mjs WORKED_OPS), two or more for the rest. A term the
     // stories do not give is `assumed`, round, and marked on the page (2026-11-24).
     terms: z.array(z.object({ label: z.string(), value: z.number(), unit: z.string().default(""), assumed: z.boolean().optional() })).min(1).max(6),
@@ -161,6 +161,8 @@ const diagram = z
       low: z.string(),
       high: z.string(),
       points: z.array(z.object({ label: z.string(), low: z.number(), high: z.number(), gap: z.number() })).min(1).max(3),
+      // The amounts are those of the example the text supposes, not the stories' (2026-12-23): the page says so.
+      supposed: z.boolean().optional(),
     }),
     z.object({
       type: z.literal("parts"),
@@ -171,6 +173,7 @@ const diagram = z
       whole: flow,
       parts: z.array(z.object({ label: z.string(), value: z.number(), rest: z.boolean().optional() })).min(2).max(4),
       assumed: z.boolean().optional(),
+      supposed: z.boolean().optional(),
     }),
     z.object({
       type: z.literal("path"),

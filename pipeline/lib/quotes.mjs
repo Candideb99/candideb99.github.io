@@ -16,7 +16,10 @@ const BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 export const INSTRUMENTS = [
   // الأسواق العربية ثم العالمية
   { id: "tasi", group: "arab", symbol: "^TASI.SR", name: "تاسي", short: "تاسي", note: "السعودية", decimals: 2, limit: 15 },
-  { id: "egx30", group: "arab", symbol: "^CASE30", name: "إيجي إكس 30", short: "مصر 30", note: "مصر", decimals: 2, limit: 15 },
+  // Seeded since 2026-12-23: the last hourly price of a session was its close in 37 of the 38 the board had recorded (the
+  // other 0.15% off), and the record misses 23 November to 16 December, when nothing refreshed the board. Tasi's was its
+  // close in 2 of 37, up to 0.46% off (a closing auction), so the same hole in Tasi's record stays one.
+  { id: "egx30", group: "arab", symbol: "^CASE30", name: "إيجي إكس 30", short: "مصر 30", note: "مصر", seed: true, decimals: 2, limit: 15 },
   // The Gulf's other markets (the owner, 2026-11-23: "can we add more arab markets?"). Yahoo keeps one daily bar for each,
   // as for Tasi and the EGX30; for Dubai, Qatar and Kuwait its hourly prices give a record to start from (`seed`), whose
   // session closes matched the feed's previous close to 0.04% on 22 November; Abu Dhabi's hourly series holds seven
@@ -162,6 +165,66 @@ export function sessionDay(meta, ms) {
 }
 
 /**
+ * The dated contracts behind Yahoo's continuous futures series: the exchange in their symbols, the delivery months the
+ * series passes through, how many months ahead the first of them lies (an energy contract expires before its own month)
+ * and how many to look at.
+ */
+export const MONTH_CODES = "FGHJKMNQUVXZ";
+const DATED = {
+  "BZ=F": { root: "BZ", exchange: "NYM", months: MONTH_CODES, from: 1, count: 3 },
+  "CL=F": { root: "CL", exchange: "NYM", months: MONTH_CODES, from: 1, count: 3 },
+  "NG=F": { root: "NG", exchange: "NYM", months: MONTH_CODES, from: 1, count: 3 },
+  "TTF=F": { root: "TTF", exchange: "NYM", months: MONTH_CODES, from: 1, count: 3 },
+  "GC=F": { root: "GC", exchange: "CMX", months: "GJMQVZ", from: 0, count: 3 },
+  "SI=F": { root: "SI", exchange: "CMX", months: "HKNUZ", from: 0, count: 3 },
+  "HG=F": { root: "HG", exchange: "CMX", months: "HKNUZ", from: 0, count: 3 },
+  "ALI=F": { root: "ALI", exchange: "CMX", months: MONTH_CODES, from: 0, count: 4 },
+  "ZW=F": { root: "ZW", exchange: "CBT", months: "HKNUZ", from: 0, count: 3 },
+  "ZC=F": { root: "ZC", exchange: "CBT", months: "HKNUZ", from: 0, count: 3 },
+};
+
+/** The next contracts of a continuous series, nearest first: [{ symbol, year, month }], `month` counted from 0. */
+export function datedContracts(symbol, at) {
+  const family = DATED[symbol];
+  if (!family) return [];
+  const start = new Date(at);
+  const out = [];
+  for (let k = family.from; out.length < family.count && k < 24; k++) {
+    const d = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + k, 1));
+    const code = MONTH_CODES[d.getUTCMonth()];
+    if (family.months.includes(code)) out.push({ symbol: `${family.root}${code}${String(d.getUTCFullYear()).slice(2)}.${family.exchange}`, year: d.getUTCFullYear(), month: d.getUTCMonth() });
+  }
+  return out;
+}
+
+/**
+ * The close a future's move is measured from when the feed's previous close and the series' own last bar disagree
+ * (2026-12-23). Yahoo's continuous series passes to the next contract some days before the old one expires, and its bars
+ * then stand side by side: that day the board had Brent at −4.7% (March's 89.5 against February's 93.90) where March had
+ * lost 2.3%, American gas about to read −11.5% for −0.4%, aluminium −4.0% for −1.3%, and on 15 December it had printed
+ * maize up 4.4% on a day the contract fell. The feed's figure alone is no better: between TTF's settlement and its next
+ * day it is the settlement of the quote's own session. So the contract whose price the series repeats is read, and its
+ * own close of the session before is the base. { close, changed }, or null when no contract answers for the price.
+ */
+async function contractBase(symbol, { price, day, last, at }) {
+  const found = [];
+  await Promise.all(datedContracts(symbol, at).map(async (contract) => {
+    try {
+      const result = await yahooChart(contract.symbol, "1mo");
+      const own = barsOf(result).map((b) => [sessionDay(result.meta, b.t), b.c]).filter(([d]) => d < day).at(-1);
+      const gap = Math.abs(result.meta.regularMarketPrice - price) / price;
+      // The two answers are read seconds apart, so the prices may differ a little; a contract half a percent away is another.
+      if (own?.[0] === last[0] && gap <= 0.005) found.push({ close: own[1], gap });
+    } catch {}
+  }));
+  found.sort((a, b) => a.gap - b.gap);
+  // Where two contracts stand almost level, the one the bars already followed is still the series'.
+  const still = found.find((c) => sameClose(c.close, last[1]) && c.gap <= found[0].gap + 0.001);
+  const own = still ?? found[0];
+  return own ? { close: own.close, changed: !still } : null;
+}
+
+/**
  * Two chart calls: a one-day range for the latest price, and three months of daily closes. The move is measured from
  * the close of the session before the quote's own, read from the daily closes (2026-11-09). The one-day range's
  * `chartPreviousClose` had been the move's base, and it is the close before the range's day, which is not always the
@@ -173,8 +236,11 @@ export function sessionDay(meta, ms) {
  * (`recordedPrev()`). A quote older than a session the daily closes already hold is stale and refused: on 8 November
  * the one-day answer for natural gas gave a time of 15 October and a previous close of 3.533 beside Friday's price of
  * 2.998, and the board printed −15.14% dated 15 October.
+ * A future's move is measured inside one contract (contractBase()), which costs up to four more calls on a day the feed
+ * and the bars disagree and none on the others. `known`: the board's record, whose `b` marks a session a contract
+ * changed in; it answers for that session while the market is shut and the feed gives no previous close.
  */
-export async function yahooQuote(symbol, { seed = false } = {}) {
+export async function yahooQuote(symbol, { seed = false, known = null } = {}) {
   const today = await yahooChart(symbol, "1d");
   if (seed) return seededQuote(symbol, today);
   // A currency's daily closes are read from its hourly prices, each session's last (found later on 2026-11-09, after the
@@ -225,7 +291,29 @@ export async function yahooQuote(symbol, { seed = false } = {}) {
     prev = feed;
     prevFrom = before.length >= 4 ? "feed" : "unchecked";
   }
-  const history = [...before.map(([d, c]) => ({ d, c })), { d: day, c: price }];
+  let changed = false;
+  if (prevFrom === "bars" && meta.instrumentType === "FUTURE" && DATED[symbol]) {
+    const last = before.at(-1);
+    const marked = known?.find((p) => p.d === day && Number.isFinite(p.b))?.b ?? null;
+    if (feedUsable ? !sameClose(feed, last[1]) : !known) {
+      const base = await contractBase(symbol, { price, day, last, at: ms });
+      if (base) {
+        changed = base.changed;
+        if (changed) prev = base.close;
+      } else if (feedUsable) {
+        // One of the two figures is another contract's or another session's, and nothing says which: the mark already in
+        // the record when the feed repeats it, else no move.
+        changed = marked !== null && sameClose(marked, feed);
+        prev = changed ? marked : null;
+        if (!changed) prevFrom = null;
+      }
+    } else if (!feedUsable && marked !== null) {
+      changed = true;
+      prev = marked;
+    }
+    if (changed) prevFrom = "contract";
+  }
+  const history = [...before.map(([d, c]) => ({ d, c })), { d: day, c: price, ...(changed ? { b: prev } : {}) }];
   return { price, prev, prevFrom, time: new Date(ms).toISOString(), session: day, currency: meta.currency || null, history, historyRead: Boolean(months) };
 }
 
@@ -311,9 +399,19 @@ export const DAILY_HISTORY = 365;
 
 export function mergeHistory(inst, old = [], fresh = [], quote = null, now = Date.now()) {
   const byDate = new Map();
+  // `b` on a session: the close its move is measured from, where a future passed to its next contract in it and the close
+  // before it in the record is the old contract's (yahooQuote()). Kept as the bars are read again, but for the quote's
+  // own session, which says each time whether it holds.
+  const bases = new Map();
   const usable = (p) => p && Number.isFinite(p.c) && isSessionDay(p.d, inst);
-  for (const p of old ?? []) if (usable(p)) byDate.set(p.d, p.c);
-  for (const p of fresh ?? []) if (usable(p)) byDate.set(p.d, p.c);
+  for (const p of old ?? []) if (usable(p)) {
+    byDate.set(p.d, p.c);
+    if (Number.isFinite(p.b) && !(quote && p.d === quote.session)) bases.set(p.d, p.b);
+  }
+  for (const p of fresh ?? []) if (usable(p)) {
+    byDate.set(p.d, p.c);
+    if (Number.isFinite(p.b)) bases.set(p.d, p.b);
+  }
   // A feed that answers with the price alone still adds its session's point.
   if (quote && Number.isFinite(quote.price) && isSessionDay(quote.session, inst)) byDate.set(quote.session, quote.price);
   // No close is later than the latest price's own session: a point dated ahead of it (the Monday of 2026-11-22 above)
@@ -323,7 +421,7 @@ export function mergeHistory(inst, old = [], fresh = [], quote = null, now = Dat
   const today = new Date(now).toISOString().slice(0, 10);
   if (quote && isSessionDay(quote.session, inst)) for (const d of [...byDate.keys()]) if (d > quote.session && d > today) byDate.delete(d);
   const round = (v) => Number(v.toFixed(inst.decimals + 2));
-  return [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-(tradingWeekdays(inst).length === 7 ? DAILY_HISTORY : HISTORY_SESSIONS)).map(([d, c]) => ({ d, c: round(c) }));
+  return [...byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-(tradingWeekdays(inst).length === 7 ? DAILY_HISTORY : HISTORY_SESSIONS)).map(([d, c]) => ({ d, c: round(c), ...(bases.has(d) ? { b: round(bases.get(d)) } : {}) }));
 }
 
 export function withChange(inst, quote) {

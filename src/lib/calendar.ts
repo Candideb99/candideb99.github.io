@@ -129,11 +129,15 @@ export function sourceNotes(until: string, from = todayIso()): (CalendarSource &
   });
 }
 
-/** "الثلاثاء 15 سبتمبر" from YYYY-MM-DD, with the year when it is not the current one. */
+/**
+ * "الثلاثاء 15 سبتمبر" from YYYY-MM-DD; the year only when the day is half a year off or more. «الخميس 21 يناير 2027», read
+ * on 23 December, said nothing the reader did not know and ran into the event beside it (2026-12-23). The page's own
+ * script (Base.astro) says it the same way.
+ */
 export function dayLabel(date: string, from = todayIso()): string {
   const d = new Date(date + "T12:00:00Z");
   const base = `${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
-  return date.slice(0, 4) === from.slice(0, 4) ? base : `${base} ${d.getUTCFullYear()}`;
+  return Math.abs(Date.parse(date) - Date.parse(from)) <= 182 * 86400000 ? base : `${base} ${d.getUTCFullYear()}`;
 }
 
 /** The local time in the site's zone for an event that carries a UTC time, e.g. "21:00". */

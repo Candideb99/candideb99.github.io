@@ -1,5 +1,5 @@
 import { chat } from "./llm.mjs";
-import { fingerprint, hoursSince, truncate } from "./util.mjs";
+import { fingerprint, hoursSince, normalizeDigits, roundsTo, scaledCounts, truncate, ungroundedNumbers } from "./util.mjs";
 import { DESK_NAMES, WORLD_AREAS, canonicalRegions, groundedRegions, worldAreasNamed } from "./regions.mjs";
 import { reportingOrigin } from "./outlets.mjs";
 
@@ -528,6 +528,27 @@ function matchTitles(titles, articles, max = 5) {
 /** The stories an analysis is written from: the one its question comes from and at most three that carry its evidence. */
 export const ANALYSIS_STORIES = 4;
 
+/**
+ * The figures an analysis is to rest on, of those the editor names: each stands in one of its stories (2026-12-23). Two of
+ * that day's analyses had a question no figure could answer: one on whether a missile-warning radar sees drones (two figures
+ * in 544 words, 1.65 guesses per hundred), one that closed on three possible futures of a benefit nobody has sized. Over the
+ * 26 analyses since the end of October the usual count is 15 to 60 figures and 0.6 guesses per hundred words.
+ */
+export const ANALYSIS_FIGURES = 3;
+export function figuresInStories(figures, stories) {
+  const texts = (stories ?? []).map((a) => [a.title, a.subtitle, a.lede, a.body, ...(a.keyFacts ?? []).map((f) => f?.value)].filter(Boolean).join("\n"));
+  // One figure under three names («معدل الفقر 36.6%»، «نسبة الفقر 36.6%») is one; «38 مليار» is not the story's 38 million.
+  const seen = new Set();
+  return (Array.isArray(figures) ? figures : []).map((f) => String(f ?? "").trim()).filter((f) => {
+    const numbers = [...normalizeDigits(f).replace(/٫/g, ".").replace(/٬/g, ",").matchAll(/\d[\d.,]*/g)].map((m) => m[0].replace(/,/g, "").replace(/\.$/, "")).join(" ");
+    if (!numbers || seen.has(numbers) || ungroundedNumbers(f, texts, { ignoreYears: false, everyFigure: true }).length) return false;
+    const told = scaledCounts(texts.join("\n"));
+    if (!scaledCounts(f).every((c) => told.some((s) => s.value * s.scale === c.value * c.scale || roundsTo(c, s.value * s.scale)) || !told.some((s) => s.value === c.value))) return false;
+    seen.add(numbers);
+    return true;
+  });
+}
+
 export async function selectAnalysisTopic({ recentArticles, existingAnalyses, log }) {
   const lines = recentArticles.map((a, i) => {
     const facts = (a.keyFacts ?? []).map((f) => [f.label, f.value].filter(Boolean).join(": ")).join("؛ ");
@@ -542,10 +563,10 @@ ANALYSES ALREADY PUBLISHED (do not choose a theme that repeats one of these):
 ${existingAnalyses.map((t) => `- ${t}`).join("\n") || "- (none)"}
 
 TASK
-Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what a defence deal means for a local industry. Prefer themes with concrete figures in the stories, direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story, nor one whose answer a story already reports from its own source (a rating agency's outlook is the news; what it leaves unsaid for one country, one payer or one budget may be an analysis). Say in "adds" the one thing the piece will say that no story above says; when you cannot, choose another question. Two events joined only by the week they fell in are two subjects. The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
+Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what dearer shipping adds to a food importer's bill. This is an ECONOMIC reading: its answer is a size, a direction or a comparison of something counted in money, goods, jobs or rates ("measure"), and the stories' own figures carry it ("figures"). How a weapon works, what a government intends or who wins a dispute is not one, however large the deal; its money side is, when the stories give the figures. A question whose answer would be a list of what might happen is no analysis yet: choose the one the figures already answer. Prefer themes with direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story, nor one whose answer a story already reports from its own source (a rating agency's outlook is the news; what it leaves unsaid for one country, one payer or one budget may be an analysis). Say in "adds" the one thing the piece will say that no story above says; when you cannot, choose another question. Two events joined only by the week they fell in are two subjects, and so are two countries' measures of different kinds (a food subsidy here, a wage rise there): a second country enters only when both are compared on the one measure ("joins"). The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
 
 Return JSON:
-{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","adds":"<one Arabic sentence: what this analysis says that none of the stories above says, drawn from their facts together>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
+{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","measure":"<Arabic, a few words: what the answer is counted in (a price, a revenue, a budget line, a rate, a trade flow), and who pays or gains it>","figures":["<3 to 6 figures the argument rests on, each copied from the stories with what it counts>"],"joins":"<one Arabic sentence: what the other story's facts change in the answer, on that same measure>","adds":"<one Arabic sentence: what this analysis says that none of the stories above says, drawn from their facts together>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
   let related = [];
   const { data, model } = await chat({
     role: "editor",
@@ -561,9 +582,16 @@ Return JSON:
       // Four at most (2026-11-11): the analyses handed four or five stories told them one after another.
       related = matchTitles(d.related_titles, recentArticles, ANALYSIS_STORIES);
       if (related.length < 2) throw new Error(`fewer than two related_titles match the coverage list (${related.length})`);
+      if (!String(d.joins ?? "").trim()) throw new Error('"joins" is empty: say what the other story\'s facts change in the answer, on the same measure, or choose other stories');
+      if (!String(d.measure ?? "").trim()) throw new Error('"measure" is empty: say what the answer is counted in and who pays or gains it, or choose another question');
+      const found = figuresInStories(d.figures, related).length;
+      if (found < ANALYSIS_FIGURES) throw new Error(`"figures" gives ${found} figure(s) that stand in the related stories, and an analysis rests on ${ANALYSIS_FIGURES} or more: copy them exactly, or choose a question the stories' figures answer`);
     },
   });
   const topic = {
+    measure: String(data.measure).trim(),
+    figures: figuresInStories(data.figures, related).slice(0, 6),
+    joins: String(data.joins ?? "").trim(),
     theme_ar: String(data.theme_ar).trim(),
     theme_en: String(data.theme_en ?? "").trim(),
     question_ar: String(data.question_ar).trim(),

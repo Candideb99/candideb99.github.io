@@ -61,8 +61,9 @@ export const BANNED = [
   { re: /(?<![؀-ۿ])(?:و|ف)?تم(?:ت)? (?:ال)?[؀-ۿ]+/g, fix: "فعل مبني للمجهول أو فعل مع فاعله («اختُرق» لا «تم اختراق»)", hard: true },
   { re: /(?<![؀-ۿ])(?:و|ف)?(?:يتم|تتم|سيتم|ستتم)(?![؀-ۿ])/g, fix: "الفعل المبني للمجهول أو الفعل مع فاعله («تُراقَب الإمدادات» لا «يتم مراقبة الإمدادات»)", hard: true },
   // «من قبل» + its agent is the calque («رُفع من قبل البنك»); «من قبل» at a clause's end or before «أن/ذلك» is good Arabic
-  // for "before" («لم تبلغه من قبل»), which the desk cannot "fix", so it once cost a whole analysis (2026-10-18).
-  { re: /من قِ?بَ?لِ?(?=\s+(?!(?:أن|ذلك|هذا|هذه)(?![؀-ۿ]))[؀-ۿ«])/g, fix: "اجعل الفاعل فاعلاً: «رفع البنك» لا «رُفع من قبل البنك»", hard: true },
+  // for "before" («لم تبلغه من قبل»), which the desk cannot "fix", so it once cost a whole analysis (2026-10-18). Nor does a word
+  // that names nobody follow an agent's «من قبل»: «صار يشتري أقل مما كان يشتريه من قبل بالراتب نفسه» (a lesson of 2026-12-23).
+  { re: /من قِ?بَ?لِ?(?=\s+(?!(?:(?:و|ف)?(?:أن|إن|ذلك|هذا|هذه|في|على|إلى|عن|مع|حتى|منذ|عند|عندما|حين|حينما|خلال|بل|لكن|لكنه|لكنها|ثم|أو|لا|لم|لن|ما|إلا|قد|كما|كان|كانت|صار|صارت|إذا|لو|هو|هي)|ب(?:ال|نفس|كثير|قليل|راتب|سعر)[؀-ۿ]*)(?![؀-ۿ]))[؀-ۿ«])/g, fix: "اجعل الفاعل فاعلاً: «رفع البنك» لا «رُفع من قبل البنك»", hard: true },
   // From a word's start: «الأرقام بعد» is no «قام ب», and the matcher that read it as one threw away a mend that had put
   // right both faults its critic named (2PointZero, 2026-10-30; the audit of 31 October). The future and purpose forms
   // stay caught («سيقوم ب», «لتقوم بدور», «سيلعب دوراً»: a review of 2026-10-31 found the anchor had let them through).
@@ -95,7 +96,7 @@ export const BANNED = [
   { re: /(?<![؀-ۿ])(?:و|ف)?(?:ساهم|ساهمت|يساهم|تساهم)(?![؀-ۿ])/g, fix: "«أسهم»", hard: false },
   { re: /(?<![؀-ۿ])(?:و|ف)?(?:ال)?هام(?:ة|ا|اً)?(?![؀-ۿ])/g, fix: "«مهم»", hard: false },
   { re: /أكد على/g, fix: "«أكد» بلا حرف جر", hard: false },
-  { re: /(?<![؀-ۿ])(?:و|ف)?(?:يعمل|تعمل|عمل|عملت) ك(?=[؀-ۿ])/g, fix: "الحال لا الكاف («يعمل مستشاراً»)", hard: false },
+  { re: /(?<![؀-ۿ])(?:و|ف)?(?:يعمل|تعمل|عمل|عملت) ك(?=[؀-ۿ])(?!(?:ذلك|ما|ل(?:ه|ها|هم|هن|تا|تي|اهما)?|بير|بيرة|بار|برى|ثير|ثيرة|ثيرا|امل|املة|املا|وريا|ندا|ينيا|وبا|رواتيا|ولومبيا|ازاخستان|ردستان|هرباء)[\u064B-\u0652]*(?![؀-ۿ]))/g, fix: "الحال لا الكاف («يعمل مستشاراً»)", hard: false },
   // Sentence openers (the start of the text, of a line, or after a full stop), with or without the joining و/ف.
   { re: /(?<=^|\n|\.\s)\s*(?:و|ف)?هناك /g, fix: "ابدأ بالفعل («ارتفع» لا «هناك ارتفاع في»)", hard: true },
   { re: /(?<=^|\n|\.\s)\s*(?:و|ف)?(?:شهد|شهدت) [؀-ۿ]+ (?:ارتفاعاً|تراجعاً|انخفاضاً|زيادة|نمواً|هبوطاً|قفزة|صعوداً)/g, fix: "الفعل مباشرة («ارتفع النفط» لا «شهد النفط ارتفاعاً»)", hard: true },
@@ -348,7 +349,7 @@ export const LESSON_MAX_WORDS = 650;
 export const ANALYSIS_MAX_WORDS = 780;
 /** A word's root, near enough to tell whether two sentences speak of one thing. */
 const rootOf = (w) => w.replace(/^[وفبلك](?=.{4})/, "").replace(/(?:ها|هم|ات|ون|ين|ان|ية|ة|ه|ي)$/, "").slice(0, 4);
-const rootsOf = (text) => new Set(contentWords(text).map(rootOf));
+export const rootsOf = (text) => new Set(contentWords(text).map(rootOf));
 const ASKING = /^(?:لماذ|كيف|ماذا|متى|أين|هل|كم)/;
 
 /**
@@ -394,7 +395,27 @@ function lessonFaults({ title, lede, body, idea }) {
   return found;
 }
 
-function structureFaults({ kind, title = "", lede, body, idea = false }) {
+/**
+ * An analysis made of guesses (2026-12-23): more than one hedge in a hundred words, or a section of three sentences or more
+ * opening on a condition («إذا رُبطت… وإذا رُبطت… أما إذا بقيت…»). Of the 45 published it finds the first in 15 and the second in
+ * 5, that night's among them; of 432 long pieces of the Arabic desks read since September, the first in 6 and the second in none.
+ * The way out is said, since the cheap one, a guess rewritten as a fact, is worse than the fault.
+ */
+// «وقد نما»، «فقد تراجع»، «قد تجاوزت» tell what happened: only a verb in the present is a guess, and one opening on تـ is that
+// unless it is a past form (تفعّل، تفاعل، or a feminine ending); where the letters serve both («تحدث»), it is not counted.
+const GUESS = /(?<![\p{L}\p{M}])(?:و|ف)?(?:قد(?= (?:ي|ت(?!\p{L}*ت(?!\p{L})|(?:راجع|جاوز|قلص|باطأ|سارع|ضاعف|صاعد|وسع|وقف|وقع|عهد|أخر|أثر|بين|حسن|حول|غير|عافى|زايد|مكن|أسس|فاقم|ضمن|أرجح|قدم|علق|عرض|لقى|سلم|جدد|ولى|حدث|كرر|حقق|فوق|خلى|بنى|طور|عثر|شكل|راكم|داول|دهور|خطى|صدر|جمع|حرك|عزز|وصل|زامن|فاوت|نوع|ركز|دخل|سبب|دفق|فق|م)(?:وا|ا)?(?!\p{L}))))|ربما|يرجح|الأرجح|(?:من )?المرجح|يحتمل|(?:من )?المحتمل|يبدو)(?![\p{L}\p{M}])/gu;
+const CONDITION_OPENER = /^(?:و|ف)?(?:أما )?(?:إذا|إن(?= (?:كان|كانت|لم|بقي|بقيت|ارتفع|ارتفعت|هبط|هبطت|زاد|زادت|بلغ|بلغت|تكرر|تكررت|تقارب|استمر|استمرت|عاد|عادت|طال|طالت|صح|نجح|نجحت|تعذر)(?!\p{L}))|لو)(?![\p{L}\p{M}])/u;
+function guesswork(text, total) {
+  const plain = text.replace(/إذ(?:اً|ًا)/g, "إذن").replace(/إنّ/g, "أن").replace(/[\u064B-\u0652]/g, "");
+  const guesses = plain.match(GUESS) ?? [];
+  const forks = Math.max(0, ...plain.split(/^##\s.*$/m).map((s) => sentencesOf(s).filter((q) => CONDITION_OPENER.test(q)).length));
+  const out = [];
+  if (guesses.length >= 6 && guesses.length / total > 0.01) out.push(`${STRUCTURE} ${guesses.length} عبارات ترجيح («قد»، «ربما»، «يُرجَّح») في ${total} كلمة، فالحجة قائمة على الظن لا على الأرقام؛ احذف كل جملة لا تقول إلا ما قد يحدث، وضع مكان الباقي رقماً أو واقعة من القصص تُظهره. لا تحوّل ترجيحاً إلى جزم، وإن قصر التحليل فهو أفضل.`);
+  if (forks >= 3) out.push(`${STRUCTURE} قسم من ${forks} جمل تبدأ بشرط («إذا… وإذا… أما إذا…»)، وهو تعداد احتمالات لا خطوة في الحجة؛ أبقِ الاحتمال الذي تسنده القصص في جملة واحدة مع ما يتوقف عليه، واحذف البقية وعنوانها.`);
+  return out;
+}
+
+function structureFaults({ kind, title = "", lede, body, idea = false, roundup = false }) {
   const found = [];
   if (kind === "explainer") return lessonFaults({ title, lede, body, idea });
   const heads = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1].trim());
@@ -420,10 +441,20 @@ function structureFaults({ kind, title = "", lede, body, idea = false }) {
     const readout = tableReadout(body);
     if (readout.caught) found.push(`${READOUT} المصدر رقماً رقماً: ${readout.rows.length} فقرات في كل منها خمسة أرقام أو أكثر بلا سبب ولا متحدث، ${Math.round(readout.share * 100)}% من المتن (أولها يبدأ «${readout.rows[0].split(/\s+/).slice(0, 6).join(" ")}…»)؛ النص يقول ما يُظهره الجدول في جملتين أو ثلاث: الأكبر، والشاذ، والتحول، والمقارنة التي تغيّر قراءة الرقم الرئيسي، ويترك الصفوف للجدول أو الرسم. لا يبقى صف لبلوغ عدد الكلمات.`);
   }
-  if (kind === "analysis") {
+  // The week's review is read as an analysis is, but it tells many events under its own three heads: the rules of one
+  // argument's size and opening are not its (2026-12-23, a review told its limit was an analysis's 700 words).
+  if (kind === "analysis" && roundup) found.push(...guesswork(`${lede}\n\n${body}`, ledeWords + wordsIn(body.replace(/^##\s.*$/gm, ""))));
+  if (kind === "analysis" && !roundup) {
     if (heads.length > 3) found.push(`${STRUCTURE} ${heads.length} عناوين فرعية، والتحليل حجة واحدة من ثلاث خطوات على الأكثر؛ القسم الذي يروي خبراً آخر من أخبار الأسبوع وليس خطوة في حجة العنوان يُحذف، ويبقى من وقائعه ما تحتاجه الحجة في جملة حيث تحتاجه.`);
     const total = ledeWords + wordsIn(body.replace(/^##\s.*$/gm, ""));
     if (total > ANALYSIS_MAX_WORDS) found.push(`${STRUCTURE} التحليل ${total} كلمة وحدّه 700؛ احذف ما لا يخطو بالحجة إلى عنوانها: تفصيل من خبر منشور، أو قول ثانٍ في المعنى نفسه، أو خلفية يعرفها من قرأ الخبر.`);
+    found.push(...guesswork(`${lede}\n\n${body}`, total));
+    // An opening of the week's facts that leaves the argument to be guessed (2026-12-23): of the 47 read, 5 share a third of the
+    // headline's words or less with it («وقّعت زين سورية رخصة… وجاء التوقيع بعد هبوط الدولار» under «صعود الليرة يرفع إيرادات زين
+    // وكلفة إنفاقها»), and four of them say no argument at all.
+    const claim = [...rootsOf(title)];
+    const told = rootsOf(lede);
+    if (claim.length >= 6 && claim.filter((w) => told.has(w)).length <= claim.length / 3) found.push(`${STRUCTURE} مقدمة التحليل تنقل وقائع الأسبوع ولا تقول ما وجده التحليل؛ أبقِ منها واقعة واحدة، واجعل جملتها الأخيرة حجة العنوان بكلمات عادية: من يربح أو يدفع، وكم أو لماذا.`);
     if (ledeWords > 75) found.push(`${STRUCTURE} مقدمة التحليل ${ledeWords} كلمة؛ هي جملتان أو ثلاث بأقل من 60 كلمة تقول الحجة مسنودة بواقعتها الأولى، وما زاد ينتقل إلى أول المتن.`);
   }
   // A reading opens on what was found (PAPER_CREDIT, write.mjs): all 11 published to November printed their authors' names in
@@ -641,7 +672,7 @@ export function bareNameInDek({ title = "", subtitle = "", body = "" } = {}) {
  * `sources`: the names the story's sources go by (Arabic and English), to count how often each is named.
  * `latin: false` leaves untranslated English words to the caller (verify.mjs has its own, broader check).
  */
-export function styleIssues(draft, { kind = "news", sources = [], latin = true } = {}) {
+export function styleIssues(draft, { kind = "news", sources = [], latin = true, roundup = false } = {}) {
   const issues = [];
   const warnings = [];
   const title = String(draft.title ?? "");
@@ -928,7 +959,7 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true }
   const second = kind === "analysis" ? /(?<![؀-ۿ])(?:فيما|بينما)(?![؀-ۿ])|[،؛]\s*و?أما(?![؀-ۿ])/ : /(?<![؀-ۿ])(?:فيما|بينما)(?![؀-ۿ])/;
   if (second.test(dek)) (kind === "analysis" ? issues : warnings).push(kind === "analysis" ? `الوصف الفرعي يضيف فكرة ثانية بـ«فيما/بينما» أو «أما… فـ»؛ وصف التحليل جملة واحدة تقول خلاصته: من يربح أو يخسر وماذا.` : `الوصف الفرعي يضيف تطوراً ثانياً بـ«فيما/بينما»؛ الوصف الفرعي جملة واحدة عن الخبر نفسه.`);
   // How the piece is built (structureFaults() above): handed to the revision, never to the desk.
-  warnings.push(...structureFaults({ kind, title, lede, body, idea: Boolean(draft.lessonPlan?.idea) }));
+  warnings.push(...structureFaults({ kind, title, lede, body, idea: Boolean(draft.lessonPlan?.idea), roundup }));
   // The same hedge again and again («والأرجح… والأرجح… فالأرجح»): 8 of the 27 published analyses said «الأرجح» three times
   // or more, against one news story of 478; the critic asks a reading to be framed as one, and the hedge rule above offered
   // «والأرجح أن» as the alternative. The desk keeps every hedge (its guard) but words each one differently.

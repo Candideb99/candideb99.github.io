@@ -42,6 +42,7 @@ import { nothingNewSince, relatedRecent, repeatsRecent } from "./lib/events.mjs"
 import { serviceItem } from "./lib/intake.mjs";
 import { DESK_NAMES } from "./lib/regions.mjs";
 import { saveSnapshot } from "./lib/snapshots.mjs";
+import { WEEK_TABLE, marketWeek } from "./lib/weekly.mjs";
 import { pickImage } from "./lib/images.mjs";
 import { photoFree, usedPhotos } from "./lib/photo-key.mjs";
 import { cleanTags, storyText as tagsText } from "./lib/tags.mjs";
@@ -380,7 +381,7 @@ function lastCut(draft, checks, { sources, recheck, as }) {
     return { draft, checks };
   }
   const again = recheck(cut.draft);
-  log(`last cut: ${cut.cut.length} sentence(s) removed (${cut.cut.map((s) => `«${s.slice(0, 50)}…»`).join(" ")}); ${again.ok ? "clean" : `still ${again.issues.length} fault(s)`}`);
+  log(`last cut: ${cut.cut.length} sentence(s) removed (${cut.cut.map((s) => `«${s.slice(0, 220)}»`).join(" ")}); ${again.ok ? "clean" : `still ${again.issues.length} fault(s)`}`);
   return { draft: cut.draft, checks: again, removed: cut.cut.length };
 }
 
@@ -1149,9 +1150,22 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   const heldTitle = lesson === "explainer" ? draft.title : null;
   const keepTitle = (d) => (heldTitle && d ? { ...d, title: heldTitle } : d);
   // A reading's headline is held against the last four days' news too, never only against its own kind's.
-  const newsTitles = (existing ?? []).filter((a) => a.kind === "news" && hoursSince(a.publishedAt) < 96).map((a) => a.title);
+  const newsTitles = (existing ?? []).filter((a) => a.kind === "news" && hoursSince(a.publishedAt) < (kind === "weekly" ? 24 * 7 : 96)).map((a) => a.title);
   const flags = { [kind]: true, [lesson]: true, newsTitles };
-  const cutAs = { news: false, explainer: lesson === "explainer" };
+  // `--preview`: every version of the piece, with the findings each hand was sent, is kept beside what the run would
+  // publish (2026-12-23). A test had shown only the last text, and its log the first fifty letters of a sentence cut: that the
+  // last cut had taken an explainer's answer to its own headline could be read nowhere.
+  const versions = [];
+  const keepVersion = async (stage, d, found = []) => {
+    if (!PREVIEW_DIR) return;
+    const { title, subtitle, lede, whyItMatters, body, worked, diagram, workedRefused } = d;
+    versions.push({ stage, found, title, subtitle, lede, whyItMatters, body, worked, diagram, workedRefused });
+    await mkdir(PREVIEW_DIR, { recursive: true });
+    await writeFile(path.join(PREVIEW_DIR, `${kind}-versions.json`), JSON.stringify(versions, null, 2));
+  };
+  await keepVersion("writer", firstDraft);
+  await keepVersion("desk", draft);
+  const cutAs = { news: false, explainer: lesson === "explainer", analysis: lesson === "analysis" };
   let checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
   log(`checks ${kind} "${draft.title}": ${checks.metrics.words} words, ${checks.issues.length} issues, ${checks.warnings.length} warnings`);
   // A lesson part dropped for its figures is said by name: two explainers of 9 and 10 November ran without their worked
@@ -1179,7 +1193,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // So does a reading whose lede names its researchers before it has said what they found (2026-12-16).
   // A sum worked in the text with no worked example to show it (`TEXT_SUM`, 2026-11-24) goes the same way.
   // So does a worked example the calculator refused or the checks dropped, with the reason (`WORKED_LOST`, 2026-12-17).
-  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)).concat(structural(c.warnings)) : kind === "analysis" || kind === "paper" ? structural(c.warnings) : []);
+  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)).concat(structural(c.warnings)) : kind === "analysis" || kind === "paper" || kind === "weekly" ? structural(c.warnings) : []);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
   const straightOut = review.verdict === "publish" && review.score >= 6 && checks.ok && !offPlan(checks).length;
   if (!straightOut) {
@@ -1187,6 +1201,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     if (!issues.length) issues.push(`المحرر أعطى المسودة ${review.score}/10 (${review.verdict})${review.summary ? `: ${review.summary}` : ""}؛ راجع الدقة والعزو والعربية.`);
     const reviewed = draft;
     const revision = await reviseArticle({ draft, sources: checkSources, issues, log, wordLimits, kind: lesson, notes });
+    await keepVersion("revision", revision.draft, issues);
     // The desk reads the revised body, as a news story's (2026-10-24): it had read a hub piece's body only in the first
     // draft, so the text that went out was the reviser's and the mender's, never desked, in 40 of the 45 hub pieces then
     // published (the AI-agents reading: «مقيّمون بشريون»، «سقف أعلى»، «تجد الورقة» written after the desk had passed).
@@ -1194,6 +1209,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     writerModel = `${writerModel} → ${revision.model}`;
     revised = true;
     checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
+    await keepVersion("revision desked", draft, checks.issues);
     // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
     ({ draft, checks } = lastCut(draft, checks, { sources: checkSources ?? [], as: cutAs, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
     ({ draft, checks } = await lastDeskPass(draft, checks, { sources: checkSources ?? [], kind: deskKind, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
@@ -1209,6 +1225,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     for (const warning of checks.warnings.filter((w) => w.startsWith(WORKED_LOST))) log(`  · after the revision: ${warning.slice(0, 160)}`);
     finalReview = await critique({ draft, sources: checkSources, ...flags, previousIssues: issues, log });
     log(`critic (second pass) ${kind}: ${finalReview.verdict} score=${finalReview.score}`);
+    await keepVersion("after the cuts", draft, checks.issues);
     if (finalReview.verdict === "reject" || finalReview.score < 6) {
       entry.outcome = `rejected by critic after revision (${finalReview.score}): ${finalReview.summary}`;
       report.push(entry);
@@ -1238,6 +1255,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         };
         let mended = keepTitle((await copyDeskPass(keepTitle(mend.draft), { kind: deskKind, sources: checkSources ?? [] })).draft);
         let mendedChecks = recheck(mended);
+        await keepVersion("mend desked", mended, [...mendIssues, ...mendedChecks.issues.map((i) => `refused: ${i}`)]);
         // As a news story's mend (2026-10-28): one more desk pass before a mend is thrown away for the desk's fault.
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = lastCut(mended, mendedChecks, { sources: checkSources ?? [], as: cutAs, recheck }));
         if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, recheck }));
@@ -1901,7 +1919,9 @@ async function calendarForWeek() {
 function runWeekly() {
   return runHub("weekly", "analysis", async (report) => {
     const existing = await loadExistingArticles();
-    const stories = weekStories(existing);
+    // The news by weight, then the analyses: the order the writer reads them in, so a number names one piece for the
+    // writer, the critic and the sources printed under the review.
+    const stories = weekStories(existing).sort((x, y) => (x.kind === "analysis") - (y.kind === "analysis"));
     const past = existing.filter((a) => a.kind === "weekly").map((a) => a.title);
     if (stories.length < 5) {
       log("not enough coverage this week for a review");
@@ -1909,11 +1929,14 @@ function runWeekly() {
     }
     const date = new Date().toISOString().slice(0, 10);
     const calendar = await calendarForWeek();
-    log(`weekly: ${stories.length} stories of the week, ${calendar.text ? calendar.text.split("\n").length : 0} calendar events`);
-    for (const a of stories.slice(0, 8)) log(`  story: ${a.title}`);
+    // The markets' week, computed by code: the review's table, and a source its writer may take a move from.
+    const market = marketWeek(await marketBoard());
+    log(`weekly: ${stories.length} stories of the week (${stories.filter((a) => a.kind === "analysis").length} of them analyses), ${calendar.text ? calendar.text.split("\n").length : 0} calendar events, ${market ? `${market.table.rows.length} prices` : "no market table"}`);
+    for (const a of stories) log(`  ${a.kind === "analysis" ? "analysis" : "story"}: ${a.title}`);
     const sources = internalSources(stories, { withText: true });
-    const checkSources = calendar.source ? [...sources, calendar.source] : sources;
-    const { draft, model: writerModel } = await writeWeekly({ articles: stories, calendarText: calendar.text, date, log });
+    const prices = market ? { sourceName: "أسعار الأسواق", sourceNameEn: "Khazendar market board", title: WEEK_TABLE, url: "/markets/data/", lang: "ar", publishedAt: new Date().toISOString(), text: market.text, summary: market.text } : null;
+    const checkSources = [...sources, prices, calendar.source].filter(Boolean);
+    const { draft, model: writerModel } = await writeWeekly({ articles: stories, calendarText: calendar.text, market, date, log });
     return finishHubPiece({
       kind: "weekly",
       section: "analysis",

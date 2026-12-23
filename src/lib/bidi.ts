@@ -57,6 +57,9 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+/** A figure of two groups or more: «2023-2024»، «3.75% – 4%»، «2026/27». */
+const RANGED = /\d[%٪\s]*[\/:\-–]\s?\d/;
+
 /** Marks up one isolated run: a figure, or a Latin run (short ones never wrap). */
 export function wrapRun(latin: string | undefined, number: string | undefined): string {
   if (latin) {
@@ -65,48 +68,64 @@ export function wrapRun(latin: string | undefined, number: string | undefined): 
     const held = latin.replace(/[^\s]*[\p{L}\p{N}]-[\p{L}\p{N}][^\s]*/gu, (word) => `<span class="nb">${word}</span>`);
     return `<bdi dir="ltr"${cls}>${held}</bdi>`;
   }
-  return `<bdi dir="ltr">${(number ?? "").replace(/^-/, "−")}</bdi>`;
+  // A range is one figure and stays on one line: the front page broke «في 2023-2024» after its dash, and the first line ended
+  // on «-2023» (2026-12-23). A plain figure has no place to break.
+  return `<bdi dir="ltr"${RANGED.test(number ?? "") ? ' class="nb"' : ""}>${(number ?? "").replace(/^-/, "−")}</bdi>`;
 }
 
 /**
  * A headline breaks between phrases (the owner, 2026-10-23, on «الأسهم السعودية تهبط / 2.3% إلى أدنى / إغلاق منذ 2021»:
  * "the headline was split across lines, so it was not so easy to read"). `text-wrap: balance` evens the lines and knows
  * nothing of Arabic phrases, so a few joins are held with a no-break space:
- * - a figure with the word before it («تهبط 2.3%») and with its unit after it («112 دولاراً»);
+ * - a figure with what it counts («56 طائرة»، «112 دولاراً») and a scale with its unit («22.5 مليار دولار»), before all else:
+ *   the list of units held only money and measures, and «تعتزم شراء 56 / طائرة» parted a number from its noun (2026-12-23; 50
+ *   of the archive's headlines count something the list did not have);
+ * - a figure with the word before it («تهبط 2.3%»);
  * - a superlative with its noun («أدنى إغلاق»);
  * - a preposition or particle with the word it governs («منذ 2021»، «إلى أدنى»).
- * Nothing is held across a comma or a colon, and a held phrase never grows past HOLD_MAX characters, so a narrow
- * column always keeps a place to break.
+ * Nothing is held across a comma or a colon, and a held phrase never grows past HOLD_MAX characters (COUNT_MAX for a figure
+ * and what it counts), so a narrow column always keeps a place to break.
  */
-const NBSP = " ";
+const NBSP = "\u00a0";
 const HOLD_MAX = 16;
+const COUNT_MAX = 20;
 const PARTICLES = new Set(["إلى", "في", "من", "على", "عن", "مع", "منذ", "بعد", "قبل", "حتى", "دون", "نحو", "عند", "بين", "رغم", "خلال", "وسط", "أمام", "ضد", "عبر", "لدى", "تحت", "فوق", "أو", "ثم", "لا", "لم", "لن", "قد", "بعدما", "بسبب", "إثر", "عقب"]);
 const HEADS = new Set(["أدنى", "أعلى", "أكبر", "أكثر", "أقل", "أول", "آخر", "أسرع", "أبطأ", "أقوى", "أضعف", "أفضل", "أسوأ", "أبرز", "أحدث"]);
-const UNITS = new Set(["مليار", "مليارات", "مليون", "ملايين", "ألف", "آلاف", "تريليون", "دولار", "دولاراً", "دولارا", "دولارات", "يورو", "جنيه", "جنيهاً", "جنيهات", "ريال", "ريالاً", "ريالات", "درهم", "درهماً", "دينار", "نقطة", "نقاط", "برميل", "براميل", "طن", "أطنان", "سنتاً", "شهراً", "أشهر", "عاماً", "أعوام", "سنوات", "يوماً", "أيام", "أسابيع"]);
+const SCALES = new Set(["مليار", "مليارات", "مليون", "ملايين", "ألف", "آلاف", "تريليون", "تريليونات"]);
 const FIGURE = /^[+\-−]?\d[\d.,]*(?:[%٪]?[\/:\-–]\d[\d.,]*)*[%٪]?$/;
 const bare = (word: string) => word.replace(/^[«"'(]+|[»"')،؛:.!؟]+$/g, "");
 /** A word of the set, alone or with the و/ف an Arabic joint attaches («وفي»، «وأعلى»). */
 const isIn = (set: Set<string>, word: string) => set.has(word) || (/^[وف]/.test(word) && set.has(word.slice(1)));
+/** A figure that counts: «56»، «بـ22.5»، «و138»; never a percentage, a range or a year. */
+const COUNTS = /^(?:[وف]?[بلك]?ـ?)?[+\-−]?\d[\d.,]*$/;
+const YEAR = /^(?:[وف]?[بل]?ـ?)?(?:19|20)\d\d$/;
 
 export function holdPhrases(text: string): string {
   const words = String(text ?? "").split(/ +/);
   if (words.length < 4) return String(text ?? "");
-  const holds = words.slice(0, -1).map((word, i) => {
-    if (/[،؛:.!؟»)]$/.test(word)) return false;
+  const counts = (word: string) => COUNTS.test(word) && !YEAR.test(word);
+  // 2: a figure and what it counts, a scale and its unit; 1: the other joins; 0: a line may break here.
+  const joins = words.slice(0, -1).map((word, i) => {
+    if (/[،؛:.!؟»)]$/.test(word)) return 0;
     const a = bare(word);
     const b = bare(words[i + 1]);
-    if (isIn(PARTICLES, a) || isIn(HEADS, a)) return true;
-    if (FIGURE.test(b) && !FIGURE.test(a)) return true;
-    return FIGURE.test(a) && isIn(UNITS, b);
+    const noun = /^\p{L}/u.test(b) && !isIn(PARTICLES, b) && !/^[وف]\S*\d/.test(b);
+    if (noun && (counts(a) || (SCALES.has(a) && i > 0 && counts(bare(words[i - 1]))))) return 2;
+    if (isIn(PARTICLES, a) || isIn(HEADS, a)) return 1;
+    return FIGURE.test(b) && !FIGURE.test(a) ? 1 : 0;
   });
-  let out = words[0];
-  let run = words[0].length;
-  for (let i = 1; i < words.length; i++) {
-    const hold = holds[i - 1] && run + 1 + words[i].length <= HOLD_MAX;
-    out += (hold ? NBSP : " ") + words[i];
-    run = hold ? run + 1 + words[i].length : words[i].length;
-  }
-  return out;
+  const held: boolean[] = joins.map(() => false);
+  const grown = (i: number) => {
+    let from = i;
+    let to = i + 1;
+    while (from > 0 && held[from - 1]) from--;
+    while (to < words.length - 1 && held[to]) to++;
+    return words.slice(from, to + 1).join(" ").length;
+  };
+  for (const [strength, room] of [[2, COUNT_MAX], [1, HOLD_MAX]]) joins.forEach((join, i) => {
+    if (join === strength && grown(i) <= room) held[i] = true;
+  });
+  return words.map((word, i) => word + (i < held.length ? (held[i] ? NBSP : " ") : "")).join("");
 }
 
 /** A headline: its phrases held together at line breaks, then every figure and Latin run isolated. */
