@@ -1,0 +1,24 @@
+{
+  "mode": "reports",
+  "run": 51314852619,
+  "startedAt": "2026-12-23T10:56:51.562Z",
+  "durationSec": 1,
+  "published": 0,
+  "refreshed": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
+  },
+  "log": [
+    "[10:56:51] newsroom start mode=reports limit=4 dry-run=false",
+    "[10:56:52] reports: daily budget spent (cap 15 news stories in 24 hours); new editions wait for the next run"
+  ]
+}
