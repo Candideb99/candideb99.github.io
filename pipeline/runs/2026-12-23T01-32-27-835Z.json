@@ -1,0 +1,107 @@
+{
+  "mode": "explainer",
+  "run": 51218622038,
+  "startedAt": "2026-12-23T01:28:29.313Z",
+  "durationSec": 239,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟",
+      "section": "explainers",
+      "outcome": "published",
+      "slug": "why-saudi-expropriation-pays-20-percent-above-market-93d7be",
+      "title": "لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟",
+      "score": 10,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 10,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 190561,
+    "completionTokens": 29562,
+    "cacheReadTokens": 63830,
+    "costUsd": 1.1891,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 10
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 11668,
+        "read": 0,
+        "out": 1042,
+        "usd": 0.0675
+      },
+      "planner": {
+        "calls": 1,
+        "in": 22824,
+        "read": 0,
+        "out": 5999,
+        "usd": 0.2341
+      },
+      "writer": {
+        "calls": 2,
+        "in": 25903,
+        "read": 36496,
+        "out": 9983,
+        "usd": 0.3365
+      },
+      "desk": {
+        "calls": 3,
+        "in": 29487,
+        "read": 27334,
+        "out": 9022,
+        "usd": 0.3333
+      },
+      "critic": {
+        "calls": 2,
+        "in": 36849,
+        "read": 0,
+        "out": 3516,
+        "usd": 0.2177
+      }
+    }
+  },
+  "log": [
+    "[01:28:29] newsroom start mode=explainer limit=4 dry-run=false",
+    "[01:28:40] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=680 in=8296 read=0 out=1033 attempt=1 ms=10062",
+    "[01:28:40] explainer question: لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟ (Reservation price and producer (seller) surplus); opens on \"السعودية تقر لائحة نزع الملكية بتعويض يزيد 20% على القيمة السوقية\"",
+    "[01:29:30] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2439 in=22824 read=0 out=5999 attempt=1 ms=50383",
+    "[01:29:30] explainer plan: ما يحمي البائع في السوق هو حقه في الرفض، فلا يبيع بأقل مما يساويه العقار عنده، والنزع يُسقط هذا الحق، فتعوّض نسبة الـ20% جزءاً مما كان الرفض يحميه.",
+    "[01:29:30]   plan step 1: تبدو القيمة السوقية تعويضاً كاملاً، فهي المبلغ الذي يُفترض أن يشتري به المالك عقاراً مماثلاً. → لماذا لا تكفي القيمة السوقية وحدها؟",
+    "[01:29:30]   plan step 2: في البيع العادي لا يضر المالكَ أن يكون سعره أعلى من سعر السوق، لأنه يرفض ويحتفظ ببيته، لكن النزع لا يترك له هذا الخيار. → كم يخسر المالك حين لا يستطيع الرفض، وكم تعيد إليه نسبة الـ20%؟",
+    "[01:29:30]   plan step 3: أنصف المبلغ نفسه هذا المالك، ولم يكفِ جاره الذي لا يقبل بأقل من 1.3 مليون. → لماذا نسبة واحدة للجميع، لا السعر الذي يقبله كل مالك؟",
+    "[01:29:30]   plan leaves out: مهلة التظلم 60 يوماً، وبتّ الهيئة خلال 30 يوماً، ثم 60 يوماً للجوء إلى المحكمة الإدارية",
+    "[01:29:30]   plan leaves out: مدد الإخلاء بين 60 و90 يوماً ومراحل العملية الثماني",
+    "[01:29:30]   plan leaves out: ربط الإخلاء باستكمال إجراءات التعويض، وأجرة المثل عند الإخلاء قبل تسلمه",
+    "[01:29:30]   plan leaves out: التعويض العيني بعقار بديل أو بحصص مالية في المشروع",
+    "[01:29:30]   plan leaves out: الإعفاء من ضريبة التصرفات العقارية عند شراء بديل خلال ست سنوات",
+    "[01:29:30]   plan leaves out: وضع اليد المؤقت وأجرة المثل وحد السنوات الثلاث",
+    "[01:29:30]   plan leaves out: منع النزع إذا وُجد عقار مملوك للدولة يفي بالغرض",
+    "[01:29:30]   plan leaves out: تصريحات وزير المالية ومحافظ الهيئة عن الكفاءة وحفظ الحقوق",
+    "[01:29:30]   plan leaves out: أثر الإضافة في كلفة المشروعات العامة: سؤال آخر لا يفسر سبب الزيادة للمالك",
+    "[01:30:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3120 in=12730 read=18248 out=5866 attempt=1 ms=44423",
+    "[01:30:16] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3372 read=0 out=9 attempt=1 ms=1299",
+    "[01:30:16] data chart: none fits this piece",
+    "[01:30:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1438 in=19433 read=0 out=4000 attempt=1 ms=31504",
+    "[01:31:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=202 in=4120 read=13667 out=1820 attempt=1 ms=13543",
+    "[01:31:01] desk: body accepted on the second try",
+    "[01:31:01] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[01:31:01] desk \"لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟\": rewrote lede, body",
+    "[01:31:01] checks explainer \"لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟\": 488 words, 1 issues, 1 warnings",
+    "[01:31:01]   · diagram dropped: ungrounded values 1000000, 1200000",
+    "[01:31:19] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1597 in=18342 read=0 out=1805 attempt=1 ms=17233",
+    "[01:31:19] critic explainer: publish score=10 issues=0",
+    "[01:31:19]   · أرقام لا تظهر في المصادر: 150, 1.2, 50. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[01:31:49] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1498 in=13173 read=18248 out=4117 attempt=1 ms=30639",
+    "[01:32:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=953 in=5934 read=13667 out=3202 attempt=1 ms=22561",
+    "[01:32:12] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[01:32:12] desk \"لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟\": rewrote body",
+    "[01:32:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1529 in=18507 read=0 out=1711 attempt=1 ms=15473",
+    "[01:32:27] critic (second pass) explainer: publish score=10",
+    "[01:32:27] published explainer \"لماذا يحصل من تُنزع ملكية عقاره في السعودية على 20% فوق سعر السوق؟\" -> why-saudi-expropriation-pays-20-percent-above-market-93d7be"
+  ]
+}
