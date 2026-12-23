@@ -21808,6 +21808,34 @@
           }
         }
       ]
+    },
+    "egypt-subsidies-poverty-turkey-minimum-wage-inflation-2e6895": {
+      "at": "2026-12-23T02:04:01.685Z",
+      "title": "الدعم يحدّ من الفقر في مصر ولا يعوّض الأسر كل ما تفقده بالغلاء",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 48,
+            "checked": 48,
+            "supported": 25,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 20,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
