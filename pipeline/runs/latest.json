@@ -1,139 +1,37 @@
 {
-  "mode": "idea",
-  "run": 51334972721,
-  "startedAt": "2026-12-23T12:42:53.551Z",
-  "durationSec": 464,
-  "published": 1,
+  "mode": "news",
+  "run": 51355083000,
+  "startedAt": "2026-12-23T14:23:42.403Z",
+  "durationSec": 34,
+  "published": 0,
   "refreshed": 0,
-  "report": [
-    {
-      "headline": "لماذا تنتج الشركة بعض ما تحتاجه بنفسها وتشتري بعضه من غيرها كما فسّر كوز؟",
-      "section": "explainers",
-      "outcome": "published",
-      "mendedAfterReview": 1,
-      "mendIssues": [
-        "معنى محرّف في رأي منسوب: «وذهب جنسن وميكلينغ (Jensen and Meckling) إلى أن الشركة نفسها كيان قانوني تلتقي فيه عقود بين أفراد». المصدر 3 (Theory of the firm) ينقل عنهما أن الشركة مجرد «legal fiction»، أي افتراض قانوني لا وجود له مستقلاً عن العقود، وأنها ملتقى لعلاقات تعاقدية بين أفراد. أما «كيان قانوني» فتعني «legal entity»، وهي صفة بديهية لكل شركة، فيضيع بها وجه الاعتراض على الخط الفاصل بين الشركة والسوق. الإصلاح: «إلى أن الشركة نفسها ليست سوى افتراض قانوني تلتقي فيه عقود بين أفراد»."
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "slug": "coase-why-firms-make-or-buy-nadec-nada-milk-dd28de",
-      "title": "لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟",
-      "score": 9,
-      "image": "none"
-    }
-  ],
+  "report": [],
   "llm": {
-    "calls": 14,
+    "calls": 0,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 357494,
-    "completionTokens": 63174,
-    "cacheReadTokens": 95745,
-    "costUsd": 2.4896,
-    "byModel": {
-      "claude-cli/claude-opus-5-6": 14
-    },
-    "byRole": {
-      "editor": {
-        "calls": 3,
-        "in": 24841,
-        "read": 0,
-        "out": 1008,
-        "usd": 0.1195
-      },
-      "planner": {
-        "calls": 1,
-        "in": 33243,
-        "read": 0,
-        "out": 8952,
-        "usd": 0.3453
-      },
-      "writer": {
-        "calls": 3,
-        "in": 85706,
-        "read": 54744,
-        "out": 20703,
-        "usd": 0.8536
-      },
-      "desk": {
-        "calls": 4,
-        "in": 40775,
-        "read": 41001,
-        "out": 18021,
-        "usd": 0.5726
-      },
-      "critic": {
-        "calls": 2,
-        "in": 58958,
-        "read": 0,
-        "out": 6937,
-        "usd": 0.3746
-      },
-      "checker": {
-        "calls": 1,
-        "in": 18226,
-        "read": 0,
-        "out": 7553,
-        "usd": 0.224
-      }
-    }
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
   },
   "log": [
-    "[12:42:53] newsroom start mode=idea limit=4 dry-run=false",
-    "[12:42:54] idea candidates: 46 (micro, macro, finance, trade, development, institutional, behavioral, public, schools); pieces per field: micro 0, macro 0, finance 0, trade 0, development 0, institutional 0, behavioral 0, labor 1, public 0, schools 0",
-    "[12:43:03] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=526 in=18705 read=0 out=973 attempt=1 ms=8933",
-    "[12:43:03] idea [coase-transaction-costs] Ronald Coase: لماذا تنتج الشركة بعض ما تحتاجه بنفسها وتشتري بعضه من غيرها كما فسّر كوز؟; opens on \"«نادك» السعودية تشتري قطيع «ندى» بـ370 مليون ريال وتزودها بالحليب 20 عاماً\"",
-    "[12:43:03]   link: تبيع «ندى» قطيع أبقارها المنتجة للألبان إلى «نادك» بقيمة أساسية 370 مليون ريال ثم تتزود منها بالحليب 20 عاماً، فينتقل إنتاج الحليب من داخل الشركة إلى مورّد خارجي، وتفسّر فكرة كوز هذا الانتقال كما تفسّ",
-    "[12:43:04] idea references: 3 of 3 read, 32722 chars",
-    "[12:44:17] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2393 in=33243 read=0 out=8952 attempt=1 ms=72775",
-    "[12:44:17] idea plan: رأى رونالد كوز في «طبيعة الشركة» (1937) أن استخدام السوق نفسه مكلف: معرفة الأسعار المناسبة، والتفاوض، وكتابة العقود ومتابعة تنفيذها. فتنشأ الشركة حين يكون تنظيم",
-    "[12:44:17]   plan step 1: اتفقت «ندى» على بيع قطيع ينتج الحليب وعلى شراء الحليب ممن اشتراه، فالسلعة نفسها يمكن أن تأتي من داخل الشركة أو من خارجها → إذا كان الحليب يُشترى بسعر معلوم، فلماذا تربي شركة ألبان أبقاراً من الأصل؟",
-    "[12:44:17]   plan step 2: إذا كان الإنتاج في الداخل يوفر كلفة السوق، فالمنطق نفسه يغري بأن تنتج الشركة كل شيء. → فلماذا لا تنتج الشركة كل ما تحتاجه، وأين تتوقف؟",
-    "[12:44:17]   plan step 3: بهذا المقياس خرج إنتاج هذا الحليب من «ندى» إلى السوق، لكن العقد الذي يحل محله يمتد 20 عاماً ويلزمها بحد أدنى، وهذا لا يش → هل يكفي خط كوز بين الشركة والسوق لوصف عقد كهذا؟",
-    "[12:44:17]   plan leaves out: «مشكلة الكلفة الاجتماعية» (1960) و«مبرهنة كوز» ومثال مربي الماشية والمزارع: فكرة ثانية عن الحقوق والأضرار تحتاج مقالاً م",
-    "[12:44:17]   plan leaves out: سهرة شيكاغو التي رواها ستيغلر وانتقال التصويت لصالح كوز",
-    "[12:44:17]   plan leaves out: دراسة إليزابيث بيترز عن قوانين الطلاق",
-    "[12:44:17]   plan leaves out: بحث المنارات البريطانية الخاصة (1974) ومسألة السلع العامة",
-    "[12:44:17]   plan leaves out: فرضية كوز عن سلوك المحاكم في توزيع الحقوق",
-    "[12:44:17]   plan leaves out: رحلته الأمريكية وزيارته فورد وجنرال موتورز، ومقارنة لينين بين الاقتصاد والمصنع الكبير، وميوله الاشتراكية ومناصبه وشهادات",
-    "[12:44:17]   plan leaves out: الأسباب البديلة لنشوء الشركات التي استبعدها كوز، مثل تفضيل بعض الناس العمل تحت التوجيه",
-    "[12:44:17]   plan leaves out: أثر ضرائب المبيعات والتقنين وضبط الأسعار في تكبير الشركات",
-    "[12:44:17]   plan leaves out: أبحاث بيرل ومينز عن انفصال الملكية عن الإدارة، وهول وهيتش عن قواعد التسعير، والمدرسة السلوكية عند سايرت ومارش",
-    "[12:44:17]   plan leaves out: من الخبر: تراجع أرباح «نادك» 42.7%، وحصة «سالك»، وتفاصيل العربون والتمويل، لأنها لا تفسر قرار الإنتاج أو الشراء",
-    "[12:45:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=5347 in=25240 read=18248 out=9581 attempt=1 ms=70800",
-    "[12:45:30] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3508 read=0 out=9 attempt=1 ms=1641",
-    "[12:45:30] data chart: none fits this piece",
-    "[12:46:05] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1292 in=20936 read=0 out=5261 attempt=1 ms=35559",
-    "[12:46:05] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,body] rejected=[]",
-    "[12:46:05] desk \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": rewrote title, subtitle, lede, body",
-    "[12:46:05] checks idea \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": 775 words, 0 issues, 1 warnings",
-    "[12:46:39] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2841 in=28895 read=0 out=4334 attempt=1 ms=33860",
-    "[12:46:39] critic idea: revise score=9 issues=5",
-    "[12:46:39]   · ادعاء لا يسنده المرجع: «وعلى هذا الرأي، قد تكبر شركة لأن كبرها يناسب مديريها، حتى لو كان الشراء من الخارج أرخص». المصدر 3 (Theory of the firm) ينسب إلى بومول أن",
-    "[12:46:39]   · المثال المحسوب لا يُظهر الفكرة كاملة: «الكلفة الكاملة للشراء = ثمن الحليب + تكاليف المعاملة» يجمع 275 و5 ثم يتوقف، ويكتفي المتن بعده بالقول «وبهذا الرقم تُقارن ",
-    "[12:46:39]   · صياغة متعثرة في اللحظة التي تطرح سؤال المقال: «صارت «ندى» تشتري من غيرها حليباً يأتي مثله من أبقار كانت تملكها». عبارة «يأتي مثله» تربك القارئ فلا يعرف هل الحلي",
-    "[12:46:39]   · الخاتمة تنتهي بتكرار المقدمة: «انتقل القطيع إلى «نادك» وصار الحليب لدى «ندى» مشتريات يحكمها عقد» يعيد ما قالته المقدمة عن شراء القطيع ثم توريد الحليب، ويضيف شرط",
-    "[12:47:28] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2709 in=30289 read=18248 out=6695 attempt=1 ms=48993",
-    "[12:47:57] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=910 in=6970 read=13667 out=4230 attempt=1 ms=28508",
-    "[12:47:57] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
-    "[12:47:57] desk \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": rewrote subtitle, body",
-    "[12:48:19] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2150 in=30063 read=0 out=2603 attempt=1 ms=21745",
-    "[12:48:19] critic (second pass) idea: revise score=9",
-    "[12:48:47] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=420 in=30177 read=18248 out=4427 attempt=1 ms=28210",
-    "[12:49:27] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2141 in=6900 read=13667 out=5836 attempt=1 ms=40431",
-    "[12:49:45] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=152 in=5969 read=13667 out=2694 attempt=1 ms=18162",
-    "[12:49:45] desk: body accepted on the second try",
-    "[12:49:45] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[12:49:45] desk \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": rewrote lede, body",
-    "[12:49:45] mended idea \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": the second pass's 1 finding(s) sent back once more",
-    "[12:50:36] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1859 in=18226 read=0 out=7553 attempt=1 ms=50673",
-    "[12:50:36] precheck idea \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\": clean",
-    "[12:50:37] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=2628 read=0 out=26 attempt=1 ms=1279",
-    "[12:50:37] exhibit: [coase-transaction-costs] no drawing would show what the piece explains",
-    "[12:50:37] published idea \"لماذا تنتج الشركة بعض ما تحتاج إليه بنفسها وتشتري بعضه من غيرها؟\" -> coase-why-firms-make-or-buy-nadec-nada-milk-dd28de"
+    "[14:23:42] newsroom start mode=news limit=4 dry-run=false",
+    "[14:23:42] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[14:23:45] feed alriyadh: fetch failed",
+    "[14:23:45] feed arabianbusiness: HTTP 405",
+    "[14:23:50] feed financialexpress: HTTP 403",
+    "[14:23:55] feed milenio-negocios: HTTP 403",
+    "[14:23:58] feed epravda: HTTP 403",
+    "[14:24:01] feed kontan: HTTP 403",
+    "[14:24:04] feed indianexpress-business: HTTP 403",
+    "[14:24:05] feed sabc-business: fetch failed",
+    "[14:24:09] feed report-az: HTTP 403",
+    "[14:24:15] feed istat: fetch failed",
+    "[14:24:16] candidates: 1 price-service items left out (gold, dollar and share price tables)",
+    "[14:24:16] candidates: 1334 fresh unseen items",
+    "[14:24:16] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
   ]
 }
