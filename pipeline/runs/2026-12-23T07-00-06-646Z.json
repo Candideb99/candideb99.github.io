@@ -1,0 +1,568 @@
+{
+  "mode": "news",
+  "run": 51267447783,
+  "startedAt": "2026-12-23T06:38:30.049Z",
+  "durationSec": 1297,
+  "published": 3,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "هجومان على ناقلتي غاز مسال قرب هرمز يثيران قلق سوق الغاز الأوروبية",
+      "section": "energy",
+      "importance": 9,
+      "sources": [
+        "https://www.bloomberg.com/news/articles/2026-12-22/european-gas-edges-higher-as-traders-weigh-mideast-developments",
+        "https://www.capital.gr/bloomberg/4037770/duo-epitheseis-se-dexamenoploia-lng-konta-sto-ormouz-tarazoun-tin-europaiki-agora-fusikou-aeriou/",
+        "https://gulfnews.com/world/gulf/qatar/qatar-lng-carrier-al-shamal-hit-by-unidentified-object-in-arabian-gulf-1.500793197"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والمقدمة ما تغيّر: هجومان الثلاثاء وصعود العقود بما يصل إلى 2.6% الأربعاء. ويبيّن المتن ما لم يتغيّر: الأسعار أقل بنحو 20% منذ بداية ديسمبر، وخفض الإنتاج القطري احتمال يترقبه المتعاملون لا أمر واقع. ويعرف قارئ البطاقة المكان (هرمز) والسوق (أوروبا) والبلد المعني (قطر).",
+              "repair": "تحسين اختياري: تحديد نوع الناقلتين في العنوان، مثل «هجومان على ناقلتي غاز قرب هرمز يرفعان الأسعار الأوروبية بما يصل إلى 2.6%»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر السبب ورد الفعل، والمسودة تنقلهما: الهجومان والمخاوف على الإمدادات سبب الصعود، ورأي مدير الغاز في «وود ماكنزي» معرّفاً بمنصبه ومؤسسته، وتقدير «إنرجي سكان» التابعة لـ«إنجي». ولا تذكر المصادر توقعاً سابقاً بلغه السعر أو أخطأه. وتحضر الخلفية في القوة القاهرة تجاه «إديسون» والمخزونات عند أقل من 56% مقابل متوسط 74%. وينطلق «لماذا يهمّ» من تزايد التدفقات القطرية وانخفاض المخزونات، ويستنتج احتمال دفع أسعار أعلى لاجتذاب بدائل بشرط تعثر الشحنات، وهو استنتاج متناسب ومشروط.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو الهجومان وأثرهما في الأسعار. يتناول المتن الهجومين بعد المقدمة مباشرة، ثم ينتقل إلى الإنتاج القطري، ثم إلى المخزونات ومسار الأسعار. لكل فقرة وظيفة، وكل عنوان فرعي يضم فقرتين أو أكثر. ويضيف صندوق «لماذا يهمّ» معنى المنافسة مع المشترين الآسيويين على البدائل ولا يكرر خلاصة المتن.",
+              "repair": "تحسين اختياري: حذف جملة «وأوضحت الشركة أنها على اتصال مباشر بالجهة المديرة للسفينة لضمان سلامة الطاقم»، لأن سلامة الطاقم ذُكرت قبلها ولا تضيف الجملة أثراً اقتصادياً."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام المتن ووحداته وتواريخه مطابقة للمصدرين 2 و3، والتحفظات محفوظة («بما يصل إلى»، «تقل عن 56%»، «جسماً مجهولاً»). لكن صندوق «الأرقام» يضع أرقام خلفية بجوار أرقام الحدث: «نحو 20%» و«أقل من 56%» و«74%» و«10 وحدات».",
+              "repair": "حذف البنود الأربعة من الصندوق مع إبقائها في المتن، والاكتفاء بأرقام صعود الأربعاء: 2.6% و71.94 يورو، مع إمكان إضافة 71.44 يورو لكل ميغاواط ساعة (المصدر 2)."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي ما تغير، أي صعود أسعار الغاز الأوروبية بعد هجومين قرب هرمز، ويحددان المكان والأطراف: أوروبا وقطر. ويعرض العنوان الفرعي خفض الإنتاج القطري احتمالاً يترقبه المتعاملون، لا أمراً واقعاً. لكن نوع الناقلتين لا يظهر في العنوان.",
+              "repair": "تحسين اختياري: «هجومان على ناقلتي غاز قرب هرمز يرفعان الأسعار الأوروبية بما يصل إلى 2.6%»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر سبب الصعود (الهجومان والمخاوف على الإمدادات) وردود أطراف مسماة («وود ماكنزي» و«إنرجي سكان» و«ناقلات»)، والمسودة تنقلها كلها مع صفة كل طرف. ولا تذكر المصادر توقعاً رقمياً سابقاً للأسعار. وتضع المسودة الصعود في سياقه: تراجع بنحو 20% في ديسمبر، وأسعار تعادل ضعف مستويات الشتاء الماضي، ومخزونات تقل عن 56% مقابل متوسط 74%. أما «لماذا يهمّ» فيستنتج من ضعف المخزونات وتزايد الشحنات القطرية أن تعثرها قد يرفع كلفة البدائل على أوروبا، وهو استنتاج متناسب ومقيد بشرط «إذا تعثرت».",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتناول المتن الهجومين مباشرة بعد المقدمة في فقرتين متتاليتين، ثم ينتقل إلى الإنتاج القطري، فالمخزونات والأسعار. ويضم كل عنوان داخلي فقرتين أو أكثر، ويأتي رأي «وود ماكنزي» بجوار مسار الأسعار الذي يفسره. ويضيف صندوق «لماذا يهمّ» معنى لا يكرر خاتمة المتن.",
+              "repair": "تحسين اختياري في المقدمة: «ثم قلصت مكاسبها ليجري تداولها عند 71.44 يورو» بدلاً من «ثم قلصت مكاسبها إلى 71.44 يورو»، لأن الرقم سعر العقود لا حجم المكاسب."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام والوحدات والتواريخ مطابقة للمصدرين 2 و3: 2.6% و71.94 و71.44 يورو لكل ميغاواط ساعة، و10 وحدات تسييل حتى الاثنين، وتمديد القوة القاهرة حتى أوائل مايو. والتحفظات محفوظة («بما يصل إلى»، «تقل عن 56%»، «جسماً مجهولاً»، «غير متيقنة تماماً»). ويقتصر صندوق «الأرقام» الآن على ثلاثة أرقام من حدث العنوان.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 176,
+        "calls": 17,
+        "tiers": [
+          "handout got 10 0s: rights 9",
+          "plan 12s 1c",
+          "place got 211 new 112 fit 11 saw 11 26s 2c: file 41 quality 2 used 9 subject 42 rights 2 abroad 12 judge 2",
+          "sources got 86 new 34 fit 11 saw 11 40s 3c: file 18 used 6 subject 6 rights 1 abroad 6 judge 2",
+          "writer got 38 new 5 fit 5 saw 5 18s 1c: file 8 used 2 rights 1 quality 1 subject 5 abroad 1 judge 1",
+          "subject got 120 new 21 fit 6 saw 6 34s 3c: unread 7 rights 3 file 23 used 6 subject 8 abroad 2 quality 1 judge 1",
+          "last got 48 new 15 fit 7 saw 7 32s 5c: file 20 used 2 subject 8 abroad 2 quality 1",
+          "rested fit 6 saw 6 14s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "أسعار الغاز الأوروبية تظل تحت ضغط ما دامت تدفقات الغاز المسال القطري ترتفع والمشترون الآسيويون أقل استعداداً لدفع أسعار أعلى، بحسب «إنرجي سكان»",
+          "source": 2
+        },
+        {
+          "fact": "امتلاء المخزونات الأوروبية يقل عن 56%، وهو أدنى مستوى مسجل لهذه الفترة من العام، مقابل متوسط خمس سنوات يبلغ 74%",
+          "source": 2
+        },
+        {
+          "fact": "هجومان على ناقلتين للغاز المسال قرب مضيق هرمز جددا المخاوف على أمن الإمدادات من الشرق الأوسط",
+          "source": 1
+        },
+        {
+          "fact": "ناقلة الغاز المسال «الشمال»، المملوكة ملكية مشتركة لشركة «ناقلات» القطرية، تضررت بعدما أصابها جسم مجهول في الخليج العربي",
+          "source": 3
+        }
+      ],
+      "slug": "lng-tanker-attacks-hormuz-european-gas-prices-a0d6cc",
+      "title": "هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "أسهم الرقائق الأمريكية تهبط بنحو 6% وتنهي صعود وول ستريت",
+      "section": "markets",
+      "importance": 8,
+      "sources": [
+        "https://www.aljazeera.net/ebusiness/2026/12/23/%d9%82%d9%8a%d9%88%d8%af-%d8%aa%d8%b5%d8%af%d9%8a%d8%b1-%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a6%d9%82-%d8%aa%d9%87%d8%a8%d8%b7-%d8%a8%d8%a3%d8%b3%d9%87%d9%85",
+        "https://asharqbusiness.com/financial-markets/161383/%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/",
+        "https://www.aa.com.tr/en/economy/us-stocks-close-lower-as-chipmakers-tumble-over-export-restrictions/4167915",
+        "https://alborsaanews.com/2026/12/22/2015536"
+      ],
+      "followUp": {
+        "title": "الكونغرس الأمريكي يقر قيوداً أشد على تصدير رقائق الذكاء الاصطناعي ومعدات تصنيعها",
+        "newSince": "هبط مؤشر فيلادلفيا لأشباه الموصلات 5.9% خلال تعاملات الثلاثاء، وأغلق ناسداك المجمع منخفضاً 1.08% منهياً صعود أربع جلسات، بالتزامن مع خفض ستاندرد آند بورز تصنيف إنفيديا."
+      },
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يوضح العنوان والعنوان الشارح أن الخبر عن الأسهم الأمريكية وأن القلق من رد صيني، ويرد إقرار القيود خلفيةً في فقرة قصيرة دون تكرار الخبر السابق. لكن «تفقد نحو 6% خلال الجلسة» رقم سبق الإغلاق، و«تنهي صعود ناسداك» لا تبين أن الصعود دام أربع جلسات فقط.",
+              "repair": "اعتماد رقم الإغلاق وتحديد المدة: «أسهم الرقائق الأمريكية تهبط بناسداك 1.08% وتنهي مكاسب أربع جلسات»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يحمل المقال سبب الهبوط (قيود التصدير وخفض التصنيف) ورأيي كريسافولي وآيفز معرّفين بصفتيهما، ولا تورد المصادر توقعاً رقمياً سابقاً للحركة. لكنه يغفل ما ذكره المصدر 1 من أن الخفض جاء في أعقاب فضيحة طالت الرئيس التنفيذي لإنفيديا. أما صندوق «لماذا يهمّ» فيربط بين فقدان العملاء في الصين وكلفة التمويل باستنتاج مشروط ومتناسب مع مقدماته.",
+              "repair": "إضافة جملة بعد أسباب الوكالة تفيد بأن الخفض جاء في أعقاب الفضيحة التي طالت الرئيس التنفيذي جنسن هوانغ."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور العنوان مباشرة بعد المقدمة بأسهم القطاع ثم القيود ثم مخاوف المستثمرين، ثم يأتي خفض التصنيف والنفط في قسمين واضحين. الخلل في فقرة الأسهم الأولى التي تنتقل من أرقام الجلسة إلى أرقام الإغلاق دون تنبيه، وفي الانتقال «لكن الخسائر كانت أخف كثيراً خارج أسهم التكنولوجيا» الذي يبني مقابلة لا تثبتها المؤشرات المذكورة.",
+              "repair": "ترتيب فقرة الأسهم بحيث تسبق أرقام الإغلاق أرقام الجلسة، واستبدال المقابلة بعبارة «وكانت خسائر المؤشرين الآخرين أخف»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام المؤشرات والتصنيف وبرنت والرسم البياني مطابقة للمصدر 3. لكن «وخسر سهم «إيه إم دي» أكثر من 5.8%» ترد بلا توقيت بعد أرقام من أثناء التعاملات، علماً بأن السهم نفسه كان منخفضاً 7.95% خلال الجلسة في المصدر 4، ومؤشر ستاندرد آند بورز 500 مستخدم كأنه يقيس ما هو خارج التكنولوجيا.",
+              "repair": "إضافة «عند الإغلاق» قبل أرقام «إيه إم دي» و«إنتل» و«ميكرون» وصندوق «فان إيك»، و«خلال التعاملات» لكل من «مارفيل» و«تي إس إم سي»، ووصف ستاندرد آند بورز 500 بأنه مؤشر أوسع."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان ما تغيّر برقم الإغلاق (1.08%) وبمدة الصعود المنتهي (أربع جلسات)، ويبيّن العنوان الشارح أن الخبر عن شركات الرقائق الأمريكية وأن الرد الصيني مخاوف لا واقعة. ويبقى إقرار الكونغرس للقيود خلفية في جملتين مشروطتين بتوقيع ترامب، بلا تكرار للخبر السابق.",
+              "repair": "تحسين اختياري في المقدمة: «ويخشى المستثمرون أن يستدعي تشديد القيود الأمريكية على تصدير الرقائق إلى الصين رداً انتقامياً من بكين قد يبطئ طفرة الذكاء الاصطناعي»، لأن المتن لا يصرّح بأن القيود تخص الصادرات إلى الصين."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر سبب الهبوط وردود المحللين، ولا تورد توقعاً رقمياً سابقاً له. وتحمل المسودة السبب (قيود التصدير وخفض تصنيف إنفيديا والنفط) ورأيي كريسافولي وآيفز معرّفين بصفتيهما، وأضيفت خلفية الفضيحة التي طالت جنسن هوانغ دون الجزم بأنها سبب القرار. ويبني صندوق «لماذا يهمّ» استنتاجاً مشروطاً من مقدمتين مدعومتين، هما فقدان العملاء في الصين وكلفة التمويل، ويصل به إلى الطلب على الرقائق.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، وهو ضغط أسهم الرقائق على ناسداك، بعد المقدمة مباشرة بأرقام الإغلاق ثم أرقام الجلسة ثم القيود ومخاوف المستثمرين، ويأتي خفض التصنيف في قسم مستقل. وحلّت عبارة «وكانت خسائر المؤشرين الرئيسيين الآخرين أخف من خسارة ناسداك» محل المقابلة غير المدعومة.",
+              "repair": "تحسين اختياري: العنوان الفرعي «النفط يزيد الضغط على وول ستريت» يغطي فقرته الأولى وحدها، بينما تتناول الفقرتان التاليتان المؤشرات الأمريكية والأوروبية. قد يكون الأدق: «النفط يضغط على وول ستريت وأوروبا تخالف الاتجاه»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "أرقام الإغلاق للمؤشرات وصندوق «فان إيك» و«إنفيديا» و«إيه إم دي» و«إنتل» و«ميكرون» وبرنت مطابقة للمصدر 3، وأرقام فيلادلفيا و«مارفيل» و«تي إس إم سي» مطابقة للمصدر 4 وموصوفة بأنها خلال التعاملات. والرسم البياني مطابق للمصدر 3 في القيم والاتجاه، وصندوق الأرقام يقتصر على أرقام الحدث.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 131,
+        "calls": 13,
+        "tiers": [
+          "handout got 6 0s: rights 6",
+          "plan 8s 1c",
+          "place got 96 new 46 fit 4 saw 4 6s 1c: file 25 subject 24 quality 2 front 1 abroad 4 judge 1",
+          "sources got 112 new 56 fit 6 saw 6 28s 2c: unread 4 file 39 quality 6 subject 28 used 7 rights 2 abroad 7 judge 1",
+          "writer got 57 new 15 fit 7 saw 6 14s 1c: file 27 used 2 subject 3 quality 3 judge 1",
+          "subject got 153 new 50 fit 9 saw 9 27s 2c: unread 6 file 54 quality 10 subject 43 used 4 front 3 abroad 4 judge 2",
+          "last got 49 new 23 fit 6 saw 6 30s 4c: subject 14 file 17 quality 2 judge 1",
+          "rested fit 2 saw 2 17s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "حذر كريسافولي من تفاقم فائض قدرات الحوسبة لأن مراكز البيانات المعتمدة على رقائق أمريكية ستضطر إلى إنهاء تعاملها مع عملائها في الصين",
+          "source": 4
+        },
+        {
+          "fact": "يعتمد قطاع التكنولوجيا على التمويل في توسيع البنية التحتية للذكاء الاصطناعي، وقد يرفع خفض التصنيف كلفة الاقتراض",
+          "source": 2
+        },
+        {
+          "fact": "ظلت عوائد سندات الخزانة الأمريكية لأجل 10 سنوات فوق 5%",
+          "source": 2
+        },
+        {
+          "fact": "أثارت القيود مخاوف من خسارة شركات التكنولوجيا الأمريكية جزءاً من إيراداتها ومن فائض في قدرات الحوسبة",
+          "source": 3
+        }
+      ],
+      "slug": "us-chip-stocks-slide-nasdaq-ends-winning-streak-8e49f5",
+      "title": "ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://aawsat.com/node/5355670",
+        "https://alwatan.sy/%d8%ae%d8%b7%d9%88%d8%a9-%d9%86%d8%ad%d9%88-%d8%a7%d9%84%d8%aa%d9%85%d9%88%d9%8a%d9%84-%d8%a7%d9%84%d8%af%d9%88%d9%84%d9%8a-%d8%a7%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a-%d9%84%d8%a5%d8%b9/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يوضح العنوان والعنوان الثانوي أن الموافقة تخص المرحلة الأولى وأن العضوية لم تكتمل، ويحددان البلد والمؤسسة. لكن المقدمة تقول «وتعوّل عليه دمشق في الوصول إلى التمويل التنموي والاستثمار» ولا يرد بعدها أن الحصول على خدمات البنك يخضع لطلب آخر لم يُبحث بعد.",
+              "repair": "يضاف بعد فقرة الشروط: «وقال البنك إن طلب سوريا الاستفادة من خدماته المالية والاستشارية سيُبحث بعد استكمال عضويتها، وفق إطار الحوكمة المعتمد لديه» (SOURCE 1)."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تحمل المسودة الغرض الذي تعلنه دمشق (التعافي والتمويل والقطاع الخاص) ورد فعل الوزير، ولا تقدم المصادر توقعات رقمية. لكنها تذكر صفة «دولة مستفيدة» على لسان الصحيفة وحدها من دون بيان أن سوريا تقدمت بطلبها، ولا تذكر المساهمة في رأس المال. وصندوق «لماذا يهمّ» يستند إلى مقدمة صحيحة هي أن الموافقة لا تعني مالاً بعد، ثم يسقط شرط الموافقة اللاحقة على الاستفادة.",
+              "repair": "يُشرح الفرق بين صفة المساهم التي تمنح صوتاً في الإدارة وصفة الدولة المستفيدة التي تتيح التمويل والاستشارات (SOURCE 1 وSOURCE 2)، ويُبنى عليه الصندوق. ويمكن اختيارياً ذكر موقف رئيسة البنك أوديل رينو-باسو في جملة واحدة (SOURCE 1)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي المرحلة الأولى وما بقي بعدها، عقب المقدمة مباشرة، لكن خيط الشروط ينقطع ثم يعود في القسم الأخير بجملة مكررة: «وباستيفائها تنتقل البلاد من صفة مقدّم الطلب إلى صفة المساهم في البنك». ويتوزع رأي «الوطن السورية» على قسمين، وتنتهي القصة بجملة تلخيصية لا سند لها.",
+              "repair": "تُجمع الشروط وتعهد برنية وترتيب بحث طلب الاستفادة بعد المقدمة، ثم يأتي قسم واحد عن التمويل يضم تصريحات الوزير ورأي الصحيفة كاملاً، وتُحذف الجملة المكررة والجملة الختامية."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الثلاثاء وأكتوبر والقارات الخمس واسم الوزير وقيد «حيثما كان متاحاً» كلها مطابقة للمصادر. الخلل في «كما يرتبط بقرار البنك» المنسوبة إلى الصحيفة، وفي نقل معايير الحوكمة داخل الصندوق من الإصلاحات المؤسسية إلى المشاريع.",
+              "repair": "تُحذف الجملة المنسوبة إلى الصحيفة، ويُصاغ الصندوق مثلاً: «تقرّب الموافقة سوريا من مقعد بين مساهمي البنك قبل أن تقرّبها من أمواله. فالتمويل يحتاج إلى موافقة ثانية على صفة الدولة المستفيدة لا يبدأ بحثها إلا بعد اكتمال العضوية، ما يؤخر أي أثر على القطاع الخاص والبنية التحتية»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والمؤسسة ويحصر الموافقة في «المرحلة الأولى»، ويوضح العنوان الثانوي أن العضوية «لا تكتمل إلا باستيفاء دمشق شروطاً نهائية». ثم تبيّن الفقرتان الأوليان من المتن أن سوريا لم تصبح عضواً بعد وأن طلب التمويل لم يُبحث، فلا يتعارض ذلك مع قول المقدمة إن دمشق تعوّل على القرار.",
+              "repair": "اقتراح غير ملزم للعنوان: «البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من طلب انضمام سوريا»، فالموافقة على الطلب كما في المصدرين، ويُستغنى بذلك عن «إليه»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يقدم المصدران الغرض المعلن وردود الفعل، ولا يوردان توقعات رقمية ولا سبباً لتوقيت القرار. وتحمل المسودة الغرض (التعافي والتمويل التنموي والقطاع الخاص)، ومواقف الوزير ووزارته ورئيسة البنك، ورأي «الوطن السورية» معرّفةً بأنها حكومية. وتشرح الفرق بين صفة المساهم وصفة الدولة المستفيدة. ومقدمتا الصندوق مسندتان: المساهمة في رأس المال (SOURCE 2) وبحث التمويل بعد اكتمال العضوية (SOURCE 1). واستنتاجه أن تأخر الشروط يؤخر بحث التمويل منطقي ومتناسب مع الحدث.",
+              "repair": "اقتراح غير ملزم للصندوق: «ستدخل دمشق البنك مساهِمةً» بدل «تدخل دمشق البنك مساهِمةً»، لأن العضوية لم تكتمل بعد."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان عقب المقدمة مباشرة: الشروط المتبقية وتعهد برنية، ثم المسار المنفصل للتمويل، ثم الفرق بين الصفتين، ثم خلفية الطلب. ويجمع القسم الأخير رهان دمشق على التمويل ورأي الصحيفة كاملاً في موضع واحد. وحُذفت الجملة المكررة والخاتمة التي لا سند لها، ويضيف الصندوق أثر التأخير ولا يكتفي بإعادة المتن.",
+              "repair": "اقتراح غير ملزم: نقل تصريح رينو-باسو عن الشراكة الطويلة الأمد إلى ما قبل العنوان الفرعي «رهان على التمويل الميسّر»، لأنه لا يتناول التمويل."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصدرين: الثلاثاء، وتقديم الطلب في أكتوبر، والقارات الخمس، واسما الوزير ورئيسة البنك، وقيد «حيثما كان متاحاً»، وبحث طلب الاستفادة «بعد اكتمال عضويتها، وفق إطار الحوكمة المعتمد لديه». ونُسب رأي الصحيفة إليها وحدها، وبقيت معايير الحوكمة مرتبطة بتعظيم الأثر لا بشروط العضوية.",
+              "repair": "اقتراح غير ملزم: «في أكتوبر الماضي» بدل «في أكتوبر» لتحديد السنة، كما في SOURCE 1."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "people",
+        "s": 117,
+        "calls": 11,
+        "tiers": [
+          "handout got 4 0s: rights 4",
+          "plan 10s 1c",
+          "sources nothing 7s 1c",
+          "writer got 59 new 9 fit 3 saw 3 19s 1c: file 49 subject 3 judge 1",
+          "subject got 132 new 69 fit 6 saw 6 29s 3c: unread 6 file 51 subject 51 front 4 used 1 quality 1 abroad 3 judge 1",
+          "people got 40 new 4 fit 8 saw 8 30s 3c: file 9",
+          "compare got 160 new 53 fit 21 saw 6 21s 2c: unread 5 rights 12 subject 27 file 64 quality 7 front 12 used 1 abroad 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "على سوريا استيفاء عدد من الشروط النهائية قبل أن تكتمل عملية انضمامها إلى البنك",
+          "source": 1
+        },
+        {
+          "fact": "طلب سوريا الاستفادة من خدمات البنك المالية والاستشارية سيُبحث بعد استكمال عضويتها، وفق إطار الحوكمة المعتمد لديه",
+          "source": 1
+        },
+        {
+          "fact": "يرى وزير المالية السوري أن القرار يفتح آفاقاً لدعم التعافي الاقتصادي عبر التمويل التنموي والاستثمار وتعزيز دور القطاع الخاص",
+          "source": 1
+        },
+        {
+          "fact": "ستصبح سوريا عند استكمال إجراءات العضوية إحدى الدول المساهمة في رأس مال البنك",
+          "source": 2
+        }
+      ],
+      "slug": "ebrd-approves-first-stage-syria-membership-f9bed1",
+      "title": "البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه",
+      "score": 10,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 68,
+    "failures": 1,
+    "refused": 0,
+    "promptTokens": 1127456,
+    "completionTokens": 137940,
+    "cacheReadTokens": 159575,
+    "costUsd": 6.8521,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 68
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 163073,
+        "read": 0,
+        "out": 3713,
+        "usd": 0.7266
+      },
+      "desk": {
+        "calls": 10,
+        "in": 97103,
+        "read": 68335,
+        "out": 36883,
+        "usd": 1.2042
+      },
+      "writer": {
+        "calls": 12,
+        "in": 167435,
+        "read": 91240,
+        "out": 33930,
+        "usd": 1.4917
+      },
+      "critic": {
+        "calls": 14,
+        "in": 208400,
+        "read": 0,
+        "out": 26509,
+        "usd": 1.3639
+      },
+      "checker": {
+        "calls": 3,
+        "in": 22384,
+        "read": 0,
+        "out": 17644,
+        "usd": 0.4424
+      },
+      "vision": {
+        "calls": 28,
+        "in": 309486,
+        "read": 0,
+        "out": 19261,
+        "usd": 1.6233
+      }
+    }
+  },
+  "log": [
+    "[06:38:30] newsroom start mode=news limit=4 dry-run=false",
+    "[06:38:30] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[06:39:12] candidates: 4 price-service items left out (gold, dollar and share price tables)",
+    "[06:39:12] candidates: 1334 fresh unseen items",
+    "[06:39:12] rotation: quiet الأمريكتان (49d), روسيا وأوروبا الشرقية والبلقان (41d), آسيا الوسطى والقوقاز (37d), جنوب آسيا (34d), جنوب شرق آسيا وأستراليا (29d)",
+    "[06:39:41] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1702 in=163073 read=0 out=3713 attempt=1 ms=28436",
+    "[06:39:41] editor raw: 7 stories; first ids=[\"c1249\",\"c622\",\"c103\"] section=energy",
+    "[06:39:41] editor (claude-cli/claude-opus-5-6) selected 7 stories",
+    "[06:39:41]   [9] energy (arab) — هجومان على ناقلتي غاز مسال قرب هرمز يثيران قلق سوق الغاز الأوروبية (c1249,c622,c103)",
+    "[06:39:41]   [8] markets (global) — أسهم الرقائق الأمريكية تهبط بنحو 6% وتنهي صعود وول ستريت (c901,c882,c562,c899,c473)",
+    "[06:39:41]   [7] economy (arab) — البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا (c952,c1046)",
+    "[06:39:41]   [6] economy (none) — صندوق النقد يصرف 1.6 مليار دولار لأوكرانيا ويتوقع انكماش اقتصادها عامين (c652,c146,c568) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[06:39:41]   [6] companies (none) — «أنجلو أمريكان» توقف منجم نحاس في تشيلي عشرة أيام بسبب التلوث (c1330,c80) (rotation for الأمريكتان: not run)",
+    "[06:39:41]   [5] economy (none) — التضخم الأساسي في سنغافورة يرتفع إلى 1.9% في نوفمبر متجاوزاً التوقعات (c218,c21,c182,c104) (rotation for جنوب شرق آسيا وأستراليا: not run)",
+    "[06:39:41]   [5] economy (none) — أوزبكستان تقر موازنة 2027 بعجز سقفه 3% واقتراض يتجاوز 11 مليار دولار (c244,c1098) (rotation for آسيا الوسطى والقوقاز: not run)",
+    "[06:39:42] already published, for the desk notes to judge: \"الحرس الثوري: انفجارات تصيب أربع ناقلات نفط «مخالفة» في نطاق هرمز منذ فجر السبت\"",
+    "[06:40:06] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=632 in=10713 read=0 out=3356 attempt=1 ms=23840",
+    "[06:40:06] desk notes: 29 facts (? 3, news 6, driver 1, numbers 3, reaction 5, remark 1, next 4, background 6), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[06:40:48] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2887 in=31267 read=0 out=5792 attempt=1 ms=42540",
+    "[06:41:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2350 in=19662 read=0 out=5129 attempt=1 ms=37103",
+    "[06:41:26] desk model=claude-cli/claude-opus-5-6 applied=[title,lede,whyItMatters,body] rejected=[]",
+    "[06:41:26] desk \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز الأوروبية بما يصل إلى 2.6%\": rewrote title, lede, whyItMatters, body",
+    "[06:41:58] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2198 in=21556 read=0 out=3907 attempt=1 ms=31983",
+    "[06:41:58] critic \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز الأوروبية بما يصل إلى 2.6%\": revise score=9 issues=4",
+    "[06:41:58]   · صندوق «الأرقام» يخلط أرقام الحدث بأرقام الخلفية. تُحذف منه أربعة بنود ليست من حدث العنوان (صعود الأسعار بعد الهجومين): «تراجع أسعار الغاز الأوروبية منذ بداية دي",
+    "[06:41:58]   · أرقام المتن ووحداته وتواريخه مطابقة للمصدرين 2 و3، والتحفظات محفوظة («بما يصل إلى»، «تقل عن 56%»، «جسماً مجهولاً»). لكن صندوق «الأرقام» يضع أرقام خلفية بجوار أر",
+    "[06:41:58]   · تحسين اختياري: تحديد نوع الناقلتين في العنوان، مثل «هجومان على ناقلتي غاز قرب هرمز يرفعان الأسعار الأوروبية بما يصل إلى 2.6%».",
+    "[06:41:58]   · تحسين اختياري: حذف جملة «وأوضحت الشركة أنها على اتصال مباشر بالجهة المديرة للسفينة لضمان سلامة الطاقم»، لأن سلامة الطاقم ذُكرت قبلها ولا تضيف الجملة أثراً اقتصا",
+    "[06:42:21] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=588 in=14118 read=18248 out=3360 attempt=1 ms=22264",
+    "[06:42:51] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1550 in=5661 read=13667 out=4041 attempt=1 ms=30224",
+    "[06:42:51] desk model=claude-cli/claude-opus-5-6 applied=[title,lede,whyItMatters,body] rejected=[]",
+    "[06:42:51] desk \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%\": rewrote title, lede, whyItMatters, body",
+    "[06:43:11] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1210 in=22200 read=0 out=2521 attempt=1 ms=20358",
+    "[06:43:11] critic (second pass) \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%\": publish score=9 issues=2",
+    "[06:43:50] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=811 in=7046 read=0 out=5942 attempt=1 ms=39239",
+    "[06:43:50] precheck \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%\": clean",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:45:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[06:46:47] published \"هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%\" -> lng-tanker-attacks-hormuz-european-gas-prices-a0d6cc",
+    "[06:46:47] evidence asharqbusiness: thin",
+    "[06:46:52] already published, for the desk notes to judge: \"الكونغرس الأمريكي يقر قيوداً أشد على تصدير رقائق الذكاء الاصطناعي ومعدات تصنيعها\"",
+    "[06:47:24] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1196 in=12399 read=0 out=4247 attempt=1 ms=31312",
+    "[06:47:24] follow-up of \"الكونغرس الأمريكي يقر قيوداً أشد على تصدير رقائق الذكاء الاصطناعي ومعدات تصنيعها\": هبط مؤشر فيلادلفيا لأشباه الموصلات 5.9% خلال تعاملات الثلاثاء، وأغلق ناسداك المجمع منخفضاً 1.08% منهياً صعود أربع جلسات، بالتزامن مع خفض ستاندرد آند بورز تصنيف إنفيديا.",
+    "[06:47:24] desk notes: 28 facts (? 4, news 2, driver 4, numbers 8, reaction 4, background 2, next 2, earlier 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[06:48:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2565 in=30716 read=0 out=5747 attempt=1 ms=42848",
+    "[06:48:41] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1811 in=19695 read=0 out=4692 attempt=1 ms=34271",
+    "[06:48:41] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
+    "[06:48:41] desk \"أسهم الرقائق الأمريكية تفقد نحو 6% خلال الجلسة وتنهي صعود ناسداك\": rewrote subtitle, whyItMatters, body",
+    "[06:49:23] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2555 in=23718 read=0 out=5399 attempt=1 ms=41875",
+    "[06:49:23] critic \"أسهم الرقائق الأمريكية تفقد نحو 6% خلال الجلسة وتنهي صعود ناسداك\": revise score=6 issues=10",
+    "[06:49:23]   · «الخسائر كانت أخف كثيراً خارج أسهم التكنولوجيا» والعنوان الفرعي «والخسائر أخف خارج التكنولوجيا»: استنتاج لا يقوله أي مصدر، ودليله مؤشر ستاندرد آند بورز 500، وهو",
+    "[06:49:23]   · العنوان «أسهم الرقائق الأمريكية تفقد نحو 6% خلال الجلسة» يتصدره رقم من أثناء التداول (المصدر 4: 5.9%)، مع أن الجلسة أُغلقت والمصدر 3 يعطي قياساً أحدث للقطاع: هب",
+    "[06:49:23]   · الفقرة الأولى من المتن تخلط أرقاماً من أثناء الجلسة بأرقام الإغلاق دون تمييز: «مارفيل» 8.25% و«تي إس إم سي» 4.2% من تعاملات الجلسة (المصدر 4)، ثم «وخسر سهم «إيه",
+    "[06:49:23]   · ينقص التقرير: خلفية خفض تصنيف إنفيديا. يذكر المصدر 1 أن الخفض «يأتي في أعقاب الفضيحة التي طالت الرئيس التنفيذي لإنفيديا جنسن هوانغ»، بينما يكتفي المقال بعبارة «",
+    "[06:49:59] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1402 in=16903 read=18248 out=4823 attempt=1 ms=36094",
+    "[06:50:36] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2288 in=6151 read=13667 out=5144 attempt=1 ms=37471",
+    "[06:50:36] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
+    "[06:50:36] desk \"ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق\": rewrote subtitle, whyItMatters, body",
+    "[06:50:59] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1680 in=26507 read=0 out=3014 attempt=1 ms=22714",
+    "[06:50:59] critic (second pass) \"ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق\": publish score=9 issues=2",
+    "[06:51:43] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=884 in=9061 read=0 out=6591 attempt=1 ms=43422",
+    "[06:51:43] precheck \"ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق\": clean",
+    "[06:53:54] published \"ناسداك يهبط 1.08% وينهي مكاسب أربع جلسات تحت ضغط أسهم الرقائق\" -> us-chip-stocks-slide-nasdaq-ends-winning-streak-8e49f5",
+    "[06:54:16] desk notes: the context fact is not grounded in its source or copies it; left out",
+    "[06:54:16] desk notes: 8 of 24 facts dropped (not in their source or copied from it)",
+    "[06:54:16] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=404 in=9603 read=0 out=2670 attempt=1 ms=19255",
+    "[06:54:16] desk notes: 16 facts (? 2, news 2, background 3, next 3, reaction 6), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[06:54:41] llm fail role=writer provider=claude model=claude-opus-5-6 attempt=1: body word count out of range (300-1100): 285",
+    "[06:55:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=872 in=9206 read=18248 out=2930 attempt=2 ms=22633",
+    "[06:55:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1118 in=5094 read=13667 out=3185 attempt=1 ms=23460",
+    "[06:55:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=131 in=2921 read=13667 out=1248 attempt=1 ms=9031",
+    "[06:55:40] desk: body accepted on the second try",
+    "[06:55:40] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,body] rejected=[]",
+    "[06:55:40] desk \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\": rewrote title, subtitle, body",
+    "[06:56:22] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2812 in=20361 read=0 out=5888 attempt=1 ms=42445",
+    "[06:56:22] critic \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\": revise score=6 issues=10",
+    "[06:56:22]   · إسناد خاطئ: «فالعائد الاقتصادي، في تقديرها، يرتبط بما تنجزه المؤسسات السورية في الداخل كما يرتبط بقرار البنك». لم تقل «الوطن السورية» (SOURCE 2) إن العائد يرتبط",
+    "[06:56:22]   · خلل في استنتاج «لماذا يهمّ»: «وإذا اكتملت العضوية، انتقل العبء إلى إعداد مشاريع في القطاع الخاص والبنية التحتية تستوفي معايير الحوكمة». يقفز الصندوق من العضوية ",
+    "[06:56:22]   · ينقص التقرير: الخطوة التالية الحاسمة. تقدمت سوريا بطلب منفصل للحصول على صفة دولة مستفيدة من خدمات البنك التمويلية والاستشارية (SOURCE 2)، وقال البنك إنه سيبحثه ",
+    "[06:56:22]   · ينقص التقرير: الطول دون الحد الأدنى، فالمقدمة والمتن نحو 295 كلمة من دون العنوانين الفرعيين. يُستكمل من المصادر بمسار طلب صفة الدولة المستفيدة، وبأن العضوية تجع",
+    "[06:56:53] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1862 in=13870 read=18248 out=4226 attempt=1 ms=30816",
+    "[06:57:16] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1113 in=5204 read=13667 out=3171 attempt=1 ms=23280",
+    "[06:57:16] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[06:57:16] desk \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\": rewrote lede, body",
+    "[06:57:36] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1058 in=23338 read=0 out=2506 attempt=1 ms=19332",
+    "[06:57:36] critic (second pass) \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\": publish score=10 issues=4",
+    "[06:58:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=718 in=6277 read=0 out=5111 attempt=1 ms=33407",
+    "[06:58:09] precheck \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\": clean",
+    "[06:58:53] image: dropped \"Two workers labor on paving stones in Adana, Turkey, surrounded by urb\" — taken in Turkey, which the story does not name",
+    "[06:59:06] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=808 in=11671 read=0 out=1076 attempt=1 ms=11621",
+    "[06:59:06] image: \"Two workers discussing plans on a sandy construction site, w\" names the story's topic without saying its point (Fallback illustration: a daylight construction site fits the reconstruction bank named in the headline and the recovery work Damascus hopes to finance. Nothing ); checked now and kept in reserve while the desk looks further",
+    "[06:59:08] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=118 in=8710 read=0 out=192 attempt=1 ms=2681",
+    "[06:59:08] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Two workers discussing plans on a sandy construction site, w\": An unplaced stock scene of two workers on a building site reads as construction news, while the story is about Syria's m",
+    "[06:59:14] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=209 in=11375 read=0 out=452 attempt=1 ms=5839",
+    "[06:59:14] image: vision rejected all candidates (fallback pass) (No candidate fits. 1 shows British banknotes, not Syria's currency, and the story is not about a currency. 2 has a tiled roof, pole scaffolding and a wide-brimmed woven hat that point to East Asia, so it would misplace a Syrian story. 3 is identified as Amsterdam in 2007 and is dominated by a no-pedestrians sign. 4 is a dark night rescue scene in rubble with no link to Syria. 5 is in Idlib, Syria, but shows a rescue at a collapsed building, and people in distress must not illustrate a story about bank membership and development finance. Running without a photograph is better than a misleading one.)",
+    "[06:59:14] image: the story's people first: Odile Renaud-Basso 2026 | Odile Renaud-Basso | أوديل رينو-باسو",
+    "[06:59:15] commons \"Odile Renaud-Basso 2026\": 16 usable of 20",
+    "[06:59:16] commons \"Odile Renaud-Basso\": 15 usable of 20",
+    "[06:59:19] commons \"أوديل رينو-باسو\": 0 usable of 0",
+    "[06:59:19] image: people shortlist: 2026 Visit of Odile Renaud-Basso, President of the Euro | 2026 COP31 - Odile Renaud-Basso 06.jpg | 2026 COP31 - Odile Renaud-Basso 01.jpg | 2026 COP31 - Odile Renaud-Basso 05.jpg",
+    "[06:59:31] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=704 in=11195 read=0 out=978 attempt=1 ms=8039",
+    "[06:59:31] image: \"Visit of Odile Renaud-Basso, President of the European Bank \" names the story's topic without saying its point (Shows the story's own person, EBRD President Odile Renaud-Basso, at work in a meeting in her institutional role. It is the most recent candidate (December 2026)); checked now and kept in reserve while the desk looks further",
+    "[06:59:36] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=266 in=7984 read=0 out=348 attempt=1 ms=4992",
+    "[06:59:36] image: second check (claude-cli/claude-opus-5-6) RIGHT \"Visit of Odile Renaud-Basso, President of the European Bank \": The file record identifies the clear, sharp main subject as EBRD President Odile Renaud-Basso, who is quoted in the stor",
+    "[06:59:45] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=610 in=9603 read=0 out=829 attempt=1 ms=8357",
+    "[06:59:45] image: \"Visit of Odile Renaud-Basso, President of the EBRD, to the E\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[06:59:45] image: an illustration of the story's own subject, to set beside the photograph held: annual meeting governors | rebuilding workers | Syrian pounds | reconstruction workers | construction workers building site",
+    "[06:59:45] pexels \"Syrian pounds\": 8 usable",
+    "[06:59:45] pexels \"reconstruction workers\": 8 usable",
+    "[06:59:45] pexels \"annual meeting governors\": 8 usable",
+    "[06:59:45] pexels \"construction workers building site\": 8 usable",
+    "[06:59:45] pexels \"rebuilding workers\": 8 usable",
+    "[06:59:48] commons \"annual meeting governors\": 12 usable of 24",
+    "[06:59:48] image: dropped \"Andrew Furey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Melissa Gilliam speaking during welcoming on second day of 2024 New En\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Maura Healey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Andrew Furey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"James D. Gallagher speaking during welcoming on second day of 2024 New\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Maura Healey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Andrew Furey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Michelle Wu speaking during welcoming on second day of 2024 New Englan\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Maura Healey speaking during welcoming on second day of 2024 New Engla\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Michelle Wu speaking during welcoming on second day of 2024 New Englan\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Michelle Wu speaking during welcoming on second day of 2024 New Englan\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Vibrant image of a diverse audience seated in a large auditorium, high\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"A group of young adults participating in an outdoor gathering, wearing\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Seven men dressed formally pose together, exuding professionalism at a\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"A solemn portrait of a young girl during the Arbaeen pilgrimage in Kar\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"A young boy holding a tray participates in the Arbaeen pilgrimage in K\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"A young boy participates in the Arbaeen pilgrimage in Karbala, holding\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"A bustling scene of a community gathering near wooden boats along a wa\" — names too little of annual, meeting, governors",
+    "[06:59:48] image: dropped \"Closeup of a 2025 planner with a pencil, symbolizing planning and orga\" — names too little of annual, meeting, governors",
+    "[06:59:49] commons \"rebuilding workers\": 11 usable of 24",
+    "[06:59:49] image: dropped \"Secretary Kerry Thanks Recovery Workers Rebuilding the Tacloban City A\" — shows kerry, john, not the story's people",
+    "[06:59:49] image: dropped \"Rebuilding, Flood Monument, Kossuth Park, 2017 Fehérgyarmat.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[06:59:49] image: dropped \"FEMA - 10974 - FEMA workers speaks with resident at Operation Rebuild \" — dated 2004, an archival picture",
+    "[06:59:49] image: dropped \"Renovation workers with construction equipment with the old tram depot\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:49] image: dropped \"A detailed view of urban decay and reconstruction efforts in Puri, Ind\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:49] image: dropped \"Men carrying debris through rocky terrain in rural Mocoa, Colombia aft\" — names too little of rebuilding, workers",
+    "[06:59:49] image: dropped \"A partially demolished building with exposed interiors and constructio\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:49] image: dropped \"A rescue team examines earthquake debris in Kahramanmaraş, Turkey, hig\" — names too little of rebuilding, workers",
+    "[06:59:49] image: dropped \"Rubble and ruins from an earthquake in Bhaktapur, Nepal revealing urba\" — names too little of rebuilding, workers",
+    "[06:59:49] commons \"Syrian pounds\": 0 usable of 24",
+    "[06:59:49] image: set aside \"A detailed view of British £5 and £10 pound sterling notes with coins,\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[06:59:49] image: dropped \"Colorful assortment of international paper currencies from various cou\" — names too little of pounds",
+    "[06:59:49] image: dropped \"Drone shot of the urban residential skyline in Aleppo, Syria, showcasi\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] commons \"reconstruction workers\": 14 usable of 24",
+    "[06:59:50] image: dropped \"Medieval gun foundry reconstruction in Sárospatak 01.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[06:59:50] image: dropped \"Medieval gun foundry reconstruction in Sárospatak 02.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[06:59:50] image: dropped \"Medieval gun foundry reconstruction in Sárospatak 06.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[06:59:50] image: dropped \"Old wooden building over reconstruction. \"Workers district\" of Rīga. O\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"33; Foreshore reconstruction by Relief Workers, Point Halswell - 1930.\" — dated 1930, an archival picture",
+    "[06:59:50] image: dropped \"Provincial Reconstruction Team Paktika conduct quality assurance missi\" — a warship or weapon, and the story is not about the military",
+    "[06:59:50] image: dropped \"Workers on lift repairing building façade under clear sky.\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Three construction workers renovating building exterior on a sunny day\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Volunteers engaging in road repairs in a busy urban neighborhood.\" — names too little of reconstruction, workers",
+    "[06:59:50] image: dropped \"A construction worker using tools to demolish an old building roof aga\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Black and white scene of construction workers renovating a building wi\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] commons \"construction workers building site\": 7 usable of 24",
+    "[06:59:50] image: dropped \"Munch - Workers on the Building Site. Draft for a Decoration of Oslo C\" — dated 1931, an archival picture",
+    "[06:59:50] image: dropped \"Construction Photography of Workers on Site by Construction Photograph\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Male labour working at Building construction site.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Two construction workers wearing helmets at a site in India with a cra\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[06:59:50] image: dropped \"Two construction workers install an electrical panel outside a buildin\" — an event's photograph, people and banners",
+    "[06:59:50] image: dropped \"Young woman confidently holding British 20 pound notes. Focus on finan\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[06:59:59] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=558 in=10987 read=0 out=797 attempt=1 ms=8005",
+    "[07:00:06] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=541 in=10192 read=0 out=788 attempt=1 ms=7106",
+    "[07:00:06] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Visit of Odile Renaud-Basso, President of the European Bank \"",
+    "[07:00:06] published \"البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه\" -> ebrd-approves-first-stage-syria-membership-f9bed1"
+  ]
+}

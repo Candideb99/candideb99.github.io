@@ -1,0 +1,122 @@
+{
+  "mode": "explainer",
+  "run": 51280580853,
+  "startedAt": "2026-12-23T07:54:23.805Z",
+  "durationSec": 325,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟",
+      "section": "explainers",
+      "outcome": "published",
+      "mendedAfterReview": 3,
+      "mendIssues": [
+        "يُفهم خطأً: «ومن حصل على زيادة أقل كبر الرقم في كشف راتبه، لكنه نزل تحت الخط ما لم يعوّض الفرق من ادخار أو دين أو مصدر آخر». الجملة مطلقة، والحساب قبلها (2130 ÷ 857) يخص من وقف عند الخط تماماً في 2019-2020. فمن كان فوق الخط بهامش واسع قد يحصل على زيادة أقل من 2.5 مثل ويبقى فوقه، كما يقول القسم التالي نفسه. المطلوب قصر الجملة صراحة على من كان عند الخط في 2019-2020.",
+        "إحالة ملتبسة في الخاتمة: «وهذا ما تفسره حركة الخط من رقم الجهاز، فقد صعد أسرع من دخول أشخاص كانوا فوقه بقليل». التركيب معقد، وفاعل «صعد» قد يعود إلى «رقم الجهاز» أو إلى «الخط»، و«رقم الجهاز» لا يُسمّى مع أنه الحدث الذي تعود إليه الخاتمة. المطلوب جملة مباشرة فاعلها خط الفقر، تذكر ارتفاع المعدل إلى 36.6% بدلاً من «رقم الجهاز» و«نسبة الفقراء الجديدة».",
+        "كلام زائد: «وقد يكون بينهم من لم ينقص راتبه جنيهاً» في آخر الخاتمة. تعيد العبارة ما قالته المقدمة («وقد يكون بين من يشملهم هذا الرقم موظف يقبض المبلغ نفسه») وما أجابت عنه الجملة الأولى من الفقرة نفسها، فينتهي المقال على احتمال بعد أن أعطى الجواب. تُحذف ولا يُعاد صوغها."
+      ],
+      "slug": "egypt-poverty-line-real-income-explained-daeea4",
+      "title": "ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟",
+      "score": 8,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 13,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 266819,
+    "completionTokens": 42822,
+    "cacheReadTokens": 109412,
+    "costUsd": 1.614,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 13
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 12809,
+        "read": 0,
+        "out": 1501,
+        "usd": 0.0812
+      },
+      "planner": {
+        "calls": 1,
+        "in": 22787,
+        "read": 0,
+        "out": 6321,
+        "usd": 0.2404
+      },
+      "writer": {
+        "calls": 3,
+        "in": 43813,
+        "read": 54744,
+        "out": 14837,
+        "usd": 0.5267
+      },
+      "desk": {
+        "calls": 5,
+        "in": 39386,
+        "read": 54668,
+        "out": 14405,
+        "usd": 0.496
+      },
+      "critic": {
+        "calls": 2,
+        "in": 38612,
+        "read": 0,
+        "out": 5758,
+        "usd": 0.2697
+      }
+    }
+  },
+  "log": [
+    "[07:54:23] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:54:37] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1063 in=9370 read=0 out=1407 attempt=1 ms=13177",
+    "[07:54:37] explainer question: ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟ (Absolute poverty line and real versus nominal income); opens on \"معدل الفقر في مصر يرتفع إلى 36.6% في 2023-2024 بعد تضخم قياسي\"",
+    "[07:55:29] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2546 in=22787 read=0 out=6321 attempt=1 ms=51522",
+    "[07:55:29] explainer plan: الفقر يُقاس بما يشتريه المال لا بعدد الجنيهات، وخط الفقر نفسه ثمن سلة من الاحتياجات يرتفع مع الأسعار، فقد يتجاوز الخط شخصاً ثبت راتبه، بل شخصاً تضاعف راتبه.",
+    "[07:55:29]   plan step 1: الراتب رقم بالجنيه، أما الحكم على شخص بأنه فقير فيقوم على مقارنة ما ينفقه بحد معلوم. → ما الحد الذي يُعدّ الشخص تحته فقيراً؟",
+    "[07:55:29]   plan step 2: هذا الحد ثمن سلة، فهو يصعد كلما غلت محتوياتها، حتى لو لم يتغير شيء في راتب أحد. → كم كان ينبغي أن يزيد الدخل كي يبقى صاحبه فوق الخط؟",
+    "[07:55:29]   plan step 3: الخط ارتفع إلى نحو 2.5 مثل ما كان عليه، ومع ذلك لم يصبح معظم المصريين فقراء. → من الذي عبر الخط إذن، ومن بقي فوقه؟",
+    "[07:55:29]   plan leaves out: أثر الدعم الحكومي الذي خفض المعدل بنحو 10 نقاط مئوية، والمعدل المقدّر من دونه 46.9%: سؤال آخر عن السياسة لا عن آلية العب",
+    "[07:55:29]   plan leaves out: برنامج «تكافل وكرامة» ونسبة 70% من مستفيديه في أفقر الشرائح",
+    "[07:55:29]   plan leaves out: تقليص دعم الوقود والكهرباء، وإحلال النقد محل الدعم الغذائي العيني بحلول منتصف 2027",
+    "[07:55:29]   plan leaves out: قرض صندوق النقد الدولي الموسع إلى 8 مليارات دولار ونقص العملة الصعبة: من خلفية التضخم، ولا يحتاج إليها الجواب",
+    "[07:55:29]   plan leaves out: الفقر متعدد الأبعاد 23.8% مقابل 21.3%: مقياس مختلف يربك القارئ",
+    "[07:55:29]   plan leaves out: الفقر بحسب حجم الأسرة، 77.4% لتسعة أفراد فأكثر و8.4% لفرد إلى ثلاثة: يفسر من هو الفقير، لا كيف صار فقيراً والراتب ثابت",
+    "[07:55:29]   plan leaves out: حصة الطعام والشراب من الإنفاق 40.2% صعوداً من 31.1%، و49.8% لدى الشريحة الأقل إنفاقاً: مغرية لأنها تظهر ضيق الميزانيات، ",
+    "[07:55:29]   plan leaves out: متوسط دخل الأسرة 136.5 ألف جنيه وإنفاقها 132.6 ألف جنيه، وفارق الريف والحضر والصرف الصحي: متوسطات للأسرة لا تُقارن بخط م",
+    "[07:55:29]   plan leaves out: موعد إعلان نتائج بحث 2025-2026 في النصف الثاني من 2027",
+    "[07:56:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3097 in=12909 read=18248 out=5957 attempt=1 ms=44955",
+    "[07:56:16] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3439 read=0 out=94 attempt=1 ms=1585",
+    "[07:56:17] data chart: inflation trend EGY (Egypt's inflation surge is what pushed the poverty line from 857 to at least about 2,130 pounds, dropping people with unchanged pay below it.)",
+    "[07:56:41] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1057 in=19648 read=0 out=3414 attempt=1 ms=23860",
+    "[07:56:41] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[07:56:41] desk \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\": rewrote body",
+    "[07:56:41] checks explainer \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\": 499 words, 1 issues, 1 warnings",
+    "[07:57:07] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2000 in=18653 read=0 out=3352 attempt=1 ms=25976",
+    "[07:57:07] critic explainer: revise score=8 issues=5",
+    "[07:57:07]   · أرقام لا تظهر في المصادر: 1000, 100. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[07:57:07]   · مقارنة ناقصة: «ولهذا جاء صعود معدل الفقر أبطأ كثيراً من صعود الخط، فقد كان المعدل 29.7% في 2019-2020». تعطي الجملة نقطة البداية وحدها، ثم تنتقل التالية إلى أساس",
+    "[07:57:07]   · قفزة: «وبهذا المقياس، كان على من وقف عند الخط تماماً في 2019-2020 أن يرفع دخله إلى نحو 2.5 مثل». تعود الإشارة إلى الدخل الحقيقي الذي عرّفته الفقرة السابقة بقسمة",
+    "[07:57:07]   · خاتمة ناقصة: تجيب الفقرة الأخيرة «يصير فقيراً إذن من لم ينقص راتبه…» عن السؤال بالكلام، لكنها تعيد مثال صاحب الألف جنيه ولا تستعمل نتيجة المثال المحسوب (2.5 مثل",
+    "[07:57:45] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2455 in=15128 read=18248 out=5477 attempt=1 ms=38607",
+    "[07:58:09] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=972 in=5919 read=13667 out=3296 attempt=1 ms=24099",
+    "[07:58:24] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=407 in=4084 read=13667 out=2031 attempt=1 ms=14595",
+    "[07:58:24] desk: body accepted on the second try",
+    "[07:58:24] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[07:58:24] desk \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\": rewrote body",
+    "[07:58:44] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1595 in=19959 read=0 out=2406 attempt=1 ms=20429",
+    "[07:58:44] critic (second pass) explainer: revise score=8",
+    "[07:59:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=653 in=15776 read=18248 out=3403 attempt=1 ms=23013",
+    "[07:59:35] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1477 in=5815 read=13667 out=3788 attempt=1 ms=27577",
+    "[07:59:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=262 in=3920 read=13667 out=1876 attempt=1 ms=12991",
+    "[07:59:48] desk: body accepted on the second try",
+    "[07:59:48] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[07:59:48] desk \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\": rewrote subtitle, body",
+    "[07:59:48] mended explainer \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\": the second pass's 3 finding(s) sent back once more",
+    "[07:59:48] published explainer \"ارتفع الفقر في مصر إلى 36.6%، فكيف يصير فقيراً من لم ينقص راتبه؟\" -> egypt-poverty-line-real-income-explained-daeea4"
+  ]
+}
