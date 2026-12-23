@@ -21776,6 +21776,38 @@
           "noted": []
         }
       ]
+    },
+    "saudi-energy-sites-drones-missile-warning-deal-3e99be": {
+      "at": "2026-12-23T01:43:36.242Z",
+      "title": "منشآت الطاقة السعودية تحتاج إلى صدّ المسيّرات قبل أقمار الإنذار من الصواريخ",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 37,
+            "checked": 37,
+            "supported": 26,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 11,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 3,
+            "impossible": 0
+          }
+        }
+      ]
     }
   },
   "held": [
