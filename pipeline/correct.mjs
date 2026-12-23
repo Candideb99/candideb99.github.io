@@ -99,7 +99,14 @@ async function sourcesOf(story, slug) {
 }
 
 const report = { startedAt: new Date().toISOString(), dryRun: DRY, items: [] };
+/** Set when the model refuses the newsroom itself (its allowance, its login): no further call is made this run. */
+let refused = "";
 for (const { slug, issue } of items) {
+  // Not a failed correction: nothing was tried. The second look sends the story again when the model answers.
+  if (refused) {
+    report.items.push({ slug, issue, outcome: "deferred", error: refused });
+    continue;
+  }
   const file = path.join(ARTICLES_DIR, `${slug}.md`);
   let raw;
   try {
@@ -155,6 +162,14 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
       },
     }));
   } catch (error) {
+    // The plan's allowance spent or its login refused is no fault of the story's: counted as a failed correction, two
+    // such hours used up both of its tries and its proved error stayed in print for good (Codex, 2026-12-22).
+    if (error.meta?.quota || error.meta?.status === 401) {
+      refused = String(error.message).split("\n").pop().slice(0, 200);
+      log(`${slug}: deferred, the ${error.meta?.quota ? "model's allowance is spent" : "model refused the newsroom's login"} (${refused})`);
+      report.items.push({ slug, issue, outcome: "deferred", error: refused });
+      continue;
+    }
     log(`${slug}: failed (${String(error.message).split("\n")[0]})`);
     report.items.push({ slug, issue, outcome: "failed", error: String(error.message).slice(0, 200) });
     continue;
@@ -172,9 +187,25 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
   // Code holds the correction to what a correction is.
   const problems = [];
   const text = (d) => [...FIELDS.map((f) => d[f]), ...d.keyFacts.map((k) => `${k.label} ${k.value}`)].join("\n");
+  // The visuals: taken away, a table retitled, or left alone; never redrawn here. A title sent back as it was is no
+  // change: made into a new object, it was reported «corrected» with nothing corrected (Codex, 2026-12-22).
+  const nextVisuals = { ...visuals };
+  for (const key of ["table", "chart"]) {
+    if (!(key in answer) || !visuals[key]) continue;
+    if (answer[key] === null) nextVisuals[key] = null;
+    else if (key === "table" && answer.table && typeof answer.table.title === "string" && JSON.stringify(answer.table.columns) === JSON.stringify(visuals.table.columns) && JSON.stringify(answer.table.rows) === JSON.stringify(visuals.table.rows)) {
+      const title = fixNames(answer.table.title.trim());
+      if (title && title !== String(visuals.table.title ?? "").trim()) nextVisuals.table = { ...visuals.table, title };
+    }
+  }
   const had = new Set(numbersOf(text(before)));
   const added = [...new Set(numbersOf(text(after)).filter((n) => !had.has(n)))];
-  const ungrounded = added.length ? ungroundedNumbers(added.join(" "), [...sources.map((s) => `${s.title}\n${s.text}`), issue]) : [];
+  // The note and a table's new title are printed too: a figure there is held to the same sources, the report and what the
+  // story itself said (the note names the old figure). Neither was read until 2026-12-22 (Codex).
+  const printed = numbersOf([LANGUAGE || WHY ? "" : note, nextVisuals.table !== visuals.table ? nextVisuals.table?.title : ""].join("\n"));
+  const known = new Set([...had, ...numbersOf([visuals.table?.title, ...(visuals.table?.rows ?? []).flat()].join("\n"))]);
+  const held = [...new Set([...added, ...printed.filter((n) => !known.has(n))])];
+  const ungrounded = held.length ? ungroundedNumbers(held.join(" "), [...sources.map((s) => `${s.title}\n${s.text}`), issue]) : [];
   if (ungrounded.length) problems.push(`figures neither in the sources nor in the report: ${ungrounded.join(", ")}`);
   const heads = (t) => (String(t).match(/^## .*$/gm) ?? []).length;
   if (TRIMMING ? heads(after.body) > heads(before.body) : heads(before.body) !== heads(after.body)) problems.push("the subheads changed");
@@ -186,13 +217,6 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
     const words = after.whyItMatters.split(/\s+/).filter(Boolean).length;
     if (words < 25 || words > 110 || arabicRatio(after.whyItMatters) < 0.85) problems.push(`the new «لماذا يهمّ» is not a box (${words} words)`);
     if (/^(?:و|ف)?(?:يعكس|تعكس|يمثل|تمثل|يُمثّل|يُعدّ|يعد|تعد|تُعد|يُعد)(?![؀-ۿ])/.test(after.whyItMatters)) problems.push("the new «لماذا يهمّ» opens with «يعكس/يمثل/يُعدّ»");
-  }
-  // The visuals: taken away, a table retitled, or left alone; never redrawn here.
-  const nextVisuals = { ...visuals };
-  for (const key of ["table", "chart"]) {
-    if (!(key in answer) || !visuals[key]) continue;
-    if (answer[key] === null) nextVisuals[key] = null;
-    else if (key === "table" && answer.table && typeof answer.table.title === "string" && JSON.stringify(answer.table.columns) === JSON.stringify(visuals.table.columns) && JSON.stringify(answer.table.rows) === JSON.stringify(visuals.table.rows)) nextVisuals.table = { ...visuals.table, title: fixNames(answer.table.title.trim()) };
   }
   if (WHY && (nextVisuals.table !== visuals.table || nextVisuals.chart !== visuals.chart)) problems.push("a rewrite of «لماذا يهمّ» touched the table or the chart");
   // A language fix moves no figure and touches only the sentences the slip stands in.
@@ -209,6 +233,12 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
   const was = sentencesOf(text(before));
   const now = new Set(sentencesOf(text(after)));
   const changed = was.filter((s) => !now.has(s)).length;
+  // Sentences that were not there: a changed one gives one, and a correction may split it. Counting only the sentences
+  // that went, a language fix could add an invented one with no note and no stamp (Codex, 2026-12-22). Of the 182
+  // corrections kept in the run reports, none brought in more than two beyond those it changed.
+  const kept = new Set(was);
+  const fresh = [...now].filter((s) => !kept.has(s)).length;
+  if (fresh > changed + (LANGUAGE ? 0 : 2)) problems.push(`${fresh - changed} sentence(s) added: more than a ${LANGUAGE ? "language fix" : "correction"} needs`);
   if (changed > (LANGUAGE ? 3 : Math.max(8, Math.ceil(was.length * MAX_CHANGE)))) problems.push(`${changed} of ${was.length} sentences changed: more than a ${LANGUAGE ? "language fix" : "correction"} needs`);
 
   const diff = FIELDS.filter((f) => before[f].trim() !== after[f].trim());
@@ -243,4 +273,4 @@ await mkdir(runs, { recursive: true });
 // `--report=<path>`: the second look (recheck.mjs) names the report so it can read each story's outcome back.
 const out = option("report") || path.join(runs, `corrections-${report.startedAt.replace(/[:.]/g, "-")}.json`);
 await writeFile(out, JSON.stringify(report, null, 2));
-log(`done: ${report.items.filter((i) => i.outcome === "corrected").length} corrected, ${report.items.filter((i) => i.outcome === "stands").length} stand, ${report.items.filter((i) => i.outcome === "refused" || i.outcome === "failed").length} refused or failed${DRY ? " (dry run)" : ""}; report ${path.relative(process.cwd(), out)}`);
+log(`done: ${report.items.filter((i) => i.outcome === "corrected").length} corrected, ${report.items.filter((i) => i.outcome === "stands").length} stand, ${report.items.filter((i) => i.outcome === "refused" || i.outcome === "failed").length} refused or failed${refused ? `, ${report.items.filter((i) => i.outcome === "deferred").length} deferred` : ""}${DRY ? " (dry run)" : ""}; report ${path.relative(process.cwd(), out)}`);

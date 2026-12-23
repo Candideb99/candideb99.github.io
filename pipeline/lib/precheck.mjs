@@ -407,4 +407,34 @@ export async function precheck({ draft, sources, log = () => {}, validate = null
   }
 }
 
+/**
+ * How many proved errors a story's rounds found, each once: the first reading's, and those a later one found that no
+ * reading before it had (an error the repair left is found again, on the same words of the source). The week's figures
+ * counted the first reading alone (Codex, 2026-12-22).
+ */
+export function errorsFound(rounds = []) {
+  const seen = new Set();
+  let n = 0;
+  for (const [i, round] of (rounds ?? []).entries()) {
+    const keys = (round.found ?? []).map((f) => `${f.class}|${String(f.quote || f.sentence || "").replace(/\s+/g, " ").trim()}`);
+    n += i === 0 ? keys.length : keys.filter((k) => !seen.has(k)).length;
+    for (const k of keys) seen.add(k);
+  }
+  return n;
+}
+
+/**
+ * A correction the second look read again, as the week's figures count it: "clean" (it reads clean), "stuck" (an error
+ * is left in what it wrote, or the new one found was not corrected) or "unread": put right a second time, or waiting
+ * to be, and not read since. A second correction had counted as read clean though nothing read it (Codex, 2026-12-22).
+ */
+export function correctionState(entry) {
+  const v = entry?.verified;
+  if (!v || v.error) return "unread";
+  if (v.resolved === false) return "stuck";
+  if (!v.newFound?.length) return "clean";
+  if (["corrected", "deferred", undefined, null].includes(v.secondCorrection)) return "unread";
+  return v.secondCorrection === "stands" ? "clean" : "stuck";
+}
+
 export { writeJsonAtomic };

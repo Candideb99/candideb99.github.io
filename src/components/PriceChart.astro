@@ -8,7 +8,7 @@
  * below, so a period chosen by the reader draws as the build would have drawn it. With no script the page shows the
  * longest period, its figures and the table of closes.
  */
-import { priceChart, periodsFor, closesDaily } from "@lib/price-chart.mjs";
+import { priceChart, periodsOf, closesDaily } from "@lib/price-chart.mjs";
 import { formatShortDate, formatDate } from "@lib/format";
 import type { Quote } from "@lib/markets";
 
@@ -18,7 +18,8 @@ interface Props {
 const { quote: q } = Astro.props;
 const closes = (q.history ?? []).filter((p) => Number.isFinite(p.c) && /^\d{4}-\d{2}-\d{2}$/.test(p.d));
 // A market that closes every day counts its periods in days (bitcoin's month is 30 closes, not 22).
-const periods = periodsFor(closes.length, closesDaily(q));
+// Each is measured on the record's own dates: one with a hole in it covers fewer periods than its count says.
+const periods = periodsOf(closes, closesDaily(q));
 // The longest period opens the page: the history is what the page is for.
 const open = periods[periods.length - 1];
 const shown = closes.slice(-open.sessions);
@@ -46,7 +47,8 @@ const data = JSON.stringify({
   decimals: q.decimals,
   suffix,
   abs: q.changeMode === "abs",
-  periods: periods.map((p) => ({ id: p.id, sessions: p.sessions, name: nameOf(p.sessions) })),
+  // `days`: how long each really lasts, for the built site's check (interactiveFaults(), scripts/site-furniture.mjs).
+  periods: periods.map((p) => ({ id: p.id, sessions: p.sessions, days: Math.round((Date.parse(closes[closes.length - 1].d) - Date.parse(closes[closes.length - p.sessions].d)) / 864e5), name: nameOf(p.sessions) })),
 });
 ---
 

@@ -154,8 +154,11 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     // number up to 31 passed as a day or a small count (a chart of 12% and 27% beside a source saying 40%, 2026-11-22).
     const values = draft.chart.series.flatMap((s) => s.values).join(" ");
     const bad = grounded ? [...new Set([...ungroundedNumbers(chartNumbers, sourceTexts, { ignoreYears: false }), ...ungroundedNumbers(values, sourceTexts, { ignoreYears: false, everyFigure: true })])] : [];
-    if (bad.length || !grounded) {
-      warnings.push(`chart dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
+    // The figure and its direction: «29.7» was found for a chart's −29.7 whichever way the source had it, since a number
+    // is read without its sign (Codex, 2026-12-22).
+    const turned = grounded && !bad.length ? wrongSigns(draft.chart, sourceTexts) : [];
+    if (bad.length || turned.length || !grounded) {
+      warnings.push(`chart dropped: ${!grounded ? "explainers carry no source data" : bad.length ? `ungrounded values ${bad.join(", ")}` : `values whose sign no source bears out ${turned.join(", ")}`}`);
       draft.chart = null;
     }
   }
@@ -205,7 +208,10 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   }
   if (draft.table) {
     const tableNumbers = [draft.table.title, ...draft.table.columns, ...draft.table.rows.flat()].join(" ");
-    const bad = grounded ? ungroundedNumbers(tableNumbers, sourceTexts, { ignoreYears: false }) : [];
+    // The cells that are a figure and nothing else, none of them trivial, as a chart's values are: beside its unit's
+    // column a bare 12 or 27 passed for a day or a small count (Codex, 2026-12-22). The row's own label and a column of
+    // days, ranks or years are read with the rest, as before.
+    const bad = grounded ? [...new Set([...ungroundedNumbers(tableNumbers, sourceTexts, { ignoreYears: false }), ...ungroundedNumbers(figureCells(draft.table).join(" "), sourceTexts, { ignoreYears: false, everyFigure: true }).filter((n) => !["1", "2"].includes(n) && !sourceTexts.some((t) => COUNT_WORDS[n]?.test(t)))])] : [];
     if (bad.length || !grounded) {
       warnings.push(`table dropped: ${grounded ? `ungrounded values ${bad.join(", ")}` : "explainers carry no source data"}`);
       draft.table = null;
@@ -649,8 +655,8 @@ Return JSON:
       const inner = unwrap(d);
       if (!inner) throw new Error("verdict missing");
       criticScore(inner.score);
-      const verdict = String(inner.verdict ?? inner.decision ?? inner.result ?? "").toLowerCase();
-      if (!["publish", "revise", "reject"].includes(verdict) && !Number.isFinite(Number(inner.score))) throw new Error("verdict missing");
+      // A verdict in words of its own is asked for again, never read from the score.
+      if (criticVerdict(inner) === null) throw new Error('verdict must be exactly "publish", "revise" or "reject"');
       if (news) validateReaderCheck(inner.reader_check);
     },
   });
@@ -667,6 +673,69 @@ function validateReaderCheck(check) {
   }
 }
 
+/** A cell that is a figure and nothing else («27»، «+4.2%»، «(1.5)»); a header whose column holds days, ranks or years. */
+const FIGURE_CELL = /^[+\-−–(]?\s*[$€£¥]?\d[\d.,]*\s*[%٪]?\)?$/;
+const NO_FIGURES = /^(?:ال)?(?:(?:تاريخ|موعد|مرتبة|ترتيب|مركز)(?=\s|$)|(?:يوم|سنة|عام|شهر|رقم)$)/;
+/** The small counts as the sources say them in words («ثلاث ناقلات»، «ranked third»): a cell of 3 stands on either. One and two are not asked for: Arabic writes them inside the noun («بحّارين»). */
+const COUNT_WORDS = [null, null, null, "ثلاث|ثالث|three|third", "أربع|رابع|four", "خمس|خامس|five|fifth", "ست|سادس|six", "سبع|سابع|seven", "ثمان|ثامن|eight", "تسع|تاسع|nine|ninth", "عشر|عاشر|ten", "أحد عشر|إحدى عشرة|حادي عشر|eleven", "اثن\\S* عشر|ثاني عشر|twel"]
+  .map((w) => w && new RegExp(`(?<![\\p{L}])[وفبلك]?(?:ال|لل)?(?:${w})`, "iu"));
+/** A table's cells that are bare figures, its first column (the rows' names) left out. */
+export function figureCells(table) {
+  const named = (table?.columns ?? []).map((c) => NO_FIGURES.test(String(c ?? "").trim()));
+  return (table?.rows ?? []).flatMap((row) => row.filter((cell, i) => i > 0 && !named[i] && FIGURE_CELL.test(normalizeDigits(String(cell ?? "").trim()).replace(/٫/g, ".").replace(/٬/g, ","))).map(String));
+}
+
+/** Words of falling and of rising, in the languages the sources come in; the Arabic is read without its vowel marks. */
+const DOWNWARD = /\b(?:f[ae]ll|fallen|falling|drop|declin|decreas|down|los[est]|deficit|shortfall|gap|shr[aiu]nk|contract|slip|slid|plung|plummet|tumbl|crash|collaps|lower|cut|reduc|negative|minus|below|less|outflow|sell|sold|slump|retreat|eas(?:ed|es|ing)|s[aiu]nk|dip|shed|weak|worse|off\s+\d|baiss|recul|chut|d[ée]ficit|perte|düş|gerile|azal|kayb|zarar|açı[kğ]|küçül|ca[yií]|queda|baj[óa]|perd|turun|sank|fiel|rückgang|verlust|gesunken|cal[oa])|сниз|упал|паден|сокра|потер|убыт|дефицит|تراجع|نخفض|نخفاض|هبط|هبوط|خسر|خسار|خسائر|عجز|نكمش|نكماش|سالب|سلبي|أقل|أدنى|أضعف|ضعف|نزول|نزل|تدن|تقلص|قلص|ناقص|خفض|بيع|تخارج|نزوح|هوى|يهوي|هوت|تهاو|انهار|ينهار|انهيار|فجوة|تباطؤ|تباطأ|فقد|کاهش|افت/i;
+const UPWARD = /\b(?:rose|ris(?:e|es|en|ing)|gr[eo]w|up|gain|increas|jump|surg|soar|climb|higher|advanc|rall(?:y|ied)|expan|added|accelerat|hausse|augment|progress|croiss|artt?[ıiı]|yüksel|büyü|sub[ei]|crec|aument|naik)|рост|вырос|увелич|ارتفع|رتفاع|يرتفع|صعد|صعود|زاد|زياد|يزيد|نما|نمو|قفز|كسب|مكاسب|تسارع|توسع|افزایش|رشد/i;
+/**
+ * A chart's values whose direction the sources deny: one below zero where every source that prints the figure says it
+ * rose, and one above zero where every source prints it with a minus and the chart does not call itself a fall. A figure
+ * the sources give no direction for is not judged: a list whose verb stands far off, a table, a language this does not
+ * read. Read the other way round (no word of falling, so a wrong sign), it refused true falls, and Eurostat's «Romania
+ * (7.0%)» and «Egypt – 4.7%» as negatives (a review of the fix, 2026-12-23).
+ */
+export function wrongSigns(chart, sources) {
+  const plain = (s) => normalizeDigits(String(s ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(/[\u064B-\u0652\u0640]/g, "");
+  const sentences = sources.flatMap((s) => plain(s).split(/(?<=[.!?؟;؛])\s+|\n+/));
+  const named = DOWNWARD.test(plain([chart.title, chart.unit, ...chart.categories, ...chart.series.map((s) => s.name)].join(" ")));
+  const percent = /[%٪]/.test(String(chart.unit ?? ""));
+  const bad = [];
+  for (const v of chart.series.flatMap((s) => s.values)) {
+    if (!Number.isFinite(v) || v === 0) continue;
+    const size = Math.abs(v);
+    const places = (String(size).split(".")[1] ?? "").length;
+    const seen = { minus: 0, falls: 0, rises: 0, unsaid: 0 };
+    for (const t of sentences) for (const m of t.matchAll(/\d[\d,]*(?:\.\d+)?/g)) {
+      const n = Number(m[0].replace(/,/g, ""));
+      // A rounding is taken with its decimals only: 1.9 is no evidence about a whole 2.
+      if (n !== size && !(places && Number(n.toFixed(places)) === size)) continue;
+      const before = t.slice(0, m.index);
+      const after = t.slice(m.index + m[0].length);
+      // A percentage is looked for among percentages: a day of the month had stood for a share's 2%.
+      if (percent && !/^\)?\s?(?:[%٪]|في المئة|في المائة|بالمئة|بالمائة|per ?cent|percentage|pct|pour cent|نقط|point)/i.test(after)) continue;
+      // A minus touches its figure and follows no other («3 -5%» is a range, «Egypt – 4.7%» a dash).
+      if (/(?:^|[\s(:،,«"|])[-−–‑][$€£¥]?$/u.test(before) && !/[\d%٪]\s*[-−–‑][$€£¥]?$/u.test(before)) seen.minus += 1;
+      else if (DOWNWARD.test(t)) seen.falls += 1;
+      else if (UPWARD.test(t) && !/\([$€£¥]?$/.test(before)) seen.rises += 1;
+      else seen.unsaid += 1;
+    }
+    if (v < 0 ? seen.rises && !seen.minus && !seen.falls && !seen.unsaid : seen.minus && !seen.falls && !seen.rises && !seen.unsaid && !named) bad.push(String(v));
+  }
+  return [...new Set(bad)];
+}
+
+/**
+ * The critic's verdict in its own word, whatever its case, spacing or punctuation ("reject ", "Rejected.", "revision").
+ * "" when it gave none (the score decides, as before) and null when what it said is no verdict: read with its space on,
+ * «"reject "» beside a score of 8 had come out as "publish" (Codex, 2026-12-22).
+ */
+export function criticVerdict(data) {
+  const said = String(data?.verdict ?? data?.decision ?? data?.result ?? "").toLowerCase().replace(/[^\p{L}]+/gu, " ").trim();
+  if (!said) return "";
+  return { publish: "publish", published: "publish", revise: "revise", revised: "revise", revision: "revise", reject: "reject", rejected: "reject", rejection: "reject" }[said] ?? null;
+}
+
 function criticScore(value) {
   const score = Number(value);
   if (!["number", "string"].includes(typeof value) || String(value).trim() === "" || !Number.isFinite(score) || score < 0 || score > 10) throw new Error("critic score must be a number from 0 to 10");
@@ -677,8 +746,10 @@ function criticScore(value) {
 export function normalizeCritique(data, { news = false, model } = {}) {
   if (news) validateReaderCheck(data.reader_check);
   const score = criticScore(data.score);
-  let verdict = String(data.verdict ?? data.decision ?? data.result ?? "").toLowerCase();
-  if (!["publish", "revise", "reject"].includes(verdict)) verdict = score >= 7 ? "publish" : score >= 4 ? "revise" : "reject";
+  let verdict = criticVerdict(data);
+  // No verdict: the score's. A word that is none (critique() asks again, so only a caller of its own gets here) is never
+  // a yes.
+  if (!verdict) verdict = score >= 7 && verdict === "" ? "publish" : score >= 4 ? "revise" : "reject";
   const readerIssues = news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "revise").map(([, observation]) => `${observation.evidence} — ${observation.repair}`) : [];
   if (readerIssues.length && verdict === "publish") verdict = "revise";
   // A repair the critic wrote beside "clear" is advice it thought too small to hold the story for, and it was dropped:

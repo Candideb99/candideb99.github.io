@@ -31,6 +31,7 @@ import YAML from "yaml";
 import { PHOTO_SEARCHES, ROUND_CLOSED, checkCommons, checkPages, commonsTitle, confirmLoss, issuesToClose, renamedUrl, silentFeeds, standingStories } from "../pipeline/lib/health.mjs";
 import { sharedPhotos } from "../pipeline/lib/photo-key.mjs";
 import { ISSUE_MARK, accountRefused, lastAsked, refusalText, refusalTitle, refusingProvider } from "../pipeline/lib/refusals.mjs";
+import { unfinished } from "../pipeline/lib/second-look.mjs";
 import { quietHours, readReports } from "./news-clock.mjs";
 
 const DAY = 86_400_000;
@@ -304,7 +305,7 @@ if (!OFFLINE && builds && site?.url && newest) {
 // owner's to see: one issue lists them, opened once while it stays open (2026-09-26, the owner: "escalate only
 // unresolved consequential issues ... do not repeatedly notify me about the same unresolved item").
 const ledgerNow = readJson(path.join("pipeline", "state", "factcheck.json"))?.stories ?? {};
-const stuckCorrections = Object.entries(ledgerNow).filter(([, e]) => (["refused", "correction-failed"].includes(e.outcome) && (e.correctionAttempts ?? 1) >= 2) || e.verified?.resolved === false);
+const stuckCorrections = Object.entries(ledgerNow).filter(([, e]) => (["refused", "correction-failed"].includes(e.outcome) && (e.correctionAttempts ?? 1) >= 2) || e.verified?.resolved === false || (unfinished(e) && (e.again ?? 0) >= 1 && e.verified.secondCorrection !== "deferred"));
 const correctionsTitle = "خازندار: published stories with a proved error the corrections desk could not fix";
 const correctionsText = (list) =>
   `The second look proved an error in these published stories against their own sources, and the corrections desk could not correct it in two tries (or its correction left the error standing). Each is listed in pipeline/state/factcheck.json with the source sentence; correct it with \`node pipeline/correct.mjs --slug=… --issue="…"\`, or close this issue if the story stands (a story listed in an issue closed by hand is not raised again):\n\n${list.map(([slug, e]) => `- ${slug}: ${e.problems?.join("; ") || e.reason || (e.verified?.remaining ?? []).map((r) => `[${r.class}] ${String(r.sentence).slice(0, 120)}`).join("; ") || e.outcome}`).join("\n")}`;

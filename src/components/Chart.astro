@@ -54,7 +54,10 @@ function fmt(v: number): string {
   // A true minus, as the rest of the site prints a fall («−0.1%» in «الأرقام» beside the chart), never a hyphen.
   return v.toLocaleString("en-US", { maximumFractionDigits: decimals }).replace(/^-/, "−");
 }
-const label = (v: number) => `${fmt(v)}${unit === "%" ? "%" : unit ? ` ${unit}` : ""}`;
+/** The value as the story gives it. The marks are rounded to be read at a glance; the data table and the note over a mark
+ * are where the reader looks a figure up, and they printed the rounding too: 22.25 as 22.3 (Codex, 2026-12-22). */
+const exact = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 5 }).replace(/^-/, "−");
+const label = (v: number) => `${exact(v)}${unit === "%" ? "%" : unit ? ` ${unit}` : ""}`;
 /** A value printed on its mark: the number, with the sign of a percentage; any other unit is under the title. */
 const markValue = (v: number) => `${fmt(v)}${unit === "%" ? "%" : ""}`;
 

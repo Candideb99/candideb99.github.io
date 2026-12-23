@@ -23,7 +23,7 @@ import { validateCodexAuth } from "../pipeline/lib/codex-cloud.mjs";
 import { readQuotaState, refreshAccountUsage } from "../pipeline/lib/codex-pool.mjs";
 import { NEWSROOM_FILES, changedSince, commitSteps, gitStatus, snapshot, undoChanges } from "./desk-git.mjs";
 import { chatRoute } from "./desk-chat.mjs";
-import { applySettings, jobProgress, newsLine, progressLines, runProgram, setPaused, siteFilesOf, siteLight, withSections } from "./desk-lib.mjs";
+import { DESK_ACTIONS, applySettings, deskLock, frontPlaces, jobProgress, newsLine, progressLines, runProgram, setPaused, siteFilesOf, siteLight, withSections } from "./desk-lib.mjs";
 import { PACES, paceName } from "../pipeline/lib/pace.mjs";
 import { GAP, PIECES } from "./news-clock.mjs";
 
@@ -369,15 +369,20 @@ async function latestRun() {
   }
 }
 /**
- * Where each live story sits, by the same arithmetic as src/pages/index.astro and src/lib/articles.ts (pickLead), module
- * by module, each taking only what no module above it placed: the lead (the newest story featured within 48 hours of
+ * Where each live story sits: as the live front page prints it (`front`, from frontPlaces()), and until that page has
+ * been read, or when it does not answer, by the front's own arithmetic for its first screen (src/pages/index.astro and
+ * src/lib/articles.ts pickLead), module by module, each taking only what no module above it placed: the lead (the newest story featured within 48 hours of
  * `featuredAt`, else the strongest full story: importance − hours/12 + 1.5 for a photo); the cover (the lead and the four
- * strongest of the freshest twelve, no short story); the three readings beside it; the two secondary cards; the seven of
- * «الأخبار في سطور»; the top stories' list (the four strongest of three days, no short story). Until 2026-10-31 it still
- * placed short stories on the cover and called the next five "the ticker", which the front dropped on 2026-10-19. The
- * front's rule that one event appears once (repeatedEvents) is not repeated here.
+ * strongest of the freshest twelve, no short story); the three readings beside it; the two secondary cards; the eleven of
+ * «الأخبار في سطور». The front's rule that one event appears once (repeatedEvents) is not repeated here.
  */
-function placeOnFront(live) {
+function placeOnFront(live, front = null) {
+  if (front) {
+    // The front always prints the newest news, so a story newer than all of its own has not reached the live site yet.
+    const newest = live.filter((a) => a.kind === "news" && front.has(a.slug)).reduce((n, a) => Math.max(n, Date.parse(a.publishedAt)), 0);
+    for (const a of live) a.where = front.get(a.slug) ?? (a.kind !== "news" ? "hub" : newest && Date.parse(a.publishedAt) > newest ? "new" : "section");
+    return live;
+  }
   const now = Date.now();
   const hours = (a) => (now - Date.parse(a.publishedAt)) / 36e5;
   const all = live.filter((a) => a.kind === "news").sort((x, y) => Date.parse(y.publishedAt) - Date.parse(x.publishedAt));
@@ -405,9 +410,24 @@ function placeOnFront(live) {
   const freshIdea = hub(["idea"]).find((a) => hours(a) < 48);
   put([...hub(["weekly", "analysis"]).slice(0, 1), ...(freshIdea ? [freshIdea] : hub(["explainer"]).slice(0, 1)), ...(freshFeature ? [freshFeature] : hub(["paper"]).slice(0, 1))], "reading");
   put(byImp(unplaced(all).filter((a) => a.format !== "short").slice(0, 8)).slice(0, 2), "secondary");
-  put(unplaced(all).slice(0, 7), "digest");
-  put(byImp(unplaced(all).filter((a) => hours(a) < 72 && a.format !== "short")).slice(0, 4), "top list");
+  put(unplaced(all).slice(0, 11), "digest");
   return live;
+}
+/**
+ * The live front page's places, as last read. The desk's state is asked for every few seconds, so it never waits for
+ * the page: what is known is answered, and a reading older than three minutes is taken again behind it.
+ */
+const frontRead = { places: null, at: 0, going: false };
+function frontNow() {
+  if (!frontRead.going && Date.now() - frontRead.at > 180000) {
+    frontRead.going = true;
+    fetch(`${LIVE}/`, { signal: AbortSignal.timeout(12000), headers: { "user-agent": "khazendar-control-room" } })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((html) => { frontRead.places = frontPlaces(html) ?? frontRead.places; })
+      .catch(() => {})
+      .finally(() => { frontRead.at = Date.now(); frontRead.going = false; });
+  }
+  return frontRead.places;
 }
 /** Per section: stories in the last 24 h and 7 days, and the newest one — the answer to "is the whole paper alive?". */
 function coverage(live) {
@@ -1163,6 +1183,8 @@ function commitAndPush(name, paths, message) {
   return runJob(name, "publish", [...commitSteps(paths, message, GIT_ID), ...PUSH]);
 }
 
+/** One action over the desk's files at a time (deskLock(), scripts/desk-lib.mjs). */
+const deskBusy = deskLock();
 const desktop = process.argv.includes("--desktop");
 let writes = 0;
 const server = http.createServer(async (req, res) => {
@@ -1184,9 +1206,14 @@ const server = http.createServer(async (req, res) => {
     res.end(JSON.stringify(o));
   };
   for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value);
+  let holding = false;
   try {
     const refused = doorCheck(req, url);
     if (refused) return text(...refused);
+    if (req.method === "POST" && DESK_ACTIONS.has(url.pathname)) {
+      holding = deskBusy.take(DESK_ACTIONS.get(url.pathname));
+      if (!holding) return text(409, `Still busy with ${deskBusy.holder}. Try again in a moment.`);
+    }
     if (desktop && req.method === "POST") {
       writes++;
       res.once("close", () => { writes--; });
@@ -1220,7 +1247,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === "/api/state") {
       const arts = await allArticles();
-      const live = placeOnFront(arts.filter((a) => !a.isDraft));
+      const live = placeOnFront(arts.filter((a) => !a.isDraft), frontNow());
       return json({
         job: { running: Boolean(job.running), name: job.name, kind: job.kind, startedAt: job.startedAt, exitCode: job.exitCode, finishedAt: job.finishedAt, link: job.running ? job.link : null, progress: job.running ? progressLines(job.log) : [], counts: job.running ? jobProgress(job.log) : null, log: job.log.slice(-400) },
         drafts: arts.filter((a) => a.isDraft),
@@ -1588,6 +1615,8 @@ const server = http.createServer(async (req, res) => {
     if (res.headersSent) return res.end();
     res.writeHead(500);
     res.end(String(error.message));
+  } finally {
+    if (holding) deskBusy.free();
   }
 });
 

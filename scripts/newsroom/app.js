@@ -5,9 +5,10 @@ var deskFetch=window.fetch.bind(window);
 window.fetch=function(u,o){o=o||{};var h=new Headers(o.headers||{});if(new URL(u,location.href).origin===location.origin)h.set('x-khazendar-token',TOKEN);o.headers=h;return deskFetch(u,o).then(function(r){if(r.status===401)reloadOnce();return r})};
 function reloadOnce(){try{if(Date.now()-(+sessionStorage.getItem('desk-reload')||0)<15000)return;sessionStorage.setItem('desk-reload',String(Date.now()))}catch(e){}location.reload()}
 // A link from a story's data opens only a web page: a «javascript:» address would run inside the desk.
-var link=function(u){u=String(u==null?'':u).trim();return /^https?:/i.test(u)?u:'#'};
+// One of our own pages («/articles/…/», as an analysis cites a story) opens on the live site: it had led nowhere.
+var link=function(u){u=String(u==null?'':u).trim();return /^https?:/i.test(u)?u:/^\/[a-z]/i.test(u)?LIVE_URL+u:'#'};
 var KIND={news:'news',explainer:'explainer',idea:'economist’s idea',analysis:'analysis',paper:'paper reading',weekly:'weekly review',feature:'in depth'};
-var WHERE={lead:'Front page · the lead','cover 2':'Front page · cover 2','cover 3':'Front page · cover 3','cover 4':'Front page · cover 4','cover 5':'Front page · cover 5',reading:'Front page · beside the cover',secondary:'Front page · second story',digest:'Front page · الأخبار في سطور','top list':'Front page · top stories',section:'Section page',hub:'Its hub'};
+var WHERE={lead:'Front page · the lead','cover 2':'Front page · cover 2','cover 3':'Front page · cover 3','cover 4':'Front page · cover 4','cover 5':'Front page · cover 5',reading:'Front page · beside the cover',secondary:'Front page · second story',digest:'Front page · الأخبار في سطور',chart:'Front page · chart or figure of the day',numbers:'Front page · بالأرقام',block:'Front page · its section’s block',desks:'Front page · by region','new':'Not on the live site yet','hub block':'Front page · analyses and explainers',section:'Section page',hub:'Its hub'};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var rtl=function(s){return /[\u0600-\u06FF]/.test(s)};
 var post=function(url,body){return fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined})};
@@ -63,13 +64,20 @@ function msgBadge(){var b=document.getElementById('n-msgs');if(!b)return;var see
 // Opening the pane marks what is there as read; the dots stay on the ones that were new until the next visit.
 // A click on the rail shows the pane twice (the click, then the address's change): only the first is an opening.
 var MSG_OPEN=false;
-function openMessages(){if(MSG_OPEN)return;MSG_OPEN=true;MSG_SEEN_AT=msgSeen();if(MSGS&&MSGS.messages&&MSGS.messages.length){try{localStorage.setItem('desk-msgs-seen',MSGS.messages[0].at)}catch(e){}}msgBadge();renderMessages();loadMessages(false)}
+function openMessages(){if(MSG_OPEN)return;MSG_OPEN=true;MSG_SEEN_AT=msgSeen();renderMessages();loadMessages(false)}
+// Read is what was shown: with one subject chosen, a new message under another is not on the screen, and it was marked
+// read with the rest and lost its count and its dot (Codex, 2026-12-22). It stays counted until its subject is shown.
+function msgsShown(){
+  if(!MSGS||!MSGS.messages||!MSGS.messages.length||!document.getElementById('pane-messages').classList.contains('on'))return;
+  var topic=document.getElementById('msgs-topic').value,seen=msgSeen();
+  if(topic&&MSGS.messages.some(function(m){return m.at>seen&&(m.topic||'other')!==topic}))return;
+  if(MSGS.messages[0].at>seen){try{localStorage.setItem('desk-msgs-seen',MSGS.messages[0].at)}catch(e){}}
+}
 function loadMessages(manual){
   if(manual)document.getElementById('msgs-when').textContent='Checking…';
   return fetch('/messages').then(function(r){return r.json()}).then(function(d){
     MSGS=d;
-    if(document.getElementById('pane-messages').classList.contains('on')&&d.messages&&d.messages.length){try{localStorage.setItem('desk-msgs-seen',d.messages[0].at)}catch(e){}}
-    msgBadge();renderMessages();
+    renderMessages();
   }).catch(function(){MSGS={error:'The control room did not answer.'};renderMessages()});
 }
 function msgSetup(d){
@@ -91,6 +99,7 @@ function renderMessages(){
   if(MSGS.error){bar.style.display='flex';document.getElementById('msgs-when').textContent='';setHtml(box,'<p class="empty">'+esc(MSGS.error)+'</p>');return}
   var all=MSGS.messages||[],topic=document.getElementById('msgs-topic').value;
   var list=topic?all.filter(function(m){return (m.topic||'other')===topic}):all;
+  msgsShown();msgBadge();
   bar.style.display='flex';count.style.display=all.length?'':'none';count.textContent=all.length;
   document.getElementById('msgs-when').textContent='Checked '+new Date(MSGS.checkedAt||Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
   setHtml(box,list.length?list.map(function(m){
@@ -206,11 +215,16 @@ async function refresh(manual = false) {
 }
 // The cloud's state as last read, kept in this browser: the band shows it, and its Pause or Resume, the moment the desk
 // opens, while GitHub is asked again (that took up to a minute on 2026-12-20, with no button until it came back).
-var CLOUD=null,CLOUD_SET_AT=0,CLOUD_PENDING='';
+var CLOUD=null,CLOUD_SET_AT=0,CLOUD_PENDING='',REVIEW_SHOWN=null;
 try{CLOUD=JSON.parse(localStorage.getItem('desk-cloud')||'null')}catch(e){}
 function cloudStatus(cloud) {
   if (cloud && cloud.known !== false) { CLOUD = cloud; PAUSED = Boolean(cloud.paused); try { localStorage.setItem('desk-cloud', JSON.stringify({ known: true, paused: cloud.paused, review: cloud.review })); } catch (e) {} }
   const known = cloud && cloud.known !== false;
+  // The setting's own box shows the cloud's setting before it can be applied: it opened on «Publish automatically»
+  // whatever the cloud did, and Apply pressed before GitHub had answered sent that (Codex, 2026-12-22). A choice he is
+  // making is left as it is.
+  const review = known ? (cloud.review ? '1' : '0') : '';
+  if (REVIEW_SHOWN !== review) { byId('reviewSel').value = review; REVIEW_SHOWN = review; }
   byId('reviewSel').disabled = byId('apply-review').disabled = !known;
   const paused = known && cloud.paused;
   const label = CLOUD_PENDING || (!known ? 'Unknown' : paused ? 'Paused' : cloud.review ? 'Approval required' : 'Automatic');
@@ -344,7 +358,7 @@ function renderLive(){
   var mEl=document.getElementById('f-month');
   if(mEl&&mEl.options.length<2){LIVE.map(function(a){return a.publishedAt.slice(0,7)}).filter(function(m,i,all){return /^\d{4}-\d\d$/.test(m)&&all.indexOf(m)===i}).sort().reverse().forEach(function(m){var o=document.createElement('option');o.value=m;o.textContent=new Date(m+'-15').toLocaleDateString('en-GB',{month:'long',year:'numeric'});mEl.appendChild(o)})}
   var sec=document.getElementById('f-section').value,kind=document.getElementById('f-kind').value,month=document.getElementById('f-month').value,where=document.getElementById('f-where').value,q=document.getElementById('f-q').value.trim().toLowerCase();
-  var rows=LIVE.filter(function(a){const key = dayKey(new Date(a.publishedAt)); if (filterRange && (key < filterRange.from || key > filterRange.to)) return false; var front=a.where!=='section'&&a.where!=='hub';return (!sec||a.section===sec)&&(!kind||a.kind===kind)&&(!month||a.publishedAt.slice(0,7)===month)&&(!where||(where==='front'?front:!front))&&(!q||(a.title+' '+a.subtitle).toLowerCase().indexOf(q)>=0)});
+  var rows=LIVE.filter(function(a){const key = dayKey(new Date(a.publishedAt)); if (filterRange && (key < filterRange.from || key > filterRange.to)) return false; var front=onFront(a);return (!sec||a.section===sec)&&(!kind||a.kind===kind)&&(!month||a.publishedAt.slice(0,7)===month)&&(!where||(where==='front'?front:!front))&&(!q||(a.title+' '+a.subtitle).toLowerCase().indexOf(q)>=0)});
   document.getElementById('f-count').textContent=rows.length===LIVE.length?LIVE.length+' stories':rows.length+' of '+LIVE.length;
   setHtml(document.getElementById('live'),rows.slice(0,SHOWN).map(a => rowHtml(a)).join('') || emptyRow('No stories match these filters.'));
   // The list stopped at 200 rows and said nothing: of 592 stories, 392 could be reached only by a search, and a month
@@ -353,6 +367,7 @@ function renderLive(){
   if(more){more.style.display=left>0?'block':'none';document.getElementById('f-more-note').textContent=left>0?'Showing the newest '+SHOWN+' of '+rows.length+': '+left+' older '+(left===1?'story is':'stories are')+' not listed yet.':''}
 }
 var SHOWN=200;
+function onFront(a){return ['section','hub','new'].indexOf(a.where)===-1}
 function filterLive(){SHOWN=200;renderLive()}
 function showMore(){SHOWN+=200;renderLive()}
 function resetStories() {
@@ -377,7 +392,7 @@ function emptyRow(text) {
   return '<tr><td class="empty" colspan="5">' + esc(text) + '</td></tr>';
 }
 function rowHtml(a,compact=false) {
-  const front = a.where !== 'section' && a.where !== 'hub';
+  const front = onFront(a);
   const writer = String(a.models?.writer || '');
   const section = SECTION[a.section] || a.section;
   const date = fmtStory(a.publishedAt);
@@ -616,8 +631,6 @@ function loadHealth(){var asked=Date.now();fetch('/health').then(function(r){ret
   var effortRow = document.getElementById('effortRow');
   if (effortRow) effortRow.style.display = h.activeProvider === 'claude' ? 'block' : 'none';
 
-  var rs = document.getElementById('reviewSel');
-  if (rs) rs.value = !known ? '' : cloud.review ? '1' : '0';
   var sw = document.getElementById('switches');
   if (sw) {
     sw.innerHTML = (h.site ? dot(h.site.ok, 'The live site', h.site.ok ? 'carries the last synced story checked by this laptop' : h.site.ok === false ? 'does not carry the newest story yet: readers see an older edition' : 'did not answer this laptop') : '') +
@@ -661,19 +674,21 @@ function togglePause(){
   }).catch(function(e){CLOUD_PENDING='';cloudStatus(before);failed(e)});
 }
 function reveal(id){var w=document.getElementById('w_'+id);w.style.display=w.style.display==='none'?'grid':'none';if(w.style.display==='grid')document.getElementById(id).focus()}
-function saveReview(){var n=document.getElementById('reviewsaved');n.textContent='applying…';post('/review?value='+document.getElementById('reviewSel').value).then(function(r){return r.text()}).then(function(t){n.textContent=t;loadHealth()})}
+function saveReview(){var n=document.getElementById('reviewsaved');n.textContent='applying…';post('/review?value='+document.getElementById('reviewSel').value).then(function(r){return r.text()}).then(function(t){n.textContent=t;REVIEW_SHOWN=null;loadHealth()})}
 function saveSettings(btn){var done=busy(btn,'Saving…');var body={contactEmail:contactEmail.value,publisher:publisher.value,adsenseClient:adsenseClient.value,googleSiteVerification:googleSiteVerification.value,private:document.getElementById('private').value==='true',pace:document.getElementById('pace').value};postText('/settings',body).then(function(t){document.getElementById('saved').textContent=t;sayAnswer(t);refresh()}).catch(failed).finally(done)}
 
 // ---- chat
 var thread=document.getElementById('thread');
 function bubble(cls,text){var e=document.getElementById('thread-empty');if(e)e.remove();var d=document.createElement('div');d.className='bub '+cls+(rtl(text)?' rtl':'');d.textContent=text;thread.appendChild(d);thread.scrollTop=thread.scrollHeight;return d}
 function step(text){var d=document.createElement('div');d.className='step';d.textContent='· '+text;thread.appendChild(d);thread.scrollTop=thread.scrollHeight}
-var busy=null;var ce=new EventSource('/chat/events?t='+TOKEN);
+// Not `busy`: that is the function every button calls (above), and this line set it to null as the page loaded, so
+// Publish, Publish all, Discard, Stop, Save settings and Undo each threw at the click (2026-12-23, since 185ec87b).
+var waiting=null;var ce=new EventSource('/chat/events?t='+TOKEN);
 // The box is locked while the chat works and given back when the desk says it is idle, however the work ended: an
 // answer, a refusal, an error, Stop. It was given back only on a finished answer, and stayed locked after anything else.
 function chatLock(on){document.getElementById('send').disabled=on;document.getElementById('msg').disabled=on}
-function chatQuiet(){if(busy){busy.remove();busy=null}}
-ce.onmessage=function(e){var ev=JSON.parse(e.data);if(ev.t==='you')bubble('you',ev.text);if(ev.t==='paper'){chatQuiet();bubble('paper',ev.text)}if(ev.t==='step')step(ev.text);if(ev.t==='busy'){chatQuiet();busy=bubble('paper','…');chatLock(true)}if(ev.t==='error'){chatQuiet();bubble('paper',ev.text)}if(ev.t==='done'){chatQuiet();step(ev.ok===false?'stopped with an error after '+ev.seconds+'s':'finished in '+ev.seconds+'s')}if(ev.t==='idle'){chatQuiet();chatLock(false);if(location.hash==='#chat')document.getElementById('msg').focus()}if(ev.t==='changes')renderChanges(ev.changes)};
+function chatQuiet(){if(waiting){waiting.remove();waiting=null}}
+ce.onmessage=function(e){var ev=JSON.parse(e.data);if(ev.t==='you')bubble('you',ev.text);if(ev.t==='paper'){chatQuiet();bubble('paper',ev.text)}if(ev.t==='step')step(ev.text);if(ev.t==='busy'){chatQuiet();waiting=bubble('paper','…');chatLock(true)}if(ev.t==='error'){chatQuiet();bubble('paper',ev.text)}if(ev.t==='done'){chatQuiet();step(ev.ok===false?'stopped with an error after '+ev.seconds+'s':'finished in '+ev.seconds+'s')}if(ev.t==='idle'){chatQuiet();chatLock(false);if(location.hash==='#chat')document.getElementById('msg').focus()}if(ev.t==='changes')renderChanges(ev.changes)};
 function ask(){var box=document.getElementById('msg');var text=box.value.trim();if(!text)return;box.value='';chatLock(true);post('/chat',{message:text}).then(function(r){if(!r.ok){r.text().then(function(t){say(t,'error')});chatLock(false)}}).catch(function(e){failed(e);chatLock(false)})}
 document.getElementById('msg').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask()}});
 function renderChanges(c){var box=document.getElementById('changes');if(!c||!c.count){box.style.display='none';return}box.style.display='block';var seen={};c.files.forEach(function(f){var k=f.what+' — '+f.how;seen[k]=(seen[k]||0)+1});document.getElementById('changes-body').innerHTML='<ul>'+Object.keys(seen).map(function(k){return '<li>'+esc(k)+(seen[k]>1?' ('+seen[k]+' files)':'')+'</li>'}).join('')+'</ul>'}

@@ -36,7 +36,9 @@ function fail(step, output) {
 
 // 1. Every script parses.
 let t = Date.now();
-const scripts = gateFiles(ROOT).filter((f) => f.endsWith(".mjs"));
+// The control room's own page too (scripts/newsroom/*.js): read as a module, two of its names alike are an error, where
+// the browser lets the later win: «busy», every button's function, was null for a day (2026-12-22).
+const scripts = gateFiles(ROOT).filter((f) => f.endsWith(".mjs") || /^scripts\/newsroom\/.*\.js$/.test(f));
 for (const f of scripts) {
   const r = spawnSync(process.execPath, ["--check", f], { cwd: ROOT, encoding: "utf8" });
   if (r.status !== 0) fail(`node --check ${f}`, r.stderr || r.stdout);
@@ -127,6 +129,12 @@ const gathering = spawnSync(process.execPath, [path.join("scripts", "codex-nov23
 if (gathering.status !== 0) fail("the review of 23 November (scripts/codex-nov23-selftest.mjs)", gathering.stdout + gathering.stderr);
 console.log("[ok] the page reader, credits, linked documents and chart figures pass their known cases");
 console.log(`[ok] source metadata, cited primary documents and fetch failures pass offline (${seconds(t)})`);
+
+// Codex's review of the whole site and newsroom, 2026-12-22, and the desk's dead buttons found beside it.
+t = Date.now();
+const wholeReview = spawnSync(process.execPath, [path.join("scripts", "codex-dec22-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (wholeReview.status !== 0) fail("the review of 22 December (scripts/codex-dec22-selftest.mjs)", wholeReview.stdout + wholeReview.stderr);
+console.log(`[ok] the review of 22 December stays fixed: verdicts, signs, corrections, the second look, the desk (${seconds(t)})`);
 
 // 1c-2. The economic calendar's readers decide the institutions' own markup correctly (scripts/calendar-selftest.mjs,
 // 2026-11-15): a vote on paper had been stored as a rate decision and a day's events ran out of the order of their hours.

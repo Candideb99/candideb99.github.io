@@ -3430,7 +3430,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const { closesDaily } = await import("../src/lib/price-chart.mjs");
     const chartSource = readFileSync("src/components/PriceChart.astro", "utf8");
     check("a market that closes every day counts a month as 30 closes (bitcoin's «شهر» had run 22 days), and the chart asks",
-      [[30, 95, 260].map((n) => periodsFor(n, true).map((p) => `${p.id}:${p.sessions}`).join(" ")), closesDaily({ id: "btc", group: "crypto" }), closesDaily({ id: "brent", group: "commodities" }), /periodsFor\(closes\.length, closesDaily\(q\)\)/.test(chartSource)],
+      [[30, 95, 260].map((n) => periodsFor(n, true).map((p) => `${p.id}:${p.sessions}`).join(" ")), closesDaily({ id: "btc", group: "crypto" }), closesDaily({ id: "brent", group: "commodities" }), /periodsOf\(closes, closesDaily\(q\)\)/.test(chartSource)],
       [["m1:30", "m1:30 m3:95", "m1:30 m3:91 m6:182 all:260"], true, false, true]);
     check("a chosen period renames the drawing for a screen reader", [/name: nameOf\(p\.sessions\)/.test(chartSource), /svg\.setAttribute\("aria-label", name\)/.test(chartSource), /draw\(p\.sessions, p\.name\)/.test(chartSource)], [true, true, true]);
     const sizer = readFileSync("src/components/TextSize.astro", "utf8");

@@ -26,6 +26,7 @@ import { styleIssues } from "../pipeline/lib/style.mjs";
 import { canaryAlarm, tally } from "../pipeline/lib/evidence.mjs";
 import { CHECKER_VERSION } from "../pipeline/lib/factcheck.mjs";
 import { JUDGE_VERSION } from "../pipeline/lib/paired.mjs";
+import { correctionState, errorsFound } from "../pipeline/lib/precheck.mjs";
 
 const DAY = 86_400_000;
 const now = Date.now();
@@ -131,7 +132,7 @@ function windowOf(from, to) {
     precheck: (() => {
       const passed = Object.values(precheckState.stories ?? {}).filter((e) => within(e.at, from, to));
       const held = (precheckState.held ?? []).filter((e) => within(e.at, from, to));
-      const errors = (list) => list.reduce((n, e) => n + (e.rounds?.[0]?.found?.length ?? 0), 0);
+      const errors = (list) => list.reduce((n, e) => n + errorsFound(e.rounds), 0);
       // Sentences no source bears on, cut once a news story read clean (lib/precheck.mjs, since 2026-10-28): not errors.
       const unsourcedCut = passed.reduce((n, e) => n + (e.rounds?.at(-1)?.unsourced?.removed?.length ?? 0), 0);
       return { checked: passed.length + held.length, clean: passed.filter((e) => !e.repairs).length, repaired: passed.filter((e) => e.repairs).length, held: held.length, errorsFound: errors(passed) + errors(held), unsourcedCut, heldTitles: held.map((e) => e.title).slice(0, 5) };
@@ -142,12 +143,12 @@ function windowOf(from, to) {
       // carrying a proved error the desk could not fix (the owner, 2026-09-26: the Desk must "distinguish problems
       // actually repaired from tasks merely created").
       const verified = Object.values(ledger).filter((e) => e.verified && within(e.verified.at, from, to));
-      const stuck = Object.values(ledger).filter((e) => within(e.at, from, to) && ((["refused", "correction-failed"].includes(e.outcome) && (e.correctionAttempts ?? 1) >= 2) || e.verified?.resolved === false));
+      const stuck = Object.values(ledger).filter((e) => within(e.at, from, to) && ((["refused", "correction-failed"].includes(e.outcome) && (e.correctionAttempts ?? 1) >= 2) || (e.verified && correctionState(e) === "stuck")));
       return {
-        repairedBeforePublication: Object.values(precheckState.stories ?? {}).filter((e) => within(e.at, from, to) && e.repairs).reduce((n, e) => n + (e.rounds?.[0]?.found?.length ?? 0), 0),
-        correctionsVerifiedClean: verified.filter((e) => e.verified.resolved && !e.verified.newFound?.length).length + verified.filter((e) => e.verified.secondCorrection === "corrected").length,
+        repairedBeforePublication: Object.values(precheckState.stories ?? {}).filter((e) => within(e.at, from, to) && e.repairs).reduce((n, e) => n + errorsFound(e.rounds), 0),
+        correctionsVerifiedClean: verified.filter((e) => correctionState(e) === "clean").length,
         // Only corrections made since the second look began reading its corrections again (2026-09-26).
-        correctionsNotVerifiedYet: read.filter(([, e]) => e.outcome === "corrected" && !e.verified && String(e.at) >= "2026-09-26").length,
+        correctionsNotVerifiedYet: read.filter(([, e]) => e.outcome === "corrected" && correctionState(e) === "unread" && String(e.at) >= "2026-09-26").length,
         heldBeforePublication: (precheckState.held ?? []).filter((e) => within(e.at, from, to)).length,
         correctionsStuck: stuck.length,
       };

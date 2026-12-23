@@ -52,7 +52,7 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
       const withPhoto = Boolean(d.image) && photoIds.has(a.id);
       const kicker = kickerOf(a);
       return (
-        <article class={`cover__slide${withPhoto ? "" : " cover__slide--text"}`} id={`cover-slide-${i}`} role="tabpanel" aria-roledescription="slide" aria-label={`${i + 1} من ${stories.length}`} data-index={i} hidden={i !== 0} data-section={d.section}>
+        <article class={`cover__slide${withPhoto ? "" : " cover__slide--text"}`} id={`cover-slide-${i}`} data-front={i === 0 ? "lead" : `cover ${i + 1}`} role="tabpanel" aria-roledescription="slide" aria-label={`${i + 1} من ${stories.length}`} data-index={i} hidden={i !== 0} data-section={d.section}>
           <div class="cover__body">
             {kicker && <span class="kicker"><a href={kicker.href}>{kicker.label}</a></span>}
             <h2 class="cover__title"><a href={href} set:html={headline(d.title)} /></h2>
@@ -92,7 +92,7 @@ const { stories, readings = [], photoIds, interval = 6000, all = [] } = Astro.pr
   </div>
 
   {readings.length > 0 && (
-    <aside class="cover__beside" aria-labelledby="readings-head">
+    <aside class="cover__beside" data-front="reading" aria-labelledby="readings-head">
       {/* The featured reading (index.astro chooses it) and the others: two parts, so that on a phone the first follows the
           cover's five stories and the others come after the sections, each part where it is printed (2026-12-14). */}
       <div class="cover__reading-first">

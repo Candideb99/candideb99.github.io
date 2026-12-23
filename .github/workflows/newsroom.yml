@@ -143,6 +143,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           KHAZENDAR_CLAUDE_MODEL: ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-6' }}
           KHAZENDAR_CLAUDE_EFFORT: ${{ vars.KHAZENDAR_CLAUDE_EFFORT || 'xhigh' }}
+          KHAZENDAR_THINKING_BUDGET: ${{ vars.KHAZENDAR_THINKING_BUDGET || '-1' }}  # Gemini's, from the control room
           REVIEW: ${{ steps.mode.outputs.review }}
           MODE: ${{ steps.mode.outputs.mode }}
         run: |
@@ -168,6 +169,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           KHAZENDAR_CLAUDE_MODEL: ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-6' }}
           KHAZENDAR_CLAUDE_EFFORT: ${{ vars.KHAZENDAR_CLAUDE_EFFORT || 'xhigh' }}
+          KHAZENDAR_THINKING_BUDGET: ${{ vars.KHAZENDAR_THINKING_BUDGET || '-1' }}  # Gemini's, from the control room
         run: node pipeline/learn.mjs
 
       - name: Run the newsroom
@@ -185,6 +187,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           KHAZENDAR_CLAUDE_MODEL: ${{ vars.KHAZENDAR_CLAUDE_MODEL || 'claude-opus-5-6' }}
           KHAZENDAR_CLAUDE_EFFORT: ${{ vars.KHAZENDAR_CLAUDE_EFFORT || 'xhigh' }}
+          KHAZENDAR_THINKING_BUDGET: ${{ vars.KHAZENDAR_THINKING_BUDGET || '-1' }}  # Gemini's, from the control room
           # Photo libraries beside Commons (pipeline/lib/photolibs.mjs); each is used only when its free key is set.
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}

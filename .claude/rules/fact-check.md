@@ -1,6 +1,6 @@
 ---
 paths:
-  - "pipeline/lib/{factcheck,precheck,sizecheck,snapshots}.mjs"
+  - "pipeline/lib/{factcheck,precheck,sizecheck,snapshots,second-look}.mjs"
   - "pipeline/{recheck,backfill-evidence}.mjs"
   - "scripts/merge-state.mjs"
   - ".gitattributes"
@@ -19,3 +19,4 @@ How every story is read against its sources before readers see it, what is kept 
   - Measured, one reading each: both Iraq stories caught; 30 sound stories with large totals (losses, revenues and exports chosen first), none flagged; three planted errors of other kinds caught (an output at a price, a part above its whole, a fee above its rate) and their two sound look-alikes left alone; the analysis run through the whole check, repaired in one pass and read clean. About 9,000 tokens in and 560 out a call, a second only on a finding, and no added time for a sound story, since it runs beside the fact-check. The scale rule and the second reading came after the 30 stories; both only make it stricter, and the real and planted cases were read again with them.
   - What it cannot see: a total under a billion, one whose inputs stand in no text at hand, and one less than 1.3 times too large.
   - Both stories were corrected through `correct.mjs`, with a note to readers. Pinned in `scripts/sizecheck-selftest.mjs` (in the gate, 23 checks). Not yet seen in a cloud run.
+- When the second look reads a story again is in `pipeline/lib/second-look.mjs` since 2026-12-23: a proved error left in print (`leftInPrint()`), a piece citing a story of ours corrected since it was read (`correctedSince()`, a week back), a correction left half done (`unfinished()`, once more after twelve hours), and what happens when the model refused the corrections editor (`putBack()`: no try spent). A figure no page carries because we corrected the story it came from is confirmed, not drift (`settleCorrected()`, factcheck.mjs). A correction made twice counts as "not read again" in the week's figures, never as clean (`correctionState()`, precheck.mjs). `settleChanged()` is outside `CHECKER_VERSION`, so the lessons' evidence was not restarted.

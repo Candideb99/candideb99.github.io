@@ -34,9 +34,19 @@ const num = (v: number) => v.toLocaleString("en-US", { minimumFractionDigits: q.
 // The newest row is the price as last read while its day is the quote's own: a market that never shuts (bitcoin at
 // 17:55 GMT) had it listed as that day's close (2026-11-23). A yield published at the day's end is a close.
 const latest = !q.endOfDay && Boolean(q.time) && closes[0]?.d >= String(q.time).slice(0, 10);
+const priced = closes[0] && num(closes[0].c) === num(q.price);
 const dayMove = (i: number) => {
+  // The newest row, while it is the price at the head of the page, prints that price's own move: taken from the record,
+  // whose session before it can be missing, Abu Dhabi stood at −0.20% above and −0.15% in the table, and the American
+  // ten-year at 0.00 and −0.01 (Codex, 2026-12-22). A price whose previous close is not known has no move here either.
+  if (i === 0 && priced) {
+    const move = formatMove(q);
+    return move && dir !== "none" ? { dir, text: move } : null;
+  }
   const prev = record[i + 1];
-  if (!prev) return null;
+  // Nor has a session whose one before it is missing: past ten days it is a hole in the record, not a holiday (the
+  // Saudi index's move of 17 December was taken from 23 November).
+  if (!prev || Date.parse(closes[i].d) - Date.parse(prev.d) > 10 * 864e5) return null;
   const v = q.changeMode === "abs" ? closes[i].c - prev.c : prev.c ? ((closes[i].c - prev.c) / Math.abs(prev.c)) * 100 : 0;
   const text = Math.abs(v).toFixed(2);
   return { dir: /^[0.]+$/.test(text) ? "flat" : v > 0 ? "up" : "down", text: (/^[0.]+$/.test(text) ? "" : v > 0 ? "+" : "−") + text + (q.changeMode === "abs" ? "" : "%") };

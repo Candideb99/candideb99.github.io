@@ -115,6 +115,9 @@ const topics = [
       status.textContent = text;
       status.className = "contact__status ui" + (kind ? " contact__status--" + kind : "");
     }
+    function hold(on) {
+      [].forEach.call(form.elements, function (el) { el.disabled = on; });
+    }
     function topic() {
       var picked = form.querySelector('input[name="topic"]:checked');
       return picked ? picked.value : "other";
@@ -152,20 +155,23 @@ const topics = [
       var email = form.elements.namedItem("email");
       if (message.value.trim().length < 5) { say("اكتب رسالتك أولاً.", "err"); message.focus(); return; }
       if (email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { say("عنوان البريد لا يبدو صحيحاً.", "err"); email.focus(); return; }
-      go.disabled = true;
+      var letter = JSON.stringify({
+        topic: topic(),
+        message: message.value,
+        name: form.elements.namedItem("name").value,
+        email: email.value,
+        story: story,
+        website: form.elements.namedItem("website").value,
+        elapsed: Date.now() - opened,
+      });
+      // The form is held while its message goes: a line added meanwhile was in neither the message sent nor, once the
+      // form was cleared, anywhere else (Codex, 2026-12-22).
+      hold(true);
       say("جارٍ الإرسال…", "");
       fetch(api, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          topic: topic(),
-          message: message.value,
-          name: form.elements.namedItem("name").value,
-          email: email.value,
-          story: story,
-          website: form.elements.namedItem("website").value,
-          elapsed: Date.now() - opened,
-        }),
+        body: letter,
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (out) {
           if (r.ok && out.ok) {
@@ -182,7 +188,11 @@ const topics = [
         });
       }).catch(function () {
         say("لا اتصال بالإنترنت. حاول مرة أخرى.", "err");
-      }).then(function () { go.disabled = false; });
+      }).then(function () {
+        hold(false);
+        // Holding the form took the focus off its button; after a failure it is given back.
+        if (!form.hidden) go.focus();
+      });
     });
 
     document.getElementById("contact-again").addEventListener("click", function () {

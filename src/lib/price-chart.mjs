@@ -45,6 +45,38 @@ export function periodsFor(count, daily = false) {
   return out.length ? out : [{ id: "all", label: "الكل", sessions: count }];
 }
 
+/** The days a period covers, and how far its count of closes may stretch over holidays before it is counted again. */
+const DAYS = { m1: { days: 31, most: 35 }, m3: { days: 92, most: 106 }, m6: { days: 183, most: 210 }, y1: { days: 366, most: 420 } };
+
+/**
+ * The periods a record really covers. A count of closes is a month only while the closes are there: Yahoo keeps one
+ * bar for the Saudi and Egyptian indices, their records miss 23 November to 17 December, and their «شهر» of 22 closes
+ * ran 57 and 56 days (Codex, 2026-12-22; Dubai's and the German and Japanese yields' ran 36 to 42). A period whose
+ * closes stretch past what holidays explain is cut to the closes of its own days, and is not offered when fewer than
+ * half of them are there; the whole record stays, as «الكل».
+ * @param {{d: string, c: number}[]} closes oldest first
+ */
+export function periodsOf(closes, daily = false) {
+  const count = closes.length;
+  const last = Date.parse(closes[count - 1]?.d);
+  const age = (i) => (last - Date.parse(closes[i].d)) / 864e5;
+  const out = [];
+  let short = false;
+  for (const p of periodsFor(count, daily)) {
+    const limit = DAYS[p.id];
+    if (!limit || !Number.isFinite(last) || age(count - p.sessions) <= limit.most) {
+      out.push(p);
+      continue;
+    }
+    short = true;
+    let sessions = 0;
+    while (sessions < count && age(count - 1 - sessions) < limit.days) sessions += 1;
+    if (sessions >= p.sessions / 2) out.push({ ...p, sessions });
+  }
+  if (short && out[out.length - 1]?.sessions !== count) out.push({ id: "all", label: "الكل", sessions: count });
+  return out;
+}
+
 const nice = (span) => {
   const rough = span / 4;
   const mag = 10 ** Math.floor(Math.log10(rough));

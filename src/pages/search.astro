@@ -170,6 +170,10 @@ const browse = Object.entries(TOPICS)
     // The results of the search on screen, in the order they are listed: { r: Pagefind's result, d: its data once read }.
     var entries = [];
     var shown = 0;
+    // Of those listed so far, the results that would not load and were passed over.
+    var lost = 0;
+    // Whether the passing mentions' heading is on the list: over the first of them that loaded, not the first there is.
+    var headed = false;
     var params = new URLSearchParams(location.search);
     // The order the reader chose (a tap, or the address's `order`), else the query's own: one word newest first, several
     // words most relevant first (2026-11-20). Newest first, «التضخم في مصر» (the kind of search the box's own example asks)
@@ -264,16 +268,44 @@ const browse = Object.entries(TOPICS)
       if (!ws.length) return items;
       return items
         .map(function (e, i) {
-          var title = norm((e.d.meta || {}).title);
+          var title = norm(((e.d || {}).meta || {}).title);
           return { e: e, i: i, all: ws.every(function (w) { return title.indexOf(w) !== -1; }) ? 1 : 0 };
         })
         .sort(function (a, b) { return b.all - a.all || a.i - b.i; })
         .map(function (s) { return s.e; });
     }
+    // Each result by itself: one that does not load leaves the others readable (`d` stays empty on it).
     function read(slice) {
       return Promise.all(slice.map(function (e) {
-        return e.d ? e.d : e.r.data().then(function (d) { e.d = d; return d; });
+        return e.d ? e.d : e.r.data().then(function (d) { e.d = d; }, function () {});
       }));
+    }
+    // Pagefind keeps the answer to every request it made, a failed one too: once the connection had dropped for a moment,
+    // the same results failed at every later try, «المزيد» did nothing at all and only a reload helped (Codex,
+    // 2026-12-22). So what did not load is asked for once more, of a Pagefind started afresh.
+    function renew() {
+      var old = pagefind;
+      pagefind = null;
+      return Promise.resolve(old && old.destroy ? old.destroy() : null).catch(function () {});
+    }
+    var last = null;
+    function readAll(slice) {
+      var id = current;
+      return read(slice).then(function () {
+        var missing = slice.filter(function (e) { return !e.d; });
+        // A newer search has the word (and Pagefind) now.
+        if (!missing.length || !last || id !== current) return;
+        var asked = last;
+        return renew().then(load).then(function (pf) {
+          return pf && find(pf, asked.q, asked.options);
+        }).then(function (search) {
+          if (!search) return;
+          var byId = {};
+          search.results.forEach(function (r) { byId[r.id] = r; });
+          entries.concat(missing).forEach(function (e) { if (!e.d && byId[e.r.id]) e.r = byId[e.r.id]; });
+          return read(missing);
+        }).catch(function () {});
+      });
     }
     function item(d) {
       var meta = d.meta || {};
@@ -298,7 +330,7 @@ const browse = Object.entries(TOPICS)
       return respelled ? " عن «" + escape(respelled) + "»" : "";
     }
     function tally() {
-      say(counted(entries.length) + about() + (shown < entries.length ? "، تُعرض <bdi>" + shown + "</bdi>" : ""));
+      say(counted(entries.length) + about() + (shown < entries.length || lost ? "، تُعرض <bdi>" + (shown - lost) + "</bdi>" : "") + (lost ? ". تعذّر تحميل بعضها" : ""));
       more.hidden = shown >= entries.length;
     }
     // The next twenty, read and listed; after a tap on «المزيد» focus moves to the first of them. They are listed only
@@ -308,14 +340,19 @@ const browse = Object.entries(TOPICS)
       var start = shown;
       var from = entries;
       var slice = entries.slice(start, start + PAGE);
-      return read(slice).then(function () {
+      return readAll(slice).then(function () {
         if (id !== current || from !== entries) return;
+        var missing = slice.filter(function (e) { return !e.d; }).length;
+        // None of them came: nothing is passed over, and the next tap asks for the same ones.
+        if (missing === slice.length) throw new Error("no result loaded");
+        lost += missing;
         var before = list.children.length;
-        list.insertAdjacentHTML("beforeend", slice.map(function (e, i) {
-          var at = start + i;
+        list.insertAdjacentHTML("beforeend", slice.map(function (e) {
+          if (!e.d) return "";
           // Over the first passing mention, the list's first row included: a search every result of which is one («بيرو»,
           // two stories) had listed them under no heading, as if they were about it (2026-11-23).
-          var label = e.passing && (at === 0 || !entries[at - 1].passing) ? '<li class="search__group ui">مواد ورد فيها ذكرٌ عابر</li>' : "";
+          var label = e.passing && !headed ? '<li class="search__group ui">مواد ورد فيها ذكرٌ عابر</li>' : "";
+          if (label) headed = true;
           return label + item(e.d);
         }).join(""));
         shown += slice.length;
@@ -327,6 +364,8 @@ const browse = Object.entries(TOPICS)
     function reset() {
       entries = [];
       shown = 0;
+      lost = 0;
+      headed = false;
       list.innerHTML = "";
       more.hidden = true;
       sort.hidden = true;
@@ -354,9 +393,11 @@ const browse = Object.entries(TOPICS)
       }
       load().then(function (pf) {
         if (!pf || id !== current) return;
-        return find(pf, q, order === "date" ? { sort: { date: "desc" } } : {}).then(function (search) {
+        var options = order === "date" ? { sort: { date: "desc" } } : {};
+        return find(pf, q, options).then(function (search) {
           if (id !== current) return;
           reset();
+          last = { q: q, options: options };
           respelled = q !== asked ? q : "";
           if (!search.results.length) {
             say("لا نتائج" + about() + ". جرّب كلمة أخرى أو اسم مؤسسة.");
@@ -372,7 +413,7 @@ const browse = Object.entries(TOPICS)
           }
           // Forty read before the first twenty are listed, so a headline match further down still reaches the top.
           var head = entries.slice(0, 40);
-          return read(head).then(function () {
+          return readAll(head).then(function () {
             if (id !== current) return;
             entries = headlinesFirst(head, q).concat(entries.slice(40));
             return page(id, false);
@@ -384,6 +425,8 @@ const browse = Object.entries(TOPICS)
         if (id !== current) return;
         reset();
         say("تعذّر تحميل النتائج. تحقق من الاتصال وحاول مرة أخرى.");
+        // Trying again has to be able to work.
+        renew();
       });
     }
     sort.querySelectorAll("button").forEach(function (b) {
@@ -397,7 +440,11 @@ const browse = Object.entries(TOPICS)
     more.addEventListener("click", function () {
       if (busy) return;
       busy = true;
-      page(current, true).then(function () { busy = false; }, function () { busy = false; });
+      var id = current;
+      page(id, true).then(function () { busy = false; }, function () {
+        busy = false;
+        if (id === current) say("تعذّر تحميل المزيد. تحقق من الاتصال ثم اضغط «المزيد من النتائج» مرة أخرى.");
+      });
     });
     clear.addEventListener("click", function () {
       input.value = "";

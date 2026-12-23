@@ -420,6 +420,9 @@ export function settleChanged(checks, claims, savedPool, savedSources = [], live
     if (c.status !== "confirmed" || c.source === 0) return c;
     const was = supported.get(norm(c.sentence));
     if (!was) return c;
+    // A story of ours that we corrected after this one was written: its page changed because it was wrong, so what it
+    // says now is the correction this story still lacks, never drift (Codex, 2026-12-22).
+    if (liveSources[c.source - 1]?.corrected) return c;
     // Another source than the one that bore it out: the sources disagree and the story followed one of them, which the
     // check calls a conflict and lists, never corrects (2026-10-31: the Saudi tariff support «مع بدء تطبيق التعريفة»,
     // as Asharq Al-Awsat had it, was "corrected" toward The National's "ahead of tariff changes").
@@ -436,6 +439,15 @@ export function settleChanged(checks, claims, savedPool, savedSources = [], live
 const HARD = new Set(["figure", "period", "scope", "actor", "attribution", "hedge", "term", "internal"]);
 /** A sentence that puts its claim in someone's mouth: its cause or superlative is then that source's, and checkable. */
 const ATTRIBUTED = /(?:^|[\s«(])[وف]?(?:قال|قالت|ذكر|ذكرت|أفاد|أفادت|أعلن|أعلنت|أوضح|أوضحت|أشار|أشارت|أضاف|أضافت|أكد|أكدت|اعتبر|اعتبرت|رأى|رأت|توقع|توقعت|أرجع|أرجعت|عزا|عزت|يعزو|تعزو|نقل|نقلت|بحسب|وفق|وفقاً|وفقا|حسب)(?=[\s،:.]|$)/u;
+
+/**
+ * A figure "no page carries now" because we corrected the story of ours it was taken from: 160 billion there became 32,
+ * the piece citing it still says 160, and the check called that drift, a page changed since, listed and never corrected
+ * (a review of 2026-12-23). `sources[i].corrected` is the second look's mark (recheck.mjs). Outside CHECKER_VERSION.
+ */
+export function settleCorrected(checks, sources) {
+  return checks.map((c) => (c.status === "drift" && sources[c.source - 1]?.corrected && (HARD.has(c.class) || ATTRIBUTED.test(c.sentence)) ? { ...c, status: "confirmed", atPublication: "corrected since" } : c));
+}
 
 /** The error as the corrections editor reads it: what the story says, what the source says, what is right. */
 export function correctionIssue(confirmed) {

@@ -221,6 +221,8 @@ const jsonLd = {
 ---
 
 <Base jsonLd={jsonLd} section="home">
+  {/* Each module names itself with `data-front`: the control room reads from this page where a story runs
+      (frontPlaces(), scripts/desk-lib.mjs; its WHERE names them in words). A new module takes one too: site-check asks. */}
   <h1 class="visually-hidden">{site.name} — {site.tagline}</h1>
   <div class="frontpage">
   {cover.length > 0 ? (
@@ -242,7 +244,7 @@ const jsonLd = {
     const [feature, ...briefs] = r.items;
     // One shape for every block (2026-11-10): the alternating row of picture cards and the pair of features went.
     return (
-      <section class="wrap row" data-section={r.section.id} aria-labelledby={`sec-${r.section.id}`}>
+      <section class="wrap row" data-front="block" data-section={r.section.id} aria-labelledby={`sec-${r.section.id}`}>
         <div class="section-head">
           <h2 id={`sec-${r.section.id}`}><a href={sectionHref(r.section.id)}>{r.section.name}</a></h2>
           <a class="more" href={sectionHref(r.section.id)}>{moreLabel(r.section.id)}</a>
@@ -265,7 +267,7 @@ const jsonLd = {
 
 
   {desks.length > 0 && (
-    <section class="wrap row desks" aria-labelledby="desks-head">
+    <section class="wrap row desks" data-front="desks" aria-labelledby="desks-head">
       <div class="section-head">
         <h2 id="desks-head"><a href="/tags/">الأخبار بحسب المنطقة</a></h2>
         <a class="more" href="/tags/">كل الملفات والمناطق</a>
@@ -287,7 +289,7 @@ const jsonLd = {
   )}
 
   {hubs.map((h) => (
-    <section class="wrap row hub" data-section={h.id} aria-labelledby={`sec-${h.id}`}>
+    <section class="wrap row hub" data-front="hub block" data-section={h.id} aria-labelledby={`sec-${h.id}`}>
       <div class="section-head">
         <h2 id={`sec-${h.id}`}><a href={sectionHref(h.id)}>{h.section.name}</a></h2>
         <a class="more" href={sectionHref(h.id)}>{h.more}</a>

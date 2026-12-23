@@ -37,6 +37,27 @@ export function interactiveFaults(html) {
     if (!series || !Array.isArray(series.c) || !Array.isArray(series.d) || !Array.isArray(series.periods)) { out.push("price chart: its closes (data-series) do not parse"); continue; }
     if (series.c.length < 2 || series.c.length !== series.d.length) out.push(`price chart: ${series.c.length} closes for ${series.d.length} dates`);
     if (!series.periods.length || series.periods.some((p) => !(p.sessions >= 2 && p.sessions <= series.c.length))) out.push("price chart: a period the record does not fill");
+    // …and that lasts what its name says: the Saudi index's «شهر» of 22 closes ran 57 days over a hole (2026-12-22).
+    const most = { m1: 35, m3: 106, m6: 210, y1: 420 };
+    for (const p of series.periods) if (p.days > most[p.id]) out.push(`price chart: the period ${p.id} runs ${p.days} days`);
+  }
+  // An instrument's newest row is the price at the head of its page, with the same move (2026-12-22).
+  const head = html.match(/class="inst__price"[^>]*>([^<]*)<[\s\S]*?<\/p>/);
+  const row = html.match(/<table\b[^>]*\bclass="closes\b[\s\S]*?<tbody\b[^>]*>\s*<tr\b[^>]*>([\s\S]*?)<\/tr>/)?.[1];
+  if (head && !row) out.push("instrument: no table of closes to hold to the head of the page");
+  if (head && row) {
+    const [price, move] = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    if (price === head[1].trim() && move !== "—" && !head[0].includes(move)) out.push(`instrument: its newest row says ${move}, the head of the page another move`);
+  }
+  // Every part of the front page names itself, or the desk tells the owner a story on it is on a section page.
+  if (/\bdata-cover\b/.test(html)) {
+    const main = html.slice(html.indexOf("<main"), html.lastIndexOf("</main>"));
+    const parts = new Set([...main.matchAll(/\bdata-front="([^"]+)"/g)].map((m) => m[1]));
+    if (!parts.has("lead") || !parts.has("digest")) out.push(`front page: parts unnamed for the desk (it has ${[...parts].join(", ") || "none"})`);
+    // Each part is a section of its own; one that prints a story and has no name is the part somebody added since.
+    for (const part of main.split(/(?=<section\b[^>]*\bclass="wrap)/).slice(1)) {
+      if (/\bhref="\/articles\//.test(part) && !/\bdata-front="/.test(part)) out.push(`front page: a part with stories and no data-front (${part.match(/\bclass="([^"]*)"/)?.[1]})`);
+    }
   }
   // The moving market strip prints every instrument exactly twice, once for the eye only, or its loop shows a seam.
   for (const m of html.matchAll(/<div\b[^>]*class="markets-wrap markets-wrap--moving"[^>]*>[\s\S]*?<\/ul>/g)) {

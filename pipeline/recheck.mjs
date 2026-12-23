@@ -28,8 +28,9 @@ import os from "node:os";
 import path from "node:path";
 import YAML from "yaml";
 import { ARTICLES_DIR } from "./lib/article.mjs";
-import { CHECKABLE_KINDS, CHECKER_VERSION, correctionIssue, loadSources, settleChanged, settleDrift, verifyStory } from "./lib/factcheck.mjs";
+import { CHECKABLE_KINDS, CHECKER_VERSION, correctionIssue, loadSources, settleChanged, settleCorrected, settleDrift, verifyStory } from "./lib/factcheck.mjs";
 import { loadSnapshot } from "./lib/snapshots.mjs";
+import { correctedSince, leftInPrint, putBack, unfinished } from "./lib/second-look.mjs";
 import { usage as llmUsage } from "./lib/llm.mjs";
 import { fingerprint, hoursSince, isoNow, writeJsonAtomic } from "./lib/util.mjs";
 
@@ -111,9 +112,11 @@ function choose(all, ledger) {
   // And a story none of whose sources could be read (a site down for an hour) is read again, twelve hours on, twice at
   // most: «unverifiable» had been final, so one bad hour took a story out of the second look for good (2026-11-23).
   const retryUnread = (e) => e.outcome === "unverifiable" && (e.unread ?? 1) < MAX_FAILURES && hoursSince(e.at) >= 12;
-  const open = (s) => REDO || !ledger.stories[s.slug] || (ledger.stories[s.slug].outcome === "failed" && (ledger.stories[s.slug].failures ?? 1) < MAX_FAILURES) || retryCorrection(ledger.stories[s.slug]) || retryUnread(ledger.stories[s.slug]);
+  // And a proved error still in print, or a piece that cites a story of ours corrected since (lib/second-look.mjs).
+  const reopened = (s) => leftInPrint(ledger.stories[s.slug], { correcting: !NO_CORRECT && !DRY }) || correctedSince(s, all, ledger.stories[s.slug]?.at ?? s.publishedAt, { hours: MAX_AGE_H }).length > 0;
+  const open = (s) => REDO || reopened(s) || !ledger.stories[s.slug] || (ledger.stories[s.slug].outcome === "failed" && (ledger.stories[s.slug].failures ?? 1) < MAX_FAILURES) || retryCorrection(ledger.stories[s.slug]) || retryUnread(ledger.stories[s.slug]);
   if (SLUGS.size) return all.filter((s) => SLUGS.has(s.slug) && CHECKABLE_KINDS.has(s.kind) && open(s));
-  const checkable = all.filter((s) => CHECKABLE_KINDS.has(s.kind) && (s.sources ?? []).length && open(s) && auditSample(s));
+  const checkable = all.filter((s) => CHECKABLE_KINDS.has(s.kind) && (s.sources ?? []).length && open(s) && (auditSample(s) || reopened(s)));
   const age = (s) => hoursSince(s.publishedAt);
   const due = checkable.filter((s) => age(s) >= MIN_AGE_H && age(s) <= MAX_AGE_H).sort((a, b) => age(a) - age(b)).slice(0, LIMIT);
   const free = (s) => !/claude/i.test(s.writer);
@@ -136,12 +139,20 @@ function trim(ledger) {
   }
 }
 
-async function check(story, ledger, report, corrections) {
+/** What the ledger held of each story before this run read it (putBack(), lib/second-look.mjs). */
+const priors = new Map();
+
+async function check(story, ledger, report, corrections, all) {
   // `lessons`: the version of the newsroom's lessons the story was written with, so the week's numbers can compare.
   const entry = { at: isoNow(), kind: story.kind, writer: story.writer.split("→").pop().trim() || null, lessons: story.models?.lessons ?? null, checker: CHECKER_VERSION, publishedAt: story.publishedAt };
   const prior = ledger.stories[story.slug];
+  if (prior) priors.set(story.slug, prior);
+  if (unfinished(prior)) entry.again = (prior.again ?? 0) + 1;
   if (prior && ["refused", "correction-failed"].includes(prior.outcome)) entry.correctionAttempts = (prior.correctionAttempts ?? 1) + 1;
   const sources = await loadSources(story, { log: (m) => log(`${story.slug}: ${m}`) });
+  const mended = correctedSince(story, all, prior?.at ?? story.publishedAt, { hours: MAX_AGE_H });
+  for (const s of sources) if (mended.some((slug) => String(s.url).replace(/\/$/, "") === `/articles/${slug}`)) s.corrected = true;
+  if (mended.length) log(`${story.slug}: cites ${mended.length} stor${mended.length === 1 ? "y" : "ies"} of ours corrected since it was written (${mended.join(", ")})`);
   entry.sourcesRead = sources.filter((s) => s.text).length;
   entry.sourcesAll = sources.length;
   if (!entry.sourcesRead) {
@@ -158,8 +169,8 @@ async function check(story, ledger, report, corrections) {
       // (settleChanged()).
       const copy = loadSnapshot(story.slug);
       const claims = copy?.claims;
-      if (saved.length || claims?.length) {
-        result.checks = settleChanged(settleDrift(result.checks, saved), claims, saved, copy?.sources ?? [], sources);
+      if (saved.length || claims?.length || mended.length) {
+        result.checks = settleCorrected(settleChanged(settleDrift(result.checks, saved), claims, saved, copy?.sources ?? [], sources), sources);
         result.counts = { ...result.counts, confirmed: result.checks.filter((c) => c.status === "confirmed").length, drift: result.checks.filter((c) => c.status === "drift").length };
       }
       entry.fromCopy = sources.filter((s) => s.snapshot).length || undefined;
@@ -241,13 +252,13 @@ async function main() {
   const queue = [...chosen];
   // Two at a time, as the newsroom calls Claude; no new check starts once the budget is spent.
   await Promise.all([0, 1].map(async () => {
-    while (queue.length && !paused && Date.now() - started < BUDGET_MS) await check(queue.shift(), ledger, report, corrections);
+    while (queue.length && !paused && Date.now() - started < BUDGET_MS) await check(queue.shift(), ledger, report, corrections, all);
   }));
   if (queue.length) log(`${queue.length} left for the next run (${paused ? "the model's allowance is spent" : "time budget spent"})`);
   // The corrections editor would meet the same refusal, and a story recorded "flagged" is never read again (choose()):
   // its errors wait for the next run, which reads the story afresh.
   if (paused && corrections.length) {
-    for (const c of corrections) delete ledger.stories[c.slug];
+    for (const c of corrections) putBack(ledger.stories, c.slug, priors.get(c.slug));
     log(`${corrections.length} stor${corrections.length === 1 ? "y" : "ies"} with a confirmed error wait for the next run, to be read again then`);
     corrections.length = 0;
   }
@@ -274,6 +285,13 @@ async function main() {
     for (const item of items) {
       const entry = ledger.stories[item.slug];
       if (!entry) continue;
+      if (item.outcome === "deferred") {
+        putBack(ledger.stories, item.slug, priors.get(item.slug));
+        const waiting = report.find((r) => r.slug === item.slug);
+        if (waiting) waiting.outcome = "deferred";
+        log(`${item.slug}: its correction waits for the next run, to be read again then`);
+        continue;
+      }
       entry.outcome = { corrected: "corrected", stands: "stands", refused: "refused", failed: "correction-failed", missing: "correction-failed" }[item.outcome] ?? entry.outcome;
       if (item.note) entry.note = item.note;
       if (item.reason) entry.reason = String(item.reason).slice(0, 300);
@@ -306,7 +324,8 @@ async function main() {
           log(`${story.slug}: the correction ${standing.length ? `left ${standing.length} error(s) in what it wrote: listed for a person` : "reads clean where it wrote"}${found.length ? `; ${found.length} other error(s) found, corrected once more` : ""}`);
           if (found.length) again.push({ slug: story.slug, issue: correctionIssue(found) });
         } catch (error) {
-          entry.verified = { at: isoNow(), error: String(error.message).split("\n")[0].slice(0, 200) };
+          // The model refusing the newsroom is no reading at all: the story waits its turn again (lib/second-look.mjs).
+          entry.verified = { at: isoNow(), error: String(error.message).split("\n")[0].slice(0, 200), ...(error.meta?.quota || error.meta?.status === 401 ? { secondCorrection: "deferred" } : {}) };
         }
       }
     }

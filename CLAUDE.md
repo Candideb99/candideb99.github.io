@@ -23,7 +23,7 @@ This file holds only what every session needs. The dated notes (what the owner s
 | `site.md`, `site-2.md`, `site-3.md` | everything in `src/`, DESIGN.md, the site checks | type scale, front page, masthead, menus, sections, the site's own bugs |
 | `models-and-usage.md` | `llm.mjs`, the provider modules | providers, effort levels and their tests, the Claude CLI, what the plan costs |
 | `operations.md`, `operations-2.md` | the control room, the gate, sync, the workflows | the gate, deploys, schedules, the control room, security |
-| `audits-1-october.md`, `audits-2-31-october.md`, `audits-3-november.md` | any script in `pipeline/` or `scripts/` | what each audit fixed across desks, and what it looked at and left |
+| `audits-1-october.md`, `audits-2-31-october.md`, `audits-3-november.md`, `audits-4-late-november.md` | any script in `pipeline/` or `scripts/` | what each audit fixed across desks, and what it looked at and left |
 
 ## Where things live
 

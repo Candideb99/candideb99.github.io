@@ -37,7 +37,7 @@ const { secondary, digest, figures, chart, photoIds } = Astro.props;
 <section class="wrap front" aria-label="آخر الأخبار والأرقام">
   <div class="front__top">
     <h2 class="module__head">الأخبار في سطور</h2>
-    <ul class="digest">
+    <ul class="digest" data-front="digest">
       {digest.map((a) => (
         <li class="digest__item">
           <a class="digest__head" href={articleHref(a)} set:html={headline(a.data.title)} />
@@ -52,7 +52,7 @@ const { secondary, digest, figures, chart, photoIds } = Astro.props;
 
   <div class="front__mid">
     {secondary.length > 0 && (
-      <div class="front__secondary">
+      <div class="front__secondary" data-front="secondary">
         {secondary.map((a) => (
           <StoryCard article={a} variant="card" showExcerpt showTopic showPhoto={photoIds.has(a.id)} sizes="(min-width: 1320px) 460px, (min-width: 1024px) 36vw, (min-width: 720px) 48vw, 120px" />
         ))}
@@ -60,7 +60,7 @@ const { secondary, digest, figures, chart, photoIds } = Astro.props;
     )}
   </div>
 
-  <aside class="front__side">
+  <aside class="front__side" data-front="chart">
     {/* Without «أرقام اليوم» (it rests while «بالأرقام» runs) the column ended 324px above the centre one at 1366px
         (2026-11-21): the agenda then lists eight dates, not five. */}
     <Agenda limit={figures.length > 0 ? 5 : 8} />

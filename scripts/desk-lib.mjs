@@ -51,29 +51,89 @@ export async function setPaused(on, { run, repo }) {
     const off = SCHEDULED_WORKFLOWS.filter((_, i) => !enabled[i].ok);
     return `Resumed — the newsroom's next round starts within the hour; nothing it missed while paused is written late.${off.length ? ` GitHub did not confirm that ${off.join(" and ")} ${off.length === 1 ? "is" : "are"} switched on: look at the repository's Actions page.` : ""}`;
   }
-  const [set, ...lists] = await Promise.all([setting, ...PAUSED_WORKFLOWS.map((workflow) => run("gh", ["run", "list", "--workflow", workflow, "--repo", repo, "--limit", "20", "--json", "databaseId,status"]))]);
+  const list = () => PAUSED_WORKFLOWS.map((workflow) => run("gh", ["run", "list", "--workflow", workflow, "--repo", repo, "--limit", "20", "--json", "databaseId,status"]));
+  const [set, ...lists] = await Promise.all([setting, ...list()]);
   if (!set.ok) return `Could not pause: GitHub did not take it, and the cloud runs as before. ${set.out.slice(0, 160) || "gh could not reach GitHub"}`;
   const stopped = [];
   const unsure = [];
-  const going = [];
-  PAUSED_WORKFLOWS.forEach((workflow, i) => {
-    let runs = null;
-    try {
-      runs = lists[i].ok ? JSON.parse(lists[i].out) : null;
-    } catch {
-      runs = null;
-    }
-    if (!Array.isArray(runs)) unsure.push(`the runs of ${workflow} could not be read`);
-    else going.push(...runs.filter((r) => r.status !== "completed"));
-  });
-  const cancelled = await Promise.all(going.map((r) => run("gh", ["run", "cancel", String(r.databaseId), "--repo", repo])));
-  going.forEach((r, i) => (cancelled[i].ok ? stopped.push(r.databaseId) : unsure.push(`run ${r.databaseId} would not stop`)));
+  const seen = new Set();
+  /** The runs of one listing that are still going and were in none before it; a workflow it could not read is `unread`. */
+  const goingIn = (answers) => {
+    const unread = [];
+    const going = [];
+    PAUSED_WORKFLOWS.forEach((workflow, i) => {
+      let runs = null;
+      try {
+        runs = answers[i].ok ? JSON.parse(answers[i].out) : null;
+      } catch {
+        runs = null;
+      }
+      if (!Array.isArray(runs)) unread.push(workflow);
+      else for (const r of runs) if (r.status !== "completed" && !seen.has(r.databaseId)) {
+        seen.add(r.databaseId);
+        going.push(r);
+      }
+    });
+    return { unread, going };
+  };
+  const cancel = async (going) => {
+    const answers = await Promise.all(going.map((r) => run("gh", ["run", "cancel", String(r.databaseId), "--repo", repo])));
+    going.forEach((r, i) => (answers[i].ok ? stopped.push(r.databaseId) : unsure.push(`run ${r.databaseId} would not stop`)));
+  };
+  // Asked once more now that the switch holds, beside the first cancellations: a run that began while the switch was
+  // being set was in neither the first list nor, having read the old value, held back by the switch, and it published
+  // (Codex, 2026-12-22, on the two calls made one in December for speed). This list is the one that has to be whole.
+  const [, ...after] = await Promise.all([cancel(goingIn(lists).going), ...list()]);
+  const late = goingIn(after);
+  await cancel(late.going);
+  for (const workflow of late.unread) unsure.push(`the runs of ${workflow} could not be read`);
   const n = stopped.length;
   return [
     "Paused — nothing will be written or published until you press Resume. Stories already live stay live.",
     n ? `${n === 1 ? "One run was" : `${n} runs were`} still going and ${n === 1 ? "was" : "were"} stopped (${stopped.join(", ")}): what ${n === 1 ? "it" : "they"} had not yet published will not be.` : "",
     unsure.length ? `But ${unsure.join(" and ")}, so a run already writing may still publish: look at the repository's Actions page.` : "",
   ].filter(Boolean).join(" ");
+}
+
+/**
+ * One action at a time over the desk's files. Each action looked at the running job and then read and wrote its files
+ * before its own job began, so two sent together both passed, both answered «live in about a minute», and the second
+ * one's job never started: its change stayed on this laptop, uncommitted (Codex, 2026-12-22). `take()` is the look and
+ * the claim in one step.
+ */
+export function deskLock() {
+  let holder = "";
+  return {
+    take: (name) => (holder ? false : Boolean((holder = name))),
+    free: () => { holder = ""; },
+    get holder() { return holder; },
+  };
+}
+/** The desk's actions that change its files or start a job, with the name another one is told while they run. */
+export const DESK_ACTIONS = new Map([
+  ["/run", "starting a job"], ["/push", "sending this laptop's changes"], ["/publish", "publishing a story"],
+  ["/publish-all", "publishing the drafts"], ["/discard", "discarding a draft"], ["/feature", "changing the lead"],
+  ["/move", "moving a story"], ["/unpublish", "removing a story"], ["/settings", "saving the settings"],
+  ["/publish-changes", "publishing site changes"], ["/undo", "undoing the last chat"],
+]);
+
+/**
+ * Where the live front page prints each story, read from the page itself: every module names itself with `data-front`
+ * (src/pages/index.astro and the front's components), and a story's place is the first module that links to it. The desk
+ * had kept its own copy of the front's arithmetic, which fell behind each time the front changed (31 October, 10
+ * November, and since 21 November 17 of the 35 stories on the front were under a wrong name or called «Section page»;
+ * Codex, 2026-12-22). Null when the page names no module: an older build, or not the front page.
+ */
+export function frontPlaces(html) {
+  const page = String(html ?? "");
+  const main = page.slice(page.indexOf("<main"), page.lastIndexOf("</main>"));
+  const places = new Map();
+  let module = "";
+  for (const m of main.matchAll(/\bdata-front="([^"]+)"|\bhref="\/articles\/([^/"#]+)\//g)) {
+    if (m[1]) module = m[1];
+    else if (module && !places.has(m[2])) places.set(m[2], module);
+  }
+  return places.size ? places : null;
 }
 
 /** A log line without the newsroom's clock («[17:14:06] »). */
