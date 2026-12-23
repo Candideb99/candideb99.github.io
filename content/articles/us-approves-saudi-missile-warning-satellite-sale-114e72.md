@@ -22,7 +22,15 @@ regions:
 readingMinutes: 3
 chart: null
 table: null
-image: null
+image:
+  url: https://images.pexels.com/photos/586104/pexels-photo-586104.jpeg?auto=compress&cs=tinysrgb&w=1280
+  width: 1280
+  height: 853
+  alt: موظفون أمام حواسيب وخريطة تفاعلية في غرفة تحكم (صورة تعبيرية)
+  credit: SpaceX · بيكسلز
+  license: Pexels License
+  licenseUrl: https://www.pexels.com/license/
+  pageUrl: https://www.pexels.com/photo/group-of-colleagues-working-in-modern-office-with-big-map-on-screen-586104/
 sources:
   - name: الجزيرة الإنجليزية
     nameEn: Al Jazeera English
@@ -40,7 +48,7 @@ models:
   editor: claude-cli/claude-opus-5-6
   writer: claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6
   critic: claude-cli/claude-opus-5-6
-  vision: null
+  vision: claude-cli/claude-opus-5-6
   desk: claude-cli/claude-opus-5-6
   lessons: v81
 quality:
