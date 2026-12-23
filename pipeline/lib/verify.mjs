@@ -250,7 +250,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
         : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts);
     // Any figure the sources do not carry forces a revision; the reviser removes or corrects it.
     if (missing.length) {
-      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.${explainer && exampleIn(draft.body).amounts.length ? " وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة المثال نفسها." : ""}${analysis ? " ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة." : ""}`);
+      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.${explainer && exampleIn(draft.body).amounts.length ? " وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة المثال نفسها." : ""}${analysis ? " ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة." : ""}`);
     }
     // An explainer keeps to its researcher's plan (write.mjs planExplainer, 2026-11-08): a figure in its text that no
     // step of the plan carries comes from a fact the plan left out, as gold's fall in value did in two test pieces
@@ -574,7 +574,7 @@ const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|أضعاف|�
  * Which way a figure goes: −1 or 1 by its own sign or the word of moving it stands to («انكمش الاقتصاد 0.5%»), 0 where neither
  * says, and for a level («هبط إلى 3%»). A fall of half a percent and a rise of two stand 2.5 points apart, not 1.5.
  */
-const WENT = /(?<![\p{L}\p{M}])[وفبلس]{0,2}(?:ال)?(?:((?:ا|[يت])نكم|[يت]?تقلّ?ص|[يت]?تراجع|[يت]?هبط|هبوط|(?:ا|[يت])نخف|[يت]?خسر|خسار|خسائر|عجز|سالب)|نما|نمو(?!ذ)|[يت]نمو(?!ي)|(?:ا|[يت])رتف|[يت]?صعد|صعود|زاد|زياد|[يت]زيد|[يت]زداد|[يت]?قفز|[يت]?ربح|أرباح|مكسب|فائض)[\p{L}\p{M}]*/gu;
+const WENT = /(?<![\p{L}\p{M}])[وفبلس]{0,2}(?:ال)?(?:((?:ا|[يت])نكم|[يت]?تقلّ?ص|[يت]?تراجع|[يت]?هبط|هبوط|(?:ا|[يت])نخف|[يت]?نزل|نزول|[يت]?خسر|خسار|خسائر|عجز|سالب)|نما|نمو(?!ذ)|[يت]نمو(?!ي)|(?:ا|[يت])رتف|[يت]?صعد|صعود|زاد|زياد|[يت]زيد|[يت]زداد|[يت]?قفز|[يت]?ربح|أرباح|مكسب|فائض)[\p{L}\p{M}]*/gu;
 function direction(text, at) {
   const before = text.slice(Math.max(0, at - 60), at);
   if (/(?:^|[^\d%\p{L}])[-−]$/u.test(before)) return -2;
@@ -585,21 +585,66 @@ function direction(text, at) {
   return word[1] ? -1 : 1;
 }
 
-/** The figures a paragraph prints, each with its family (an amount of money or of a thing, a rate, points, a multiple), its kind, its direction and its last digit's worth. */
+/** The figures a paragraph prints, each with its family (an amount of money or of a thing, a rate, points, a multiple), its kind, its direction, its last digit's worth and where it stands. */
+const plainFigures = (paragraph) => normalizeDigits(rangeUnits(paragraph)).replace(/٫/g, ".").replace(/٬/g, ",");
 function figuresTold(paragraph) {
-  const text = normalizeDigits(rangeUnits(paragraph)).replace(/٫/g, ".").replace(/٬/g, ",");
+  const text = plainFigures(paragraph);
   const digits = (raw) => Number(raw.replace(/,/g, ""));
-  const figure = (raw, scale, family, kind, way = 0) => ({ raw, value: digits(raw) * scale, family, kind, way, near: 0.5 * scale * 10 ** -(raw.split(".")[1] ?? "").length });
-  const money = sumsIn(text).filter((a) => a.raw && a.money).map((a) => {
-    const raw = a.raw.match(/\d[\d,.]*/)[0];
-    return figure(raw, a.value / digits(raw), "amount", a.money);
+  const figure = (m, raw, scale, family, kind, way = 0) => ({ raw, value: digits(raw) * scale, family, kind, way, near: 0.5 * scale * 10 ** -(raw.split(".")[1] ?? "").length, at: m.index, end: m.index + m[0].length });
+  const money = [...text.matchAll(SUM_TOLD)].flatMap((m) => {
+    const kind = MONEY[m[4] ?? m[5]];
+    return kind ? [figure(m, m[1], COUNTED[m[2]] ?? 1, "amount", kind)] : [];
   });
-  const things = [...text.matchAll(QUANTITY_TOLD)].flatMap(([, raw, scale, word]) => {
-    const kind = THINGS.get((word ?? "").replace(/(?:اً|ًا)$/, "")) ?? "";
-    return IS_MONEY.test(word ?? "") || (!scale && !kind) ? [] : [figure(raw, COUNTED[scale] ?? 1, "amount", kind)];
+  const things = [...text.matchAll(QUANTITY_TOLD)].flatMap((m) => {
+    const [, raw, scale, word] = m;
+    // An index's level is told in points; a move of a rate never reaches a hundred of them.
+    const level = /^نق(?:طة|اط)$/.test(word ?? "") && digits(raw) >= 100 && !/^\s+(?:أساس|مئوية)/.test(text.slice(m.index + m[0].length));
+    const kind = level ? "نقطة" : THINGS.get((word ?? "").replace(/(?:اً|ًا)$/, "")) ?? "";
+    return IS_MONEY.test(word ?? "") || (!scale && !kind) ? [] : [figure(m, raw, COUNTED[scale] ?? 1, "amount", kind)];
   });
-  const rates = [...text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(%|(?:نقطة|نقاط|نقطتين)(?: مئوية| أساس)?(?![\p{L}\p{M}]))/gu)].map((m) => figure(m[1], 1, m[2] === "%" ? "rate" : / أساس$/.test(m[2]) ? "basis" : / مئوية$/.test(m[2]) ? "points" : "point", "", direction(text, m.index)));
-  return [...money, ...things, ...rates, ...[...text.matchAll(TIMES_TOLD)].map((m) => figure(m[1], 1, "times", ""))].filter((f) => Number.isFinite(f.value) && f.value > 0);
+  const rates = [...text.matchAll(/(?<![\d.,])(\d+(?:\.\d+)?)\s*(%|(?:نقطة|نقاط|نقطتين)(?: مئوية| أساس)?(?![\p{L}\p{M}]))/gu)].flatMap((m) =>
+    m[2] !== "%" && !/ /.test(m[2]) && digits(m[1]) >= 100 ? [] : [figure(m, m[1], 1, m[2] === "%" ? "rate" : / أساس$/.test(m[2]) ? "basis" : / مئوية$/.test(m[2]) ? "points" : "point", "", direction(text, m.index))]);
+  return [...money, ...things, ...rates, ...[...text.matchAll(TIMES_TOLD)].map((m) => figure(m, m[1], 1, "times", ""))].filter((f) => Number.isFinite(f.value) && f.value > 0);
+}
+
+/** What stands between a move's percentage and the level it came to («ارتفعت 12% إلى 75.4 مليار», «… 12% من 67.3 إلى …», «… 5% ليستقر عند 57»). */
+const TO_LEVEL = /^\s*،?\s*(?:من\s+(?:نحو\s+)?\d[\d,]*(?:\.\d+)?\s+(?:[^\d.؛،]{0,30}\s)?)?([^\d.؛،]{0,45}\s)?(?:إلى|عند|(?:[وف]|ل)?[يت]?(?:بلغ|سجّ?ل|ساوي)ت?|مسجّ?ل(?:اً|ًا|ة|ةً))\s+(?:نحو\s+|حوالي\s+|قرابة\s+|مستوى\s+|ما يقارب\s+)?$/u;
+/** A word that opens a clause with a subject of its own: «… 20% ووصلت الأرباح إلى 500 مليون» is two things. */
+const ANOTHER_CLAUSE = /(?<![\p{L}\p{M}])(?:و[\p{L}\p{M}]{3,}|بينما|فيما|لكن|مع|أما)(?![\p{L}\p{M}])/u;
+/** Between a level and the percentage it moved by: «57 دولاراً بنسبة 5%», and «71.94 يورو … بعد ارتفاع وصل إلى 2.6%», «…، بانخفاض 5%», «…، مرتفعاً 3%». */
+const BY_RATE = /^[^\d.؛]{0,60}?\s(?:بنسبة|بنحو|بما نسبته)\s+(?:نحو\s+)?$/u;
+const AFTER_MOVE = /^([^\d.؛]{0,60}?)[\s،(](?:أي\s+)?(?:(?:ب|(?:بعد|عقب|إثر)\s+)(?:(ارتفاع|صعود|زيادة|قفزة|مكاسب|مكسب|نمو)|(هبوط|انخفاض|تراجع|خسارة|خسائر|انكماش|نزول))|(مرتفع|صاعد)(?:اً|ًا|ة|ةً)|(منخفض|متراجع|هابط|خاسر)(?:اً|ًا|ة|ةً)|(?:بعدما|بعد أن)\s+(?:(ارتفع|صعد|زاد|قفز|نما)|(هبط|انخفض|تراجع|خسر|نزل|انكمش))ت?)(?:\s+(?:نسبته|نسبتها|قدره|قدرها|بلغت?|وصلت?|يصل|تصل|إلى|بنسبة|بنحو|نحو|حوالي|قرابة|بما|سنوية?|يومية?|أسبوعية?|شهرية?))*\s+$/u;
+/** The way of the last word of moving in the clause that ends here, whatever stands after it; 0 when none does. */
+const lastMove = (before) => {
+  const clause = before.slice(-100).replace(/[«»]/g, "").split(/[،؛:؟!()]|\.\s|\d/).at(-1);
+  const word = [...clause.matchAll(WENT)].at(-1);
+  return word ? (word[1] ? -1 : 1) : 0;
+};
+/**
+ * The moves a paragraph tells as a level and the percentage that brought it there, with the way it went. Read from the words
+ * between the two, never from their standing in one paragraph: of any level and any rate, «500 مليون دولار، يأتي 20% منها من
+ * النفط» gave last year's revenue as 625, gold's 1.2% gave Brent's close, and a rise worked backwards passed as a fall
+ * (three of the eight faults a review found on the day the rule was written).
+ */
+function movesTold(text, levels, rates) {
+  return rates.flatMap((rate) => levels.flatMap((level) => {
+    if (rate.end <= level.at) {
+      const gap = text.slice(rate.end, level.at).match(TO_LEVEL);
+      if (!gap || ANOTHER_CLAUSE.test(gap[1] ?? "") || [...(gap[1] ?? "").matchAll(WENT)].length) return [];
+      const before = text.slice(0, rate.at).replace(/(?:بما\s+)?(?:[يت]صل|وصلت?|[يت]?بلغت?)\s+(?:إلى\s+)?(?:نحو\s+|حوالي\s+|قرابة\s+)?$/u, "");
+      const way = Math.sign(rate.way) || (/(?<![\p{L}\p{M}])(?:إلى|عند)\s+(?:نحو\s+)?$/u.test(before) ? 0 : lastMove(before));
+      return way ? [{ level, rate, way }] : [];
+    }
+    if (level.end > rate.at) return [];
+    const gap = text.slice(level.end, rate.at);
+    if (BY_RATE.test(gap)) {
+      const way = /(?:إلى|عند)\s+(?:نحو\s+|حوالي\s+|قرابة\s+|مستوى\s+)?$/u.test(text.slice(0, level.at)) && !ANOTHER_CLAUSE.test(gap) && ![...gap.matchAll(WENT)].length ? lastMove(text.slice(0, level.at)) : 0;
+      if (way) return [{ level, rate, way }];
+    }
+    const after = gap.match(AFTER_MOVE);
+    if (!after || ANOTHER_CLAUSE.test(after[1]) || [...after[1].matchAll(WENT)].length) return [];
+    return [{ level, rate, way: after[2] || after[4] || after[6] ? 1 : -1 }];
+  }));
 }
 
 /**
@@ -615,28 +660,45 @@ function figuresTold(paragraph) {
  * Returned with what each counts, for derivedIn(): joined as bare digits, the 3.7 million barrels of one paragraph let
  * «تراجعت الصادرات 3.7%» and «3.7 مليار دولار» stand in the next (found in review the same day). Two rates that went opposite
  * ways are their sum apart.
+ *
+ * And the level before a move, from the level after it and its percentage (movesTold(), the same day): an analysis asked what
+ * the tanker attacks had added to the price of gas had 71.94 euros after a rise of 2.6%, worked out 70.12 before it, and 1.3
+ * euros (1.9%) left of the rise at 71.44. All three were refused, its answer for gas with them. A figure of one digit has to
+ * come to it exactly. What an earlier paragraph worked out may be put as a share or a multiple of a larger figure (the day's
+ * 3.02 dollars were 30% of the week's 10), and never give a new amount: Brent's 3.02 had given American crude an opening price.
  */
 export function derivedFigures(draft, sourceTexts) {
   const out = [];
+  const same = (a, b) => a.family === b.family && a.kind === b.kind && Math.abs(a.value - b.value) <= 1e-9 * a.value;
+  const alike = (a, b) => a.kind === b.kind || !a.kind || !b.kind;
   for (const paragraph of `${draft.lede ?? ""}\n${draft.body ?? ""}\n${draft.whyItMatters ?? ""}`.split(/\n+/)) {
     if (/^\s*[#|]/.test(paragraph)) continue;
-    const all = figuresTold(paragraph);
-    const alike = (a, b) => a.kind === b.kind || !a.kind || !b.kind;
-    const stands = new Set(all.filter((f) => ["amount", "rate"].includes(f.family) && !ungroundedNumbers(f.family === "rate" ? `${f.raw}%` : f.raw, sourceTexts, { ignoreYears: false, everyFigure: true }).length));
-    const comesTo = (f) => [...stands].some((a) => [...stands].some((b) => {
-      if (a.family !== b.family || !alike(a, b)) return false;
+    const all = figuresTold(paragraph).filter((f) => f.family !== "times" || f.value);
+    const measures = all.filter((f) => ["amount", "rate"].includes(f.family));
+    const stands = new Set(measures.filter((f) => !ungroundedNumbers(f.family === "rate" ? `${f.raw}%` : f.raw, sourceTexts, { ignoreYears: false, everyFigure: true }).length));
+    const carried = measures.filter((f) => !stands.has(f) && out.some((d) => same(d, f)));
+    const moves = movesTold(plainFigures(paragraph), [...stands].filter((f) => f.family === "amount"), [...stands].filter((f) => f.family === "rate"));
+    const before = (f) => f.family === "amount" && moves.some(({ level, rate, way }) => {
+      if (level === f || !alike(level, f) || (way < 0 && rate.value >= 100)) return false;
+      const was = level.value / (1 + (way * rate.value) / 100);
+      return Math.abs(was - f.value) <= (f.raw.replace(/\D/g, "").replace(/^0+/, "").length > 1 ? f.near : 5e-4 * f.value) + 1e-9 * f.value;
+    });
+    const near = (f, v) => Math.abs(v - f.value) <= f.near + 1e-9 * f.value;
+    const shareOf = (f) => carried.some((b) => [...stands].some((a) => a.family === "amount" && a.family === b.family && alike(a, b) && a.value > b.value && ((f.family === "rate" && near(f, (b.value / a.value) * 100)) || (f.family === "times" && near(f, a.value / b.value)))));
+    const comesTo = (f) => before(f) || shareOf(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
+      if (b === f || a.family !== b.family || !alike(a, b)) return false;
       const apart = a.family === "rate" && (a.way * b.way < 0 || (a.way + b.way === -2 && a.way !== b.way));
       if (apart ? a === b : a.value <= b.value) return false;
       const gap = apart ? a.value + b.value : a.value - b.value;
-      const near = (v) => Math.abs(v - f.value) <= f.near + 1e-9 * f.value;
-      if (f.family === "rate") return !apart && (near((gap / a.value) * 100) || near((gap / b.value) * 100) || (a.family === "amount" && near((b.value / a.value) * 100)));
-      if (a.family === "rate") return (["points", "point"].includes(f.family) && near(gap)) || (["basis", "point"].includes(f.family) && near(gap * 100));
-      return (f.family === "amount" && alike(f, a) && alike(f, b) && near(gap)) || (f.family === "times" && near(a.value / b.value));
+      if (f.family === "rate") return !apart && (near(f, (gap / a.value) * 100) || near(f, (gap / b.value) * 100) || (a.family === "amount" && near(f, (b.value / a.value) * 100)));
+      if (a.family === "rate") return (["points", "point"].includes(f.family) && near(f, gap)) || (["basis", "point"].includes(f.family) && near(f, gap * 100));
+      return (f.family === "amount" && alike(f, a) && alike(f, b) && near(f, gap)) || (f.family === "times" && near(f, a.value / b.value));
     }));
+    // One that rounds to a story's figure («7.02 مليار» beside its 7.25) is looked for too: the last check reads it with its scale.
     for (let round = 0; round < 2; round += 1) {
-      const worked = all.filter((f) => !stands.has(f) && comesTo(f));
+      const worked = all.filter((f) => !out.includes(f) && comesTo(f));
       for (const f of worked) out.push(f);
-      for (const f of worked) if (["amount", "rate"].includes(f.family)) stands.add(f);
+      for (const f of worked) if (measures.includes(f)) stands.add(f);
     }
   }
   return out;
@@ -819,13 +881,13 @@ Judge it as a short story: never ask for a developed report, more words, subhead
   analysis: {
     material:
       "(analysis: the sources below are خازندار's own published stories; every figure, date, name and quotation in the draft must trace to them. Interpretation is the genre: Khazendar's own reading of consequences is legitimate when it is clearly framed as a reading (يرجّح، قد، من المحتمل) and stays within what the stories support; it is a fault when asserted as fact or when it contradicts the stories.)",
-    facts: "Every number, date, name and quotation in the draft: does it trace to the supplied stories? A difference, a share or a percentage the paragraph works out from two of their figures printed beside it is sound when the arithmetic is right and the two are comparable: check it, and never ask for it to be removed for being computed. List each unsupported or altered item. Causal reasoning is judged under point 3.",
+    facts: "Every number, date, name and quotation in the draft: does it trace to the supplied stories? A difference, a share, a percentage or the level before a move that the paragraph works out from two of their figures printed beside it is sound when the arithmetic is right and the two are comparable: check it, and never ask for it to be removed for being computed. List each unsupported or altered item. Causal reasoning is judged under point 3.",
     check: "Does the lede say what the piece found, or only the week's facts? Is the argument coherent from there to its end, and does the piece answer its own question? Is it stated positively, or built against a claim nobody made («لا… وحده»، «ليس… بل»)? Does «لماذا يهمّ» agree with the body (a box that contradicts the body is a real error)? Is every causal claim either reported by the stories or clearly framed as a hedged reading, never asserted as fact and never attributed to the site? Is a forecast marked as one and said once with what it depends on, never a section of possible futures one after another? Is the argument carried by the stories' figures, or by guesses («قد»، «ربما») where a figure or a fact should stand (a paragraph of guesses is cut, never turned into assertions)? Does it avoid a template (the labels ما الذي تغيّر، من يربح ومن يخسر، السيناريوهات، ما الذي نراقبه; a closing list of things to watch)? Is each economic term used in the sense Arab economics desks give it (رفع الدعم means removing a subsidy, never raising it)? Is the headline a plain claim whose subject is who gains or loses or the price that moves, never a figure of speech in which a thing acts as a person or two news items set side by side, and is the dek one idea? Does it say something the news stories below do not: when its headline and first two paragraphs give a story's own finding again, or the forecaster's own argument as that story reported it, it is «إعادة رواية الخبر:», naming the story and the step the stories leave open that the piece could take (2026-12-19: Fitch's Gulf report, told the day before, was told again as an analysis)? Are its two facts joined by a cause the stories give, or only by the week (a rate decision in one country and a bank's note on tanker rents are «موضوعان:», asking for the one the headline needs)? Is it told in 500-700 words? Is it ONE argument: a section or a paragraph that tells another of the week's stories rather than a step toward the headline's claim is «خارج الحجة:», naming it and asking for it to be cut down to the fact the argument needs (four of the sixteen analyses since late October went through their stories one after another, 2026-11-11)? Does it say each inference once, plainly, rather than chain hedged inferences (the same «الأرجح» again and again, «فإذا… فإنه…»)? Does every gain or loss hold from the side it names (a smaller premium in a seller's price is the seller's loss, not a gain)? (The owner, 2026-11-07, found an analysis with all four faults hard to understand.)",
   },
 };
 
 /** Critic pass. Returns { verdict: "publish"|"revise"|"reject", score, issues[], model }. */
-export async function critique({ draft, sources, explainer = false, idea = false, analysis = false, paper = false, weekly = false, feature = false, short = false, previousIssues = null, followUp = null, log }) {
+export async function critique({ draft, sources, explainer = false, idea = false, analysis = false, paper = false, weekly = false, feature = false, short = false, previousIssues = null, followUp = null, brief = null, log }) {
   const news = !explainer && !idea && !analysis && !paper && !weekly && !feature;
   // A developed news report: the synthesis box and the depth checklist apply. A short story has neither.
   const full = news && !short;
@@ -849,7 +911,7 @@ CHECK
 
 ${news ? EDITORIAL_READER_CHECK : ""}
 ${news ? followUpCriticBrief(followUp) : ""}
-${previousIssues?.length ? `\nA REVISION WAS MADE. These problems were reported on the previous draft; say which of them remain and judge the draft as it now stands, not the old one:\n${previousIssues.map((i, n) => `${n + 1}. ${i}`).join("\n")}\n` : ""}
+${brief?.question_ar ? `THE QUESTION THIS ANALYSIS WAS COMMISSIONED TO ANSWER: ${brief.question_ar} Its answer is counted in: ${brief.measure}. A narrower answer that the stories bear out is sound. A piece that has left the question for a claim none of its figures measures (which comes first, what may follow) is «حجة بلا قياس:», naming the figures of the stories the claim should rest on; never propose another argument in its place.\n` : ""}${previousIssues?.length ? `\nA REVISION WAS MADE. These problems were reported on the previous draft; say which of them remain and judge the draft as it now stands, not the old one:\n${previousIssues.map((i, n) => `${n + 1}. ${i}`).join("\n")}\n` : ""}
 SCORING (apply exactly)
 ${full ? "For the synthesis box, distinguish reported premises from inference. Independently check why_basis against the numbered sources: these are the writer's assertions, not verified evidence. A bounded economic inference from supported premises is allowed even when no source states that conclusion. Invented premises, a faulty causal link or certainty beyond the evidence remain errors. An attributed recap or vague process attribution is a concrete editorial defect requiring revision." : ""}
 A real error is: a figure with a changed magnitude, direction, period, unit or actor; a reported claim, cause or consequence no source makes (subject to the synthesis distinction above); a wrong attribution; a quotation that is not verbatim from an Arabic source; a headline that says more than the sources. A faithful paraphrase, a synonym, a rounding the source's own headline makes (108 for 108.44), a large count rounded in thousands or millions with «نحو» (نحو 456 ألف for 455,758), a shorter attribution form, or the omission of a detail is NOT an error.

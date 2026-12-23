@@ -12,7 +12,7 @@ import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { olderNews } from "../pipeline/lib/article.mjs";
 import { keepDataChart, writeWeekly } from "../pipeline/lib/write.mjs";
 import { marketWeek } from "../pipeline/lib/weekly.mjs";
-import { figuresInStories } from "../pipeline/lib/select.mjs";
+import { figureStories, figuresInStories } from "../pipeline/lib/select.mjs";
 import { buildDataChart, halfYears, readBis } from "../pipeline/lib/datacharts.mjs";
 import { drawFigure, partsInPoints } from "../src/lib/figures.mjs";
 import { counted, workingOf } from "../src/lib/worked.mjs";
@@ -245,6 +245,21 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   check("a section of possible futures goes back; one condition does not", [about(`${story}\n\n${forks}`), about(`${story}\n\nإذا رُبطت التحويلات بأسعار الغذاء احتفظت الأسر بقدرتها.`)], [["conditions"], []]);
   check("the figures an analysis rests on stand in its stories", figuresInStories(["معدل الفقر 36.6%", "46.9%", "46.9%", "12.4%", "ارتفاع كبير"], [{ title: "الفقر", body: story, keyFacts: [] }]), ["معدل الفقر 36.6%", "46.9%"]);
   check("one figure under two names is one, and a scale the story does not write is another figure", figuresInStories(["معدل الفقر 36.6%", "نسبة الفقر 36.6%", "38 مليار فقير", "38 مليون فقير"], [{ title: "الفقر 36.6%", body: "ويبلغ عدد الفقراء 38 مليون فقير." }]), ["معدل الفقر 36.6%", "38 مليون فقير"]);
+  // Syria, 2026-12-23: Zain's licence beside the first step towards the European development bank, whose story counts nothing.
+  const zain = { title: "«زين» الكويتية تدخل سوق المحمول السورية باستثمارات تتجاوز 800 مليون دولار", body: "فازت بمزايدة قيمتها 747 مليون دولار، وتملك 75% من الشركة الجديدة، وتنفذ الاستثمارات على مدى 10 سنوات." };
+  const bank = { title: "البنك الأوروبي لإعادة الإعمار يوافق على المرحلة الأولى من انضمام سوريا إليه", body: "وكانت دمشق قد قدّمت طلب الانضمام رسمياً في أكتوبر 2026، على أن يُبحث التمويل بعد اكتمال العضوية." };
+  const brent = { title: "برنت يتجاوز 93 دولاراً مع امتداد الهجمات على الناقلات", body: "صعد برنت 3.33% إلى 93.63 دولار للبرميل." };
+  const gas = { title: "هجومان على ناقلتين يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%", body: "بلغت العقود الأوروبية 71.94 يورو لكل ميغاواط ساعة." };
+  check("an analysis whose every figure is one story's has nothing to join; two stories that each bring one do", [figureStories(["أكثر من 800 مليون دولار", "747 مليون دولار", "75%"], [zain, bank]), figureStories(["93.63 دولار", "3.33%", "2.6%"], [brent, gas])], [1, 2]);
+  check("a date is no figure to join them by", [figuresInStories(["أكتوبر 2026", "عام 2026"], [bank]), figureStories(["أكثر من 800 مليون دولار", "طلب الانضمام في أكتوبر 2026"], [zain, bank])], [[], 1]);
+  // What a review of the same day tried on it: the same digits of another thing, a figure that names both stories, an amount that looks like a year.
+  const fig = ["استثمارات 800 مليون دولار", "مزايدة 747 مليون دولار"];
+  const other = (body) => ({ title: "البنك الأوروبي يوافق على انضمام سوريا", body });
+  check("the same digits of another thing join no two stories: 75 countries and 75%, 10 October and ten years, 800 staff, a day", [["حصة 75%", "يضم البنك 75 دولة."], ["مدة 10 سنوات", "قُدّم الطلب في 10 أكتوبر."], ["حصة 75%", "يعمل في البنك 800 موظف."], ["الموعد 15/12/2026", "يجتمع البنك في 15/12/2026."], ["اجتماع 15 من ديسمبر", "يجتمع البنك في 15 من ديسمبر."]].map(([f, b]) => figureStories([...fig, f], [zain, other(b)])), [1, 1, 1, 1, 1]);
+  check("the same thing in another number or case does", [["مدة 10 سنوات", "يمتد البرنامج 10 سنوات."], ["قدرة 12 ألف برميل", "تكرر المصفاة 12 ألف برميل."]].map(([f, b]) => figureStories([...fig, f], [{ ...zain, body: `${zain.body} قدرتها 12 ألف برميل.` }, other(b)])), [2, 2]);
+  const cairo = { title: "المركزي المصري يثبت الفائدة", body: "أبقى الفائدة عند 20%، والتضخم 12.5%، ونما الاقتصاد 5.3% هذا العام." }, ankara = { title: "المركزي التركي يخفض الفائدة", body: "خفض الفائدة إلى 38%، والتضخم 31%." };
+  check("a figure that names both stories counts for both, and a year its story leaves out does not hide it", [figureStories(["الفائدة المصرية 20% والتركية 38%", "التضخم 12.5% في مصر و31% في تركيا"], [cairo, ankara]), figureStories(["نمو اقتصاد مصر 5.3% في 2026", "الفائدة التركية 38%"], [cairo, { ...ankara, body: `${ankara.body} وتمتد التوقعات إلى 2026.` }])], [2, 2]);
+  check("an amount between 1900 and 2099 is an amount", figuresInStories(["قدرة المحطة 2000 ميغاواط", "سعر الهاتف 1999 دولاراً", "حتى 2026"], [{ title: "محطة", body: "قدرة المحطة 2000 ميغاواط حتى 2026، وسعر الهاتف 1999 دولاراً." }]), ["قدرة المحطة 2000 ميغاواط", "سعر الهاتف 1999 دولاراً"]);
 }
 
 // ------------------------------------------------------------------ an analysis works out its own differences
@@ -258,6 +273,20 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
     "وصعد السعر من 90.61 إلى 93.63 دولار، أي 3.02 دولار.", "فالسعر صعد من 90.61 دولار إلى 93.63 دولار، ويمحو المكسب تراجع في الشحنات نسبته 3.2%.", "وارتفع المعدل من 33.5% إلى 36.6%، أي 3.1 نقطة مئوية."].map(refused), [false, false, false]);
   check("a wrong one, one whose figures stand in another paragraph, a mix of kinds and an invented base do not", [
     "فالسعر صعد من 90.61 دولار إلى 93.63 دولار، ويمحو المكسب تراجع نسبته 4.7%.", "وصعد السعر من 90.61 دولار إلى 93.63 دولار.\n\nويمحو المكسب تراجع نسبته 3.2%.", "وارتفع المعدل من 33.5% إلى 36.6%، أي 3.1 دولار.", "وصعد السعر من 88.20 دولار إلى 93.63 دولار، أي 5.43 دولار."].map(refused), [true, true, true, true]);
+  // The level before a move (the practice piece of that afternoon, on what the tanker attacks added to oil and to gas).
+  const gas = [{ url: "https://x.com/g", title: "الغاز", text: "ارتفعت العقود الأوروبية بما يصل إلى 2.6% إلى 71.94 يورو لكل ميغاواط ساعة، ثم قلصت مكاسبها إلى 71.44 يورو. وصعد برنت من 90.61 إلى 93.63 دولار، وزاد نحو 10 دولارات خلال أسبوع. وهبطت الأسهم 5.4% إلى 9,460 نقطة، وانخفض السعر 5% إلى 57.00 دولاراً." }];
+  const gasRefused = (body) => programmaticChecks(piece(body), gas, { analysis: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).map((i) => i.match(/المصادر: ([^.]*(?:\.\d[^.]*)*)\./)?.[1] ?? i);
+  check("the level before a move, what is left of the rise and its percentage stand; so does a worked figure in the next paragraph", [
+    "فبلغ الغاز 71.94 يورو لكل ميغاواط ساعة بعد ارتفاع وصل إلى 2.6%، ما يضع نقطة انطلاقه عند نحو 70.12 يورو. ثم تراجع إلى 71.44 يورو، فبقي من الزيادة نحو 1.3 يورو، أو 1.9%.", "وانخفض السعر 5% إلى 57.00 دولاراً، من 60 دولاراً.", "فبلغ الغاز 71.94 يورو بعد ارتفاع وصل إلى 2.6%، من نحو 70 يورو.", "وصعد برنت من 90.61 إلى 93.63 دولار، أي 3.02 دولار.\n\nوزاد الخام نحو 10 دولارات خلال أسبوع، ومنها زيادة الثلاثاء وهي 3.02 دولار، أي نحو 30%."].map(gasRefused), [[], [], [], []]);
+  check("a wrong level, one in another unit, one with no percentage beside it, and one taken the wrong way do not", [
+    "فبلغ الغاز 71.94 يورو بعد ارتفاع وصل إلى 2.6%، من نحو 69.40 يورو.", "فبلغ الغاز 71.94 يورو بعد ارتفاع وصل إلى 2.6%، من نحو 70.12 دولار.", "فبلغ الغاز 71.94 يورو، من نحو 70.12 يورو.", "وانخفض السعر 5% إلى 57.00 دولاراً، من 54.29 دولاراً.", "فبلغ الغاز 71.94 يورو بعد ارتفاع وصل إلى 2.6%، من نحو 73.86 يورو.", "وانخفض السعر إلى 57.00 دولاراً بنسبة 5%، من 54.29 دولاراً."].map((b) => gasRefused(b).length), [1, 1, 1, 1, 1, 1]);
+  // Eight faults of the first version, found by an agent that had not written it. A percentage belongs to the level it is told with.
+  const told = (body, text) => programmaticChecks({ ...piece(body), title: "أثر الزيادة في الدخل", lede: "مقدمة قصيرة." }, [{ url: "https://x.com/m", title: "خبر", text }], { analysis: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).map((i) => i.match(/المصادر: (.*?)\. احذف/)[1]).join();
+  const firm = "بلغت إيرادات الشركة 500 مليون دولار، ويشكل النفط 20% منها. وحصلت مصر على قرض بقيمة 800 مليون دولار بفائدة 4.5%. وصعد برنت 3.33% إلى 93.63 دولار للبرميل، وارتفع الذهب 1.2%. وبلغت الصادرات غير النفطية 32.4 مليار ريال وتراجعت النفطية 5.6% إلى 74.8 مليار ريال.";
+  check("a share, an interest rate and another thing's move give no earlier level", ["وبلغت إيرادات الشركة 500 مليون دولار، يأتي 20% منها من النفط، مقابل 625 مليون دولار في العام السابق.", "وحصلت مصر على قرض بقيمة 800 مليون دولار بفائدة 4.5%، بعد قرض سابق بلغ 766 مليون دولار.", "وصعد برنت إلى 93.63 دولار للبرميل من 92.52 دولار، وارتفع الذهب 1.2%.", "وبلغت الصادرات غير النفطية 32.4 مليار ريال، من 34.3 مليار ريال، بينما تراجعت النفطية 5.6% إلى 74.8 مليار ريال."].map((b) => told(b, firm)), ["625", "766", "92.52", "34.3"]);
+  check("a figure worked out of one thing gives another no new amount", told("وصعد برنت من 90.61 إلى 93.63 دولار، أي 3.02 دولار.\n\nوارتفع الخام الأمريكي 3.02 دولار إلى 89.50 دولار، من 86.48 دولار.", "صعد برنت من 90.61 إلى 93.63 دولار، وبلغ الخام الأمريكي 89.50 دولار."), "86.48");
+  const truths = [["وقفزت الأرباح 150% إلى 250 مليون دولار، من 100 مليون دولار.", "قفزت أرباح الشركة 150% إلى 250 مليون دولار."], ["وتراجع المؤشر السعودي 2.1% إلى 9,870 نقطة، بعدما كان عند 10,082 نقطة.", "تراجع المؤشر السعودي 2.1% إلى 9,870 نقطة."], ["وارتفعت الإيرادات 3.3% إلى 7.25 مليار دولار، من 7.02 مليار دولار.", "ارتفعت الإيرادات 3.3% إلى 7.25 مليار دولار."], ["وارتفعت الصادرات 12% إلى 75 مليار دولار، من نحو 67 مليار دولار.", "ارتفعت الصادرات 12% إلى 75 مليار دولار."], ["وارتفعت الصادرات 12% من 67.3 إلى 75.4 مليار دولار.", "ارتفعت الصادرات 12% إلى 75.4 مليار دولار."], ["وبلغت صادرات «أرامكو» 75.4 مليار دولار، بزيادة 12% على 67.3 مليار دولار.", "ارتفعت صادرات «أرامكو» 12% إلى 75.4 مليار دولار."]];
+  check("a rise past 100%, an index in points, a level near a whole, one of two digits, a range and «بزيادة» are read", truths.map(([b, t]) => told(b, t)), ["", "", "", "", "", ""]);
   // Amounts of a thing, a share and a multiple (the second test piece of that night, on Majnoon and West Qurna 2).
   const oil = [{ url: "https://x.com/o", title: "حقول العراق", text: "ينتج العراق 4.5 مليون برميل يومياً ويسعى إلى 10 ملايين. وتبلغ طاقة الحقلين 1.8 مليون برميل يومياً. ويملك الأسطول 56 طائرة، ومنها 15 طائرة مستأجرة، وفي الميناء 9 ناقلات. وبلغت الإيرادات 3.2 مليار دولار ثم 4.1 مليار دولار." }];
   const lost = (body) => programmaticChecks({ ...piece(body), title: "حقلان لا يكفيان العراق", lede: "تبلغ طاقة الحقلين 1.8 مليون برميل يومياً." }, oil, { analysis: true }).issues.filter((i) => i.startsWith("أرقام لا تظهر")).map((i) => i.match(/المصادر: ([^ء-ي]+)\./)?.[1]);
@@ -397,6 +426,49 @@ check("a value's unit is counted as Arabic counts it", [
   check("the week's review is written from its news by weight, then its analyses, the order its sources are printed in", /weekStories\(existing\)\.sort\(\(x, y\) => \(x\.kind === "analysis"\) - \(y\.kind === "analysis"\)\)/.test(run), true);
   check("an analysis is chosen with what it adds", /"adds" is empty/.test(select), true);
   check("and with what its answer is counted in and three figures, which its writer is given", [/"measure" is empty/.test(select), /found < ANALYSIS_FIGURES/.test(select), /WHAT THE ANSWER IS COUNTED IN: \$\{topic\.measure\}/.test(write), /Frame every forecast as a scenario/.test(write)], [true, true, true, false]);
+  check("its figures come from two of its stories, or it is chosen again", /figureStories\(d\.figures, related\) < 2\) throw/.test(select), true);
+  check("its question goes with it to both critics, the revision and the mend", [(run.match(/critique\(\{ draft, sources: checkSources, \.\.\.flags, brief,/g) ?? []).length, (run.match(/reviseArticle\(\{ draft, sources: checkSources[^\n]*notes, brief/g) ?? []).length, /\n {6}brief: topic,/.test(run)], [2, 2, true]);
+}
+
+// ------------------------------------------------------------------ an analysis's question through its corrections
+// The Syria analysis was asked how much money the country can count on. Neither of the hands that sent it back was told so, and it
+// went out on a third argument. What each is sent is read here, from a stand-in for the model.
+{
+  const { createServer } = await import("node:http");
+  const seen = [];
+  const answer = { title: "عنوان يكفي طوله للفحص في هذا الاختبار", subtitle: "وصف", slug: "a-b-c-d", lede: "مقدمة قصيرة.", body: "فقرة أولى من المتن. ".repeat(130), key_facts: [], why_it_matters: "سطر.", tags: ["النفط"], regions: ["العالم"], image_queries: ["oil"] };
+  const server = createServer((req, res) => {
+    let body = "";
+    req.on("data", (d) => (body += d)).on("end", () => {
+      const said = JSON.parse(body).messages.map((m) => m.content).join("\n");
+      seen.push(said);
+      const reply = /DRAFT ARTICLE \(JSON\)/.test(said) ? { score: 7, verdict: "revise", issues: ["ملاحظة"], summary: "خلاصة" } : answer;
+      res.setHeader("content-type", "application/json");
+      res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }], usage: {} }));
+    });
+  });
+  await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+  const kept = Object.fromEntries(["KHAZENDAR_PROVIDER", "DASHSCOPE_API_KEY", "DASHSCOPE_BASE_URL"].map((k) => [k, process.env[k]]));
+  Object.assign(process.env, { KHAZENDAR_PROVIDER: "qwen", DASHSCOPE_API_KEY: "test", DASHSCOPE_BASE_URL: `http://127.0.0.1:${server.address().port}/v1` });
+  try {
+    const { critique } = await import("../pipeline/lib/verify.mjs");
+    const { reviseArticle, ANALYSIS_WORDS } = await import("../pipeline/lib/write.mjs");
+    const brief = { question_ar: "ما حجم التمويل الذي تعوّل عليه سوريا الآن؟", measure: "تمويل بالدولار", figures: ["747 مليون دولار"], adds: "إضافة" };
+    const draft = { title: "عنوان", subtitle: "", slug: "s", lede: "مقدمة.", body: "متن.", keyFacts: [], whyItMatters: "", tags: ["النفط"], regions: ["العالم"] };
+    const sources = [{ sourceName: "خازندار", sourceNameEn: "Khazendar", lang: "ar", title: "خبر", url: "/articles/x/", text: "نص الخبر." }];
+    const log = () => {};
+    await critique({ draft, sources, analysis: true, brief, log });
+    await critique({ draft, sources, analysis: true, log });
+    await reviseArticle({ draft, sources, issues: ["ملاحظة"], log, wordLimits: ANALYSIS_WORDS, kind: "analysis", brief });
+    await reviseArticle({ draft, sources, issues: ["ملاحظة"], log, wordLimits: ANALYSIS_WORDS, kind: "analysis" });
+  } catch (error) {
+    seen.push(`failed: ${error.message}`);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+    for (const [k, v] of Object.entries(kept)) v === undefined ? delete process.env[k] : (process.env[k] = v);
+  }
+  check("the critic and the reviser of an analysis are told its question; a piece without one is asked as before", [seen.length, ...seen.map((t) => t.includes("ما حجم التمويل الذي تعوّل عليه سوريا الآن؟")), seen.some((t) => /undefined|failed:/.test(t))], [4, true, false, true, false, false]);
 }
 
 if (failed) {

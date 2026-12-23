@@ -1,5 +1,5 @@
 import { chat } from "./llm.mjs";
-import { fingerprint, hoursSince, normalizeDigits, roundsTo, scaledCounts, truncate, ungroundedNumbers } from "./util.mjs";
+import { ARABIC_SCALES, fingerprint, hoursSince, normalizeDigits, rangeUnits, roundsTo, scaledCounts, truncate, ungroundedNumbers } from "./util.mjs";
 import { DESK_NAMES, WORLD_AREAS, canonicalRegions, groundedRegions, worldAreasNamed } from "./regions.mjs";
 import { reportingOrigin } from "./outlets.mjs";
 
@@ -535,18 +535,61 @@ export const ANALYSIS_STORIES = 4;
  * 26 analyses since the end of October the usual count is 15 to 60 figures and 0.6 guesses per hundred words.
  */
 export const ANALYSIS_FIGURES = 3;
+const storyText = (a) => [a.title, a.subtitle, a.lede, a.body, ...(a.keyFacts ?? []).map((f) => f?.value)].filter(Boolean).join("\n");
+const MONTH = "(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)";
+/** What a figure may be followed by that is no unit of it. */
+const NO_UNIT = "(?:في|من|إلى|عن|على|عند|حتى|بين|أو|أي|ثم|كما|مع|بعد|قبل|منذ|خلال|مقابل|مقارنة|لكن|كان|كانت|هذا|هذه|الجاري|الجارية|الحالي|المالي|المالية|الماضي|الماضية|المقبل|المقبلة|المنتهية?|لكل|لل[\\p{L}\\p{M}]+|بنسبة|بنهاية|بحلول|بحسب|بدعم|بعدما|[وبل]ـ?(?=\\d)|و(?!حد|ظ)[\\p{L}\\p{M}]+)(?![\\p{L}\\p{M}])";
+/** Days, months and years: «15/12/2026»، «15 من ديسمبر»، «أكتوبر 2026»، «عام 2026»; never «2000 ميغاواط» or «1999 دولاراً». */
+const DATE_TOLD = new RegExp([
+  String.raw`(?<![\d.,])(?:\d{1,2}[/.-]\d{1,2}[/.-](?:19|20)\d\d|(?:19|20)\d\d-\d{1,2}-\d{1,2})(?!\d)`,
+  String.raw`(?:\d{1,2}\s+(?:و\s?\d{1,2}\s+)?(?:من\s+)?)?${MONTH}(?:\s+(?:من\s+)?(?:عام\s+|سنة\s+)?(?:19|20)\d\d)?`,
+  String.raw`(?:عام|سنة|العام|عامي|الربع \d من|يوم)\s+\d{1,4}(?![\d.,]*\d)`,
+  String.raw`(?<![\d.,])(?:19|20)\d\d(?:\s*[-/–]\s*\d{2,4})?(?![\d.,]*\d)(?!\s*[%٪])(?!\s+(?!${NO_UNIT})\p{L})`,
+].map((p) => `(?:${p})`).join("|"), "gu");
+/** A unit whatever its number or case: «سنة» and «سنوات», «دولاراً» and «الدولارات», «براميل» and «برميل». */
+const unitOf = (word) => {
+  const bare = word.replace(/[\u064b-\u0652]/g, "").replace(/^ال/, "").replace(/ات$|ا$/, "");
+  const bones = bare.replace(/[اأإآوىيئءؤة]/g, "").replace(/(.)\1/gu, "$1");
+  return bones.length > 1 ? bones : bare;
+};
+/** The figures a text tells, dates left out, each with its scale applied and its unit («%», a currency, a thing), "" where it names none. */
+export function figuresOf(text) {
+  const plain = rangeUnits(text).replace(DATE_TOLD, " ");
+  const told = new RegExp(String.raw`(?<![\d.,])(\d[\d,]*(?:\.\d+)?)(?:\s*([%٪])|(?:\s+(${Object.keys(ARABIC_SCALES).sort((a, b) => b.length - a.length).join("|")})(?![\p{L}\p{M}]))?(?:\s+(?!${NO_UNIT})([\p{L}\p{M}]+))?)`, "gu");
+  return [...plain.matchAll(told)].map((m) => ({ raw: m[1], value: Number(m[1].replace(/,/g, "")) * (ARABIC_SCALES[m[3]] ?? 1), unit: m[2] ? "%" : m[4] ? unitOf(m[4]) : "" }));
+}
 export function figuresInStories(figures, stories) {
-  const texts = (stories ?? []).map((a) => [a.title, a.subtitle, a.lede, a.body, ...(a.keyFacts ?? []).map((f) => f?.value)].filter(Boolean).join("\n"));
+  const texts = (stories ?? []).map(storyText);
   // One figure under three names («معدل الفقر 36.6%»، «نسبة الفقر 36.6%») is one; «38 مليار» is not the story's 38 million.
   const seen = new Set();
   return (Array.isArray(figures) ? figures : []).map((f) => String(f ?? "").trim()).filter((f) => {
     const numbers = [...normalizeDigits(f).replace(/٫/g, ".").replace(/٬/g, ",").matchAll(/\d[\d.,]*/g)].map((m) => m[0].replace(/,/g, "").replace(/\.$/, "")).join(" ");
-    if (!numbers || seen.has(numbers) || ungroundedNumbers(f, texts, { ignoreYears: false, everyFigure: true }).length) return false;
+    // «أكتوبر 2026» says when, not how much.
+    if (!numbers || !figuresOf(f).length || seen.has(numbers) || ungroundedNumbers(f, texts, { ignoreYears: false, everyFigure: true }).length) return false;
     const told = scaledCounts(texts.join("\n"));
     if (!scaledCounts(f).every((c) => told.some((s) => s.value * s.scale === c.value * c.scale || roundsTo(c, s.value * s.scale)) || !told.some((s) => s.value === c.value))) return false;
     seen.add(numbers);
     return true;
   });
+}
+
+/**
+ * How many of the stories carry one at least of the figures named (2026-12-23). The first analysis chosen under the rule above
+ * asked how much money Syria can count on from Zain's licence and from its step towards the European development bank: all six
+ * figures were the licence's, the bank's story has none, and what came of it says a mobile network may be ready before projects
+ * that wait for loans, a claim none of the six measures. Of the 47 published, four take every figure from one story: that one,
+ * the missile-warning radar's, September's draft law on developers' accounts, which closed on three scenarios, and Basra's port.
+ * A figure is the same thing in the same unit: the bank's «75 دولة» is not Zain's 75%, nor «10 أكتوبر» its ten years. One that
+ * holds two stories' («الفائدة المصرية 20% والتركية 38%») counts for both.
+ */
+export function figureStories(figures, stories) {
+  const named = figuresInStories(figures, stories).flatMap(figuresOf);
+  // Three digits with a decimal point («71.94») are one figure whatever word stands after them; «800» is not.
+  const one = (n, s) => Math.abs(n.value - s.value) <= 1e-9 * n.value && (n.unit === s.unit || /^\d+\.\d+$/.test(n.raw) && n.raw.length > 3 || ((!n.unit || !s.unit) && n.value >= 100));
+  return (stories ?? []).filter((story) => {
+    const told = figuresOf(storyText(story));
+    return named.some((n) => told.some((s) => one(n, s)));
+  }).length;
 }
 
 export async function selectAnalysisTopic({ recentArticles, existingAnalyses, log }) {
@@ -563,10 +606,10 @@ ANALYSES ALREADY PUBLISHED (do not choose a theme that repeats one of these):
 ${existingAnalyses.map((t) => `- ${t}`).join("\n") || "- (none)"}
 
 TASK
-Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what dearer shipping adds to a food importer's bill. This is an ECONOMIC reading: its answer is a size, a direction or a comparison of something counted in money, goods, jobs or rates ("measure"), and the stories' own figures carry it ("figures"). How a weapon works, what a government intends or who wins a dispute is not one, however large the deal; its money side is, when the stories give the figures. A question whose answer would be a list of what might happen is no analysis yet: choose the one the figures already answer. Prefer themes with direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story, nor one whose answer a story already reports from its own source (a rating agency's outlook is the news; what it leaves unsaid for one country, one payer or one budget may be an analysis). Say in "adds" the one thing the piece will say that no story above says; when you cannot, choose another question. Two events joined only by the week they fell in are two subjects, and so are two countries' measures of different kinds (a food subsidy here, a wage rise there): a second country enters only when both are compared on the one measure ("joins"). The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
+Pick ONE question that one of the stories above leaves an educated Arab reader asking ("what does this mean for us?") and that the facts of at least one other story help answer. It is one argument, never a tour of the week: the related titles are the story the question comes from, first, then only the stories whose facts the answer needs, four in all at most; a story that merely shares the country, the sector or the week stays out (2026-11-11: the analyses given four or five stories went through them one by one). The register: what oil above 100 dollars means for Gulf budgets; what a Fed cut means for dollar-pegged currencies; what dearer shipping adds to a food importer's bill. This is an ECONOMIC reading: its answer is a size, a direction or a comparison of something counted in money, goods, jobs or rates ("measure"), and the stories' own figures carry it ("figures"). How a weapon works, what a government intends or who wins a dispute is not one, however large the deal; its money side is, when the stories give the figures. A question whose answer would be a list of what might happen is no analysis yet: choose the one the figures already answer. Prefer themes with direct relevance to Arab economies, and a real tension or consequence to unpack. Do not pick a theme that merely summarises one story, nor one whose answer a story already reports from its own source (a rating agency's outlook is the news; what it leaves unsaid for one country, one payer or one budget may be an analysis). Say in "adds" the one thing the piece will say that no story above says; when you cannot, choose another question. Two events joined only by the week they fell in are two subjects, and so are two countries' measures of different kinds (a food subsidy here, a wage rise there): a second country enters only when both are compared on the one measure ("joins"). The joining story brings a figure of its own to that measure: one that only says a step was taken, a request filed or a talk held, with no sum, rate or volume, answers no "how much", whatever it has in common with the first. The theme, question and angle must be answerable from the facts in the stories listed: do not introduce framings or concepts the stories do not contain, because the writer may use no other material. Keep the theme sober and specific, in Khazendar's calm register: no metaphors or dramatic framings (no "vicious cycle", "hidden price", "crisis" unless a story reports one); the theme names the question, not a conclusion.
 
 Return JSON:
-{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","measure":"<Arabic, a few words: what the answer is counted in (a price, a revenue, a budget line, a rate, a trade flow), and who pays or gains it>","figures":["<3 to 6 figures the argument rests on, each copied from the stories with what it counts>"],"joins":"<one Arabic sentence: what the other story's facts change in the answer, on that same measure>","adds":"<one Arabic sentence: what this analysis says that none of the stories above says, drawn from their facts together>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
+{"theme_ar":"<the theme in Arabic, one line>","theme_en":"<the theme in English, one line>","question_ar":"<the single question the analysis answers, in Arabic>","related_titles":["<2 to 4 titles copied EXACTLY from the list above: the story the question comes from, then only those whose facts the answer needs>"],"hook":"<one Arabic sentence tying the theme to this week's news>","measure":"<Arabic, a few words: what the answer is counted in (a price, a revenue, a budget line, a rate, a trade flow), and who pays or gains it>","figures":["<3 to 6 figures the argument rests on, each copied from the stories with what it counts, from two of the stories at least>"],"joins":"<one Arabic sentence: what the other story's facts change in the answer, on that same measure>","adds":"<one Arabic sentence: what this analysis says that none of the stories above says, drawn from their facts together>","angle":"<one Arabic sentence stating the argument the analysis should make and for whom it matters>"}`;
   let related = [];
   const { data, model } = await chat({
     role: "editor",
@@ -586,6 +629,7 @@ Return JSON:
       if (!String(d.measure ?? "").trim()) throw new Error('"measure" is empty: say what the answer is counted in and who pays or gains it, or choose another question');
       const found = figuresInStories(d.figures, related).length;
       if (found < ANALYSIS_FIGURES) throw new Error(`"figures" gives ${found} figure(s) that stand in the related stories, and an analysis rests on ${ANALYSIS_FIGURES} or more: copy them exactly, or choose a question the stories' figures answer`);
+      if (figureStories(d.figures, related) < 2) throw new Error('every one of the "figures" stands in one story alone, so the others give nothing to count the answer in: choose stories whose own figures meet on the measure, or another question');
     },
   });
   const topic = {

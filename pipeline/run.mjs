@@ -1135,7 +1135,7 @@ function internalSources(articles, { withText = false } = {}) {
  * against (the stories that raised an explainer's question, the related stories for an analysis, the research paper's text for a
  * paper reading); `sources` is what is filed.
  */
-async function finishHubPiece({ kind, section, draft: firstDraft, sources, checkSources, recentTitles, wordLimits, story, headlineHint, headline, models, existing, report, notes = null, replace = null, idea = null }) {
+async function finishHubPiece({ kind, section, draft: firstDraft, sources, checkSources, recentTitles, wordLimits, story, headlineHint, headline, models, existing, report, notes = null, replace = null, idea = null, brief = null }) {
   // An idea piece («الفكر الاقتصادي», 2026-11-20) is a lesson in form: desked, checked and revised as an explainer is, judged
   // by its own rubric, and checked before publication, since its facts about the economist and the idea must hold.
   const lesson = lessonKind(kind);
@@ -1171,7 +1171,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // A lesson part dropped for its figures is said by name: two explainers of 9 and 10 November ran without their worked
   // example, and the log's count of warnings could not say whether one had been written (2026-11-10).
   for (const warning of checks.warnings.filter((w) => / dropped: /.test(w))) log(`  · ${String(warning).slice(0, 160)}`);
-  const review = await critique({ draft, sources: checkSources, ...flags, log });
+  const review = await critique({ draft, sources: checkSources, ...flags, brief, log });
   log(`critic ${kind}: ${review.verdict} score=${review.score} issues=${review.issues.length}`);
   for (const issue of [...checks.issues, ...review.issues].slice(0, 4)) log(`  · ${String(issue).slice(0, 160)}`);
   const entry = { headline, section, outcome: "" };
@@ -1200,7 +1200,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     const issues = [...checks.issues, ...offPlan(checks), ...review.issues];
     if (!issues.length) issues.push(`المحرر أعطى المسودة ${review.score}/10 (${review.verdict})${review.summary ? `: ${review.summary}` : ""}؛ راجع الدقة والعزو والعربية.`);
     const reviewed = draft;
-    const revision = await reviseArticle({ draft, sources: checkSources, issues, log, wordLimits, kind: lesson, notes });
+    const revision = await reviseArticle({ draft, sources: checkSources, issues, log, wordLimits, kind: lesson, notes, brief });
     await keepVersion("revision", revision.draft, issues);
     // The desk reads the revised body, as a news story's (2026-10-24): it had read a hub piece's body only in the first
     // draft, so the text that went out was the reviser's and the mender's, never desked, in 40 of the 45 hub pieces then
@@ -1223,7 +1223,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
       return { report, published: 0 };
     }
     for (const warning of checks.warnings.filter((w) => w.startsWith(WORKED_LOST))) log(`  · after the revision: ${warning.slice(0, 160)}`);
-    finalReview = await critique({ draft, sources: checkSources, ...flags, previousIssues: issues, log });
+    finalReview = await critique({ draft, sources: checkSources, ...flags, brief, previousIssues: issues, log });
     log(`critic (second pass) ${kind}: ${finalReview.verdict} score=${finalReview.score}`);
     await keepVersion("after the cuts", draft, checks.issues);
     if (finalReview.verdict === "reject" || finalReview.score < 6) {
@@ -1237,7 +1237,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     const mendIssues = [...(finalReview.verdict === "revise" ? finalReview.issues : []), ...offPlan(checks)];
     if (mendIssues.length) {
       try {
-        const mend = await reviseArticle({ draft, sources: checkSources, issues: mendIssues, log, wordLimits, kind: lesson, notes, settled: issues });
+        const mend = await reviseArticle({ draft, sources: checkSources, issues: mendIssues, log, wordLimits, kind: lesson, notes, brief, settled: issues });
         // As a news story's mend: a figure the revision took out does not come back (restoredFigures()).
         const revisedDraft = draft;
         // A mend is the last hand on the text and no critic reads it after: one that works a sum into the text where the
@@ -1510,6 +1510,7 @@ function runAnalysis() {
     const { topic, related, model: editorModel } = await selectAnalysisTopic({ recentArticles: recent, existingAnalyses: told, log });
     log(`analysis adds: ${topic.adds}`);
     log(`analysis theme: ${topic.theme_ar} (${topic.theme_en}); question: ${topic.question_ar}`);
+    log(`analysis measure: ${topic.measure}; figures: ${topic.figures.join("؛ ")}; joined by: ${topic.joins}`);
     for (const a of related) log(`  related: ${a.title}`);
     const sources = internalSources(related, { withText: true });
     const { draft, model: writerModel } = await writeAnalysis({ topic, relatedArticles: related, log });
@@ -1527,6 +1528,7 @@ function runAnalysis() {
       models: { editor: editorModel, writer: writerModel },
       existing,
       report,
+      brief: topic,
     });
   });
 }
