@@ -1,0 +1,104 @@
+{
+  "mode": "explainer",
+  "run": 51225387090,
+  "startedAt": "2026-12-23T02:10:51.344Z",
+  "durationSec": 226,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "برميل برنت فوق 93 دولاراً والأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟",
+      "section": "explainers",
+      "outcome": "published",
+      "slug": "why-traders-do-not-erase-brent-wti-gap-dc7439",
+      "title": "برنت فوق 93 دولاراً والخام الأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟",
+      "score": 9,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 9,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 185278,
+    "completionTokens": 27827,
+    "cacheReadTokens": 50163,
+    "costUsd": 1.1887,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 9
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 11824,
+        "read": 0,
+        "out": 1158,
+        "usd": 0.0705
+      },
+      "planner": {
+        "calls": 1,
+        "in": 24840,
+        "read": 0,
+        "out": 6034,
+        "usd": 0.2449
+      },
+      "writer": {
+        "calls": 2,
+        "in": 31055,
+        "read": 36496,
+        "out": 9131,
+        "usd": 0.3452
+      },
+      "desk": {
+        "calls": 2,
+        "in": 25665,
+        "read": 13667,
+        "out": 7171,
+        "usd": 0.2745
+      },
+      "critic": {
+        "calls": 2,
+        "in": 41731,
+        "read": 0,
+        "out": 4333,
+        "usd": 0.2536
+      }
+    }
+  },
+  "log": [
+    "[02:10:51] newsroom start mode=explainer limit=4 dry-run=false",
+    "[02:11:03] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=717 in=8396 read=0 out=1149 attempt=1 ms=11541",
+    "[02:11:03] explainer question: برميل برنت فوق 93 دولاراً والأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟ (Spatial arbitrage and the transport-cost bound (law of one price)); opens on \"برنت يتجاوز 93 دولاراً مع امتداد الهجمات على الناقلات إلى البصرة\"; a figure from \"غولدمان ساكس ترجّح بقاء تكاليف الشحن مرتفعة حتى انتهاء حرب الشرق الأوسط\"",
+    "[02:11:52] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2182 in=24840 read=0 out=6034 attempt=1 ms=48502",
+    "[02:11:52] explainer plan: السعران لبرميلين في مكانين مختلفين، والتاجر لا ينقل النفط من الأرخص إلى الأغلى إلا ما دام الفارق أكبر من كلفة النقل، فتتوقف التجارة عند هذه الكلفة قبل أن يبلغ ا",
+    "[02:11:52]   plan step 1: يبدو الفارق ربحاً جاهزاً لمن يشتري البرميل الأرخص ويبيعه بالسعر الأغلى، لكن البرميلين ليسا في المكان نفسه. → كم يبقى للتاجر من الفارق إذا نقل البرميل الأمريكي إلى سوق برنت؟",
+    "[02:11:52]   plan step 2: ما دام في الشحنة ربح، فلن يكون هذا التاجر وحده، وكل شحنة جديدة تحرّك السعرين معاً. → إذا تسابق التجار على هذا الربح، فأين يتوقف تقلص الفارق؟",
+    "[02:11:52]   plan step 3: الحد الذي يقف عنده الفارق هو إذن كلفة النقل، وهذه الكلفة نفسها ارتفعت مع الحرب. → ماذا يحدث لهذا الحد حين تغلو الناقلات؟",
+    "[02:11:52]   plan leaves out: تفاصيل الهجمات: الناقلتان «أوفيليا 1» و«ترايدنت 9» وناقلة الفاو وناقلة الغاز قرب خورفكان وميناء جازان؛ تفسر صعود الأسعار",
+    "[02:11:52]   plan leaves out: السياسة العراقية ومقتل عناصر الحرس الثوري",
+    "[02:11:52]   plan leaves out: عودة مراكز صناديق «سي تي إيه» إلى مستواها المعتاد، وزيادة برنت بنحو 10 دولارات خلال أسبوع؛ تخص مستوى السعر لا المسافة بي",
+    "[02:11:52]   plan leaves out: نسبتا الصعود 3.33% و3.04% وهبوط الخامين إلى أدنى مستوياتهما منذ مطلع أغسطس",
+    "[02:11:52]   plan leaves out: اتساع الفارق من 8.67 دولار عند الإغلاق السابق (90.61 مقابل 81.94) إلى 9.20 دولار: صحيح ومغرٍ، لكن حركة يوم واحد لا تثبت ",
+    "[02:11:52]   plan leaves out: فارق نحو 8 دولارات صباح الجمعة: يفتح سؤالاً آخر عن سبب اتساعه خلال أيام",
+    "[02:11:52]   plan leaves out: صادرات الشرق الأوسط عند 80% من مستواها قبل الحرب، والتحميل من ناقلة لأخرى، والناقلات الخاضعة للعقوبات",
+    "[02:11:52]   plan leaves out: دخول خام غرب تكساس ميدلاند في سلة تسعير برنت: يؤكد أن التجارة قائمة فعلاً، لكنه يضيف مصطلحاً لا يحتاجه القارئ",
+    "[02:12:32] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2400 in=15031 read=18248 out=5303 attempt=1 ms=40852",
+    "[02:12:35] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3428 read=0 out=9 attempt=1 ms=1869",
+    "[02:12:35] data chart: none fits this piece",
+    "[02:13:01] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1077 in=19734 read=0 out=3527 attempt=1 ms=26062",
+    "[02:13:01] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[title:a fact left the story (93، 84)]",
+    "[02:13:01] desk \"برنت فوق 93 دولاراً والخام الأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟\": rewrote lede, body; refused title (a fact left the story (93، 84))",
+    "[02:13:01] checks explainer \"برنت فوق 93 دولاراً والخام الأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟\": 470 words, 0 issues, 2 warnings",
+    "[02:13:01]   · worked example dropped: عدد الحدود 3، والعملية difference تأخذ 2. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم",
+    "[02:13:22] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1918 in=20366 read=0 out=2313 attempt=1 ms=21096",
+    "[02:13:22] critic explainer: publish score=10 issues=1",
+    "[02:13:22]   · ملاحظة اختيارية لا تمنع النشر ولا تُحتسب خطأً: «أما برنت فمعيار لنفط يُحمَّل على السفن في بحر الشمال» تبسيط صحيح في أصله، لكن المتخصص يعرف أن سلة برنت تضم منذ 2",
+    "[02:13:52] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=882 in=16024 read=18248 out=3828 attempt=1 ms=30129",
+    "[02:14:20] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1000 in=5931 read=13667 out=3644 attempt=1 ms=27486",
+    "[02:14:20] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[title:a fact left the story (93، 84)]",
+    "[02:14:20] desk \"برنت فوق 93 دولاراً والخام الأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟\": rewrote lede, body; refused title (a fact left the story (93، 84))",
+    "[02:14:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1555 in=21365 read=0 out=2020 attempt=1 ms=16655",
+    "[02:14:37] critic (second pass) explainer: publish score=9",
+    "[02:14:37] published explainer \"برنت فوق 93 دولاراً والخام الأمريكي عند 84، فلماذا لا يمحو التجار هذا الفارق؟\" -> why-traders-do-not-erase-brent-wti-gap-dc7439"
+  ]
+}
