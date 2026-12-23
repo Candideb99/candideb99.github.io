@@ -21836,6 +21836,34 @@
           "noted": []
         }
       ]
+    },
+    "basra-port-attacks-threaten-iraq-oil-price-gain-a3243c": {
+      "at": "2026-12-23T02:24:49.037Z",
+      "title": "انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 44,
+            "checked": 44,
+            "supported": 25,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 19,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
