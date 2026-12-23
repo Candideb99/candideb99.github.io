@@ -62,7 +62,7 @@ async function main() {
         const quote = withChange(inst, await officialYield(inst, record));
         return { inst, quote: { ...quote, source: inst.source, stale: false }, ok: true };
       }
-      const raw = await yahooQuote(inst.symbol, { seed: inst.seed, known: record });
+      const raw = await yahooQuote(inst.symbol, { seed: inst.seed, known: record, old: previousById.get(inst.id)?.stale ? null : previousById.get(inst.id) });
       // A price of a session before the newest close on record is an old answer (the feed keeps one bar for some
       // indices, so nothing in it says so): it became the headline price over a history that ended three sessions
       // later (2026-11-23). Refused, so the board keeps its last good quote, marked stale.

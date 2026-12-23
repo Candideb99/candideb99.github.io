@@ -285,7 +285,7 @@ check("a value's unit is counted as Arabic counts it", [
   const quotes = [
     { id: "brent", ...week(80, 88) },
     { id: "gold", ...week(3700, 3607.3) },
-    { id: "spx", ...week(7000, 7000) },
+    { id: "spx", ...week(50744.3, 50744.3) },
     { id: "usdegp", ...week(54, 53.77) },
     { id: "us10y", ...week(4.839, 5.011, { decimals: 3, changeMode: "abs" }) },
   ];
@@ -293,7 +293,7 @@ check("a value's unit is counted as Arabic counts it", [
   const hole = { id: "tasi", decimals: 2, history: [{ d: "2026-11-23", c: 9937.26 }, { d: "2026-12-17", c: 9831.03 }, { d: "2026-12-22", c: 9889.85 }] };
   const market = marketWeek({ quotes: [...quotes, hole, { id: "dfm", stale: true, ...week(6900, 6830) }, { id: "egx30", decimals: 1, history: [{ d: "2026-12-07", c: 50000 }, { d: "2026-12-14", c: 50100 }] }] }, now);
   check("the week's table: the last close and its move in seven days, a yield in basis points; a hole, a stale price and an old one left out",
-    market?.table.rows.map((r) => r.slice(1)), [["88.00", "+10.0%"], ["3607.30", "−2.5%"], ["7000.00", "0.0%"], ["53.77", "−0.4%"], ["5.011", "+17 نقطة أساس"]]);
+    market?.table.rows.map((r) => r.slice(1)), [["88.00", "+10.0%"], ["3607.30", "−2.5%"], ["50,744.30", "0.0%"], ["53.77", "−0.4%"], ["5.011", "+17 نقطة أساس"]]);
   check("four prices are no table", marketWeek({ quotes: quotes.slice(0, 4) }, now), null);
 
   const event = (i) => `أعلنت وزارة المالية في الدولة ${["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة"][i]} أن صادراتها بلغت ${i + 11}.5 مليار دولار في نوفمبر، بعد أن رفعت الموانئ طاقتها وعادت السفن إلى مسارها المعتاد عبر المضيق. وقالت الوزارة إن العقود الجديدة مع المشترين في آسيا تفسر معظم الزيادة، وإن الشحنات تكفي الطلب حتى نهاية الشتاء.`;

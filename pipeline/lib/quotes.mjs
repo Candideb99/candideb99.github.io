@@ -204,24 +204,42 @@ export function datedContracts(symbol, at) {
  * lost 2.3%, American gas about to read −11.5% for −0.4%, aluminium −4.0% for −1.3%, and on 15 December it had printed
  * maize up 4.4% on a day the contract fell. The feed's figure alone is no better: between TTF's settlement and its next
  * day it is the settlement of the quote's own session. So the contract whose price the series repeats is read, and its
- * own close of the session before is the base. { close, changed }, or null when no contract answers for the price.
+ * own close of the session before is the base. { close, changed, marks }, or null when no contract answers for the price.
+ *
+ * The live price passes about two weeks before the bars do: until the old contract expires, every past bar is its own
+ * (on 23 December Brent's of the 1st to the 22nd were February's to the cent, under March's price). So a session's mark
+ * holds only until its bar is read again, and marks kept from one day to the next would have counted the gap between the
+ * two contracts once a day: +15.7% in Brent's week for some 5.5% (found in review the same day). `marks` reads the past
+ * month again from the contracts: for each bar, null where its contract is also the bar before's, else that contract's
+ * own close of the session before; a bar no contract read here carries is not named.
  */
-async function contractBase(symbol, { price, day, last, at }) {
-  const found = [];
+async function contractBase(symbol, { price, day, before, at }) {
+  const read = [];
   await Promise.all(datedContracts(symbol, at).map(async (contract) => {
     try {
       const result = await yahooChart(contract.symbol, "1mo");
-      const own = barsOf(result).map((b) => [sessionDay(result.meta, b.t), b.c]).filter(([d]) => d < day).at(-1);
-      const gap = Math.abs(result.meta.regularMarketPrice - price) / price;
-      // The two answers are read seconds apart, so the prices may differ a little; a contract half a percent away is another.
-      if (own?.[0] === last[0] && gap <= 0.005) found.push({ close: own[1], gap });
+      const closes = new Map(barsOf(result).map((b) => [sessionDay(result.meta, b.t), b.c]).filter(([d]) => d < day));
+      // The two answers are read seconds apart, so the prices may differ a little; a contract half a percent away is
+      // another, and so is one whose last trade was in an earlier session.
+      const today = sessionDay(result.meta, result.meta.regularMarketTime * 1000) === day;
+      read.push({ closes, gap: today ? Math.abs(result.meta.regularMarketPrice - price) / price : Infinity });
     } catch {}
   }));
-  found.sort((a, b) => a.gap - b.gap);
+  const last = before.at(-1);
+  const found = read.filter((c) => c.gap <= 0.005 && [...c.closes.keys()].at(-1) === last[0]).sort((a, b) => a.gap - b.gap);
+  if (!found.length) return null;
   // Where two contracts stand almost level, the one the bars already followed is still the series'.
-  const still = found.find((c) => sameClose(c.close, last[1]) && c.gap <= found[0].gap + 0.001);
-  const own = still ?? found[0];
-  return own ? { close: own.close, changed: !still } : null;
+  const still = found.find((c) => sameClose(c.closes.get(last[0]), last[1]) && c.gap <= found[0].gap + 0.001);
+  const marks = new Map();
+  for (let i = 1; i < before.length; i++) {
+    const [d, c] = before[i];
+    const [y, was] = before[i - 1];
+    const carries = read.filter((r) => r.closes.has(y) && r.closes.has(d) && sameClose(r.closes.get(d), c));
+    if (carries.length) marks.set(d, carries.some((r) => sameClose(r.closes.get(y), was)) ? null : carries[0].closes.get(y));
+  }
+  // The price has passed and the last bar has not: that bar is the old contract's, whatever was marked while it was live.
+  if (!still && !marks.has(last[0])) marks.set(last[0], null);
+  return { close: (still ?? found[0]).closes.get(last[0]), changed: !still, marks };
 }
 
 /**
@@ -238,9 +256,10 @@ async function contractBase(symbol, { price, day, last, at }) {
  * 2.998, and the board printed −15.14% dated 15 October.
  * A future's move is measured inside one contract (contractBase()), which costs up to four more calls on a day the feed
  * and the bars disagree and none on the others. `known`: the board's record, whose `b` marks a session a contract
- * changed in; it answers for that session while the market is shut and the feed gives no previous close.
+ * changed in. `old`: the quote the board last printed; with the market shut the feed gives no previous close, and the same
+ * price at the same moment keeps the move it was printed with instead of asking the contracts all weekend.
  */
-export async function yahooQuote(symbol, { seed = false, known = null } = {}) {
+export async function yahooQuote(symbol, { seed = false, known = null, old = null } = {}) {
   const today = await yahooChart(symbol, "1d");
   if (seed) return seededQuote(symbol, today);
   // A currency's daily closes are read from its hourly prices, each session's last (found later on 2026-11-09, after the
@@ -284,36 +303,45 @@ export async function yahooQuote(symbol, { seed = false, known = null } = {}) {
   // own record (`recordedPrev()`) and the newsroom does not print (context.mjs, quoteLine()).
   let prev = null;
   let prevFrom = null;
-  if (before.length >= 4 && (before.at(-1)[0] === lastSession || !feedUsable)) {
+  const dated = meta.instrumentType === "FUTURE" && Boolean(DATED[symbol]);
+  // No bar for the session before the quote's is a late bar or a holiday, and a future's contracts are asked after a
+  // holiday as after any session (28 December would have gone unmarked, and TTF read its own settlement as yesterday's).
+  // The board's record tells them apart: it holds a point for a session that was held.
+  const holds = (d) => Boolean(known?.some((p) => p.d === d));
+  const holiday = dated && before.length > 0 && !holds(lastSession) && holds(before.at(-1)[0]);
+  if (before.length >= 4 && (before.at(-1)[0] === lastSession || holiday || !feedUsable)) {
     prev = before.at(-1)[1];
     prevFrom = "bars";
   } else if (feedUsable) {
     prev = feed;
     prevFrom = before.length >= 4 ? "feed" : "unchecked";
   }
-  let changed = false;
-  if (prevFrom === "bars" && meta.instrumentType === "FUTURE" && DATED[symbol]) {
+  // `b` on a session's point: a number, the close its move is measured from in its own contract; null, no contract changed
+  // in it; not there, this reading cannot say and the record's own mark stands (mergeHistory()).
+  let marks = new Map();
+  if (dated) {
     const last = before.at(-1);
     const marked = known?.find((p) => p.d === day && Number.isFinite(p.b))?.b ?? null;
-    if (feedUsable ? !sameClose(feed, last[1]) : !known) {
-      const base = await contractBase(symbol, { price, day, last, at: ms });
-      if (base) {
-        changed = base.changed;
-        if (changed) prev = base.close;
-      } else if (feedUsable) {
-        // One of the two figures is another contract's or another session's, and nothing says which: the mark already in
-        // the record when the feed repeats it, else no move.
-        changed = marked !== null && sameClose(marked, feed);
-        prev = changed ? marked : null;
-        if (!changed) prevFrom = null;
-      }
-    } else if (!feedUsable && marked !== null) {
-      changed = true;
-      prev = marked;
+    const asked = prevFrom === "bars" && (feedUsable ? !sameClose(feed, last[1]) : marked === null && !(old && old.price === price && Date.parse(old.time) === ms && Number.isFinite(old.prev)));
+    const base = asked ? await contractBase(symbol, { price, day, before, at: ms }) : null;
+    if (base) {
+      marks = base.marks.set(day, base.changed ? base.close : null);
+      if (base.changed) [prev, prevFrom] = [base.close, "contract"];
+    } else if (prevFrom === "bars" && feedUsable && !asked) {
+      marks.set(day, null);
+    } else if (marked !== null) {
+      // The contracts answered for this session once; a feed that gives its own settlement as yesterday's close, a call
+      // that failed or a market now shut takes nothing back.
+      [prev, prevFrom] = [marked, "contract"];
+    } else if (asked) {
+      // One of the figures is another contract's or another session's, and nothing says which: no move.
+      [prev, prevFrom] = [null, null];
+    } else if (prevFrom === "bars") {
+      prev = old.prev;
     }
-    if (changed) prevFrom = "contract";
   }
-  const history = [...before.map(([d, c]) => ({ d, c })), { d: day, c: price, ...(changed ? { b: prev } : {}) }];
+  const point = ([d, c]) => ({ d, c, ...(marks.has(d) ? { b: marks.get(d) } : {}) });
+  const history = [...before, [day, price]].map(point);
   return { price, prev, prevFrom, time: new Date(ms).toISOString(), session: day, currency: meta.currency || null, history, historyRead: Boolean(months) };
 }
 
@@ -400,17 +428,18 @@ export const DAILY_HISTORY = 365;
 export function mergeHistory(inst, old = [], fresh = [], quote = null, now = Date.now()) {
   const byDate = new Map();
   // `b` on a session: the close its move is measured from, where a future passed to its next contract in it and the close
-  // before it in the record is the old contract's (yahooQuote()). Kept as the bars are read again, but for the quote's
-  // own session, which says each time whether it holds.
+  // before it in the record is the old contract's. A reading of the contracts says of each session whether it holds
+  // (yahooQuote()): null takes a mark away, no `b` leaves the record's.
   const bases = new Map();
   const usable = (p) => p && Number.isFinite(p.c) && isSessionDay(p.d, inst);
   for (const p of old ?? []) if (usable(p)) {
     byDate.set(p.d, p.c);
-    if (Number.isFinite(p.b) && !(quote && p.d === quote.session)) bases.set(p.d, p.b);
+    if (Number.isFinite(p.b)) bases.set(p.d, p.b);
   }
   for (const p of fresh ?? []) if (usable(p)) {
     byDate.set(p.d, p.c);
     if (Number.isFinite(p.b)) bases.set(p.d, p.b);
+    else if (p.b === null) bases.delete(p.d);
   }
   // A feed that answers with the price alone still adds its session's point.
   if (quote && Number.isFinite(quote.price) && isSessionDay(quote.session, inst)) byDate.set(quote.session, quote.price);

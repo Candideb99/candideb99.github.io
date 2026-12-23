@@ -3519,12 +3519,53 @@ if (spawnSync("git", ["--version"]).status === 0) {
     check("the contracts looked at are the next ones each market trades", [datedContracts("BZ=F", Date.parse(at)), datedContracts("SI=F", Date.parse(at)), datedContracts("^GSPC", Date.parse(at))].map((l) => l.map((c) => c.symbol)), [["BZF27.NYM", "BZG27.NYM", "BZH27.NYM"], ["SIZ26.CMX", "SIH27.CMX", "SIK27.CMX"], []]);
     const now = Date.parse("2026-12-24T09:00:00Z");
     const kept = mergeHistory(inst("brent"), mergeHistory(inst("brent"), [], passed.q.history, passed.q, now), [...bars([86.18, 89.66, 90.02, 90.61, 93.9]).map(([d, c]) => ({ d: d.slice(0, 10), c })), { d: "2026-12-23", c: 89.6 }, { d: "2026-12-24", c: 90 }], { price: 90, session: "2026-12-24" }, now);
-    const back = mergeHistory(inst("brent"), passed.q.history, [{ d: "2026-12-23", c: 93.2 }], { price: 93.2, session: "2026-12-23" }, now);
-    check("the record keeps the mark as the bars are read again, and drops it when the session itself takes it back", [kept.filter((p) => p.b).map((p) => [p.d, p.c, p.b]), back.filter((p) => p.b).length], [[["2026-12-23", 89.6, 91.34]], 0]);
+    const back = (point) => mergeHistory(inst("brent"), passed.q.history, [{ d: "2026-12-23", c: 93.2, ...point }], { price: 93.2, session: "2026-12-23" }, now).filter((p) => p.b).length;
+    check("the record keeps a mark through a reading that cannot say, and drops it at one that says the session changed no contract", [kept.filter((p) => p.b).map((p) => [p.d, p.c, p.b]), back({}), back({ b: null })], [[["2026-12-23", 89.6, 91.34]], 1, 0]);
+    // Until the old contract expires the bars stay on it, two weeks behind the live price: the session's mark is that day's
+    // alone. Kept from one day to the next, five marks counted the gap between the contracts five times (Brent's week at
+    // +15.7%, found in review on the day the first version was written). Yahoo's own closes, read as the board reads them.
+    const roll = async (symbol, id, contracts, sessions, from) => {
+      const [first, second] = Object.keys(contracts);
+      const day = (d) => `${d}T18:00:00Z`;
+      let record = sessions.filter((d) => d < from).map((d, i) => ({ d, c: contracts[first][i] }));
+      for (const [i, d] of sessions.entries()) {
+        if (d < from) continue;
+        const of = (name) => ({ meta: future(contracts[name][i], day(d), contracts[name][i - 1]), bars: sessions.slice(0, i + 1).map((s, n) => [day(s), contracts[name][n]]) });
+        const series = { meta: of(second).meta, today: [[day(d), contracts[second][i]]], bars: [...of(first).bars.slice(0, -1), [day(d), contracts[second][i]]] };
+        const { q } = await ask(symbol, { [symbol]: series, [first]: of(first), [second]: of(second) }, { known: record });
+        const moved = boardPrev(inst(id), q, { history: record });
+        record = mergeHistory(inst(id), record, moved.history, { ...q, prev: moved.prev }, Date.parse(`${d}T20:00:00Z`));
+      }
+      return record;
+    };
+    const sessions = ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18", "2026-12-21", "2026-12-22", "2026-12-23"];
+    const rolled = await roll("BZ=F", "brent", { "BZG27.NYM": [84.78, 83.17, 86.18, 89.66, 90.02, 90.61, 93.9, 91.11], "BZH27.NYM": [83.3, 81.78, 84.6, 87.71, 87.8, 88.59, 91.34, 88.85] }, sessions, "2026-12-17");
+    const gas = await roll("NG=F", "natgas", { "NGF27.NYM": [3.939, 3.852, 3.897, 3.607, 3.571, 3.499, 3.579, 3.515], "NGG27.NYM": [3.369, 3.337, 3.311, 3.145, 3.114, 3.145, 3.181, 3.175] }, sessions, "2026-12-22");
+    const closes = (record) => record.slice(3).map((p) => [p.c, p.b ?? null]);
+    check("days after the price has passed, only the live session carries a mark and every close is one contract's", [closes(rolled), closes(gas)], [[[89.66, null], [90.02, null], [90.61, null], [93.9, null], [88.85, 91.34]], [[3.607, null], [3.571, null], [3.499, null], [3.579, null], [3.175, 3.181]]]);
+    const rolledWeek = marketWeek({ quotes: [{ id: "brent", decimals: 2, history: rolled }, ...["gold", "dfm", "spx", "usdegp"].map((id) => ({ id, decimals: 2, history: sessions.map((d) => ({ d, c: 100 })) }))] }, Date.parse("2026-12-23T20:00:00Z"));
+    check("…and the week counts the change once", rolledWeek.table.rows[0].slice(1), ["88.85", "+6.0%"]);
+    // The session after a holiday: no bar for the 25th, the board's record knows why, and the contracts are asked all the same.
+    const holiday = "2026-12-28T10:00:00Z";
+    const eve = [...days.slice(1), "2026-12-23", "2026-12-24"];
+    const late = (closes, price) => [...closes.map((c, i) => [`${eve[i]}T05:00:00Z`, c]), [holiday, price]];
+    const after = await ask("BZ=F", {
+      "BZ=F": { meta: future(90, holiday, 89.2), today: [[holiday, 90]], bars: late([89.66, 90.02, 90.61, 93.9, 91.1, 91.5], 90) },
+      "BZG27.NYM": { meta: future(92.3, holiday, 91.5), bars: late([89.66, 90.02, 90.61, 93.9, 91.1, 91.5], 92.3) },
+      "BZH27.NYM": { meta: future(90, holiday, 89.2), bars: late([87.71, 87.8, 88.59, 91.34, 88.85, 89.2], 90) },
+    }, { known: eve.map((d) => ({ d, c: 1 })) });
+    check("a change on the session after a holiday is seen as on any other", [after.prev, after.from, after.mark], [89.2, "contract", 89.2]);
+    // Marked in the morning; by the evening the contracts do not answer and the feed gives the session's own settlement.
+    const evening = await ask("BZ=F", { "BZ=F": { ...brent, meta: { ...brent.meta, chartPreviousClose: 89.6 } } }, { known: passed.q.history });
+    const cut = await ask("BZ=F", { "BZ=F": { ...brent, bars: [] } }, { known: passed.q.history });
+    check("a mark once read is kept when the contracts fall silent or the longer record does not come", [evening.prev, evening.from, cut.prev, cut.from], [91.34, "contract", 91.34, "contract"]);
+    const ended = { meta: { ...future(89.25, "2026-12-22T19:30:00Z", 90.61) }, bars: bars([86.18, 89.66, 90.02, 90.61, 93.9]) };
+    const expired = await ask("BZ=F", { "BZ=F": brent, "BZG27.NYM": ended });
+    check("a contract that no longer trades does not answer for today's price", [expired.prev, expired.from], [null, null]);
     // The week's table follows the price through the change: 86.18 to 93.90, then 91.34 to 89.22.
     const flat = (id, decimals = 2) => ({ id, decimals, history: [...days, "2026-12-23"].map((d) => ({ d, c: 100 })) });
     const week = marketWeek({ quotes: [{ id: "brent", decimals: 2, history: passed.q.history }, flat("gold"), flat("dfm"), flat("spx"), flat("usdegp")] }, Date.parse("2026-12-23T12:00:00Z"));
-    check("the week's move passes from one contract to the next, never from one's price to the other's", [week.table.rows[0].slice(1), /يُقارن بسعر الأسبوع الماضي/.test(week.text)], [["89.22", "+6.4%"], true]);
+    check("the week's move passes from one contract to the next, never from one's price to the other's", [week.table.rows[0].slice(1), /يُقارن بأي سعر قبل ذلك اليوم/.test(week.text)], [["89.22", "+6.4%"], true]);
     check("the Egyptian index's hourly prices fill a hole in its record", [inst("egx30").seed, boardPrev(inst("egx30"), { price: 50609.3, prev: 50414, prevFrom: "unchecked", session: "2026-12-22", history: [{ d: "2026-12-22", c: 50609.3 }], seed: [{ d: "2026-12-20", c: 50376 }, { d: "2026-12-21", c: 50414.2 }] }, { history: [{ d: "2026-12-20", c: 50376.3 }] })], [true, { prev: 50414, history: [{ d: "2026-12-21", c: 50414.2 }, { d: "2026-12-22", c: 50609.3 }] }]);
   }
   const days = (history) => history.map((p) => p.d);

@@ -24,6 +24,8 @@ const FOLLOWED = [
 ];
 const MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
 const dayName = (d) => `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]}`;
+/** A comma from five digits on, as the text and the board print: «50,744.30» but «3626.50». */
+const figure = (v, digits) => v.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: "min2" });
 const signed = (v, digits) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
 
 /**
@@ -54,11 +56,11 @@ export function marketWeek(board, now = Date.now()) {
       passed = p.d;
     });
     const move = quote.changeMode === "abs" ? `${signed(Math.round((last.c - base.c) * 100), 0)} نقطة أساس` : `${signed((last.c / start - 1) * 100, 1)}%`;
-    const price = last.c.toFixed(digits);
+    const price = figure(last.c, digits);
     rows.push([name, price, move]);
     lines.push(passed
-      ? `${name}: ${price} في ${dayName(last.d)}، والتغير في سبعة أيام ${move}، وقد انتقل السعر في ${dayName(passed)} إلى عقد التسليم التالي، فلا يُقارن بسعر الأسبوع الماضي`
-      : `${name}: ${price} في ${dayName(last.d)}، وكان ${base.c.toFixed(digits)} في ${dayName(base.d)}، والتغير ${move}`);
+      ? `${name}: ${price} في ${dayName(last.d)}، والتغير في سبعة أيام ${move}، وقد انتقل السعر في ${dayName(passed)} إلى عقد التسليم التالي، فلا يُقارن بأي سعر قبل ذلك اليوم`
+      : `${name}: ${price} في ${dayName(last.d)}، وكان ${figure(base.c, digits)} في ${dayName(base.d)}، والتغير ${move}`);
   }
   if (rows.length < 5) return null;
   return {
