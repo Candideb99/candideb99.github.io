@@ -1,0 +1,57 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-23T17:37:08.058Z",
+  "durationSec": 49,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "syria-zain-investment-ebrd-membership-funding-32855e",
+      "title": "شبكة المحمول في سوريا قد تسبق مشاريع تنتظر التمويل الميسّر",
+      "kind": "analysis",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 42,
+        "checked": 41,
+        "supported": 26,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 13,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 9040,
+    "completionTokens": 7320,
+    "cacheReadTokens": 0,
+    "costUsd": 0.1826,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 9040,
+        "read": 0,
+        "out": 7320,
+        "usd": 0.1826
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[17:37:08] second look: 1 to read now (1 published pieces not yet read; 339 read clean before publication and left out of the audit sample)",
+    "[17:37:57] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1000 in=9040 read=0 out=7320 attempt=1 ms=48538",
+    "[17:37:57] syria-zain-investment-ebrd-membership-funding-32855e: 41 of 42 sentences checked · 26 supported · 13 without a source · 0 confirmed error(s)"
+  ]
+}
