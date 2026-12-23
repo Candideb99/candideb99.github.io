@@ -14046,6 +14046,39 @@
         }
       ],
       "outcome": "clean"
+    },
+    "lng-tanker-attacks-hormuz-european-gas-prices-a0d6cc": {
+      "at": "2026-12-23T09:10:41.440Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "e80242e7f7",
+      "publishedAt": "2026-12-23T06:46:47.033Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 24,
+        "checked": 24,
+        "supported": 23,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا تعثرت هذه الشحنات، فقد تضطر أوروبا إلى دفع أسعار أعلى لاجتذاب بدائل ينافسها عليها المشترون الآسيويون، لأن مخزوناتها المنخفضة تضيّق قدرتها على الانتظار."
+      ],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }
