@@ -539,6 +539,9 @@ const browse = Object.entries(TOPICS)
   @media (pointer: coarse) { .search__page a { display: inline-flex; align-items: center; min-height: var(--tap); } }
   .search :global(.search__list) { display: grid; gap: 1rem; margin-top: 0.5rem; }
   .search :global(.search__item) { position: relative; border-top: 1px solid var(--rule); padding-top: 0.9rem; }
+  /* The named page's own rule is the first result's too: the two had stood nine pixels apart (2026-12-23). */
+  .search :global(.search__page:not([hidden]) ~ .search__list) { margin-top: 0; }
+  .search :global(.search__page:not([hidden]) ~ .search__list > .search__item:first-child) { border-top: 0; }
   .search :global(.search__title) { font-family: var(--font-title); font-weight: 700; font-size: var(--t-head); line-height: 1.4; text-decoration: none; }
   .search :global(.search__title:hover), .search :global(.search__item:hover .search__title) { color: var(--green); }
   /* The whole result is the story's target, as a card is; its section link sits above. */

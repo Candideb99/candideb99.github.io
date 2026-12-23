@@ -304,6 +304,8 @@ const words = (n) => Array.from({ length: n }, (_, i) => ["المستورد", "�
   const rise = { label: "ارتفاع الأسعار", value: 21, unit: "%" };
   const real = normalizeWorked(wage([pay, rise]));
   check("a sum of money after prices rose: divided, in its own unit, whichever term comes first", [workingOf(real), counted(real.result.value, real.result.unit), normalizeWorked(wage([rise, pay]))?.result.value, normalizeWorked(wage([pay, { ...rise, value: 20, assumed: true }], { vary: [10, 30] }))?.vary.map((v) => v.result)], ["36,521 × 100 ÷ (100 + 21) = 30,183", "30,183 ليرة", 30183, [33201, 28093]]);
+  const part = (rate, amount) => normalizeWorked({ title: "ما ينقص الأجر", formula: "الناقص = النسبة × الأجر", op: "percent_of", terms: [{ label: "الارتفاع المتوقع", value: rate, unit: "%" }, { label: "الأجر", value: amount, unit: "ليرة" }], result: { label: "ما ينقص الأجر" } })?.result.value;
+  check("a rate of thousands is told as they are, a small one keeps its decimals", [part(21, 36521), part(5, 1250), part(7, 22104.5), part(12.5, 1250)], [7669, 62.5, 1547.3, 156.25]);
   check("…of an amount and a rate only", [workedRefusal(wage([pay, { ...rise, unit: "ليرة" }])) !== null, workedRefusal(wage([rise, rise])) !== null, readFileSync("src/content.config.ts", "utf8").includes('"real_value"')], [true, true, true]);
 }
 

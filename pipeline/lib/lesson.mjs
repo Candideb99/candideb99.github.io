@@ -248,9 +248,11 @@ function settleWorked(w) {
   // Nothing falls by more than the whole of itself: a share too small for the figures is a wrong assumption.
   if (w.op === "weighted_part" && (raw < -100 || (raw > 100 && terms.some((t) => /انكماش|هبوط|تراجع|انخفاض|نقص/.test(t.label))))) return no(`الحصة ${terms[2].value}% أصغر من أن تحتمل هذه الأرقام: الجزء لا يهبط بأكثر من 100%`);
   // A product keeps the decimals its factors carry between them (0.1 × 8.6 = 0.86), two where a percentage divides it
-  // by a hundred (5% of 1,250 is 62.5, never 63); every result at least two significant figures (resultDecimals()).
+  // by a hundred (5% of 1,250 is 62.5, never 63); every result at least two significant figures (resultDecimals()). In the
+  // thousands a rate of an amount is told as the amount is: 21% of 36,521 liras is 7,669, not 7,669.41 (2026-12-23).
   const hundredths = w.op === "percent_of" || (product && terms.some((t) => isPercentUnit(t.unit) || pointsIn(t.unit)));
-  const base = op.decimals ?? (w.op === "real_value" ? (Math.abs(raw) < 100 ? 2 : Math.min(2, decimalsOf(terms[0].value))) : op.percent || w.op === "ratio" ? 1 : hundredths ? 2 : w.op === "product" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value)))));
+  const asTold = Math.min(2, Math.max(...terms.filter((t) => !isPercentUnit(t.unit)).map((t) => decimalsOf(t.value)), 0));
+  const base = op.decimals ?? (op.percent || w.op === "ratio" ? 1 : hundredths || w.op === "real_value" ? (Math.abs(raw) >= 1000 ? asTold : 2) : w.op === "product" ? Math.min(2, terms.reduce((s, t) => s + decimalsOf(t.value), 0)) : Math.min(2, Math.max(...terms.map((t) => decimalsOf(t.value)))));
   const decimals = resultDecimals(raw, base);
   const title = text(w.title, 120);
   // The two rate conversions are one fixed operation, said in words here: the writer's first (2026-12-17) came as a
