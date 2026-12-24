@@ -1,0 +1,33 @@
+{
+  "mode": "news",
+  "run": 51619530812,
+  "startedAt": "2026-12-24T15:57:41.656Z",
+  "durationSec": 33,
+  "published": 0,
+  "refreshed": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
+  },
+  "log": [
+    "[15:57:41] newsroom start mode=news limit=4 dry-run=false",
+    "[15:57:41] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[15:57:44] feed alriyadh: fetch failed",
+    "[15:57:44] feed gulftimes: HTTP 403",
+    "[15:57:53] feed challenge-ma: fetch failed",
+    "[15:57:53] feed algerie-eco: fetch failed",
+    "[15:58:00] feed sabc-business: fetch failed",
+    "[15:58:10] feed istat: fetch failed",
+    "[15:58:15] candidates: 1 price-service items left out (gold, dollar and share price tables)",
+    "[15:58:15] candidates: 1334 fresh unseen items",
+    "[15:58:15] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
+  ]
+}

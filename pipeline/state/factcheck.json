@@ -14113,6 +14113,45 @@
         }
       ],
       "outcome": "clean"
+    },
+    "morocco-raises-minimum-pension-1700-dirhams-db618d": {
+      "at": "2026-12-24T15:56:57.921Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-24T13:13:49.452Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 29,
+        "checked": 29,
+        "supported": 26,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "تتحمل المالية العامة المغربية بهذا الإصلاح كلفة إضافية تتكرر كل عام، وتبدأ مرتفعة لأن الزيادة تشمل من يتقاضون معاشاتهم حالياً.",
+        "وإذا مضت الحكومة في رفع الحد الأدنى إلى 3000 درهم، فستضيف كل مرحلة جديدة كلفتها إلى فاتورة 2027، وسيحتاج تحسين دخل المتقاعدين إلى تمويل دائم يتسع حتى 2031."
+      ],
+      "weak": [
+        {
+          "sentence": "صادق مجلس النواب المغربي نهائياً، الأربعاء، على ثلاثة مشاريع قوانين ترفع الحد الأدنى لمعاشات التقاعد إلى 1700 درهم شهرياً ابتداءً من الأول من يناير 2027، وتحسّن معاشات ذوي الحقوق من أسر المتقاعدين المتوفين.",
+          "quote": "Cette enveloppe accompagne trois projets de loi définitivement adoptés mercredi 23 décembre par la Chambre des représentants."
+        }
+      ],
+      "outcome": "clean"
     }
   }
 }
