@@ -22636,6 +22636,38 @@
           }
         }
       ]
+    },
+    "iraq-development-road-cost-in-oil-years-88b3ca": {
+      "at": "2026-12-24T14:30:51.140Z",
+      "title": "هبوط برنت يطيل مدة سداد العراق كلفة «طريق التنمية»",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 40,
+            "checked": 38,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 6,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
     }
   },
   "held": [
