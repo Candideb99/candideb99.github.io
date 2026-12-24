@@ -22532,6 +22532,110 @@
           }
         }
       ]
+    },
+    "egypt-targets-growth-2030-after-imf-program-772802": {
+      "at": "2026-12-24T12:58:01.609Z",
+      "title": "مصر تستهدف رفع النمو إلى 6.8% بحلول 2030 بعد انتهاء برنامج صندوق النقد",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 15,
+            "checked": 15,
+            "supported": 12,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 7,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وتخطط الحكومة لزيادة الاستثمارات الكلية من 12.7% من الناتج المحلي في العام المالي الماضي إلى 19.6% بحلول 2029-2030، على أن ترتفع حصة القطاع الخاص منها من 57.7% إلى 67%.",
+              "quote": "وأضاف، خلال مؤتمر إطلاق البرنامج الوطني للتحول الاقتصادي بجامعة القاهرة، أن البرنامج يستهدف رفع معدل النمو الحقيقي للناتج المحلي الإجمالي من 5.1% خلال العام المالي 2025-2026 إلى 6.8% بحلول 2029-2030، وخفض التضخم من 13.3% إلى 7%، وزيادة مساهمة القطاع الخاص في إجمالي الاستثمارات من 60.8% إلى 67%.",
+              "source": "Alborsa News",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 2,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "indian-seafarers-missing-tanker-incident-shinas-oman-6bcdc8": {
+      "at": "2026-12-24T13:08:06.868Z",
+      "title": "الهند تعلن فقدان اثنين من بحارتها في حادث ناقلة نفط قبالة عُمان",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 21,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "morocco-raises-minimum-pension-1700-dirhams-db618d": {
+      "at": "2026-12-24T13:13:49.460Z",
+      "title": "المغرب يرفع الحد الأدنى لمعاشات التقاعد إلى 1700 درهم اعتباراً من يناير",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 26,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
     }
   },
   "held": [

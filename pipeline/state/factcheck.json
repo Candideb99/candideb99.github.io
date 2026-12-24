@@ -9335,9 +9335,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [],
       "outcome": "clean"
     },
     "gold-erases-friday-losses-oil-falls-2282bb": {
@@ -9366,41 +9363,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [
-        {
-          "status": "conflict",
-          "field": "body",
-          "sentence": "وفي وقت مبكر من التعاملات الآسيوية، كان الذهب في المعاملات الفورية مرتفعاً 1.6% عند 4129.69 دولار للأونصة بحلول الساعة 02:20 بتوقيت غرينتش.",
-          "quote": "وصعد الذهب في المعاملات الفورية بنسبة 1.3 في المائة إلى نحو 4122 دولاراً للأونصة، وفق بيانات التداول الصباحية، بعدما حقق مكاسب بلغت نحو 5 في المائة خلال الأسبوع الماضي.",
-          "source": "Asharq Al-Awsat"
-        },
-        {
-          "status": "conflict",
-          "field": "body",
-          "sentence": "وصعدت المعادن الأخرى في المعاملات الفورية، فقفزت الفضة 2.8% إلى 53.31 دولار للأونصة، وزاد البلاتين 1.6% إلى 1556.14 دولار، والبلاديوم 2.1% إلى 1044.28 دولار.",
-          "quote": "وفي أسواق المعادن النفيسة الأخرى، ارتفعت الفضة في المعاملات الفورية بنسبة 2.4 في المائة إلى 53.15 دولار للأونصة، كما صعد البلاتين 1.6 في المائة إلى 1556.14 دولار، والبلاديوم 2.1 في المائة إلى 1044.28 دولار.",
-          "source": "Asharq Al-Awsat"
-        }
-      ],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "الذهب يمحو خسائر الجمعة بصعود يتجاوز 1% مع امتداد هبوط النفط",
-          "quote": "Gold rose, erasing Friday’s decline, as oil extended a fall and an investigation into Nvidia Corp.’s chief executive officer weighed on technology stocks."
-        },
-        {
-          "sentence": "ارتفع الذهب أكثر من 1% في تعاملات الاثنين ومحا خسائر الجمعة، إذ خفف امتداد هبوط النفط مخاوف التضخم، وضغط تحقيق يطال الرئيس التنفيذي لإنفيديا على أسهم التكنولوجيا.",
-          "quote": "Gold rose, erasing Friday’s decline, as oil extended a fall and an investigation into Nvidia Corp.’s chief executive officer weighed on technology stocks."
-        },
-        {
-          "sentence": "يتجاذب الذهبَ عاملان يمرّان كلاهما بقرار الفيدرالي في ديسمبر: هبوط النفط يضعف حجة الطاقة التي يستند إليها توقع رفع الفائدة، وقوة سوق العمل رفعت احتمال الرفع إلى 79%.",
-          "quote": "Buna rağmen, enerji fiyatlarının ısrarlı bir şekilde yüksek seyretmesi nedeniyle Fed yetkililerinin Aralık ayındaki bir sonraki toplantıda faiz artırması bekleniyor."
-        },
-        {
-          "sentence": "ربح الذهب نحو 5% خلال الأسبوع الماضي، لكن صعوده توقف في أواخره.",
-          "quote": "Söz konusu ralli, geçen haftanın sonlarında güçlü ABD istihdam verilerinin Fed'in enflasyonla mücadele etmek için faiz oranlarını artıracağı beklentilerini pekiştirmesiyle duraklamıştı."
-        }
-      ],
       "outcome": "listed"
     },
     "china-producer-inflation-highest-since-2022-1c1e71": {
@@ -9429,16 +9391,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "تتحمل المصانع الصينية الآن معظم صدمة الطاقة."
-      ],
-      "weak": [
-        {
-          "sentence": "تضخم المنتجين في الصين يقفز إلى 5.7%، أعلى مستوى منذ 2022",
-          "quote": "China’s producer inflation accelerated to the fastest since June 2022 as more expensive energy raised factories’ costs but failed to prevent a slowdown in consumer-price growth."
-        }
-      ],
       "outcome": "clean"
     },
     "saudi-ports-container-volumes-rise-14-percent-5651dd": {
@@ -14052,72 +14004,42 @@
       "outcome": "clean"
     },
     "oil-falls-trump-no-immediate-iran-strike-6b1f9f": {
-      "at": "2026-12-24T09:28:13.756Z",
+      "at": "2026-12-24T12:49:03.035Z",
       "kind": "news",
       "writer": "claude-cli/claude-opus-5-6",
       "lessons": "control",
       "checker": "91146bc6a2",
       "publishedAt": "2026-12-24T07:03:39.281Z",
+      "again": 1,
       "sourcesRead": 4,
       "sourcesAll": 4,
       "model": "claude-cli/claude-opus-5-6",
       "counts": {
         "sentences": 31,
         "checked": 31,
-        "supported": 27,
+        "supported": 29,
         "weak": 1,
         "noEvidence": 0,
         "notFound": 1,
-        "confirmed": 1,
+        "confirmed": 0,
         "listed": 0,
-        "drift": 1,
+        "drift": 0,
         "conflict": 0,
         "unverified": 0,
         "unchecked": 0
       },
-      "confirmed": [
-        {
-          "id": 2,
-          "field": "subtitle",
-          "sentence": "برنت يستقر فوق 90 دولاراً بعد الخسائر، والمتعاملون يوازنون بين الهجمات على السفن وقول واشنطن إن تدفقات الخام عبر هرمز قوية",
-          "claim": "After the losses Brent is stabilising above $90 a barrel, while traders weigh attacks on ships against Washington's statement that crude flows through Hormuz are strong.",
-          "verdict": "contradicted",
-          "status": "confirmed",
-          "source": 1,
-          "sourceName": "Asharq Business",
-          "sourceDate": "2026-12-24",
-          "quote": "هبط خام برنت، المعيار العالمي لأسعار النفط، دون 90 دولاراً للبرميل قبيل عطلة عيد الميلاد، فيما تداول خام غرب تكساس الوسيط قرب 81 دولاراً.",
-          "correction": "After Wednesday's losses Brent fell further, to below $90 a barrel (trading at $89.86), rather than holding above $90.",
-          "class": "figure"
-        }
-      ],
-      "listed": [
-        {
-          "status": "drift",
-          "class": "figure",
-          "field": "body",
-          "sentence": "واستقر الخامان بعد خسائر الأربعاء، فبقي برنت أعلى من 90 دولاراً واقترب الخام الأمريكي من 81 دولاراً.",
-          "quote": "هبط خام برنت، المعيار العالمي لأسعار النفط، دون 90 دولاراً للبرميل قبيل عطلة عيد الميلاد، فيما تداول خام غرب تكساس الوسيط قرب 81 دولاراً.",
-          "source": "Asharq Business",
-          "correction": "Brent did not stay above $90 after Wednesday's losses; it fell below $90 a barrel, while WTI traded near $81."
-        }
-      ],
+      "confirmed": [],
+      "listed": [],
       "notFound": [
         "فإذا قلّصت هذه الهجمات العبور في هرمز، دفع المستوردون علاوة المخاطر حتى من دون ضربة جديدة."
       ],
       "weak": [
         {
           "sentence": "تراجعت أسعار النفط بأكثر من 3% الأربعاء، بعدما قال الرئيس الأمريكي دونالد ترامب إنه لا خطط فورية لاستئناف ضرب إيران.",
-          "quote": "The declines came after Trump said Washington had no immediate plans to resume military strikes against Iran, alleviating fears that Tehran could intensify attacks on oil tankers crossing the Gulf."
+          "quote": "Precedentemente, il presidente Usa ha dichiarato che non vi sono piani immediati per riprendere gli attacchi contro l'Iran, attenuando i timori del mercato che Teheran potesse intensificare le offensive contro le petroliere in transito nel Golfo Persico."
         }
       ],
-      "outcome": "corrected",
-      "note": "ذكرت نسخة سابقة من هذا الخبر أن خام برنت استقر فوق 90 دولاراً للبرميل بعد خسائر الأربعاء، والصحيح أنه واصل التراجع الخميس ونزل دون هذا المستوى إلى 89.86 دولاراً.",
-      "verified": {
-        "at": "2026-12-24T09:29:35.319Z",
-        "error": "claude cli: You've hit your 5-hour limit · resets 9:30am (UTC)",
-        "secondCorrection": "deferred"
-      }
+      "outcome": "clean"
     },
     "saudi-petroleum-exports-october-highest-since-2022-612a4b": {
       "at": "2026-12-24T09:28:13.762Z",
@@ -14149,6 +14071,47 @@
         "وقد يضيق هذا الفائض سريعاً إذا هبطت أسعار الطاقة قبل أن تتعافى الكميات المصدّرة، ويشتد الضغط عليه إن واصلت الواردات ارتفاعها الشهري."
       ],
       "weak": [],
+      "outcome": "clean"
+    },
+    "libya-reopens-hamada-zawiya-oil-pipeline-9ac36a": {
+      "at": "2026-12-24T12:49:03.029Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-24T10:02:56.065Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 22,
+        "checked": 22,
+        "supported": 16,
+        "weak": 1,
+        "noEvidence": 4,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "استأنفت ليبيا تشغيل خط أنابيب الحمادة-الزاوية النفطي، بحسب ما أعلن رئيس المؤسسة الوطنية للنفط مسعود سليمان الأربعاء، بعد إغلاق كلّف البلاد نحو 634 ألف برميل من الإنتاج حتى 14 ديسمبر.",
+        "خسائر الإنتاج من 31 أكتوبر حتى 14 ديسمبر 2026: 634,392 برميلاً",
+        "الخسائر المالية المقدرة حتى 14 ديسمبر 2026: 56,778,884 دولاراً",
+        "وإذا تعثر التعاون المحلي الذي أعاد فتحه، فقد تتحمل المؤسسة الوطنية للنفط الخسارة مجدداً عبر شركتها المشغلة للحقل.",
+        "قدّرت المؤسسة الوطنية للنفط ثمن الخام الذي غاب عن الإنتاج بسبب توقف الخط بنحو 56.8 مليون دولار حتى 14 ديسمبر، وهو التاريخ الذي تتوقف عنده الحصيلة المعلنة."
+      ],
+      "weak": [
+        {
+          "sentence": "وتقع المصفاة على بعد نحو 45 كيلومتراً غرب العاصمة طرابلس، وهي أكبر مصفاة عاملة في البلاد، وتبلغ طاقتها التكريرية 120 ألف برميل يومياً.",
+          "quote": "The refinery, Libya’s largest operating facility, has ‌a processing ‌capacity of 120,000 barrels per day."
+        }
+      ],
       "outcome": "clean"
     }
   }
