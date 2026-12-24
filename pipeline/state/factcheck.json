@@ -14050,6 +14050,106 @@
         }
       ],
       "outcome": "clean"
+    },
+    "oil-falls-trump-no-immediate-iran-strike-6b1f9f": {
+      "at": "2026-12-24T09:28:13.756Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-24T07:03:39.281Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 31,
+        "checked": 31,
+        "supported": 27,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 1,
+        "listed": 0,
+        "drift": 1,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [
+        {
+          "id": 2,
+          "field": "subtitle",
+          "sentence": "برنت يستقر فوق 90 دولاراً بعد الخسائر، والمتعاملون يوازنون بين الهجمات على السفن وقول واشنطن إن تدفقات الخام عبر هرمز قوية",
+          "claim": "After the losses Brent is stabilising above $90 a barrel, while traders weigh attacks on ships against Washington's statement that crude flows through Hormuz are strong.",
+          "verdict": "contradicted",
+          "status": "confirmed",
+          "source": 1,
+          "sourceName": "Asharq Business",
+          "sourceDate": "2026-12-24",
+          "quote": "هبط خام برنت، المعيار العالمي لأسعار النفط، دون 90 دولاراً للبرميل قبيل عطلة عيد الميلاد، فيما تداول خام غرب تكساس الوسيط قرب 81 دولاراً.",
+          "correction": "After Wednesday's losses Brent fell further, to below $90 a barrel (trading at $89.86), rather than holding above $90.",
+          "class": "figure"
+        }
+      ],
+      "listed": [
+        {
+          "status": "drift",
+          "class": "figure",
+          "field": "body",
+          "sentence": "واستقر الخامان بعد خسائر الأربعاء، فبقي برنت أعلى من 90 دولاراً واقترب الخام الأمريكي من 81 دولاراً.",
+          "quote": "هبط خام برنت، المعيار العالمي لأسعار النفط، دون 90 دولاراً للبرميل قبيل عطلة عيد الميلاد، فيما تداول خام غرب تكساس الوسيط قرب 81 دولاراً.",
+          "source": "Asharq Business",
+          "correction": "Brent did not stay above $90 after Wednesday's losses; it fell below $90 a barrel, while WTI traded near $81."
+        }
+      ],
+      "notFound": [
+        "فإذا قلّصت هذه الهجمات العبور في هرمز، دفع المستوردون علاوة المخاطر حتى من دون ضربة جديدة."
+      ],
+      "weak": [
+        {
+          "sentence": "تراجعت أسعار النفط بأكثر من 3% الأربعاء، بعدما قال الرئيس الأمريكي دونالد ترامب إنه لا خطط فورية لاستئناف ضرب إيران.",
+          "quote": "The declines came after Trump said Washington had no immediate plans to resume military strikes against Iran, alleviating fears that Tehran could intensify attacks on oil tankers crossing the Gulf."
+        }
+      ],
+      "outcome": "corrected",
+      "note": "ذكرت نسخة سابقة من هذا الخبر أن خام برنت استقر فوق 90 دولاراً للبرميل بعد خسائر الأربعاء، والصحيح أنه واصل التراجع الخميس ونزل دون هذا المستوى إلى 89.86 دولاراً.",
+      "verified": {
+        "at": "2026-12-24T09:29:35.319Z",
+        "error": "claude cli: You've hit your 5-hour limit · resets 9:30am (UTC)",
+        "secondCorrection": "deferred"
+      }
+    },
+    "saudi-petroleum-exports-october-highest-since-2022-612a4b": {
+      "at": "2026-12-24T09:28:13.762Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-24T06:56:40.139Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 35,
+        "checked": 35,
+        "supported": 34,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وقد يضيق هذا الفائض سريعاً إذا هبطت أسعار الطاقة قبل أن تتعافى الكميات المصدّرة، ويشتد الضغط عليه إن واصلت الواردات ارتفاعها الشهري."
+      ],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }

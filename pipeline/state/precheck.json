@@ -22406,6 +22406,132 @@
           }
         }
       ]
+    },
+    "iraq-turkey-development-road-oil-financing-691d24": {
+      "at": "2026-12-24T09:36:29.793Z",
+      "title": "العراق وتركيا يتفقان على آلية لتمويل «طريق التنمية» من عائدات النفط",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 32,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "china-weighs-rare-earth-export-ban-chips-f2f9c8": {
+      "at": "2026-12-24T09:44:46.478Z",
+      "title": "الصين تدرس حظر تصدير المعادن النادرة رداً على قيود الرقائق الأمريكية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 32,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 2,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "aksa-51-percent-stake-alkhorayef-gulf-power-a0b516": {
+      "at": "2026-12-24T09:52:59.693Z",
+      "title": "«أقصى» التركية للمولدات تتفق على شراء 51% من «أنظمة الخريف للطاقة» السعودية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 27,
+            "checked": 27,
+            "supported": 25,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "libya-reopens-hamada-zawiya-oil-pipeline-9ac36a": {
+      "at": "2026-12-24T10:02:56.074Z",
+      "title": "ليبيا تستأنف تشغيل خط أنابيب الحمادة-الزاوية النفطي المغلق منذ أكتوبر",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 22,
+            "checked": 22,
+            "supported": 16,
+            "weak": 1,
+            "noEvidence": 4,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 2,
+            "kept": [],
+            "removed": [],
+            "refused": "the cut story fails the newsroom's checks: المقال قصير جداً (269 كلمة)؛ لا يُنشر خبر دون 270 كلمة، والمستهدف 350-650. أضف من المصادر ما ينقصه: سبب الحدث، والأرقام في سياقها، وردود الفعل، والخلفية، وما يليه، دون اختراع معلومات."
+          }
+        }
+      ]
     }
   },
   "held": [
