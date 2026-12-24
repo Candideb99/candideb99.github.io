@@ -3679,6 +3679,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-24T01:18:42.969Z",
+      "slug": "us-core-pce-inflation-three-year-high-november-44a7cd",
+      "checker": "91146bc6a2.2",
+      "lessons": "v81",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 26,
+        "notFound": 2,
+        "checked": 30,
+        "words": 424,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 29,
+        "notFound": 2,
+        "checked": 33,
+        "words": 411,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 29,
+        "notFound": 2,
+        "checked": 33,
+        "words": 411,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }

@@ -22143,6 +22143,122 @@
           "noted": []
         }
       ]
+    },
+    "emirates-nbd-majority-stake-dubai-islamic-bank-7cea0a": {
+      "at": "2026-12-24T01:04:48.845Z",
+      "title": "«الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 30,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 6,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "us-china-trade-truce-extended-july-2027-fdad86": {
+      "at": "2026-12-24T01:11:36.262Z",
+      "title": "واشنطن تعلن تمديد الهدنة التجارية مع بكين ستة أشهر حتى يوليو 2027",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 22,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "us-core-pce-inflation-three-year-high-november-44a7cd": {
+      "at": "2026-12-24T01:18:42.952Z",
+      "title": "التضخم الأساسي الأمريكي يتسارع إلى 3.4%، الأعلى منذ أواخر 2023",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 26,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "saudi-health-ministry-denies-referral-tariff-change-00c434": {
+      "at": "2026-12-24T01:26:57.127Z",
+      "title": "الصحة السعودية تنفي إصدار قرار بتعديل تعرفة الإحالات بعد هبوط أسهم المستشفيات",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 27,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
     }
   },
   "held": [
