@@ -540,31 +540,41 @@
       "read": 9,
       "confirmedPerStory": 0.11,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-24",
+      "published": 17,
+      "news": 15,
+      "styleFaultsPerStory": 0,
+      "corrections": 1,
+      "read": 4,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-23T14:59:53.507Z",
+  "updatedAt": "2026-12-24T15:02:09.450Z",
   "week": {
-    "published": 75,
-    "news": 57,
-    "revisedShare": 0.96,
+    "published": 86,
+    "news": 68,
+    "revisedShare": 0.97,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.4,
-    "corrections": 5,
+    "styleWarningsPerStory": 0.38,
+    "corrections": 6,
     "usefulness": {
       "withLessons": {
-        "stories": 47,
-        "words": 431,
-        "keyFacts": 3.1
+        "stories": 52,
+        "words": 428,
+        "keyFacts": 3.2
       },
       "control": {
-        "stories": 7,
-        "words": 454,
-        "keyFacts": 3.4
+        "stories": 14,
+        "words": 433,
+        "keyFacts": 3.6
       }
     },
     "precheck": {
-      "checked": 67,
-      "clean": 59,
+      "checked": 79,
+      "clean": 71,
       "repaired": 8,
       "held": 0,
       "errorsFound": 11,
@@ -579,30 +589,30 @@
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 34,
-      "clean": 25,
+      "read": 37,
+      "clean": 29,
       "corrected": 3,
       "stands": 0,
       "refused": 0,
-      "listed": 6,
+      "listed": 5,
       "unverifiable": 0,
-      "confirmedPerStory": 0.09,
+      "confirmedPerStory": 0.08,
       "withLessons": {
         "read": 23,
         "confirmedPerStory": 0.04
       },
       "claudeWithout": {
-        "read": 11,
-        "confirmedPerStory": 0.18
+        "read": 14,
+        "confirmedPerStory": 0.14
       }
     },
     "runs": {
       "count": 24,
-      "written": 38,
-      "refused": 4,
-      "callsPerStory": 20.8,
-      "tokensPerStory": 409657,
-      "costPerStory": 2.36,
+      "written": 36,
+      "refused": 1,
+      "callsPerStory": 21.1,
+      "tokensPerStory": 400959,
+      "costPerStory": 2.21,
       "note": "from the run reports kept (the newest 24)"
     },
     "recurring": [
@@ -613,26 +623,21 @@
           "houthis-claim-attacks-saudi-refineries-jazan-71c5ba: وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة ك",
           "nadec-buys-nada-dairy-herd-milk-supply-aa9088: وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إ"
         ]
-      },
-      {
-        "what": "newsroom: skipped: a single independent non-official reporting origin (needs a second independently",
-        "stories": 2,
-        "examples": []
       }
     ]
   },
   "weekBefore": {
-    "published": 0,
-    "news": 0,
-    "revisedShare": null,
-    "styleFaultsPerStory": null,
-    "styleWarningsPerStory": null,
+    "published": 6,
+    "news": 4,
+    "revisedShare": 1,
+    "styleFaultsPerStory": 0,
+    "styleWarningsPerStory": 0.25,
     "corrections": 0,
     "usefulness": {
       "withLessons": {
-        "stories": 0,
-        "words": null,
-        "keyFacts": null
+        "stories": 3,
+        "words": 597,
+        "keyFacts": 5.7
       },
       "control": {
         "stories": 0,
@@ -641,8 +646,8 @@
       }
     },
     "precheck": {
-      "checked": 0,
-      "clean": 0,
+      "checked": 5,
+      "clean": 5,
       "repaired": 0,
       "held": 0,
       "errorsFound": 0,
@@ -657,17 +662,17 @@
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 0,
+      "read": 1,
       "clean": 0,
       "corrected": 0,
       "stands": 0,
       "refused": 0,
-      "listed": 0,
+      "listed": 1,
       "unverifiable": 0,
-      "confirmedPerStory": null,
+      "confirmedPerStory": 0,
       "withLessons": {
-        "read": 0,
-        "confirmedPerStory": null
+        "read": 1,
+        "confirmedPerStory": 0
       },
       "claudeWithout": {
         "read": 0,
@@ -741,7 +746,7 @@
     }
   },
   "evidence": {
-    "pairs": 81,
+    "pairs": 82,
     "vsKept": {
       "n": 0,
       "better": 0,
