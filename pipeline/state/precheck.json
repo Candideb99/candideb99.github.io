@@ -22259,6 +22259,153 @@
           "noted": []
         }
       ]
+    },
+    "saudi-petroleum-exports-october-highest-since-2022-612a4b": {
+      "at": "2026-12-24T06:56:40.149Z",
+      "title": "الصادرات البترولية السعودية تقفز 48.9% إلى أعلى مستوى منذ أغسطس 2022",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 34,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 16,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "oil-falls-trump-no-immediate-iran-strike-6b1f9f": {
+      "at": "2026-12-24T07:03:39.289Z",
+      "title": "النفط يهبط أكثر من 3% بعد استبعاد ترامب ضربة فورية لإيران",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 28,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "xrg-buys-woodside-stake-browse-gas-6dfb05": {
+      "at": "2026-12-24T07:08:35.207Z",
+      "title": "ذراع «أدنوك» تتفق على شراء 10.67% من مشروع «براوز» الأسترالي للغاز",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 8,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "حصة «وودسايد» في «براوز» بعد الصفقة: 30.6%",
+              "quote": "وسترتفع حصة \"وودسايد\" في مشروع \"برووز\" إلى 41.27% بعد الصفقة التي أُعلن عنها يوم الخميس، بافتراض عدم ممارسة أي شريك آخر في المشروع حقوق الأولوية الخاصة به.",
+              "source": "Asharq Business",
+              "sourceN": 1,
+              "correction": ""
+            },
+            {
+              "id": 16,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وستحتفظ «وودسايد» بعد البيع بحصة 30.6%، وستبقى مشغّلة للمشروع.",
+              "quote": "وسترتفع حصة \"وودسايد\" في مشروع \"برووز\" إلى 41.27% بعد الصفقة التي أُعلن عنها يوم الخميس، بافتراض عدم ممارسة أي شريك آخر في المشروع حقوق الأولوية الخاصة به.",
+              "source": "Asharq Business",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "uae-investors-exit-trump-world-liberty-stake-131155": {
+      "at": "2026-12-24T07:14:07.014Z",
+      "title": "مستثمرون إماراتيون يتخلون عن 49% من شركة عملات مشفرة مرتبطة بعائلة ترامب",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 33,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 1,
+            "impossible": 0
+          }
+        }
+      ]
     }
   },
   "held": [
