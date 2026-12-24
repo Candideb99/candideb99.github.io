@@ -1,8 +1,8 @@
 {
   "mode": "news",
-  "run": 51619530812,
-  "startedAt": "2026-12-24T15:57:41.656Z",
-  "durationSec": 33,
+  "run": 51684764333,
+  "startedAt": "2026-12-24T23:16:29.420Z",
+  "durationSec": 38,
   "published": 0,
   "refreshed": 0,
   "report": [],
@@ -18,16 +18,20 @@
     "byRole": {}
   },
   "log": [
-    "[15:57:41] newsroom start mode=news limit=4 dry-run=false",
-    "[15:57:41] lessons: version 81, 10 active, read by the desk notes and the writer",
-    "[15:57:44] feed alriyadh: fetch failed",
-    "[15:57:44] feed gulftimes: HTTP 403",
-    "[15:57:53] feed challenge-ma: fetch failed",
-    "[15:57:53] feed algerie-eco: fetch failed",
-    "[15:58:00] feed sabc-business: fetch failed",
-    "[15:58:10] feed istat: fetch failed",
-    "[15:58:15] candidates: 1 price-service items left out (gold, dollar and share price tables)",
-    "[15:58:15] candidates: 1334 fresh unseen items",
-    "[15:58:15] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
+    "[23:16:29] newsroom start mode=news limit=4 dry-run=false",
+    "[23:16:29] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[23:16:33] feed alriyadh: fetch failed",
+    "[23:16:33] feed arabianbusiness: HTTP 405",
+    "[23:16:38] feed financialexpress: HTTP 403",
+    "[23:16:47] feed epravda: HTTP 403",
+    "[23:16:51] feed kontan: HTTP 403",
+    "[23:16:53] feed sabc-business: fetch failed",
+    "[23:16:54] feed indianexpress-business: HTTP 403",
+    "[23:16:59] feed report-az: HTTP 403",
+    "[23:17:02] feed err-news: HTTP 520",
+    "[23:17:05] feed istat: fetch failed",
+    "[23:17:07] candidates: 1 price-service items left out (gold, dollar and share price tables)",
+    "[23:17:07] candidates: 1334 fresh unseen items",
+    "[23:17:07] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
   ]
 }
