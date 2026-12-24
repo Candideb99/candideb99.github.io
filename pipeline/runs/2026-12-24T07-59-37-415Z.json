@@ -1,0 +1,112 @@
+{
+  "mode": "explainer",
+  "run": 51540268920,
+  "startedAt": "2026-12-24T07:55:22.188Z",
+  "durationSec": 255,
+  "published": 0,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "«الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟",
+      "section": "explainers",
+      "outcome": "rejected after revision: العنوان يكرر عنوان خبر منشور (««الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%»)؛ عنوان القراءة يقول حجتها أو السؤال الذي تجيب عنه، لا الخبر نفسه."
+    }
+  ],
+  "llm": {
+    "calls": 10,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 196462,
+    "completionTokens": 32936,
+    "cacheReadTokens": 77497,
+    "costUsd": 1.237,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 10
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 13855,
+        "read": 0,
+        "out": 1564,
+        "usd": 0.0867
+      },
+      "planner": {
+        "calls": 1,
+        "in": 22993,
+        "read": 0,
+        "out": 7120,
+        "usd": 0.2574
+      },
+      "writer": {
+        "calls": 2,
+        "in": 29031,
+        "read": 36496,
+        "out": 9850,
+        "usd": 0.3495
+      },
+      "desk": {
+        "calls": 4,
+        "in": 34806,
+        "read": 41001,
+        "out": 10931,
+        "usd": 0.4009
+      },
+      "critic": {
+        "calls": 1,
+        "in": 18280,
+        "read": 0,
+        "out": 3471,
+        "usd": 0.1425
+      }
+    }
+  },
+  "log": [
+    "[07:55:22] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:55:37] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1225 in=10423 read=0 out=1555 attempt=1 ms=14366",
+    "[07:55:37] explainer question: «الإمارات دبي الوطني» يشتري حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟ (Share swap and ownership dilution); opens on \"«الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%\"",
+    "[07:56:34] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3077 in=22993 read=0 out=7120 attempt=1 ms=56464",
+    "[07:56:34] explainer plan: السهم الجديد وسيلة دفع يتحملها المالكون لا الخزينة: يصدره البنك فتصغر نسبة كل مساهم آخر، ولا يصير ذلك خسارة في القيمة إلا إذا كانت الأسهم الممنوحة أثمن من الحصة",
+    "[07:56:34]   plan step 1: غياب النقد لا يعني غياب الثمن، فالمؤسسة لن تسلّم أسهمها في «دبي الإسلامي» إلا مقابل شيء له قيمة. → بماذا يدفع البنك إذا لم يدفع نقداً؟",
+    "[07:56:34]   plan step 2: هذه الأسهم لا تؤخذ من أحد، فالبنك يصدرها فوق أسهمه القائمة، ويبقى عدد ما يملكه كل مساهم آخر كما هو بينما يكبر المجموع. → ماذا يتغير عند المساهمين الذين لم يبيعوا ولم يشتروا؟",
+    "[07:56:34]   plan step 3: لكن النسبة الأصغر صارت في بنك يملك أكثر، إذ دخلته مقابل الأسهم الجديدة حصة في «دبي الإسلامي» لها قيمتها وأرباحها. → متى يصبح صغر النسبة خسارة فعلية؟",
+    "[07:56:34]   plan leaves out: الصفقة الأولى بتفاصيلها: استحواذ «دبي الإسلامي» على «الإمارات الإسلامي» مقابل أسهم جديدة، ويكفي ذكرها شرطاً للإتمام",
+    "[07:56:34]   plan leaves out: بلوغ حصة «الإمارات دبي الوطني» في «دبي الإسلامي» نحو 51.4%، فهو يجيب عن سؤال السيطرة لا عن سؤال الثمن",
+    "[07:56:34]   plan leaves out: تراجع ما تعادله أسهم المؤسسة في «دبي الإسلامي» من نحو 28% إلى نحو 18.9%، وهو تخفيف ملكية أيضاً لكنه في البنك الآخر ومن ا",
+    "[07:56:34]   plan leaves out: أصول الكيان المدمج البالغة نحو 159 مليار دولار وترتيبه المتوقع بين البنوك الإسلامية بحسب محللي «سيتي غروب»",
+    "[07:56:34]   plan leaves out: أصول «الإمارات دبي الوطني» البالغة نحو 1.38 تريليون درهم، فهي ليست قيمة البنك لمساهميه ولا تصلح لقياس الثمن",
+    "[07:56:34]   plan leaves out: رأي محللي «سيتي غروب» أن الاتفاق إيجابي بوجه عام للبنكين",
+    "[07:56:34]   plan leaves out: تقدير «جيفريز إنترناشيونال» أن التقييم الضمني يميل لمصلحة «دبي الإسلامي»، لأن المادة لا تحدد أي الصفقتين يقصد",
+    "[07:56:34]   plan leaves out: اندماج عام 2007 وسلسلة الاندماجات المصرفية في الإمارات",
+    "[07:56:34]   plan leaves out: تصريحات الطرفين عن رؤية دبي والمنافسة عالمياً ودعم الأفراد والشركات",
+    "[07:56:34] headline's premise narrowed to its stories: ««الإمارات دبي الوطني» يشتري حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟» → ««الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟»",
+    "[07:57:15] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2602 in=13733 read=18248 out=5488 attempt=1 ms=41192",
+    "[07:57:17] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3432 read=0 out=9 attempt=1 ms=1382",
+    "[07:57:17] data chart: none fits this piece",
+    "[07:57:42] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1022 in=19682 read=0 out=3463 attempt=1 ms=24694",
+    "[07:57:42] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[07:57:42] desk \"«الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟\": rewrote subtitle, body",
+    "[07:57:42] checks explainer \"«الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟\": 437 words, 2 issues, 2 warnings",
+    "[07:57:42]   · worked example dropped: ungrounded values 59.1, 55. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.",
+    "[07:57:42]   · diagram dropped: ungrounded values 55, 59.1",
+    "[07:58:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2114 in=18280 read=0 out=3471 attempt=1 ms=28261",
+    "[07:58:10] critic explainer: revise score=8 issues=5",
+    "[07:58:10]   · أرقام لا تظهر في المصادر: 59.1, 6.9, 55. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[07:58:10]   · العنوان يكرر عنوان خبر منشور (««الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%»)؛ عنوان القراءة يقول حجتها أو السؤال الذي تجيب عنه، لا الخبر",
+    "[07:58:10]   · حساب بلا شرح: «وبعد الإصدار سترتفع حصة المؤسسة إلى 45%، فتفقد حصة البقية نحو 6.9% من حجمها السابق». الحساب صحيح، لكن الفقرة لا تذكر حصة البقية بعد الإصدار، وهي ",
+    "[07:58:10]   · يُفهم خطأً: يقول العنوان الفرعي «ولا يخسرون من قيمة أسهمهم إلا إذا كانت الأسهم الممنوحة لها أثمن من الحصة المشتراة» بصيغة مطلقة، بينما يحصر المتن هذا الحكم في «",
+    "[07:58:43] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1900 in=15298 read=18248 out=4362 attempt=1 ms=32207",
+    "[07:59:04] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=566 in=5656 read=13667 out=2905 attempt=1 ms=21104",
+    "[07:59:15] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=209 in=3672 read=13667 out=1558 attempt=1 ms=11230",
+    "[07:59:15] desk: body accepted on the second try",
+    "[07:59:15] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[07:59:15] desk \"«الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟\": rewrote lede, body",
+    "[07:59:15] last desk pass for 2 fault(s): عبارة مترجمة أو حشو: «هذا العدد»؛ خازندار موقع إخباري لا صحي | العنوان يكرر عنوان خبر منشور (««الإمارات دبي الوطني» يتفق عل",
+    "[07:59:37] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=686 in=5796 read=13667 out=3005 attempt=1 ms=21663",
+    "[07:59:37] desk model=claude-cli/claude-opus-5-6 applied=[title,body] rejected=[]",
+    "[07:59:37] desk \"من يدفع ثمن حصة «دبي الإسلامي» إذا اشتراها «الإمارات دبي الوطني» بأسهمه؟\": rewrote title, body",
+    "[07:59:37] last desk pass: still 1 fault(s)",
+    "[07:59:37] sentence cut: no 3 sentences or fewer of the body clear the faults",
+    "[07:59:37] reject explainer \"«الإمارات دبي الوطني» يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن يدفع الثمن؟\" after revision: العنوان يكرر عنوان خبر منشور (««الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%»)؛ عنوان القراءة يقول حجتها أو السؤال الذي تجيب عنه، لا الخبر نفسه."
+  ]
+}
