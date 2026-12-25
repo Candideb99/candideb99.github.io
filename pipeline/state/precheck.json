@@ -1,34 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "tiktok-alabama-settlement-teen-limits-320e2c": {
-      "at": "2026-09-26T20:39:44.448Z",
-      "title": "«تيك توك» تدفع 100 مليون دولار على الأقل لتسوية دعوى ألاباما",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v12",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 22,
-            "checked": 22,
-            "supported": 22,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "navy-shipyard-program-could-cost-200-billion-e8fbb1": {
       "at": "2026-09-26T20:44:30.231Z",
       "title": "مكتب المحاسبة الأمريكي: كلفة تحديث أحواض البحرية قد تبلغ 200 مليار دولار",
@@ -22723,6 +22695,38 @@
           "noted": [],
           "totals": {
             "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "brent-drop-saudi-petroleum-exports-monthly-value-04dcac": {
+      "at": "2026-12-25T15:20:45.203Z",
+      "title": "هبوط برنت يقتطع 3.1% من قيمة صادرات السعودية البترولية إذا دام شهراً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 42,
+            "checked": 41,
+            "supported": 21,
+            "weak": 11,
+            "noEvidence": 0,
+            "notFound": 9,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 11,
             "impossible": 0
           }
         }
