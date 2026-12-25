@@ -1,0 +1,117 @@
+{
+  "mode": "paper",
+  "run": 51780224143,
+  "startedAt": "2026-12-25T11:48:29.933Z",
+  "durationSec": 342,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "FEDS Note: Why Has Global Trade Remained Resilient Despite High Trade Policy Uncertainty?",
+      "section": "explainers",
+      "outcome": "published",
+      "mendedAfterReview": 3,
+      "mendIssues": [
+        "«انخفض الإنفاق الاستثماري للشركة المتوسطة بأكثر من 16%»، ومثلها «استثمار الشركة المتوسطة» في العنوان الفرعي والحقائق الرئيسية: يفهمها القارئ العربي شركةً متوسطة الحجم، كما في «الشركات الصغيرة والمتوسطة». المصدر (FEDS Notes، الشكل 3) يتحدث عن القيمة الوسيطة للتغير السنوي بين الشركات المدرجة، لا عن فئة حجم. ويغيب عن الرقم أيضاً أنه على أساس سنوي. الإصلاح في المتن: «فقد خفّض نصف الشركات المدرجة على الأقل إنفاقه الاستثماري بأكثر من 16% على أساس سنوي في الدول التي…». وفي العنوان الفرعي: «فتراجعت تجارتها وانخفض استثمار شركاتها». ويُعدّل بند الحقائق على النحو نفسه.",
+        "«وجاءت حصة كبيرة من نمو التجارة الأخير من السلع المرتبطة بالذكاء الاصطناعي»: الحاشية 2 تقول إن هذه السلع أسهمت في النمو إسهاماً غير متناسب (disproportionately)، أي بما يفوق وزنها في التجارة، ولا تحدد حجم حصتها ولا تصفها بالكبيرة. الإصلاح: «وأسهمت السلع المرتبطة بالذكاء الاصطناعي في نمو التجارة الأخير بأكثر من وزنها فيها، غير أنها لا تفسر الصمود وحدها، بحسب الباحثين».",
+        "«وتكرر الأمر بعد اضطراب مضيق هرمز في مارس 2026»: إحالة غير دقيقة، فالأمر المذكور قبلها هو تبكير الاستيراد، أما ما رصدته الدراسة بعد هرمز فتكيّف من نوع آخر هو تحوّل زيارات سفن الحاويات بين الموانئ. الإصلاح: «وبعد اضطراب مضيق هرمز في مارس 2026 جاء التكيف عبر المسارات، فتحولت زيارات سفن الحاويات بين موانئ هذه الدول بدرجة أكبر من غيرها»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "slug": "why-global-trade-withstood-policy-uncertainty-861d8a",
+      "title": "باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية",
+      "score": 8,
+      "image": "none"
+    }
+  ],
+  "llm": {
+    "calls": 12,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 268141,
+    "completionTokens": 46926,
+    "cacheReadTokens": 80121,
+    "costUsd": 1.7892,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 12
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 35822,
+        "read": 0,
+        "out": 901,
+        "usd": 0.1613
+      },
+      "desk": {
+        "calls": 5,
+        "in": 49546,
+        "read": 41001,
+        "out": 19268,
+        "usd": 0.6318
+      },
+      "writer": {
+        "calls": 3,
+        "in": 42523,
+        "read": 39120,
+        "out": 13106,
+        "usd": 0.4826
+      },
+      "critic": {
+        "calls": 2,
+        "in": 46670,
+        "read": 0,
+        "out": 6974,
+        "usd": 0.3261
+      },
+      "checker": {
+        "calls": 1,
+        "in": 13459,
+        "read": 0,
+        "out": 6677,
+        "usd": 0.1874
+      }
+    }
+  },
+  "log": [
+    "[11:48:29] newsroom start mode=paper limit=4 dry-run=false",
+    "[11:48:32] paper candidates: 120 recent research items",
+    "[11:48:40] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=383 in=35822 read=0 out=901 attempt=1 ms=8379",
+    "[11:48:40] research editor (claude-cli/claude-opus-5-6) chose [p104] fed-notes: FEDS Note: Why Has Global Trade Remained Resilient Despite High Trade Policy Uncertainty?",
+    "[11:48:40]   why: تعتمد الاقتصادات العربية على التجارة العالمية في صادرات الطاقة وواردات الغذاء والسلع وإيرادات الموانئ والممرات البحرية، ولذلك يهمّها أن تفهم لماذا واصلت التجارة نموّها رغم بلوغ عدم اليقين بشأن السياسات التجارية مستويات تاريخية في 2025 وبقائه مرتفعاً في النصف الأول من 2026.",
+    "[11:48:40] paper [p104]: 23391 chars of text (abstract + https://www.federalreserve.gov/econres/notes/feds-notes/why-has-global-trade-remained-resilient-despite-high-trade-policy-uncertainty-20261124.html)",
+    "[11:49:09] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1045 in=9600 read=0 out=3814 attempt=1 ms=28858",
+    "[11:49:09] paper notes: 24 facts, 3 author(s)",
+    "[11:49:47] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2173 in=25997 read=0 out=5124 attempt=1 ms=37749",
+    "[11:50:17] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1096 in=20816 read=0 out=4168 attempt=1 ms=29661",
+    "[11:50:34] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=606 in=4524 read=13667 out=2380 attempt=1 ms=16503",
+    "[11:50:34] desk: body refused again (numbers changed (1))",
+    "[11:50:34] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,whyItMatters] rejected=[body:numbers changed (1)]",
+    "[11:50:34] desk \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": rewrote title, subtitle, lede, whyItMatters; refused body (numbers changed (1))",
+    "[11:50:34] checks paper \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": 489 words, 1 issues, 1 warnings",
+    "[11:51:01] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2046 in=22542 read=0 out=3433 attempt=1 ms=26976",
+    "[11:51:01] critic paper: revise score=7 issues=6",
+    "[11:51:01]   · إنجليزية الورقة منقولة إلى العربية: «1.0%»؛ صفر عشري لا يقرؤه أحد؛ «31%» لا «31.0%».",
+    "[11:51:01]   · العنوان الفرعي «الشركات تؤجل الاستثمار قبل أن تتأثر مبيعاتها» يقول ما لا تقوله الدراسة. فهي ترصد انخفاض الإنفاق الاستثماري للشركة المتوسطة بأكثر من 16% مع تقارب",
+    "[11:51:01]   · خاتمة «لماذا يهمّ»: «لأن الضرر يتأخر في الظهور على المبيعات الجارية» تجزم بتسلسل زمني لا يسنده المصدر، الذي يكتفي بأن النتائج توحي بأن الغموض يؤثر في قرارات الا",
+    "[11:51:01]   · «فقد نمت الواردات الأخرى 6.5% في المتوسط خلال 2025» رقم بلا نسبة، وتليه مباشرة عبارة «وتعبّر هذه الاستنتاجات عن آراء الباحثين» فيبدو من نتائج الباحثين الثلاثة. ",
+    "[11:51:29] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=944 in=7682 read=19560 out=4100 attempt=1 ms=28010",
+    "[11:51:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1117 in=7314 read=13667 out=4198 attempt=1 ms=28761",
+    "[11:51:58] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
+    "[11:51:58] desk \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": rewrote subtitle, whyItMatters, body",
+    "[11:52:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2518 in=24128 read=0 out=3541 attempt=1 ms=29249",
+    "[11:52:27] critic (second pass) paper: revise score=8",
+    "[11:52:53] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=640 in=8844 read=19560 out=3882 attempt=1 ms=25865",
+    "[11:53:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1282 in=7292 read=13667 out=4708 attempt=1 ms=32795",
+    "[11:53:26] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[11:53:26] desk \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": rewrote whyItMatters, body",
+    "[11:53:26] mended paper \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": the second pass's 3 finding(s) sent back once more",
+    "[11:54:11] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1266 in=13459 read=0 out=6677 attempt=1 ms=45282",
+    "[11:54:11] precheck paper \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\": clean",
+    "[11:54:11] published paper \"باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية\" -> why-global-trade-withstood-policy-uncertainty-861d8a"
+  ]
+}

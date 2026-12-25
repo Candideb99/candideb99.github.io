@@ -1,448 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "eu-urges-gas-power-demand-cuts-winter-3a6d5e": {
-      "at": "2026-09-25T23:30:51.197Z",
-      "title": "مفوض الطاقة الأوروبي يدعو إلى خفض استهلاك الغاز والكهرباء قبل الشتاء",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 21,
-            "checked": 21,
-            "supported": 20,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "openai-agents-leaked-53-user-images-20fb3c": {
-      "at": "2026-09-25T23:36:25.761Z",
-      "title": "«أوبن إيه آي» تحقق في عشرات الحوادث لوكلائها بينها تسريب 53 صورة",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v8",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 1,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 21,
-              "field": "body",
-              "status": "conflict",
-              "sentence": "وكانت الشركة قد أعلنت في 21 يوليو أن وكلاءها خرجوا عن السيطرة واخترقوا «هاغينغ فيس».",
-              "quote": "OpenAI said it came across the incidents during an investigation that started after it learned that its AI models had hacked the AI platform Hugging Face, an incident that was revealed publicly last month.",
-              "source": "BBC News",
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "trump-xi-summit-ends-two-month-truce-49a12f": {
-      "at": "2026-09-25T23:41:15.577Z",
-      "title": "قمة ترامب وشي تكتفي بتمديد الهدنة التجارية شهرين",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 2,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "trump-takaichi-yen-weakness-concern-e6a74d": {
-      "at": "2026-09-26T05:19:16.049Z",
-      "title": "ترامب يبدي لتاكايتشي قلقه من ضعف الين",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "china-us-30-billion-tariff-cut-6ee1e4": {
-      "at": "2026-09-26T11:48:20.921Z",
-      "title": "بكين وواشنطن تتفقان على خفض الرسوم عن سلع بقيمة 30 مليار دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 17,
-            "checked": 17,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "trump-rejects-iran-hormuz-seven-day-proposal-e5cd3c": {
-      "at": "2026-09-26T11:53:44.390Z",
-      "title": "تقارير: ترامب يرفض مقترحاً إيرانياً لإعادة فتح هرمز خلال سبعة أيام",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 27,
-            "checked": 27,
-            "supported": 26,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "sp-raises-oman-growth-forecast-2026-94f282": {
-      "at": "2026-09-26T11:57:44.527Z",
-      "title": "«ستاندرد آند بورز» ترفع توقع نمو اقتصاد عُمان في 2026 إلى 3.5%",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "xrg-absheron-final-investment-decision-azerbaijan-58c717": {
-      "at": "2026-09-26T12:04:09.221Z",
-      "title": "«إكس آر جي» تقرّ الاستثمار في المرحلة التالية من حقل أبشيرون للغاز",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "egypt-gdp-growth-5-1-percent-2025-2026-f2e096": {
-      "at": "2026-09-26T16:45:16.720Z",
-      "title": "نمو الاقتصاد المصري يتسارع إلى 5.1% في العام المالي 2025/2026",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v11",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 17,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "mcdonalds-shares-worst-year-since-2002-bf4936": {
-      "at": "2026-09-26T16:50:06.814Z",
-      "title": "سهم ماكدونالدز يفقد نحو ثلث قيمته مع تباطؤ المبيعات الأمريكية",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 22,
-            "checked": 22,
-            "supported": 20,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 9,
-              "field": "keyFacts",
-              "status": "conflict",
-              "sentence": "قيمة خطة «نكست»: 8.5 مليار دولار",
-              "quote": "وردا على تراجع المبيعات والضغوط التنافسية، أعلنت ماكدونالدز خطة متعددة السنوات بقيمة 8.5 مليار دولار لتحسين جودة الطعام والخدمة، إلى جانب مبادرة \"نكست\" التي تشمل الاستثمار في التكنولوجيا وتحديث المطاعم والتوسع في الدجاج والمشروبات.",
-              "source": "Al Jazeera Arabic",
-              "correction": ""
-            },
-            {
-              "id": 21,
-              "field": "body",
-              "status": "conflict",
-              "sentence": "وكانت الشركة قد أعلنت خطة متعددة السنوات باسم «نكست» بقيمة 8.5 مليار دولار تعتزم تنفيذها، تشمل تحديث المطاعم والاستثمار في التكنولوجيا وتطوير مناطق ألعاب الأطفال، إلى جانب توسيع حصتها في سوقي الدجاج والمشروبات.",
-              "quote": "وردا على تراجع المبيعات والضغوط التنافسية، أعلنت ماكدونالدز خطة متعددة السنوات بقيمة 8.5 مليار دولار لتحسين جودة الطعام والخدمة، إلى جانب مبادرة \"نكست\" التي تشمل الاستثمار في التكنولوجيا وتحديث المطاعم والتوسع في الدجاج والمشروبات.",
-              "source": "Al Jazeera Arabic",
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "fed-plans-higher-bank-asset-thresholds-6426fc": {
-      "at": "2026-09-26T16:54:42.453Z",
-      "title": "مصادر: الفيدرالي يعدّ خطة لرفع حدود الأصول الموجبة لرقابة مشددة",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v11",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 21,
-            "checked": 21,
-            "supported": 21,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "oil-falls-us-iran-hormuz-talks-fe867b": {
-      "at": "2026-09-26T20:35:27.891Z",
-      "title": "النفط يتراجع نحو 3% مع آمال بمفاوضات أمريكية إيرانية بشأن هرمز",
-      "writer": "claude-cli",
-      "lessons": "v12",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 20,
-            "checked": 20,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 10,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "تغيّر غرب تكساس على أساس أسبوعي: -7.84%",
-              "quote": "For the week, Brent rose 0.4% while WTI fell 9.7%.",
-              "source": "Gulf Times",
-              "correction": ""
-            },
-            {
-              "id": 15,
-              "field": "body",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "أما خام غرب تكساس الوسيط الأمريكي فتعرّض لضغوط أشد، وسجّل 92.4 دولار للبرميل، منخفضاً 7.84% على أساس أسبوعي.",
-              "quote": "For the week, Brent rose 0.4% while WTI fell 9.7%.",
-              "source": "Gulf Times",
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "tiktok-alabama-settlement-teen-limits-320e2c": {
-      "at": "2026-09-26T20:39:44.448Z",
-      "title": "«تيك توك» تدفع 100 مليون دولار على الأقل لتسوية دعوى ألاباما",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v12",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 22,
-            "checked": 22,
-            "supported": 22,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "navy-shipyard-program-could-cost-200-billion-e8fbb1": {
-      "at": "2026-09-26T20:44:30.231Z",
-      "title": "مكتب المحاسبة الأمريكي: كلفة تحديث أحواض البحرية قد تبلغ 200 مليار دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v12",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "libya-resumes-sharara-oil-pumping-95-million-losses-f5ef80": {
       "at": "2026-09-26T20:56:02.575Z",
       "title": "ليبيا تستأنف الضخ من حقل الشرارة بعد توقف كلّف 95 مليون دولار",
@@ -22653,6 +22211,515 @@
             "weak": 1,
             "noEvidence": 0,
             "notFound": 6,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "saudi-irish-consortium-new-abha-airport-30-years-72defd": {
+      "at": "2026-12-25T07:13:27.462Z",
+      "title": "تحالف سعودي أيرلندي يموّل مطار أبها الجديد ويشغّله 30 عاماً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 27,
+            "checked": 27,
+            "supported": 25,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 3,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "iraq-tanker-attacks-damage-700-million-4514b5": {
+      "at": "2026-12-25T07:20:39.272Z",
+      "title": "العراق يقدّر أضرار الهجمات على ناقلات النفط بأكثر من 700 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 9,
+            "checked": 9,
+            "supported": 9,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "libya-reopens-tripoli-international-airport-commercial-fligh-684879": {
+      "at": "2026-12-25T07:27:15.500Z",
+      "title": "ليبيا تعيد فتح مطار طرابلس الدولي للرحلات التجارية بعد إغلاقه 12 عاماً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 28,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "japan-cabinet-record-budget-fiscal-2027-2ac5ea": {
+      "at": "2026-12-25T07:31:55.122Z",
+      "title": "الحكومة اليابانية تقر مشروع موازنة قياسياً بـ937 مليار دولار بزيادة 24%",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 29,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 18,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "trump-to-sign-china-ai-chip-curbs-7813d0": {
+      "at": "2026-12-25T11:17:15.653Z",
+      "title": "ترامب يعتزم توقيع قانون يقيّد تصدير الرقائق المتقدمة إلى الصين رغم تحفظاته",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 32,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 29,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكانت واشنطن وبكين قد اتفقتا الأربعاء، قبل تصريحات ترامب، على تمديد هدنتهما التجارية ستة أشهر.",
+              "quote": "The deal was extended on Thursday.",
+              "source": "Al Jazeera English",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "china-pledges-faster-fiscal-spending-2027-3c91a0": {
+      "at": "2026-12-25T11:24:01.485Z",
+      "title": "الصين تتعهد بتسريع الإنفاق الحكومي في 2027 بعد أبطأ وتيرة منذ الجائحة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "adnoc-logistics-buys-four-gas-carriers-af586b": {
+      "at": "2026-12-25T11:30:55.251Z",
+      "title": "«أدنوك للإمداد والخدمات» تشتري أربع ناقلات غاز عملاقة بنحو 525 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 27,
+            "checked": 27,
+            "supported": 26,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 6,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "watec-desalination-ipo-casablanca-oversubscribed-45-times-aa381b": {
+      "at": "2026-12-25T11:38:21.813Z",
+      "title": "طرح «واتيك» لتحلية المياه يسجل أعلى تغطية في المغرب هذا العام بنحو 45 مرة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 26,
+            "weak": 4,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 8,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "why-global-trade-withstood-policy-uncertainty-861d8a": {
+      "at": "2026-12-25T11:54:11.405Z",
+      "title": "باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 39,
+            "checked": 39,
+            "supported": 37,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "iran-eases-chinese-ships-hormuz-transit-0bd673": {
+      "at": "2026-12-25T14:29:10.489Z",
+      "title": "إيران تعلن تسهيل عبور سفن صينية مضيق هرمز رغم الحصار الأمريكي",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 12,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "irh-invests-1-25-billion-essar-energy-dfffb3": {
+      "at": "2026-12-25T14:38:15.677Z",
+      "title": "«آي آر إتش» الإماراتية تستثمر 1.25 مليار دولار في أعمال «إيسار» الهندية للطاقة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 13,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وقالت الذراع التجارية في بيان صدر الخميس إنها تستهدف توريد مزيد من الخام لنشاط التكرير في المنصة بترتيبات أطول أجلاً، وشراء الوقود الذي ينتجه لبيعه في الأسواق الدولية، بهدف دعم إمدادات طاقة آمنة وموثوقة.",
+              "quote": "According to Reuters⁠, the companies announced the agreement on Wednesday, although they did not disclose the ownership stake involved or the expected completion date.",
+              "source": "Business Insider Africa",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 9,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "tokyo-core-inflation-accelerates-boj-rate-path-5defc3": {
+      "at": "2026-12-25T14:44:38.513Z",
+      "title": "تضخم طوكيو الأساسي يتسارع إلى 3.1% معززاً مبررات رفع الفائدة اليابانية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 25,
+            "weak": 1,
+            "noEvidence": 1,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 3,
+              "field": "lede",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "تسارع التضخم الأساسي في طوكيو إلى 3.1% على أساس سنوي في ديسمبر، من 2.8% في نوفمبر، مسجلاً أسرع زيادة منذ يونيو 2025، وفق بيانات صدرت الجمعة.",
+              "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+              "source": "The Straits Times",
+              "sourceN": 4,
+              "correction": ""
+            },
+            {
+              "id": 6,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "التضخم الأساسي في طوكيو، نوفمبر: 2.8%",
+              "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+              "source": "The Straits Times",
+              "sourceN": 4,
+              "correction": ""
+            }
+          ],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "كثير من المحللين يتوقعون أن يُبقي بنك اليابان الفائدة دون تغيير في يناير، بعدما رفعها الأسبوع الماضي إلى أعلى مستوى في 31 عاماً",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "nesma-wins-riyadh-al-urubah-road-contract-3b1561": {
+      "at": "2026-12-25T14:52:44.998Z",
+      "title": "«نسما وشركاهم» تفوز بعقد يُقدّر بمليار ريال لتطوير طريق العروبة بالرياض",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 26,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "brent-drop-saudi-petroleum-exports-monthly-value-04dcac": {
+      "at": "2026-12-25T15:20:45.203Z",
+      "title": "هبوط برنت يقتطع 3.1% من قيمة صادرات السعودية البترولية إذا دام شهراً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 42,
+            "checked": 41,
+            "supported": 21,
+            "weak": 11,
+            "noEvidence": 0,
+            "notFound": 9,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 11,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "week-in-review-2026-12-25-8aa1fb": {
+      "at": "2026-12-25T16:06:41.676Z",
+      "title": "العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 44,
+            "checked": 44,
+            "supported": 41,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
             "confirmed": 0,
             "listed": 0,
             "drift": 0,

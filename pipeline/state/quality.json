@@ -550,69 +550,79 @@
       "read": 4,
       "confirmedPerStory": 0,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-25",
+      "published": 10,
+      "news": 8,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 3,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-24T15:02:09.450Z",
+  "updatedAt": "2026-12-25T14:54:07.514Z",
   "week": {
-    "published": 86,
-    "news": 68,
+    "published": 82,
+    "news": 65,
     "revisedShare": 0.97,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.38,
+    "styleWarningsPerStory": 0.29,
     "corrections": 6,
     "usefulness": {
       "withLessons": {
-        "stories": 52,
-        "words": 428,
-        "keyFacts": 3.2
+        "stories": 47,
+        "words": 414,
+        "keyFacts": 3.1
       },
       "control": {
-        "stories": 14,
-        "words": 433,
-        "keyFacts": 3.6
+        "stories": 16,
+        "words": 436,
+        "keyFacts": 3.9
       }
     },
     "precheck": {
-      "checked": 79,
-      "clean": 71,
-      "repaired": 8,
+      "checked": 75,
+      "clean": 69,
+      "repaired": 6,
       "held": 0,
-      "errorsFound": 11,
-      "unsourcedCut": 1,
+      "errorsFound": 7,
+      "unsourcedCut": 0,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 11,
+      "repairedBeforePublication": 7,
       "correctionsVerifiedClean": 3,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 37,
-      "clean": 29,
+      "read": 35,
+      "clean": 27,
       "corrected": 3,
       "stands": 0,
       "refused": 0,
       "listed": 5,
       "unverifiable": 0,
-      "confirmedPerStory": 0.08,
+      "confirmedPerStory": 0.09,
       "withLessons": {
-        "read": 23,
-        "confirmedPerStory": 0.04
+        "read": 22,
+        "confirmedPerStory": 0.05
       },
       "claudeWithout": {
-        "read": 14,
-        "confirmedPerStory": 0.14
+        "read": 13,
+        "confirmedPerStory": 0.15
       }
     },
     "runs": {
       "count": 24,
       "written": 36,
       "refused": 1,
-      "callsPerStory": 21.1,
-      "tokensPerStory": 400959,
-      "costPerStory": 2.21,
+      "callsPerStory": 21.8,
+      "tokensPerStory": 415057,
+      "costPerStory": 2.26,
       "note": "from the run reports kept (the newest 24)"
     },
     "recurring": [
@@ -627,17 +637,17 @@
     ]
   },
   "weekBefore": {
-    "published": 6,
-    "news": 4,
+    "published": 20,
+    "news": 15,
     "revisedShare": 1,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.25,
+    "styleWarningsPerStory": 0.67,
     "corrections": 0,
     "usefulness": {
       "withLessons": {
-        "stories": 3,
-        "words": 597,
-        "keyFacts": 5.7
+        "stories": 14,
+        "words": 498,
+        "keyFacts": 4.3
       },
       "control": {
         "stories": 0,
@@ -646,24 +656,24 @@
       }
     },
     "precheck": {
-      "checked": 5,
-      "clean": 5,
-      "repaired": 0,
+      "checked": 18,
+      "clean": 16,
+      "repaired": 2,
       "held": 0,
-      "errorsFound": 0,
-      "unsourcedCut": 0,
+      "errorsFound": 4,
+      "unsourcedCut": 1,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 0,
+      "repairedBeforePublication": 4,
       "correctionsVerifiedClean": 0,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 1,
-      "clean": 0,
+      "read": 6,
+      "clean": 5,
       "corrected": 0,
       "stands": 0,
       "refused": 0,
@@ -671,12 +681,12 @@
       "unverifiable": 0,
       "confirmedPerStory": 0,
       "withLessons": {
-        "read": 1,
+        "read": 5,
         "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 0,
-        "confirmedPerStory": null
+        "read": 1,
+        "confirmedPerStory": 0
       }
     },
     "runs": {
@@ -746,7 +756,7 @@
     }
   },
   "evidence": {
-    "pairs": 82,
+    "pairs": 83,
     "vsKept": {
       "n": 0,
       "better": 0,
