@@ -1,158 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "egypt-gdp-growth-5-1-percent-2025-2026-f2e096": {
-      "at": "2026-09-26T16:45:16.720Z",
-      "title": "نمو الاقتصاد المصري يتسارع إلى 5.1% في العام المالي 2025/2026",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v11",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 17,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "mcdonalds-shares-worst-year-since-2002-bf4936": {
-      "at": "2026-09-26T16:50:06.814Z",
-      "title": "سهم ماكدونالدز يفقد نحو ثلث قيمته مع تباطؤ المبيعات الأمريكية",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 22,
-            "checked": 22,
-            "supported": 20,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 9,
-              "field": "keyFacts",
-              "status": "conflict",
-              "sentence": "قيمة خطة «نكست»: 8.5 مليار دولار",
-              "quote": "وردا على تراجع المبيعات والضغوط التنافسية، أعلنت ماكدونالدز خطة متعددة السنوات بقيمة 8.5 مليار دولار لتحسين جودة الطعام والخدمة، إلى جانب مبادرة \"نكست\" التي تشمل الاستثمار في التكنولوجيا وتحديث المطاعم والتوسع في الدجاج والمشروبات.",
-              "source": "Al Jazeera Arabic",
-              "correction": ""
-            },
-            {
-              "id": 21,
-              "field": "body",
-              "status": "conflict",
-              "sentence": "وكانت الشركة قد أعلنت خطة متعددة السنوات باسم «نكست» بقيمة 8.5 مليار دولار تعتزم تنفيذها، تشمل تحديث المطاعم والاستثمار في التكنولوجيا وتطوير مناطق ألعاب الأطفال، إلى جانب توسيع حصتها في سوقي الدجاج والمشروبات.",
-              "quote": "وردا على تراجع المبيعات والضغوط التنافسية، أعلنت ماكدونالدز خطة متعددة السنوات بقيمة 8.5 مليار دولار لتحسين جودة الطعام والخدمة، إلى جانب مبادرة \"نكست\" التي تشمل الاستثمار في التكنولوجيا وتحديث المطاعم والتوسع في الدجاج والمشروبات.",
-              "source": "Al Jazeera Arabic",
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "fed-plans-higher-bank-asset-thresholds-6426fc": {
-      "at": "2026-09-26T16:54:42.453Z",
-      "title": "مصادر: الفيدرالي يعدّ خطة لرفع حدود الأصول الموجبة لرقابة مشددة",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v11",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 21,
-            "checked": 21,
-            "supported": 21,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "oil-falls-us-iran-hormuz-talks-fe867b": {
-      "at": "2026-09-26T20:35:27.891Z",
-      "title": "النفط يتراجع نحو 3% مع آمال بمفاوضات أمريكية إيرانية بشأن هرمز",
-      "writer": "claude-cli",
-      "lessons": "v12",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 20,
-            "checked": 20,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 10,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "تغيّر غرب تكساس على أساس أسبوعي: -7.84%",
-              "quote": "For the week, Brent rose 0.4% while WTI fell 9.7%.",
-              "source": "Gulf Times",
-              "correction": ""
-            },
-            {
-              "id": 15,
-              "field": "body",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "أما خام غرب تكساس الوسيط الأمريكي فتعرّض لضغوط أشد، وسجّل 92.4 دولار للبرميل، منخفضاً 7.84% على أساس أسبوعي.",
-              "quote": "For the week, Brent rose 0.4% while WTI fell 9.7%.",
-              "source": "Gulf Times",
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
     "tiktok-alabama-settlement-teen-limits-320e2c": {
       "at": "2026-09-26T20:39:44.448Z",
       "title": "«تيك توك» تدفع 100 مليون دولار على الأقل لتسوية دعوى ألاباما",
@@ -22712,6 +22560,171 @@
           },
           "found": [],
           "noted": []
+        }
+      ]
+    },
+    "iran-eases-chinese-ships-hormuz-transit-0bd673": {
+      "at": "2026-12-25T14:29:10.489Z",
+      "title": "إيران تعلن تسهيل عبور سفن صينية مضيق هرمز رغم الحصار الأمريكي",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 12,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "irh-invests-1-25-billion-essar-energy-dfffb3": {
+      "at": "2026-12-25T14:38:15.677Z",
+      "title": "«آي آر إتش» الإماراتية تستثمر 1.25 مليار دولار في أعمال «إيسار» الهندية للطاقة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 13,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وقالت الذراع التجارية في بيان صدر الخميس إنها تستهدف توريد مزيد من الخام لنشاط التكرير في المنصة بترتيبات أطول أجلاً، وشراء الوقود الذي ينتجه لبيعه في الأسواق الدولية، بهدف دعم إمدادات طاقة آمنة وموثوقة.",
+              "quote": "According to Reuters⁠, the companies announced the agreement on Wednesday, although they did not disclose the ownership stake involved or the expected completion date.",
+              "source": "Business Insider Africa",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 9,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "tokyo-core-inflation-accelerates-boj-rate-path-5defc3": {
+      "at": "2026-12-25T14:44:38.513Z",
+      "title": "تضخم طوكيو الأساسي يتسارع إلى 3.1% معززاً مبررات رفع الفائدة اليابانية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 25,
+            "weak": 1,
+            "noEvidence": 1,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 3,
+              "field": "lede",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "تسارع التضخم الأساسي في طوكيو إلى 3.1% على أساس سنوي في ديسمبر، من 2.8% في نوفمبر، مسجلاً أسرع زيادة منذ يونيو 2025، وفق بيانات صدرت الجمعة.",
+              "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+              "source": "The Straits Times",
+              "sourceN": 4,
+              "correction": ""
+            },
+            {
+              "id": 6,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "التضخم الأساسي في طوكيو، نوفمبر: 2.8%",
+              "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+              "source": "The Straits Times",
+              "sourceN": 4,
+              "correction": ""
+            }
+          ],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "كثير من المحللين يتوقعون أن يُبقي بنك اليابان الفائدة دون تغيير في يناير، بعدما رفعها الأسبوع الماضي إلى أعلى مستوى في 31 عاماً",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "nesma-wins-riyadh-al-urubah-road-contract-3b1561": {
+      "at": "2026-12-25T14:52:44.998Z",
+      "title": "«نسما وشركاهم» تفوز بعقد يُقدّر بمليار ريال لتطوير طريق العروبة بالرياض",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 29,
+            "checked": 29,
+            "supported": 26,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
         }
       ]
     }

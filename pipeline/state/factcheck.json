@@ -14078,6 +14078,105 @@
       ],
       "weak": [],
       "outcome": "clean"
+    },
+    "adnoc-logistics-buys-four-gas-carriers-af586b": {
+      "at": "2026-12-25T14:20:02.973Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T11:30:55.240Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 27,
+        "checked": 27,
+        "supported": 26,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا هدأت الملاحة في المضيق، فقد تنخفض هذه المخاطر ومعها أسعار الاستئجار المرتفعة، فيعتمد عائد السفن أكثر على حجم الغاز المنقول."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "china-pledges-faster-fiscal-spending-2027-3c91a0": {
+      "at": "2026-12-25T14:20:02.978Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T11:24:01.474Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 31,
+        "checked": 31,
+        "supported": 30,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا جاءت التحويلات الإضافية أقل مما فقدته الحكومات المحلية من إيرادات الأراضي وما تتطلبه تسوية ديونها، فقد يتأخر تنفيذ المشروعات التي تريد بكين تسريعها."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "trump-to-sign-china-ai-chip-curbs-7813d0": {
+      "at": "2026-12-25T14:20:46.349Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T11:17:15.637Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 36,
+        "checked": 36,
+        "supported": 33,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 3,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "تمنح المهل والإعفاءات البيت الأبيض ورقة تفاوض مع بكين والحلفاء، إذ يستطيع إبطاء القيود الرئيسية من دون مواجهة الكونغرس.",
+        "لكن كلفة الانتظار قد تقع على منتجي الرقائق ومعداتها، فعليهم الاستعداد لالتزامات بالتتبع وعقوبات أعلى قبل أن يتضح موعد تطبيقها.",
+        "وإذا ردت بكين بتقييد المعادن النادرة، فقد يمتد الضرر إلى مدخلات صناعة الرقائق نفسها."
+      ],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }
