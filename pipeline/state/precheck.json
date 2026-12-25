@@ -1,90 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "libya-resumes-sharara-oil-pumping-95-million-losses-f5ef80": {
-      "at": "2026-09-26T20:56:02.575Z",
-      "title": "ليبيا تستأنف الضخ من حقل الشرارة بعد توقف كلّف 95 مليون دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v13",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 15,
-            "checked": 15,
-            "supported": 13,
-            "weak": 0,
-            "noEvidence": 2,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "trump-rolls-back-biden-fuel-economy-standards-ad4148": {
-      "at": "2026-09-26T21:26:02.107Z",
-      "title": "ترامب يتراجع عن هدف بايدن لكفاءة الوقود البالغ نحو 50 ميلاً للغالون",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v14",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 15,
-            "weak": 2,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "microsoft-merges-office-apps-into-copilot-fa6351": {
-      "at": "2026-09-26T23:50:00.491Z",
-      "title": "مايكروسوفت تدمج «وورد» و«إكسل» و«باوربوينت» في مساعدها «كوبايلوت»",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v15",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 29,
-            "checked": 29,
-            "supported": 28,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "apple-taction-haptics-patent-verdict-f37d49": {
       "at": "2026-09-26T23:53:51.770Z",
       "title": "هيئة محلفين في سان دييغو تلزم أبل بدفع أكثر من 5.7 مليار دولار في نزاع براءات",
@@ -22733,6 +22649,140 @@
             "read": 4,
             "impossible": 0
           }
+        }
+      ]
+    },
+    "energy-importers-680-billion-extra-fuel-cost-2026-29f7d8": {
+      "at": "2026-12-25T17:02:09.025Z",
+      "title": "مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 29,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 10,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "فاتورة الاستيراد الإضافية لمصر في 2026: نحو 8 مليارات دولار",
+              "quote": "وفي مصر، وصلت فاتورة تأمين المنتجات البترولية والغاز الطبيعي لتلبية حاجات قطاعات الكهرباء والصناعة والمنازل إلى نحو 28 مليار دولار خلال العام الحالي، مقابل 18 مليار دولار كان من الممكن أن تبلغها الفاتورة في حال شراء الكميات نفسها بالأسعار السابقة للأزمة، مما يعني زيادة إضافية تقدر بنحو 10 مليارات دولار.",
+              "source": "Independent Arabia",
+              "sourceN": 3,
+              "correction": ""
+            },
+            {
+              "id": 23,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وأورد الموقع أن مصر تحملت فاتورة استيراد إضافية بنحو 8 مليارات دولار، تعادل قرابة 2% من ناتجها المحلي الإجمالي، فرفعت الحكومة أسعار الوقود 10% في ديسمبر.",
+              "quote": "وفي مصر، وصلت فاتورة تأمين المنتجات البترولية والغاز الطبيعي لتلبية حاجات قطاعات الكهرباء والصناعة والمنازل إلى نحو 28 مليار دولار خلال العام الحالي، مقابل 18 مليار دولار كان من الممكن أن تبلغها الفاتورة في حال شراء الكميات نفسها بالأسعار السابقة للأزمة، مما يعني زيادة إضافية تقدر بنحو 10 مليارات دولار.",
+              "source": "Independent Arabia",
+              "sourceN": 3,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 12,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "air-strike-fuel-ship-ras-isa-port-yemen-99ef35": {
+      "at": "2026-12-25T17:13:20.481Z",
+      "title": "غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 25,
+            "checked": 25,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 2,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 5,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "قتلى هجوم رأس عيسى في ديسمبر (حصيلة أولية للمسيرة): 2",
+              "quote": "بدورها، قالت قناة المسيرة التابعة لحركة أنصار الله الحوثية في اليمن إن \"شخصاً قتل وجرح عشرة آخرون\" جراء ما وصفته بـ\"القصف السعودي لميناء رأس عيسى في محافظة الحديدة المطلة على البحر الأحمر\".",
+              "source": "BBC Arabic",
+              "sourceN": 1,
+              "correction": ""
+            },
+            {
+              "id": 11,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وأفادت قناة «المسيرة» التابعة للحوثيين، استناداً إلى حصيلة أولية، بمقتل شخصين وإصابة عشرة في ما وصفته بهجوم سعودي، وذكرت وسائل إعلام تابعة للجماعة أن ثلاثة من المصابين في حالة خطيرة.",
+              "quote": "بدورها، قالت قناة المسيرة التابعة لحركة أنصار الله الحوثية في اليمن إن \"شخصاً قتل وجرح عشرة آخرون\" جراء ما وصفته بـ\"القصف السعودي لميناء رأس عيسى في محافظة الحديدة المطلة على البحر الأحمر\".",
+              "source": "BBC Arabic",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "dubai-cuts-eviction-notice-to-three-months-2f7821": {
+      "at": "2026-12-25T17:19:40.555Z",
+      "title": "دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }

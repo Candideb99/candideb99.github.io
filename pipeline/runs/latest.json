@@ -1,19 +1,74 @@
 {
-  "mode": "weekly",
-  "run": 51810951678,
-  "startedAt": "2026-12-25T15:59:53.136Z",
-  "durationSec": 628,
-  "published": 1,
+  "mode": "news",
+  "run": 51817607228,
+  "startedAt": "2026-12-25T16:54:46.843Z",
+  "durationSec": 1494,
+  "published": 3,
   "refreshed": 0,
   "report": [
     {
-      "headline": "العراق يتحمل خطر الهجمات على ميناء البصرة بعدما فقد النفط معظم قفزته",
-      "section": "analysis",
-      "outcome": "published",
-      "mendedAfterReview": 2,
-      "mendIssues": [
-        "نتيجة تخالف اتجاه المصدر في فقرة العراق ضمن «ما يعنيه للمنطقة»: «ولا يُستبعد أن يتردد مالكو السفن في دخول الميناء إذا تكررت الهجمات، فتخسر بغداد من السعر والكمية معاً». الجملة تجعل خسارة السعر نتيجة لتكرار الهجمات. أما المصدر 12 فيقول إن «الهجمات قد ترفع السعر وتخفض الكمية»، وإنها إذا توالت حتى نقص المعروض «فقد تواصل الأسعار صعودها ويذهب المكسب إلى منتجين تصل شحناتهم إلى المشترين». وهبوط الأربعاء والخميس لم ينسبه أي مصدر إلى تعطل التحميل. الإصلاح: «ولا يُستبعد أن يتردد مالكو السفن في دخول الميناء إذا تكررت الهجمات، فتتراجع الشحنات ويذهب مكسب أي صعود جديد في السعر إلى منتجين آخرين».",
-        "احتمال معروض كأنه نتيجة محسومة في «لماذا يهمّ»: «إذا طلب أصحاب الناقلات أجراً أعلى للرسو في البصرة، قلّ ما يصل إلى الخزينة العراقية من كل برميل». المصدر 12 يتحفظ ويذكر حلقة وسيطة أسقطتها المسودة: «فقد تضطر بغداد إلى تحمّل بعض الكلفة كي يحتفظ خامها بمشتريه، فيقل ما يصلها من كل برميل». الإصلاح: «إذا طلب أصحاب الناقلات أجراً أعلى للرسو في البصرة، فقد تتحمل بغداد بعض الكلفة لتحتفظ بمشتري خامها، فيقل ما يصلها من كل برميل حتى لو لم تتوقف الصادرات»."
+      "headline": "مستوردو الطاقة دفعوا 680 مليار دولار إضافية للوقود في 2026",
+      "section": "energy",
+      "importance": 8,
+      "sources": [
+        "https://www.aljazeera.net/ebusiness/2026/12/25/680-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%af%d9%88%d9%84%d8%a7%d8%b1-%d8%a5%d8%b6%d8%a7%d9%81%d9%8a%d8%a9-%d8%aa%d9%83%d8%a8%d8%af%d9%87%d8%a7-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85",
+        "https://www.ft.com/content/b86bd5f9-5c82-4830-8ddb-cb3d2fc12723?syn-25a6b1a6=1",
+        "https://www.independentarabia.com/node/666002/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%88%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9/680-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%A5%D8%B6%D8%A7%D9%81%D9%8A%D8%A9-%D9%84%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D9%81%D9%8A-2026-%D8%A8%D8%B3%D8%A8%D8%A8",
+        "https://www.realtid.se/bors-finans/eu-tvingas-betala-dyrt-for-oljekrisen-usa-och-ryssland-ar-vinnare/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي من دفع ومن ربح وحجم المبلغ، ويحفظان قيد «ما يصل إلى» ونسبة التقدير إلى مركز أبحاث، وتوضح المقدمة أن المبلغ يفوق المتوقع وليس الفاتورة كلها.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر سبباً واضحاً هو تعطل هرمز وتراجع المعروض بنحو 16 مليون برميل يومياً، والمسودة تكتفي بتسمية الحرب والهجمات. أما المقارنة بما كانت تشير إليه العقود الآجلة قبل الحرب، وردود الفعل والتبعات في مصر واليابان وإندونيسيا، فحاضرة. ويستند مربع «لماذا يهمّ» إلى مقدمات مسندة، هي رفع الأسعار في مصر والدعم في اليابان وسحب أكثر من 80% من الكمية المتعهد بها، ويستنتج منها استنتاجاً محدوداً مشروطاً بوقوع تعطل جديد قبل اكتمال الخطوط.",
+              "repair": "إضافة فقرة بعد المقدمة عن اندلاع الحرب في نهاية فبراير وتعطل هرمز الذي كان يمر به نحو 20% من الإمدادات العالمية، وتراجع المعروض بنحو 16 مليون برميل يومياً في الذروة (SOURCE 1)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "الجديد في العنوان هو فاتورة الـ680 مليار دولار الإضافية، لكن أول ما يلي المقدمة فقرة منهجية «وقارنت الدراسة الأسعار المرجعية…»، ووصف وكالة الطاقة الدولية لحجم الاضطراب مؤجل إلى القسم الأخير، وفقرة ترامب تقطع الانتقال من الأرقام إلى الخاسرين والرابحين. أما مربع «لماذا يهمّ» فيضيف معنى ولا يكرر الخاتمة.",
+              "repair": "الترتيب المقترح: السبب وحجم الصدمة، ثم المتوسط والذروة ورقم الغاز المسال، ثم المنهجية مختصرة، ثم الخاسرون والرابحون ومعهم تصريح ترامب، ثم الاحتياطيات وما بعدها."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«وقُدرت كلفة الاستيراد الإضافية في ديسمبر بنحو 19 مليار دولار» بلا تحديد أنها للغاز المسال، فتبدو متعارضة مع متوسط 2.2 مليار دولار يومياً. وبقية القيود محفوظة: «ما يصل إلى»، وشمول الرقم الروسي بعض صادرات كازاخستان، واستناد آخر شهرين إلى توقعات.",
+              "repair": "«وقُدرت الكلفة الإضافية لاستيراد الغاز المسال في ديسمبر بنحو 19 مليار دولار، أي أربعة أمثال مستواها في يونيو» (SOURCE 4)."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الحدث (كلفة إضافية على مستوردي الطاقة) ونطاقه (2026) ويحفظ قيد «ما يصل إلى». ويبين العنوان الفرعي من تحمل العبء الأكبر ومن ربح، وينسب التقدير إلى مركز أبحاث تسميه المقدمة. وتوضح فقرة المنهجية أن الرقم زيادة في الفاتورة لا قيمتها الإجمالية.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "السبب حاضر بعد المقدمة مباشرة: تعطل هرمز الذي كان يمر به نحو 20% من الإمدادات، وتراجع المعروض بنحو 16 مليون برميل يومياً (SOURCE 1). والمقارنة بالمتوقع حاضرة عبر أسعار العقود الآجلة قبل الحرب، وكذلك التبعات في مصر واليابان وإندونيسيا وتصريحات ترامب وويلكينسون وبيرول بصفاتهم. ويستند مربع «لماذا يهمّ» إلى مقدمات مسندة، هي رفع الأسعار في مصر والدعم في اليابان والإفراج عن أكثر من 80% من الكمية المتعهد بها، ويستنتج منها أثراً محتملاً مشروطاً بوقوع تعطل جديد قبل اكتمال خطوط الأنابيب.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور رقم العنوان بعد المقدمة مباشرة: السبب وحجم الصدمة، ثم المتوسط والذروة، ثم طريقة الحساب، ثم الخاسرون والرابحون، ثم الاحتياطيات وما بعدها. وانتقل تصريح ترامب إلى جوار فقرة الرابحين فلم يعد يقطع الأرقام. ويضيف مربع «لماذا يهمّ» معنى لا يكرر الخاتمة. وتستخدم الفقرة الأخيرة «التحليل» لما سمّاه التقرير «الدراسة» من قبل.",
+              "repair": "اقتراح غير ملزم لتوحيد التسمية: «غير أن دراسة المركز حذرت من أن الاستثمار في أنظمة طاقة أكثر أمناً وقدرة على الصمود قد يبقي التكاليف مرتفعة»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "حُصر رقم 19 مليار دولار في الغاز المسال كما يفيد سياق SOURCE 4، فزال تعارضه الظاهري مع متوسط 2.2 مليار دولار يومياً. وبقيت القيود محفوظة: استناد كلفة آخر شهرين إلى توقعات، وشمول الرقم الروسي بعض صادرات كازاخستان، وتأريخ الإفراج عن 325 مليون برميل بأكتوبر. ونُسب رقم مصر البالغ 8 مليارات دولار إلى الموقع الذي أورده.",
+              "repair": ""
+            }
+          }
+        }
       ],
       "precheck": {
         "ok": true,
@@ -22,206 +77,509 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "text",
-        "s": 219,
-        "calls": 14,
+        "end": "sources",
+        "s": 97,
+        "calls": 8,
         "tiers": [
-          "plan 9s 1c",
-          "place got 189 new 73 fit 4 saw 4 27s 1c: file 32 subject 27 quality 19 used 10 front 1 unread 1 abroad 7 judge 1",
-          "writer got 31 new 9 29s: unread 2 file 7 quality 4 subject 10 used 2",
-          "subject got 174 new 63 fit 9 saw 9 61s 2c: unread 7 file 17 quality 11 used 22 subject 31 front 2 rights 3 abroad 4 judge 2",
-          "last got 53 new 10 fit 2 saw 2 21s 2c: file 16 quality 4 used 10 subject 3 rights 1 abroad 5 judge 1",
-          "neutral got 118 new 26 fit 12 saw 12 42s 5c: unread 4 file 23 used 17 quality 9 subject 20 rights 1 judge 2 abroad 7",
-          "rested fit 7 saw 7 30s 3c: subject 1 judge 1"
+          "handout got 10 0s: rights 10",
+          "plan 6s 1c",
+          "sources got 111 new 68 fit 8 saw 8 37s 4c: unread 1 file 16 quality 3 used 11 subject 23 abroad 8 judge 1",
+          "writer got 42 new 16 16s: file 21 quality 3 subject 4 used 1 abroad 7",
+          "subject got 158 new 73 fit 7 saw 7 30s 2c: unread 7 file 17 used 25 subject 7 rights 3 quality 2 abroad 11",
+          "compare nothing 7s 1c"
         ]
       },
-      "slug": "week-in-review-2026-12-25-8aa1fb",
-      "title": "العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء",
-      "score": 6,
-      "image": "none"
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "رفعت الحكومة المصرية أسعار الوقود 10% في ديسمبر بسبب فاتورة الاستيراد الإضافية",
+          "source": 4
+        },
+        {
+          "fact": "أبقت اليابان على دعم الوقود ومددت دعم فواتير الكهرباء والغاز للأسر حتى مارس",
+          "source": 4
+        },
+        {
+          "fact": "أفرج أعضاء وكالة الطاقة الدولية عن نحو 325 مليون برميل، أي أكثر من 80% من 400 مليون تعهدوا بها، وساعد السحب على الحد من صعود الأسعار",
+          "source": 1
+        },
+        {
+          "fact": "يبني منتجو النفط في الخليج خطوط أنابيب جديدة لتقليل الاعتماد على مضيق هرمز",
+          "source": 4
+        }
+      ],
+      "slug": "energy-importers-680-billion-extra-fuel-cost-2026-29f7d8",
+      "title": "مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "غارة تصيب سفينة وقود أثناء محاولتها التفريغ في ميناء رأس عيسى اليمني",
+      "section": "energy",
+      "importance": 7,
+      "sources": [
+        "https://www.bbc.com/arabic/articles/cqrkk0d6z6dro",
+        "https://www.aljazeera.net/news/2026/12/25/%d9%85%d8%b9%d8%a7%d8%b1%d9%83-%d9%88%d8%aa%d8%b4%d9%8a%d9%8a%d8%b9-%d9%82%d8%aa%d9%84%d9%89-%d8%a8%d8%aa%d8%b9%d8%b2-%d9%88%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d8%ac%d9%88%d9%8a%d8%a9-%d8%b9%d9%84%d9%89",
+        "https://www.naftemporiki.gr/kosmos/2208289/yemeni-pligma-kata-ploioy-sto-krisimis-simasias-limani-ras-isa/",
+        "https://www.capital.gr/diethni/4038233/eruthra-thalassa-epithesi-se-ploio-pou-metefere-kausima-stin-uemeni/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والميناء والحدث، ويضيف العنوان الثانوي توقف الميناء كلياً منسوباً إلى مصادر صحفية يمنية. أما وصف التفريغ بأنه «دون إذن» فيرد في العنوان بلا نسبة، وتنسبه المقدمة إلى مصدرين عسكريين عبر رويترز.",
+              "repair": "يُستحسن أن تذكر المقدمة أن المصدرين يمنيان، كما في المصدر 3: «بحسب ما قال مصدران عسكريان يمنيان لرويترز الجمعة»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر سبباً (التفريغ دون إذن، واتهام التحالف ثلاث سفن بالتهريب وتجاوز آلية التفتيش الأممية)، وأثراً (توقف الميناء، وهو منفذ رئيسي للوقود)، وردود أطراف (حصيلة المسيرة، وعدم تعليق التحالف، وتهديد الحوثيين)، والمسودة تحملها كلها. ولا تقدم المصادر توقعاً مسبقاً يقاس عليه الحدث. ويبني صندوق «لماذا يهمّ» استنتاجاً مشروطاً ومتناسباً من تضرر الأرصفة والشاحنات.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور خبر السفينة جيداً حتى نهاية قسم «ضربات تطال سلسلة الإمداد»، ثم يتشتت تحت «تهديد للموانئ السعودية»: فقرة واحدة عن الموانئ، ثم الهدنة، ثم «ولا يزال التصعيد مستمراً خارج الموانئ أيضاً» مع مسيّرة الرياض، ثم تاريخ التحالف خاتمةً لا تفسر الحدث.",
+              "repair": "تعديل العنوان الفرعي ليشمل تجدد القتال، ودمج الخلفية العسكرية في فقرة الهدنة باختصار، وحذف الجملة التلخيصية. ويُستحسن تقديم فقرة السفن الثلاث وآلية التفتيش الأممية إلى ما بعد فقرة الحصيلة، لأنها أقرب ما يفسر عبارة «دون إذن» في العنوان."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الحصيلة الأولية (قتيلان وعشرة مصابين) والحالات الخطيرة الثلاث وتاريخا 19 ديسمبر و5 أكتوبر صحيحة ومنسوبة. لكن «رداً على إعلان التحالف» تنسب إلى الحوثيين دافعاً لا يذكره المصدر 3، و«لتمتد المخاطر المعلنة إلى الملاحة التجارية» نتيجة لا يوردها أي مصدر.",
+              "repair": "استبدال «رداً على إعلان التحالف» بـ«بعد ذلك»، وحذف جملة «لتمتد المخاطر المعلنة…» من المتن."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الحدث والمكان والبلد: سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني، ويضيف العنوان الثاني توقف الميناء كلياً منسوباً إلى مصادر صحفية يمنية. ولا ينسب العنوان الغارة إلى جهة لم تعلن مسؤوليتها.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المسودة ما توفره المصادر من تفسير: غياب الإذن المسبق، واتهام التحالف ثلاث سفن بالتهريب وتجاوز آلية التفتيش الأممية، ودور الميناء في واردات الوقود، وتهديد الحوثيين للموانئ السعودية، وعدم تعليق التحالف. ويستنتج صندوق «لماذا يهمّ» بشرط صريح أن وصول ناقلة مرخصة لا يكفي إذا تضررت الأرصفة والشاحنات، وهو استنتاج متناسب مع مقدماته.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور خبر السفينة مباشرة بعد المقدمة عبر الحصيلة ثم السفن الثلاث، والعنوان الفرعي الثاني صار مناسباً لقسمه. لكن فقرة «وتوقفت العمليات… من وصولها بحراً وتفريغها على الأرصفة إلى نقلها براً» تكرر سابقتها، والخاتمة «وأطلقت القوات الحكومية… وأعلن المتحدث باسم التحالف…» تجمع خبرين لا يربطهما شيء بالميناء.",
+              "repair": "دمج فقرتي الضربات وإنهاؤهما بتوقف الميناء، ونقل جملة عملية 5 أكتوبر إلى فقرة الهدنة، وإلحاق المسيّرة بجملة استئناف الهجمات على السعودية، والختم بجملة استهداف الطرفين البنية التحتية الاقتصادية."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "القتيلان والمصابون العشرة حصيلة أولية منسوبة إلى «المسيرة» (المصدر 3)، والحالات الخطيرة الثلاث منسوبة إلى إعلام الحوثيين (المصدر 2)، والسبت يوافق 19 ديسمبر. وصار تهديد الموانئ تتابعاً زمنياً «بعد إعلان التحالف» لا رداً معلناً، وحُذفت جملة «المخاطر المعلنة»، وأُخرج رقم السفن الثلاث من صندوق الأرقام، وذُكر أن المصدرين يمنيان.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 3,
+      "mendIssues": [
+        "الخاتمة خبران أمنيان منفصلان لا يفسران ضربة السفينة ولا أثرها في إمدادات الوقود: «وأطلقت القوات الحكومية المدعومة من التحالف عملية عسكرية في 5 أكتوبر. وأعلن المتحدث باسم التحالف تركي المالكي الجمعة اعتراض مسيّرة حوثية…». هذا ما بقي من الملاحظة السابقة الرابعة، فقد اختُصرت المادة لكنها لم تُدمج في فقرة الهدنة. الإصلاح: حذف الفقرة المستقلة، ونقل جملة العملية إلى ما بعد انهيار الهدنة في يوليو (المصدر 2)، وإلحاق المسيّرة بجملة «واستأنفوا هجماتهم على ناقلات المملكة ومنشآتها النفطية» (المصدران 1 و2)، ليُختم الخبر بجملة استهداف الطرفين الموانئ ومنشآت الطاقة (المصدر 3).",
+        "تكرار في فقرتين متتاليتين: «من وصولها بحراً وتفريغها على الأرصفة إلى نقلها براً» تعيد ما قالته الفقرة السابقة عن السفن و«أرصفة التفريغ» و«شاحنات نقل الوقود»، والجديد الوحيد هو توقف العمليات. الإصلاح: دمج الفقرتين وإنهاؤهما بالنتيجة، مثل «وأدى ذلك، بحسب المصادر، إلى توقف الميناء كلياً عن العمل» (المصدر 2)، مع إبقاء القسم في فقرتين بنقل فقرة عدم تعليق التحالف إليه، أو حذف عنوانه الفرعي.",
+        "يتطور خبر السفينة مباشرة بعد المقدمة عبر الحصيلة ثم السفن الثلاث، والعنوان الفرعي الثاني صار مناسباً لقسمه. لكن فقرة «وتوقفت العمليات… من وصولها بحراً وتفريغها على الأرصفة إلى نقلها براً» تكرر سابقتها، والخاتمة «وأطلقت القوات الحكومية… وأعلن المتحدث باسم التحالف…» تجمع خبرين لا يربطهما شيء بالميناء. — دمج فقرتي الضربات وإنهاؤهما بتوقف الميناء، ونقل جملة عملية 5 أكتوبر إلى فقرة الهدنة، وإلحاق المسيّرة بجملة استئناف الهجمات على السعودية، والختم بجملة استهداف الطرفين البنية التحتية الاقتصادية."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 168,
+        "calls": 20,
+        "tiers": [
+          "handout got 11 0s: rights 11",
+          "plan 12s 1c",
+          "place got 148 new 57 fit 12 saw 12 16s 2c: unread 3 file 40 quality 3 front 2 subject 13 used 3 abroad 9 judge 2",
+          "sources got 89 new 47 fit 4 saw 4 29s 2c: unread 4 file 29 subject 19 front 8 quality 7 abroad 14 judge 1",
+          "writer got 17 new 8 fit 4 saw 4 9s 1c: rights 1 file 8 subject 3 quality 1 judge 1",
+          "subject got 154 new 81 fit 12 saw 12 32s 3c: unread 6 file 51 quality 10 subject 30 used 14 rights 3 front 1 abroad 5 judge 1",
+          "last got 72 new 34 fit 3 saw 3 13s 2c: rights 3 file 25 quality 3 front 2 subject 7 abroad 8 judge 1",
+          "neutral got 117 new 31 fit 18 saw 8 43s 7c: unread 4 file 22 quality 5 subject 13 used 18 rights 1 judge 1 abroad 6",
+          "rested fit 8 saw 6 14s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "رأس عيسى منفذ رئيسي لواردات الوقود إلى المناطق التي يسيطر عليها الحوثيون",
+          "source": 1
+        },
+        {
+          "fact": "مصادر صحفية يمنية قالت إن الضربات أصابت سفناً وأرصفة تفريغ وشاحنات نقل وقود وإن الميناء توقف كلياً",
+          "source": 2
+        },
+        {
+          "fact": "الحوثيون هددوا بمهاجمة موانئ سعودية على البحر الأحمر وطالبوا شركات الشحن بسحب سفنها منها",
+          "source": 3
+        }
+      ],
+      "slug": "air-strike-fuel-ship-ras-isa-port-yemen-99ef35",
+      "title": "غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://www.albayan.ae/economy/1574319",
+        "https://www.arabianbusiness.com/business/landlords-must-give-tenants-three-month-eviction-notice-under-new-dubai-law",
+        "https://www.thenationalnews.com/business/property/2026/12/25/dubai-landlords-three-month-rent-eviction-notice/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان المكان (دبي) والتغيير (من 12 شهراً إلى ثلاثة أشهر)، ويوضح العنوان الفرعي أن المهلة حد أدنى يسري ما لم يتفق الطرفان على غيره. ويبيّن المتن أسباب الإخلاء التي كانت مهلة العام تنطبق عليها واستثناء الحالات الخطرة.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر تعليل التعديل ورد فعل السوق وخلفيتها، ويحملها التقرير كلها: رأي محاميَي «بي إس إيه لو» في التوازن بين المصلحتين، وتوقع فاروق سيد لسوق إعادة البيع، وتراجع الإيجارات نحو 7% مع أسبابه. ولا تذكر المصادر توقعاً سابقاً يقاس عليه القرار. ويُعرَّف كل خبير بصفته ومؤسسته. ويستند مربع «لماذا يهمّ» إلى خفض المهلة وضعف الطلب، ويستنتج منهما انتقال جزء من كلفة الوقت إلى المستأجر، ويقيّد ذلك بحال السوق، وهو استنتاج متناسب يضيف معنى.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي خفض المهلة، بعد المقدمة مباشرة في ثلاث فقرات عن المهلة السابقة وتعليل التعديل والاستثناء. لكن الفقرة الأخيرة «وتحل الدائرة بموجب القانون محل مؤسسة التنظيم العقاري… وصدر الجمعة قانون آخر يُلحق مركز فض المنازعات الإيجارية بالمجلس القضائي» تقع تحت عنوان فرعي عن التسجيل ولا تتناوله، وتجمع بندين منفصلين في خاتمة التقرير.",
+              "repair": "تُضم جملة الدائرة إلى فقرة التسجيل، وتُنقل جملة المركز إلى ما بعد فقرة الإخلاء العاجل مع غاية المركز من المصدر 3، فينتهي التقرير بمهلة الامتثال وإمكان تمديدها."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق الأرقام والشروط المصادر: ثلاثة أشهر «على الأقل»، ومهلة امتثال تُحسب من تاريخ السريان وتُمدد ثلاثة أشهر عند الضرورة، وتراجع سنوي نحو 7% في الربع الثالث. وبقيت توقعات فاروق سيد بصيغة الاحتمال ومقيدة بحقوق الإيجار القائمة والمتطلبات القانونية.",
+              "repair": "الأوضح أن تبدأ أول فقرة في المتن بـ«وكانت مهلة الاثني عشر شهراً تنطبق على الإخلاء لأسباب تشمل…» بدلاً من «وكانت مهلة العام تنطبق»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يذكر العنوان دبي والمهلتين القديمة والجديدة، ويبيّن العنوان الفرعي أن الأشهر الثلاثة حد أدنى يسري ما لم يتفق الطرفان على غيره. ويوضح المتن أسباب الإخلاء التي كانت تشملها مهلة 12 شهراً، والحالات الخطرة التي لا يلزم فيها إخطار مسبق من المؤجر.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر تعليلاً للتعديل من محاميي «بي إس إيه لو»، وأثراً متوقعاً على لسان فاروق سيد، ودافعاً للتسجيل على لسان منير الذرعاوي، والمتن يحملها كلها مع صفات أصحابها. ويضع الخفض في سياق سوق تراجعت إيجاراتها نحو 7% وفق «سي بي آر إي». ولا تذكر المصادر توقعاً سابقاً للقرار يمكن قياسه عليه. ويستنتج مربع «لماذا يهمّ» من المهلة الجديدة وضعف الطلب انتقال جزء من كلفة الوقت إلى المستأجر، ويقيّد ذلك بحال السوق، وهو استنتاج متناسب مع مقدماته.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، وهو خفض المهلة، بعد المقدمة مباشرة: نطاق المهلة السابقة، ثم تعليل التعديل، ثم استثناء الحالات الخطرة. وانتقلت جملة إلحاق المركز بالمجلس القضائي إلى ما بعد فقرة الإخلاء العاجل، وانضمت جملة حلول الدائرة محل مؤسسة التنظيم العقاري إلى فقرة التسجيل، فصار كل عنوان فرعي مطابقاً لفقراته وانتهى التقرير بمهلة الامتثال وتمديدها.",
+              "repair": "تحسين اختياري: «حيثما انطبق قانوناً» يمكن أن تصبح «في الحالات التي يجيزها القانون»، و«المناطق الثانوية» يمكن أن تصبح «المناطق البعيدة عن المواقع الرئيسية»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصادر أرقام المهل (12 شهراً، وثلاثة أشهر على الأقل، وثلاثة أشهر للامتثال من تاريخ السريان، وتمديد ثلاثة أشهر عند الضرورة) ورقم القانون 31 لسنة 2026. ونسبة 7% منسوبة إلى «سي بي آر إي» بفترتها وأساسها السنوي وشمولها جميع العقارات. وبقيت توقعات فاروق سيد بصيغة الاحتمال مع قيد حقوق الإيجار القائمة، وخلا مربع «الأرقام» من رقم السوق.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "place",
+        "s": 133,
+        "calls": 13,
+        "tiers": [
+          "handout got 7 0s: rights 7",
+          "plan 8s 1c",
+          "place got 135 new 83 fit 24 saw 18 34s 4c: unread 3 rights 1 file 25 subject 7 abroad 2",
+          "sources got 65 new 29 fit 17 saw 12 35s 3c: unread 4 file 8 subject 13",
+          "writer got 18 new 3 fit 4 saw 4 9s 1c: file 13 abroad 1 judge 1",
+          "subject got 142 new 81 fit 14 saw 12 30s 2c: unread 7 subject 36 file 25 rights 1 used 1 abroad 5",
+          "compare got 137 new 48 fit 23 saw 6 16s 2c: unread 5 file 40 quality 6 subject 22 rights 1 abroad 2"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يلزم القانون المؤجر بالإخطار قبل ثلاثة أشهر على الأقل من موعد الإخلاء ما لم يتفق الطرفان على غير ذلك",
+          "source": 2
+        },
+        {
+          "fact": "كان على المؤجر سابقاً إخطار المستأجر قبل 12 شهراً من الإخلاء لأسباب تشمل الهدم والترميم والاستخدام الشخصي والبيع",
+          "source": 3
+        },
+        {
+          "fact": "تنخفض الإيجارات في دبي بفعل ضعف الطلب وتسليم وحدات جديدة",
+          "source": 3
+        },
+        {
+          "fact": "تُفاوَض إيجارات العقود الجديدة عند مستويات أدنى بوضوح من إيجارات التجديد، وفق سي بي آر إي",
+          "source": 3
+        }
+      ],
+      "slug": "dubai-cuts-eviction-notice-to-three-months-2f7821",
+      "title": "دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر",
+      "score": 10,
+      "image": "photo"
     }
   ],
   "llm": {
-    "calls": 27,
+    "calls": 77,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 599731,
-    "completionTokens": 68690,
-    "cacheReadTokens": 105163,
-    "costUsd": 3.5589,
+    "promptTokens": 1322679,
+    "completionTokens": 172774,
+    "cacheReadTokens": 232491,
+    "costUsd": 8.0849,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 27
+      "claude-cli/claude-opus-5-6": 77
     },
     "byRole": {
-      "writer": {
-        "calls": 6,
-        "in": 147238,
-        "read": 36828,
-        "out": 17021,
-        "usd": 1.0688
+      "editor": {
+        "calls": 1,
+        "in": 178126,
+        "read": 0,
+        "out": 2925,
+        "usd": 0.771
       },
       "desk": {
-        "calls": 6,
-        "in": 53799,
-        "read": 68335,
-        "out": 26903,
-        "usd": 0.8207
+        "calls": 15,
+        "in": 133087,
+        "read": 123003,
+        "out": 51456,
+        "usd": 1.6707
+      },
+      "writer": {
+        "calls": 14,
+        "in": 180384,
+        "read": 109488,
+        "out": 37138,
+        "usd": 1.6238
       },
       "critic": {
-        "calls": 4,
-        "in": 114795,
+        "calls": 12,
+        "in": 203235,
         "read": 0,
-        "out": 7518,
-        "usd": 0.6095
+        "out": 25101,
+        "usd": 1.315
       },
       "checker": {
-        "calls": 2,
-        "in": 77948,
+        "calls": 6,
+        "in": 63183,
         "read": 0,
-        "out": 10519,
-        "usd": 0.5221
+        "out": 37822,
+        "usd": 1.0091
       },
       "vision": {
-        "calls": 9,
-        "in": 100788,
+        "calls": 29,
+        "in": 332173,
         "read": 0,
-        "out": 6729,
-        "usd": 0.5378
+        "out": 18332,
+        "usd": 1.6953
       }
     }
   },
   "log": [
-    "[15:59:53] newsroom start mode=weekly limit=4 dry-run=false",
-    "[15:59:54] weekly: 14 stories of the week (3 of them analyses), 1 calendar events, 8 prices",
-    "[15:59:54]   story: مصر تستهدف رفع النمو إلى 6.8% بحلول 2030 بعد انتهاء برنامج صندوق النقد",
-    "[15:59:54]   story: واشنطن تعلن تمديد الهدنة التجارية مع بكين ستة أشهر حتى يوليو 2027",
-    "[15:59:54]   story: «الإمارات دبي الوطني» يتفق على رفع حصته في «دبي الإسلامي» إلى 51.4%",
-    "[15:59:54]   story: هجومان على ناقلتين قرب هرمز يرفعان أسعار الغاز في أوروبا بما يصل إلى 2.6%",
-    "[15:59:54]   story: برنت يتجاوز 93 دولاراً مع امتداد الهجمات على الناقلات إلى البصرة",
-    "[15:59:54]   story: إيران تعلن تسهيل عبور سفن صينية مضيق هرمز رغم الحصار الأمريكي",
-    "[15:59:54]   story: الصين تتعهد بتسريع الإنفاق الحكومي في 2027 بعد أبطأ وتيرة منذ الجائحة",
-    "[15:59:54]   story: ترامب يعتزم توقيع قانون يقيّد تصدير الرقائق المتقدمة إلى الصين رغم تحفظاته",
-    "[15:59:54]   story: تحالف سعودي أيرلندي يموّل مطار أبها الجديد ويشغّله 30 عاماً",
-    "[15:59:54]   story: الهند تعلن فقدان اثنين من بحارتها في حادث ناقلة نفط قبالة عُمان",
-    "[15:59:54]   story: الصين تدرس حظر تصدير المعادن النادرة رداً على قيود الرقائق الأمريكية",
-    "[15:59:54]   analysis: انتقال الهجمات إلى ميناء البصرة يهدد مكسب العراق من صعود النفط",
-    "[15:59:54]   analysis: العراق يتجه إلى تقاسم مكاسب صعود النفط مع الشركات الأجنبية",
-    "[15:59:54]   analysis: هبوط برنت يقتطع 3.1% من قيمة صادرات السعودية البترولية إذا دام شهراً",
-    "[16:00:44] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3232 in=52700 read=0 out=6664 attempt=1 ms=50839",
-    "[16:01:21] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1543 in=20294 read=0 out=5196 attempt=1 ms=35239",
-    "[16:01:43] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=678 in=6071 read=13667 out=3247 attempt=1 ms=22450",
-    "[16:01:43] desk: body accepted on the second try",
-    "[16:01:43] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
-    "[16:01:43] desk \"العراق يتحمل خطر الهجمات على ميناء البصرة بعدما فقد النفط معظم قفزته\": rewrote subtitle, body",
-    "[16:01:43] checks weekly \"العراق يتحمل خطر الهجمات على ميناء البصرة بعدما فقد النفط معظم قفزته\": 664 words, 0 issues, 0 warnings",
-    "[16:02:11] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2368 in=47859 read=0 out=3731 attempt=1 ms=28290",
-    "[16:02:11] critic weekly: revise score=7 issues=4",
-    "[16:02:11]   · أساس المقارنة خاطئ في فقرة الموازنة المصرية: «استحوذت مدفوعات الفوائد على 90.4% من الإيرادات في الربع الأول من العام المالي الجاري، وتستهدف الحكومة خفض هذه النس",
-    "[16:02:11]   · في «لماذا يهمّ» احتمال معروض كأنه أمر محسوم: «ومع انتقال حقول كبرى إلى عقود تقاسم الأرباح، سيذهب جزء من أي ارتفاع لاحق في الأسعار إلى الشركات الأجنبية». المصدر ",
-    "[16:02:11]   · العنوان والمقدمة يقفان عند سعر الأربعاء: «بعدما فقد النفط معظم قفزته» و«ثم فقد معظم قفزته في اليوم التالي». المصدر 14 يذكر أن برنت واصل النزول الخميس إلى 89.86 ",
-    "[16:02:11]   · ترتيب التطورات لا يتبع وزنها: فقرة «أعلنت واشنطن الأربعاء تمديد هدنتها التجارية مع الصين ستة أشهر» جاءت أخيرة في «أبرز ما جرى»، بعد صفقة مصرفية واتفاقية مطار أب",
-    "[16:02:44] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1239 in=39168 read=18414 out=4798 attempt=1 ms=32940",
-    "[16:03:21] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1470 in=6991 read=13667 out=5390 attempt=1 ms=36341",
-    "[16:03:44] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=598 in=6740 read=13667 out=3484 attempt=1 ms=22936",
-    "[16:03:44] desk: body accepted on the second try",
-    "[16:03:44] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[]",
-    "[16:03:44] desk \"العراق يتحمل خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء\": rewrote lede, whyItMatters, body",
-    "[16:04:07] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2206 in=49452 read=0 out=3080 attempt=1 ms=23452",
-    "[16:04:07] critic (second pass) weekly: revise score=6",
-    "[16:04:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=458 in=40106 read=18414 out=4093 attempt=1 ms=26507",
-    "[16:05:17] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1846 in=6934 read=13667 out=6272 attempt=1 ms=43221",
-    "[16:05:38] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=341 in=6769 read=13667 out=3314 attempt=1 ms=21384",
-    "[16:05:38] desk: body accepted on the second try",
-    "[16:05:38] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,whyItMatters,body] rejected=[]",
-    "[16:05:38] desk \"العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء\": rewrote title, subtitle, lede, whyItMatters, body",
-    "[16:05:38] mended weekly \"العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء\": the second pass's 2 finding(s) sent back once more",
-    "[16:05:46] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=552 in=39009 read=0 out=875 attempt=1 ms=7796",
-    "[16:05:46] size check: 4 sentence(s) with a large total, none shown impossible",
-    "[16:06:41] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1750 in=38939 read=0 out=9644 attempt=1 ms=62759",
-    "[16:06:41] precheck weekly \"العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء\": clean",
-    "[16:07:47] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[16:07:47] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[16:07:47] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[16:09:04] image: dropped \"An oil tanker sails past Cochin Port, Vallarpadam Island.jpg\" — taken in India, which the story does not name",
-    "[16:09:04] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
-    "[16:09:04] image: dropped \"MT Alaskan Navigator at Valdez Marine Terminal (Deck).jpg\" — taken in United States, which the story does not name",
-    "[16:09:04] image: dropped \"Oil pier WHV 2.JPG\" — taken in Germany, which the story does not name",
-    "[16:09:04] image: dropped \"Preemraff product terminal at night.jpg\" — taken in Sweden, which the story does not name",
-    "[16:09:08] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=102 in=10663 read=0 out=386 attempt=1 ms=4293",
-    "[16:09:08] image: vision rejected all candidates (fallback pass) (Neither frame fits. Photo 1 is a grey Japanese navy fuel barge (JMSDF YOT-02) moored at a quay, cut off by the frame's edge and flying Japan's flag; it reads as a warship from a country the story does not mention. Photo 2 is a 2009 amateur snapshot from Orkney, Scotland, in which a green field and fence fill the foreground and the tankers are tiny, hazy shapes on the horizon; it is placed in the wrong country and unreadable at thumbnail size. Neither shows Iraq's exposed oil outlet or tankers loading under threat. Better to search for Basra Oil Terminal, Al Faw or Khor al-Zubair, or a single crude tanker at an offshore loading terminal in daylight.)",
-    "[16:09:08] image: last pass, a neutral illustration: tanker loading oil terminal | supertanker terminal | oil tanker | oil terminal",
-    "[16:09:08] pexels \"oil tanker\": 8 usable",
-    "[16:09:08] pexels \"oil terminal\": 8 usable",
-    "[16:09:08] pexels \"supertanker terminal\": 8 usable",
-    "[16:09:09] pexels \"tanker loading oil terminal\": 8 usable",
-    "[16:09:16] commons \"tanker loading oil terminal\": 13 usable of 24",
-    "[16:09:16] image: set aside \"Product terminal at Preemraff Lysekil with tankers.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:16] image: dropped \"Tanker offshore terminal.jpg\" — dated 2003, an archival picture",
-    "[16:09:16] image: dropped \"Snowfall at night over Brofjorden and Preemraff oil refinery.jpg\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"Drift River Terminal 2009 3.jpg\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"PIPELINE TERMINAL. VIEW SOUTH TO THE SITE OF FORMER FT. LISCUM BUILT I\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"Large storage tanks at an industrial port facility by the water under \" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: set aside \"Aerial shot of oil tankers and storage facility in North Jakarta, Indo\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:16] image: dropped \"A busy industrial port featuring ships, cranes, and a loading dock und\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"An industrial ship navigating through a canal with another vessel in t\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:16] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of tanker, loading, oil, terminal",
-    "[16:09:19] commons \"supertanker terminal\": 13 usable of 14",
-    "[16:09:19] image: dropped \"US Navy 030629-N-4790M-003 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"US Navy 030628-N-6077T-005 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"US Navy 030629-N-4790M-006 Commercial oil tanker AbQaiq readies itself\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"US Navy 030629-N-4790M-004 USS Chosin (CG 65) enforces an exclusionary\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"Oil tanker Abqaiq in 2003.jpg\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"US Navy 030628-N-6077T-006 Commercial oil tanker AbQaiq is helped into\" — dated 2003, an archival picture",
-    "[16:09:19] image: dropped \"US Navy 030628-N-6077T-003 An SH-60 Seahawk attached to Light Helicopt\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"Loch Long from Arrochar.JPG\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"Aerial shot of a red cargo ship docked at an industrial port with clea\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"Stunning aerial shot of a docked cargo ship at an industrial port duri\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"Stunning aerial view of Istanbul's Maiden's Tower at sunset with boats\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"Panoramic view of a busy harbor with cranes and cargo ships against mo\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"A vibrant cargo ship docked at a pier in La Paz, with mountains and th\" — names too little of supertanker, terminal",
-    "[16:09:19] image: dropped \"A large cargo ship docked at the port on a bright sunny day, with clea\" — names too little of supertanker, terminal",
-    "[16:09:19] commons \"oil tanker\": 19 usable of 24",
-    "[16:09:19] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
-    "[16:09:19] image: dropped \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another frame of a series a published story runs",
-    "[16:09:19] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
-    "[16:09:19] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
-    "[16:09:19] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:19] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:23] commons \"oil terminal\": 17 usable of 24",
-    "[16:09:23] image: dropped \"Large storage tanks at an industrial port facility by the water under \" — names too little of oil, terminal",
-    "[16:09:23] image: dropped \"Monochrome photo of a cargo ship docked at an industrial port with cra\" — names too little of oil, terminal",
-    "[16:09:23] image: set aside \"Aerial shot of large oil storage tanks in an industrial district with \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[16:09:23] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of oil, terminal",
-    "[16:09:23] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of oil, terminal",
-    "[16:09:23] image: dropped \"Aerial view of a ship docking at an industrial port with storage tanks\" — names too little of oil, terminal",
-    "[16:09:29] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=316 in=11268 read=0 out=602 attempt=1 ms=6288",
-    "[16:09:29] image: vision rejected all candidates (fallback pass) (No candidate fits. #3 is the closest, a whole crude/products tanker that is plain at a glance, but its shore shows snow and a dark treeline, with freezing sea smoke on the water, which contradicts Basra and the Gulf. It is also a low-sun frame with another company's name, YASA, on the hull. #1 is a container ship with dominant COSCO branding and a legible terminal name, so it is the wrong kind of ship. #2 shows a small barge in front of distant container cranes and green shores, not an oil tanker. #4 is a snow-covered deck at dusk with snowy mountains. #5 is a cropped grey Japanese naval support vessel flying a flag. #6 is a snapshot through an aircraft window of a tank farm in green land, with the tankers tiny.)",
-    "[16:09:38] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=564 in=11572 read=0 out=861 attempt=1 ms=8289",
-    "[16:09:42] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=298 in=1259 read=0 out=318 attempt=1 ms=3581",
-    "[16:09:45] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=208 in=8512 read=0 out=300 attempt=1 ms=3716",
-    "[16:09:45] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"AMYNTAS Donges 1 by NS.jpg\": The operator's name («CAPI…») is painted large on the hull beside the ship's name AMYNTAS, and the lush green grass, cou",
-    "[16:09:50] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=208 in=11195 read=0 out=452 attempt=1 ms=4893",
-    "[16:09:50] image: vision rejected all candidates (fallback pass) (No candidate is fit to run. 1 has the right subject, a crude tanker at a loading berth, but lush green meadow fills the lower half under a heavy grey dusk sky, which contradicts Basra's setting, and it looks like a casual snapshot with the ship set back behind the grass. 2 shows a cropped tank with a partly visible brand logo against a northern mountain coast. 3 is a puzzling close view of tank walls and a staircase with no clear subject. 4 is a night scene, mostly black sky and water, with the ship lost in glare. 5 shows tankers only a few pixels across behind green fields and a fence, hazy and plainly northern European.)",
-    "[16:09:50] image: dropped \"Aerial shot of oil tankers and storage facility in North Jakarta, Indo\" — taken in Indonesia, which the story does not name",
-    "[16:09:50] image: dropped \"Alaskan Navigator in Long Beach Harbor.jpg\" — taken in United States, which the story does not name",
-    "[16:09:50] image: dropped \"An oil tanker, Cochin Oil Terminal.jpg\" — taken in India, which the story does not name",
-    "[16:09:50] image: dropped \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — taken in India, which the story does not name",
-    "[16:09:50] image: dropped \"Aerial shot of an oil tanker on the ocean at sunset in Galveston, Texa\" — taken in United States, which the story does not name",
-    "[16:09:50] image: dropped \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — taken in Italy, which the story does not name",
-    "[16:09:50] image: dropped \"Product terminal at Preemraff Lysekil with tankers.jpg\" — taken in Sweden, which the story does not name",
-    "[16:09:50] image: nothing new was found; 9 photograph(s) other stories ran 30 days or more ago may run again: Oil Tanker in North Sea 3928.jpg | Large storage tanks at an industrial port facility | Oil tanker 'Northsea Shipping' sailing on calm wat | KAKARIKI Oil. Tanker Oil. | A large oil tanker sailing on the ocean with a sun | An oil tanker sailing on the open sea, ideal for m | A large LNG tanker ship on the ocean at sunset, ca | Drone shot of large tanker ship with helipads in o | Aerial shot of large oil storage tanks in an indus",
-    "[16:10:05] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=1216 in=11070 read=0 out=1538 attempt=1 ms=14678",
-    "[16:10:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=305 in=8972 read=0 out=407 attempt=1 ms=4462",
-    "[16:10:10] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"An oil tanker sailing on the open sea, ideal for maritime an\": The stern legibly reads «MTM VANCOUVER», another named tanker than the «Ophelia 1» hit in Basra port, so readers would t",
-    "[16:10:20] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=734 in=11074 read=0 out=1035 attempt=1 ms=10255",
-    "[16:10:20] image: vision rejected all candidates (No candidate fits a story about tankers under attack at Basra. 1 is a named tanker, Kakariki, placed by its tags in Lyttelton, New Zealand, so readers could take it for the vessel that was hit. 2 and 6 show storage tanks with no tanker or loading, and nothing places them in Iraq. 3 is identified as the North Sea, with wind turbines dominating a small, distant ship. 4 is a dim twilight frame with another company's name, 'Northsea Shipping', legible on the hull. 5 is the closest, a whole unnamed tanker at sea, but it is a straight-down drone view with a heavily processed look, which the brief refuses. Better to search again for a tanker loading at the Basra or Al Faw offshore terminal, or a plain side view of an unnamed crude tanker in daylight.)",
-    "[16:10:20] published weekly \"العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء\" -> week-in-review-2026-12-25-8aa1fb"
+    "[16:54:46] newsroom start mode=news limit=4 dry-run=false",
+    "[16:54:46] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[16:54:49] feed alriyadh: fetch failed",
+    "[16:54:49] feed gulftimes: HTTP 403",
+    "[16:54:59] feed challenge-ma: fetch failed",
+    "[16:55:00] feed algerie-eco: fetch failed",
+    "[16:55:01] feed saharamedias: HTTP 415",
+    "[16:55:06] feed financialafrik: fetch failed",
+    "[16:55:07] feed sabc-business: fetch failed",
+    "[16:55:14] feed sudantribune-ar: HTTP 415",
+    "[16:55:15] feed lefaso: HTTP 415",
+    "[16:55:28] feed dabanga-ar: The operation was aborted due to timeout",
+    "[16:55:28] candidates: 2 price-service items left out (gold, dollar and share price tables)",
+    "[16:55:28] candidates: 1281 fresh unseen items",
+    "[16:55:28] rotation: quiet الأمريكتان (51d), روسيا وأوروبا الشرقية والبلقان (44d), آسيا الوسطى والقوقاز (40d)",
+    "[16:55:53] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1819 in=178126 read=0 out=2925 attempt=1 ms=25671",
+    "[16:55:53] editor raw: 4 stories; first ids=[\"c779\",\"c457\",\"c118\",\"c542\"] section=energy",
+    "[16:55:53] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[16:55:53]   [8] energy (global) — مستوردو الطاقة دفعوا 680 مليار دولار إضافية للوقود في 2026 (c779,c457,c118,c542)",
+    "[16:55:53]   [7] energy (arab) — غارة تصيب سفينة وقود أثناء محاولتها التفريغ في ميناء رأس عيسى اليمني (c351,c90,c25,c474)",
+    "[16:55:53]   [7] economy (arab) — دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر (c436,c333,c31)",
+    "[16:55:53]   [5] economy (none) — عجز الموازنة الكندية يتراجع إلى 10.97 مليار دولار كندي في سبعة أشهر (c109,c570) (rotation for الأمريكتان: not run)",
+    "[16:56:28] desk notes: 3 of 30 facts dropped (not in their source or copied from it)",
+    "[16:56:28] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1215 in=13019 read=0 out=4450 attempt=1 ms=32798",
+    "[16:56:28] desk notes: 27 facts (? 3, driver 1, numbers 11, reaction 5, background 4, next 3), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[16:57:05] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1742 in=30241 read=0 out=4919 attempt=1 ms=36791",
+    "[16:57:06] desk: spelling table fixed body",
+    "[16:57:39] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1470 in=20099 read=0 out=4526 attempt=1 ms=33042",
+    "[16:57:39] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[whyItMatters:numbers changed (1)]",
+    "[16:57:39] desk \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": rewrote lede, body; refused whyItMatters (numbers changed (1))",
+    "[16:58:14] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2193 in=24798 read=0 out=4605 attempt=1 ms=34823",
+    "[16:58:14] critic \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": revise score=7 issues=7",
+    "[16:58:14]   · «وقُدرت كلفة الاستيراد الإضافية في ديسمبر بنحو 19 مليار دولار، أي أربعة أمثال مستواها في يونيو»: سقط نطاق الرقم، فيُقرأ كأنه الكلفة الإضافية لكل أنواع الوقود. ي",
+    "[16:58:14]   · ينقص التقرير: المحرك الذي يفسر قفزة الفاتورة. تكتفي المسودة بعبارة «حرب إيران والهجمات الأوكرانية على المصافي الروسية»، ولا تذكر تعطل الملاحة في مضيق هرمز بعد ا",
+    "[16:58:14]   · ترتيب البناء: تلي المقدمة فقرة منهجية «وقارنت الدراسة الأسعار المرجعية الشهرية لكل نوع من الوقود…» قبل أن يعرف القارئ سبب القفزة أو مسارها. الإصلاح: تقديم فقرة ",
+    "[16:58:14]   · فقرة ترامب «وقال الرئيس الأمريكي دونالد ترامب أمام قمة العشرين في ميامي في ديسمبر…» معزولة بين أرقام الكلفة وقسم «الخاسرون والرابحون»، ولا تتصل بما قبلها ولا بم",
+    "[16:58:43] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=826 in=17091 read=18248 out=4225 attempt=1 ms=29472",
+    "[16:59:14] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1314 in=6388 read=13667 out=4433 attempt=1 ms=30524",
+    "[16:59:14] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[16:59:14] desk \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": rewrote whyItMatters, body",
+    "[16:59:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1601 in=27099 read=0 out=2829 attempt=1 ms=22700",
+    "[16:59:37] critic (second pass) \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": publish score=10 issues=1",
+    "[16:59:47] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=622 in=11226 read=0 out=1205 attempt=1 ms=10131",
+    "[16:59:47] size check: 12 sentence(s) with a large total, none shown impossible",
+    "[17:00:31] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=995 in=10883 read=0 out=8403 attempt=1 ms=54789",
+    "[17:00:31] precheck \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": clean",
+    "[17:00:49] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:02:09] published \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\" -> energy-importers-680-billion-extra-fuel-cost-2026-29f7d8",
+    "[17:03:04] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1367 in=10637 read=0 out=8404 attempt=1 ms=55186",
+    "[17:03:31] desk notes: 2 of 31 facts dropped (not in their source or copied from it)",
+    "[17:03:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=631 in=10320 read=0 out=3774 attempt=1 ms=26733",
+    "[17:04:10] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2374 in=27695 read=0 out=5540 attempt=1 ms=39622",
+    "[17:05:01] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1055 in=10583 read=0 out=7979 attempt=1 ms=51081",
+    "[17:05:01] evidence pair \"مستوردو الطاقة يتكبدون ما يصل إلى 680 مليار دولار إضافية في 2026\": 0 proved error(s) live (v81), 0 with the kept lessons (v0); the private drafts are not published",
+    "[17:05:23] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=688 in=13606 read=0 out=2992 attempt=1 ms=21208",
+    "[17:05:23] desk notes: 25 facts (? 1, news 3, driver 2, numbers 2, reaction 2, background 13, next 2), 1 quotes (claude-cli/claude-opus-5-6)",
+    "[17:05:54] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1601 in=11499 read=18248 out=4126 attempt=1 ms=30924",
+    "[17:06:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1937 in=19628 read=0 out=4303 attempt=1 ms=31624",
+    "[17:06:39] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=455 in=3899 read=13667 out=1835 attempt=1 ms=13220",
+    "[17:06:39] desk: body accepted on the second try",
+    "[17:06:39] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,body] rejected=[]",
+    "[17:06:39] desk \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": rewrote title, subtitle, body",
+    "[17:07:11] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1853 in=24771 read=0 out=4055 attempt=1 ms=31813",
+    "[17:07:11] critic \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": revise score=7 issues=8",
+    "[17:07:11]   · «هدد الحوثيون، رداً على إعلان التحالف، بمهاجمة موانئ سعودية»: علاقة سببية لا يذكرها المصدر. يقول المصدر 3 إن الحوثيين هددوا «ακολούθως»، أي «بعد ذلك»، فهو تتابع",
+    "[17:07:11]   · «لتمتد المخاطر المعلنة إلى الملاحة التجارية على الجانب السعودي من الساحل»: استنتاج تحريري في متن الخبر لا يورده أي مصدر، وعبارة «المخاطر المعلنة» غامضة. ويتكرر ",
+    "[17:07:11]   · العنوان الفرعي «تهديد للموانئ السعودية» لا يصف القسم الذي تحته: فقرته الأولى وحدها عن تهديد الموانئ، وتليها ثلاث فقرات عن انهيار الهدنة، ومسيّرة الرياض وعملية 5",
+    "[17:07:11]   · «ولا يزال التصعيد مستمراً خارج الموانئ أيضاً» جملة تلخيصية مجردة تمهد لأخبار أمنية منفصلة (اعتراض مسيّرة الرياض وعملية القوات الحكومية) لا تشرح ضربة السفينة ولا",
+    "[17:07:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1064 in=13065 read=18248 out=3415 attempt=1 ms=24525",
+    "[17:08:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1147 in=5494 read=13667 out=3314 attempt=1 ms=24777",
+    "[17:08:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=290 in=3485 read=13667 out=1575 attempt=1 ms=11665",
+    "[17:08:12] desk: body accepted on the second try",
+    "[17:08:12] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[17:08:12] desk \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": rewrote lede, body",
+    "[17:08:51] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3478 in=26240 read=0 out=5258 attempt=1 ms=38901",
+    "[17:08:51] critic (second pass) \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": revise score=9 issues=3",
+    "[17:09:15] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1015 in=13802 read=18248 out=3375 attempt=1 ms=23938",
+    "[17:09:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1310 in=5503 read=13667 out=3552 attempt=1 ms=25757",
+    "[17:09:52] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=389 in=3476 read=13667 out=1673 attempt=1 ms=11659",
+    "[17:09:52] desk: body accepted on the second try",
+    "[17:09:52] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[17:09:52] desk \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": rewrote lede, body",
+    "[17:09:52] mended \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": the second pass's 3 finding(s) sent back once more",
+    "[17:10:32] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=990 in=10494 read=0 out=6253 attempt=1 ms=40167",
+    "[17:10:32] precheck \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\": clean",
+    "[17:13:20] published \"غارة تصيب سفينة وقود حاولت التفريغ دون إذن في ميناء رأس عيسى اليمني\" -> air-strike-fuel-ship-ras-isa-port-yemen-99ef35",
+    "[17:13:45] desk notes: 1 identification(s) not grounded in their source or copied; left out",
+    "[17:13:45] desk notes: 2 of 27 facts dropped (not in their source or copied from it)",
+    "[17:13:45] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=484 in=11728 read=0 out=3410 attempt=1 ms=23875",
+    "[17:13:45] desk notes: 25 facts (? 3, news 7, reaction 6, background 5, numbers 2, next 2), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[17:14:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1175 in=11476 read=18248 out=4101 attempt=1 ms=29327",
+    "[17:14:52] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2134 in=5936 read=13667 out=5107 attempt=1 ms=37318",
+    "[17:14:52] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[subtitle:a hedge was dropped («المهلة الجديدة حد أدنى يسري ما لم يتفق المؤجر والمستأجر على »)]",
+    "[17:14:52] desk \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\": rewrote whyItMatters, body; refused subtitle (a hedge was dropped («المهلة الجديدة حد أدنى يسري ما لم يتفق المؤجر والمستأجر على »))",
+    "[17:15:20] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1842 in=23396 read=0 out=3616 attempt=1 ms=28225",
+    "[17:15:20] critic \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\": revise score=8 issues=4",
+    "[17:15:20]   · مربع «الأرقام» يضم رقماً ليس من أرقام الحدث: «متوسط التراجع السنوي لإيجارات دبي في الربع الثالث 2026: نحو 7%». هذا رقم خلفية عن السوق من تقرير «سي بي آر إي» (ال",
+    "[17:15:20]   · الفقرة الأخيرة لا تطابق عنوانها الفرعي «التسجيل شرط للمطالبة بالحقوق»، وتجمع أمرين منفصلين: «وتحل الدائرة بموجب القانون محل مؤسسة التنظيم العقاري…» ثم «وصدر الج",
+    "[17:15:20]   · يتطور عنصر العنوان، أي خفض المهلة، بعد المقدمة مباشرة في ثلاث فقرات عن المهلة السابقة وتعليل التعديل والاستثناء. لكن الفقرة الأخيرة «وتحل الدائرة بموجب القانون ",
+    "[17:15:20]   · الأوضح أن تبدأ أول فقرة في المتن بـ«وكانت مهلة الاثني عشر شهراً تنطبق على الإخلاء لأسباب تشمل…» بدلاً من «وكانت مهلة العام تنطبق».",
+    "[17:15:45] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=710 in=12788 read=18248 out=3718 attempt=1 ms=24687",
+    "[17:16:17] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1592 in=5968 read=13667 out=4365 attempt=1 ms=31935",
+    "[17:16:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=289 in=4538 read=13667 out=2147 attempt=1 ms=14665",
+    "[17:16:31] desk: body accepted on the second try",
+    "[17:16:31] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[subtitle:a fact left the story (2، 10)]",
+    "[17:16:31] desk \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\": rewrote whyItMatters, body; refused subtitle (a fact left the story (2، 10))",
+    "[17:16:50] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1223 in=24420 read=0 out=2457 attempt=1 ms=19151",
+    "[17:16:50] critic (second pass) \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\": publish score=10 issues=1",
+    "[17:17:27] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=816 in=9360 read=0 out=5578 attempt=1 ms=36453",
+    "[17:17:27] precheck \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\": clean",
+    "[17:18:57] image: dropped \"Two men carrying a green sofa on a city street, showcasing teamwork an\" — names too little of movers, carrying, furniture, apartment",
+    "[17:18:57] image: dropped \"Smiling man holding a moving box and potted plant in a bright new home\" — names too little of movers, carrying, furniture, apartment",
+    "[17:18:57] image: dropped \"A mover carries a green sofa through a modern wooden hallway, showcasi\" — names too little of movers, carrying, furniture, apartment",
+    "[17:18:59] commons \"Dubai apartments\": 16 usable of 20",
+    "[17:18:59] image: dropped \"Urban high-rise building facade with balconies and windows in Dubai.\" — names too little of apartments",
+    "[17:18:59] image: dropped \"Elegant modern living room in Dubai featuring a cozy sofa and stylish \" — names too little of apartments",
+    "[17:18:59] image: dropped \"Explore the breathtaking skyline of Dubai Marina with luxury yachts in\" — names too little of apartments",
+    "[17:18:59] image: dropped \"Two towering skyscrapers in Dubai contrast against the blue sky, showc\" — names too little of apartments",
+    "[17:18:59] image: dropped \"Large chess set on a modern terrace in Dubai surrounded by contemporar\" — names too little of apartments",
+    "[17:18:59] image: dropped \"Dynamic view of modern residential buildings in Dubai on a sunny day.\" — names too little of apartments",
+    "[17:19:06] commons \"residential buildings Dubai\": not answered (cirrussearch-too-busy-error)",
+    "[17:19:07] commons \"buildings Dubai\": 19 usable of 24",
+    "[17:19:07] image: set aside \"New buildings under construction on Dubai Creek.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:19:07] image: dropped \"Dubai Marina Skyline.jpg\" — names too little of buildings",
+    "[17:19:07] image: dropped \"Dubai Jumeirah Beach.JPG\" — names too little of buildings",
+    "[17:19:07] image: dropped \"Stunning view of modern skyscrapers against a clear sky in Dubai, UAE,\" — names too little of residential, buildings",
+    "[17:19:07] image: dropped \"A scenic aerial view of Dubai Silicon Oasis with modern architecture a\" — names too little of residential, buildings",
+    "[17:19:07] image: dropped \"A stunning view of the modern skyscrapers in Dubai's skyline on a clea\" — names too little of residential, buildings",
+    "[17:19:07] image: dropped \"Silhouette of modern skyscrapers against a twilight sky in an urban se\" — names too little of residential, buildings",
+    "[17:19:07] image: dropped \"A view of modern high-rise skyscrapers under a clear sky, capturing an\" — names too little of residential, buildings",
+    "[17:19:10] commons \"movers loading furniture\": 1 usable of 1",
+    "[17:19:10] image: dropped \"Courier arranging cardboard boxes in a delivery van during daytime.\" — names too little of movers, loading, furniture",
+    "[17:19:10] image: dropped \"A person handling a moving box with a 'caution this side up' label ind\" — names too little of movers, loading, furniture",
+    "[17:19:10] image: dropped \"Two men carrying a green sofa on a city street, showcasing teamwork an\" — names too little of movers, loading, furniture",
+    "[17:19:10] image: dropped \"Two women smiling while unpacking in their new home with houseplants a\" — names too little of movers, loading, furniture",
+    "[17:19:10] image: dropped \"Un chariot.jpg\" — taken in Senegal, which the story does not name",
+    "[17:19:10] image: dropped \"A historic ship 'Caledonia' berthed at the Toronto waterfront (2728742\" — taken in Canada, which the story does not name",
+    "[17:19:10] image: dropped \"Content ethnic man with anonymous woman carrying comfortable gray couc\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[17:19:10] image: dropped \"A cheerful man carries a large couch across a sunny urban street durin\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[17:19:10] image: dropped \"AL-88 Al Menasco Album Image 000178 (14338159976).jpg\" — taken in South Korea, which the story does not name",
+    "[17:19:17] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=364 in=12981 read=0 out=616 attempt=1 ms=6121",
+    "[17:19:17] image: \"A close-up view of modern high-rise buildings in Dubai Marin\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[17:19:24] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=342 in=13872 read=0 out=673 attempt=1 ms=6441",
+    "[17:19:24] image: \"Tall residential skyscrapers characterize the iconic skyline\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[17:19:24] image: an illustration of the story's own subject, to set beside the photograph held: moving furniture | apartment buildings residents | movers carrying furniture apartment | residential buildings | movers loading furniture",
+    "[17:19:24] pexels \"residential buildings\": 8 usable",
+    "[17:19:24] pexels \"moving furniture\": 8 usable",
+    "[17:19:24] pexels \"movers carrying furniture apartment\": 8 usable",
+    "[17:19:25] commons \"moving furniture\": 12 usable of 24",
+    "[17:19:25] image: dropped \"Group portrait of people in front of cottage, including furniture in a\" — dated 1870, an archival picture",
+    "[17:19:25] image: dropped \"Auto Delivery Moving Company (1911) (ADVERT 133).jpeg\" — dated 1911, an archival picture",
+    "[17:19:25] image: dropped \"A FAMILY MOVING THEIR FURNITURE INTO A TENT AT KIBBUTZ HAZOREA. משפחת \" — dated 1937, an archival picture",
+    "[17:19:25] image: dropped \"A couple carefully packing chairs with bubble wrap in a sunlit room du\" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"A woman carefully wraps a sofa in protective material while packing bo\" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"Two men carrying a green sofa in a sunlit room with wooden floors and \" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"Man holding a wooden table during relocation in a contemporary apartme\" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"Woman kneeling to wrap a wicker chair with bubble wrap, preparing for \" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"Two movers carrying a green couch in a sunlit room with packed boxes.\" — names too little of moving, furniture",
+    "[17:19:25] image: dropped \"Man lifting a wooden table in a bright living room with wrapped sofa, \" — names too little of moving, furniture",
+    "[17:19:25] pexels \"movers loading furniture\": 8 usable",
+    "[17:19:25] pexels \"apartment buildings residents\": 8 usable",
+    "[17:19:27] commons \"apartment buildings residents\": 14 usable of 24",
+    "[17:19:27] image: dropped \"What do apartment buildings and distant galaxies have in common? (gemi\" — dated 2004, an archival picture",
+    "[17:19:27] image: dropped \"What do apartment buildings and distant galaxies have in common? (gemi\" — dated 2004, an archival picture",
+    "[17:19:27] image: dropped \"BLACK RESIDENTS ON ONE OF THE BALCONIES OF THE ROBERT TAYLOR HOMES, A \" — dated 1973, an archival picture",
+    "[17:19:27] commons \"movers carrying furniture apartment\": 0 usable of 0",
+    "[17:19:27] commons \"movers carrying\": 11 usable of 24",
+    "[17:19:27] image: dropped \"3993 - Frankreichtour 2016 - Normandie - Colleville sur Mer - Overlord\" — names too little of movers, carrying",
+    "[17:19:27] image: dropped \"A Rainy Day in Boston (4729071263).jpg\" — names too little of movers, carrying",
+    "[17:19:27] image: dropped \"2013 01 29 MGD Engineers Clearance a (8544665400).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[17:19:27] image: dropped \"2013 01 29 MGD Engineers Clearance h (10309779843).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[17:19:27] image: dropped \"2013 01 29 MGD Engineers Clearance j (10309772493).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[17:19:27] image: dropped \"Procesión Semana Santa Lebrija 2015.jpg\" — names too little of movers, carrying",
+    "[17:19:27] image: dropped \"A mover carries a green sofa indoors, showcasing modern interior desig\" — names too little of movers, carrying, furniture, apartment",
+    "[17:19:27] image: dropped \"A cheerful man carries a large couch across a sunny urban street durin\" — names too little of movers, carrying, furniture, apartment",
+    "[17:19:27] image: dropped \"Two men carrying a green sofa on a city street, showcasing teamwork an\" — names too little of movers, carrying, furniture, apartment",
+    "[17:19:27] image: dropped \"Smiling man holding a moving box and potted plant in a bright new home\" — names too little of movers, carrying, furniture, apartment",
+    "[17:19:27] image: dropped \"A mover carries a green sofa through a modern wooden hallway, showcasi\" — names too little of movers, carrying, furniture, apartment",
+    "[17:19:28] commons \"residential buildings\": 18 usable of 24",
+    "[17:19:28] image: dropped \"Aerial view of traditional brick apartments with red rooftops in a lus\" — names too little of residential, buildings",
+    "[17:19:28] commons \"movers loading furniture\": 1 usable of 1",
+    "[17:19:28] image: dropped \"Courier arranging cardboard boxes in a delivery van during daytime.\" — names too little of movers, loading, furniture",
+    "[17:19:28] image: dropped \"A person handling a moving box with a 'caution this side up' label ind\" — names too little of movers, loading, furniture",
+    "[17:19:28] image: dropped \"Two men carrying a green sofa on a city street, showcasing teamwork an\" — names too little of movers, loading, furniture",
+    "[17:19:28] image: dropped \"Two women smiling while unpacking in their new home with houseplants a\" — names too little of movers, loading, furniture",
+    "[17:19:28] image: dropped \"Content ethnic man with anonymous woman carrying comfortable gray couc\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[17:19:28] image: dropped \"A cheerful man carries a large couch across a sunny urban street durin\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
+    "[17:19:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=266 in=11237 read=0 out=547 attempt=1 ms=5931",
+    "[17:19:40] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=205 in=10874 read=0 out=448 attempt=1 ms=5236",
+    "[17:19:40] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"A close-up view of modern high-rise buildings in Dubai Marin\"",
+    "[17:19:40] published \"دبي تخفض مهلة إخطار المستأجرين بالإخلاء من 12 شهراً إلى ثلاثة أشهر\" -> dubai-cuts-eviction-notice-to-three-months-2f7821"
   ]
 }
