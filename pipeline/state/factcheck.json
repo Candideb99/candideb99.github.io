@@ -9650,30 +9650,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "المؤشر لا يزال أدنى 10.9% من مستواه قبل عام رغم تحسن الأنشطة النفطية",
-          "quote": "قاد تحسن نسبي في الأنشطة النفطية تباطؤ انكماش الإنتاج الصناعي، بعدما تراجع مؤشرها بنسبة 15.5% على أساس سنوي خلال سبتمبر، مقارنة بانخفاض بلغ 33.6% في أغسطس."
-        },
-        {
-          "sentence": "وبلغ المؤشر 101.3 نقطة مقابل 87.7 نقطة في الشهر السابق، وتقلص انكماشه السنوي إلى أقل من نصف ما سجله في أغسطس، حين بلغ 23.5%.",
-          "quote": "وانخفض مؤشر الإنتاج الصناعي بنسبة 10.9% على أساس سنوي في سبتمبر، مقارنة بانكماش بلغ 23.5% في أغسطس، فيما ارتفع بنسبة 15.6% على أساس شهري، بحسب بيانات الهيئة العامة للإحصاء الصادرة اليوم الثلاثاء."
-        },
-        {
-          "sentence": "صعد مؤشر التعدين واستغلال المحاجر 29.9% على أساس شهري، وتباطأ تراجعه السنوي إلى 16% بعد 35.8% في أغسطس.",
-          "quote": "وتباطأ تراجع نشاط التعدين واستغلال المحاجر إلى 16% من 35.8% في الشهر السابق، فيما تقلص انكماش الصناعة التحويلية إلى 5.4% من 8.8%."
-        },
-        {
-          "sentence": "نمت الصناعة التحويلية 2.8% في سبتمبر مقارنة بأغسطس، وعزت الهيئة ذلك إلى ارتفاع إنتاج فحم الكوك والمنتجات النفطية المكررة 7%، وإنتاج الكيماويات ومنتجاتها 0.8%.",
-          "quote": "“On a monthly basis, manufacturing growth is driven by the increase in the activity of the manufacture of coke and refined petroleum products, which increased by 7 percent, and the manufacture of chemicals and chemical products, which increased by 0.8 percent,” said GASTAT."
-        },
-        {
-          "sentence": "وتقلص انكماشها السنوي إلى 5.4% بعد 8.8% في أغسطس؛ فقد بقي إنتاج الكوك والمنتجات المكررة أدنى 13.6% من مستواه قبل عام، والكيماويات أدنى 3.8%.",
-          "quote": "The decline in the latter was driven by a 13.6 percent decrease in the production of coke and refined petroleum products and a 3.8 percent decline in the manufacture of chemicals and chemical products."
-        }
-      ],
       "outcome": "clean"
     },
     "adnoc-gas-q3-profit-doubles-guidance-beff04": {
@@ -9701,29 +9677,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "فإذا امتدت الاضطرابات حتى الربع الأول من 2027، فإن أي تعثر جديد في التحميل سيضيّق الهامش النقدي الذي تموّل منه الشركة مساهميها وتوسعها معاً.",
-        "وراء التضاعف الفصلي تعافي تحميل شحنات الشركة من الغاز الطبيعي المسال وغاز البترول المسال والنافتا بعد أن حدّت منها اضطرابات المضيق، إذ ارتفعت أحجام مبيعات السوائل المصدّرة والمتداولة 69% عن الربع الثاني، وتضاعفت تقريباً حصة الشركة من أحجام مشروع الغاز الطبيعي المسال المشترك."
-      ],
-      "weak": [
-        {
-          "sentence": "غطت التدفقات النقدية التشغيلية التوزيعات المقررة 1.3 مرة في تسعة أشهر قيّدت فيها اضطرابات هرمز صادرات الشركة، وهي تستهدف رفع التوزيعات 5% سنوياً وتخطط لاستثمارات بنحو 28 مليار دولار حتى 2030.",
-          "quote": "وخلال الأشهر التسعة الأولى من العام، حققت «أدنوك للغاز» تدفقات نقدية من الأنشطة التشغيلية بلغت 14.03 مليار درهم (3.82 مليارات دولار أمريكي)، غطت توزيعات الأرباح منذ بداية العام، والبالغة 10.36 مليارات درهم (2.82 مليار دولار أمريكي)، بمعدل 1.3 مرة."
-        },
-        {
-          "sentence": "بلغ صافي الدخل 4.92 مليار درهم، مرتفعاً 101% عن 2.44 مليار درهم (665 مليون دولار) في الربع الثاني، وتجاوز توقعات المحللين البالغة 1.17 مليار دولار بنحو 14%، وفق بيانات جمعتها «بلومبرغ».",
-          "quote": "بلغ صافي ربح الشركة 1.336 مليار دولار، متجاوزاً توقعات المحللين البالغة 1.17 مليار دولار بنحو 14% وفق بيانات جمعتها \"بلومبرغ\"، فيما تراجع بنسبة طفيفة بلغت 0.15% على أساس سنوي، لكنه تضاعف مقارنة بالربع الثاني."
-        },
-        {
-          "sentence": "فقد زادت EBITDA في قطاع الغاز المحلي 28% بفضل هوامش قوية، وقفزت 106% على أساس فصلي في المبيعات الدولية للمنتجات بعدما وسّعت الشركة هذه المبيعات، وارتفعت 249% في مبيعات الكبريت بين يوليو وسبتمبر.",
-          "quote": "The company also scaled up its international product sales, lifting EBITDA by 106% quarter-on-quarter. Sulfur sales provided additional earnings support, with EBITDA surging by 249% between July and September."
-        },
-        {
-          "sentence": "اعتمد مجلس الإدارة توزيعات أرباح عن الربع الثالث بقيمة 3.45 مليار درهم (940 مليون دولار)، أي 4.5 فلس للسهم، بزيادة 5% على أساس سنوي، على أن تُصرف في ديسمبر.",
-          "quote": "وقرر مجلس إدارة الشركة توزيع أرباح نقدية بقيمة 940 مليون دولار عن الربع الثالث، بما يعادل 4.5 فلس للسهم، على أن تُصرف في ديسمبر المقبل."
-        }
-      ],
       "outcome": "clean"
     },
     "fed-waller-december-hike-half-point-3a01d9": {
@@ -9752,20 +9705,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "وكلما تبنّى أعضاء آخرون في اللجنة حجة والر، صار رهان المستثمرين على ربع نقطة في ديسمبر عرضة لإعادة التسعير."
-      ],
-      "weak": [
-        {
-          "sentence": "احتمال زيادة نصف نقطة في ديسمبر المسعّر: 0%",
-          "quote": "Markets are pricing in a better than 80% chance of a December quarter-point hike but no chance of a half point, according to the CME Group's FedWatch."
-        },
-        {
-          "sentence": "في الأولى يميل إلى رفع سعر الفائدة الرئيسي 25 نقطة أساس حتى لو جاءت بيانات أكتوبر أهدأ من المتوقع.",
-          "quote": "Speaking in London, the policymaker said he \"is leaning toward\" a rate increase in December even if the October inflation data comes in softer than expected — and would support \"more robust action\" if readings come in higher than forecast."
-        }
-      ],
       "outcome": "clean"
     },
     "lebanon-resumes-imf-talks-preliminary-deal-62176d": {
@@ -14177,6 +14116,135 @@
       ],
       "weak": [],
       "outcome": "clean"
+    },
+    "tokyo-core-inflation-accelerates-boj-rate-path-5defc3": {
+      "at": "2026-12-25T16:53:35.969Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T14:44:38.501Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 32,
+        "checked": 32,
+        "supported": 27,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 3,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 2,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "lede",
+          "sentence": "تسارع التضخم الأساسي في طوكيو إلى 3.1% على أساس سنوي في ديسمبر، من 2.8% في نوفمبر، مسجلاً أسرع زيادة منذ يونيو 2025، وفق بيانات صدرت الجمعة.",
+          "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+          "source": "The Straits Times"
+        },
+        {
+          "status": "conflict",
+          "field": "keyFacts",
+          "sentence": "التضخم الأساسي في طوكيو، نوفمبر: 2.8%",
+          "quote": "It accelerated from a 2.9% gain in November and posted the fastest year-on-year increase since June 2025.",
+          "source": "The Straits Times"
+        }
+      ],
+      "notFound": [
+        "رفع الفائدة لا يخفض مباشرةً كلفة الطاقة التي قادت التسارع، بينما كان تسارع المؤشر الذي يستبعد الأغذية الطازجة والوقود محدوداً.",
+        "وهذا يمنح بنك اليابان متسعاً للانتظار في يناير.",
+        "أما إذا حمّلت الشركات زيادات الأجور على أسعار الخدمات، فقد يضيق هذا المتسع حتى لو هدأت أسعار الوقود."
+      ],
+      "weak": [],
+      "outcome": "listed"
+    },
+    "nesma-wins-riyadh-al-urubah-road-contract-3b1561": {
+      "at": "2026-12-25T16:53:35.964Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T14:52:44.991Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 29,
+        "checked": 29,
+        "supported": 26,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "تجمع «نسما وشركاهم» بين محور رئيسي وجسور عند 13 تقاطعاً وحصة في امتداد المترو داخل مدينة واحدة، فيصبح القيد قدرتها على التنفيذ المتزامن.",
+        "وإذا تعثر أحد هذه المشاريع، ضاق الوقت المتاح لتخفيف الازدحام قبل افتتاح «إكسبو 2030»."
+      ],
+      "weak": [
+        {
+          "sentence": "فازت شركة «نسما وشركاهم» بعقد من الهيئة الملكية لمدينة الرياض تُقدّر قيمته بمليار ريال (267 مليون دولار)، لتطوير نحو 15.5 كيلومتر من محور طريق العروبة في العاصمة السعودية، بحسب مجلة «ميد».",
+          "quote": "ضمن أحدث هذه المشاريع، فازت \"نسما وشركاهم\" بعقد من الهيئة الملكية لمدينة الرياض بقيمة تقديرية تبلغ مليار ريال لتطوير نحو 15.5 كيلومتر من محور طريق العروبة المؤدي إلى طريق الأمير بندر بن عبدالعزيز، بحسب ما ذكرته مجلة \"ميد\" أمس."
+        }
+      ],
+      "outcome": "clean"
+    },
+    "irh-invests-1-25-billion-essar-energy-dfffb3": {
+      "at": "2026-12-25T16:54:17.550Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T14:38:15.662Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 24,
+        "checked": 24,
+        "supported": 21,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "وقالت الذراع التجارية في بيان صدر الخميس إنها تستهدف توريد مزيد من الخام لنشاط التكرير في المنصة بترتيبات أطول أجلاً، وشراء الوقود الذي ينتجه لبيعه في الأسواق الدولية، بهدف دعم إمدادات طاقة آمنة وموثوقة.",
+          "quote": "According to Reuters⁠, the companies announced the agreement on Wednesday, although they did not disclose the ownership stake involved or the expected completion date.",
+          "source": "Business Insider Africa"
+        }
+      ],
+      "notFound": [
+        "إذا اقترن الاستثمار بعقود طويلة الأجل، فستتعامل «آي آر إتش» مع نشاط التكرير من ثلاثة مواقع: مستثمرةً فيه وموردةً لخامه ومشتريةً لوقوده.",
+        "ويمنح ذلك ذراعها التجارية منفذاً أكثر استقراراً لبيع الخام ومصدراً للوقود، لكنه يربط عائد استثمارها وحجم تجارتها بأداء النشاط نفسه، فإذا تعثر تضرر الاثنان معاً."
+      ],
+      "weak": [],
+      "outcome": "listed"
     }
   }
 }

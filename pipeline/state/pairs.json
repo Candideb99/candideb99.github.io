@@ -3767,6 +3767,50 @@
         "classes": [],
         "programmatic": 1
       }
+    },
+    {
+      "at": "2026-12-25T17:02:09.058Z",
+      "slug": "energy-importers-680-billion-extra-fuel-cost-2026-29f7d8",
+      "checker": "91146bc6a2.2",
+      "lessons": "v81",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 30,
+        "notFound": 1,
+        "checked": 34,
+        "words": 509,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 1
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 30,
+        "notFound": 2,
+        "checked": 34,
+        "words": 501,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 30,
+        "notFound": 2,
+        "checked": 34,
+        "words": 501,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }
