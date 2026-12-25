@@ -712,6 +712,8 @@ export function sameBasis(worked, prose) {
 }
 
 /** An explainer's sentence that works through a hypothesis («لو…»، «بافتراض…»): the text's own illustrations. */
+/** An example the text says it invents, by name: «ولنفترض أن…»، «في مثالنا». A bare «لو» is any condition, and «على سبيل المثال» names a case of the news. */
+export const NAMED_EXAMPLE = /(?<![\p{L}\p{M}])(?<!سبيل )[وفب]?(?:لنفترض|نفترض|افترضنا?|افتراض|مثالنا|المثال)(?![\p{L}\p{M}])/u;
 export const HYPOTHESIS = /(?<![\p{L}\p{M}])(?:و|ف)?(?:لو|لنفترض|نفترض|افترض|افترضنا|بافتراض|على افتراض|فلنفترض)(?![\p{L}\p{M}])/u;
 
 /**

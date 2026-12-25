@@ -450,7 +450,7 @@ export { fixNames } from "./spellings.mjs";
  * `problems`: faults found by checks the desk's own checker does not run (the newsroom's last pass hands over
  * what still blocks a finished story: a passage copied from an Arabic source, an English word left behind).
  */
-export async function copyEdit({ draft, includeBody = false, role = "desk", kind = "news", sources = [], problems: handed = [], publishedAt = null, minFloor = 0.55, minWords = 0, log = () => {} }) {
+export async function copyEdit({ draft, includeBody = false, role = "desk", kind = "news", sources = [], problems: handed = [], roundup = false, publishedAt = null, minFloor = 0.55, minWords = 0, log = () => {} }) {
   const year = new Date(publishedAt ?? Date.now()).getUTCFullYear();
   const fields = ["title", "subtitle", "lede", ...(String(draft.whyItMatters ?? "").trim() ? ["whyItMatters"] : []), ...(includeBody ? ["body"] : [])];
   const mechanical = [];
@@ -467,16 +467,19 @@ export async function copyEdit({ draft, includeBody = false, role = "desk", kind
   // Without the body in hand the desk cannot act on the body's faults, so the checker reads only what it may rewrite.
   // «الفكر الاقتصادي» is an essay, desked as one (2026-12-24): its plan says so, and the checker reads its prose by it.
   const essay = kind === "explainer" && Boolean(draft.lessonPlan?.idea);
-  const found = styleIssues(essay ? { ...input, lessonPlan: draft.lessonPlan } : input, { kind, sources });
+  const found = styleIssues(essay ? { ...input, lessonPlan: draft.lessonPlan } : input, { kind, sources, roundup });
   // A fault that needs the sources (which outlet's figure stands) is the writer's; the desk would invent a way round it.
   const problems = [...new Set([...handed.map(String), ...found.issues, ...found.warnings])].filter((p) => !WRITER_ONLY.test(p)).slice(0, 14);
   // The desk's headline rule says "no question", which is right for news and wrong for an explainer: the desk turned an
   // explainer's question into a statement, the checker sent it back for not being a question, and the piece was thrown
   // away (2026-10-18; no explainer had been published since 1 October).
+  // An explainer and an analysis are read by the same rule for their prose (2026-12-25): the desk's own brief is news, and
+  // an analysis had come to it with no word that it was none.
+  const joined = "The «Texture» rule above is for news: here a sentence that carries a step of the reasoning with its cause, its condition or its result may run to 45 words and stays whole, and it is the row of short statements that gives a machine away. Join such a row where its sentences are one thought («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن»), with every fact kept and no word added to fill, and put a condition inside the sentence it governs where sentence after sentence opens on one, never in an invented example, whose sentences keep «ولو» or «وإذا» in front or say «في مثالنا». A short sentence that settles something stays short. Touch least: mend what is wrong, what is translated and what is said twice; a plain good sentence stays as its writer put it.";
   const kindNote = essay
     ? "\nTHIS PIECE IS AN ESSAY, «الفكر الاقتصادي», not news, and it is read for how it is written. Its headline is the question it answers, names whose idea it is and ends in «؟»: keep it a question, with the economist's name in it. The «Texture» rule above is for news: here a sentence that carries a thought with its reason or its condition may run to 45 words and stays whole, and it is the row of short statements that gives a machine away; join such a row where its sentences are one thought («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن»), with every fact kept and no word added to fill. Touch least: mend what is wrong, what is translated and what is said twice; a scene, a turn of phrase or a plain good sentence stays as its writer put it, and nothing is brought to the wires' register. A subhead may be reworded, never added or removed.\n"
     : kind === "explainer"
-    ? "\nTHIS PIECE IS AN EXPLAINER. Its headline is the one question the piece answers and ends in «؟» (e.g. «لماذا يرتفع عائد السند كلما انخفض سعره؟»). Keep the headline a question; the rule against question headlines is for news. Its lede opens on the news fact that raised the question: keep that opening, never turn it into a definition. A subhead may be reworded, never added or removed: into a short sentence with its verb that the reader understands before he reads its section, in words he already has (nouns stacked without a verb, «عتبة 50 نقطة توازن بين الإجابات», read as a riddle; the owner, 2026-10-31).\n"
+    ? `\nTHIS PIECE IS AN EXPLAINER. Its headline is the one question the piece answers and ends in «؟» (e.g. «لماذا يرتفع عائد السند كلما انخفض سعره؟»). Keep the headline a question; the rule against question headlines is for news. Its lede opens on the news fact that raised the question: keep that opening, never turn it into a definition. A subhead may be reworded, never added or removed: into a short sentence with its verb that the reader understands before he reads its section, in words he already has (nouns stacked without a verb, «عتبة 50 نقطة توازن بين الإجابات», read as a riddle; the owner, 2026-10-31). ${joined}\n`
     : kind === "paper"
       // The AI-agents reading of 2026-10-23, "robotic and less human" (the owner): its paper's English, carried over.
       ? `\nTHIS PIECE IS A READING OF AN ENGLISH RESEARCH PAPER, and what gives it away is the paper's English carried over: a sentence whose subject is the paper («تنطلق الورقة من»، «تجد الورقة أن») becomes one about what was found, the study entering as attribution («وخلص الباحثون إلى أن»، «وبحسب الدراسة»); a noun coined from English («قابلية التفويض») becomes what it means; an English sentence shape is rebuilt; one idea keeps one word, the one the box and the chart print (not «التسليم» here and «التفويض» there). Its headline states the finding (a colon only to name the institution); a subhead may be reworded, never added or removed. Before → after:
@@ -486,6 +489,8 @@ export async function copyEdit({ draft, includeBody = false, role = "desk", kind
 - ولذلك يصفه الباحث بأنه سقف أعلى للتفويض تُقارن به بيانات الاستخدام → ولذلك يعدّه الباحثان حداً أقصى لما يمكن تفويضه، تُقارن به بيانات الاستخدام الفعلي
 - ففي 101 دولة، يرتفع الاستخدام الفعلي، مقيساً بمعدل استخدام نموذج «كلود» للفرد، كلما اتسعت المهام القابلة للتفويض → ففي 101 دولة، كلما اتسعت المهام التي يمكن تفويضها زاد استخدام الفرد لنموذج «كلود»
 `
+      : kind === "analysis" && !roundup
+      ? `\nTHIS PIECE IS AN ANALYSIS, not news: one argument, carried from paragraph to paragraph. ${joined} A figure the reader has already been given may be named instead of printed again, except in the paragraph of a result worked out from it, which needs both its figures. A subhead may be reworded, never added or removed.\n`
       : "";
   // The box and the chart are not the desk's to rewrite, but it must see them: a reading's desk made its body say «التفويض»
   // for one idea and left the box and the chart saying «التسليم» (2026-10-24), two words for one thing.
@@ -543,7 +548,8 @@ ORIGINAL BODY
 ${draft.body}
 
 REFUSED REWRITE
-${data.body}`,
+${data.body}
+${kindNote}`,
         temperature: 0.1,
         maxTokens: 8000,
         timeoutMs: deskTimeout,

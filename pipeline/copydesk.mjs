@@ -102,7 +102,7 @@ for (const a of queue) {
   const sources = (data.sources ?? []).flatMap((s) => [s.name, s.nameEn]).filter(Boolean);
   let result;
   try {
-    result = await copyEdit({ draft, includeBody: BODY, kind, sources, problems: PROBLEM ? [PROBLEM] : [], publishedAt: data.publishedAt ?? null, minFloor: FLOOR, log });
+    result = await copyEdit({ draft, includeBody: BODY, kind, roundup: data.kind === "weekly" || data.kind === "feature", sources, problems: PROBLEM ? [PROBLEM] : [], publishedAt: data.publishedAt ?? null, minFloor: FLOOR, log });
   } catch (error) {
     // A failed desk leaves the article unstamped, so a later run may try it once more.
     log(`${a.slug}: desk failed: ${String(error.message).slice(0, 160)}`);

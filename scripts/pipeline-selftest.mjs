@@ -43,7 +43,7 @@ import { photoFree } from "../pipeline/lib/photo-key.mjs";
 import { placeLessonParts } from "../src/lib/lesson-layout.mjs";
 import { placeReadAlso } from "../src/lib/read-also.mjs";
 import { fixNames, judgeRewrite } from "../pipeline/lib/copydesk.mjs";
-import { CUTTABLE, cutToSources, cutFaultySentences, mendAddsTextSum, normalizeCritique, programmaticChecks, TEXT_SUM, WORKED_LOST } from "../pipeline/lib/verify.mjs";
+import { CUTTABLE, cutToSources, cutFaultySentences, mendAddsTextSum, normalizeCritique, offPlan, programmaticChecks, TEXT_SUM, WORKED_LOST } from "../pipeline/lib/verify.mjs";
 import { noveltyFault } from "../pipeline/lib/images.mjs";
 import { ROUND_CLOSED, issuesToClose, silentFeeds, standingStories } from "../pipeline/lib/health.mjs";
 import { NEWSROOM_FILES, changedSince, commitSteps, gitStatus, snapshot, undoChanges } from "./desk-git.mjs";
@@ -1695,7 +1695,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const writeText = readFileSync(new URL("../pipeline/lib/write.mjs", import.meta.url), "utf8");
     check(
       "run.mjs sends the warning to the revision and the mend and refuses a mend that adds one without a desk pass; an explainer's reviser may answer with a worked example it lacked",
-      [/w\.startsWith\(TEXT_SUM\)/.test(runText), /mendAddsTextSum\(checks, c\)/.test(runText), /WRITERS_FAULT = \/[^\n]*وضع في المتن حساباً/.test(runText), /draft\.worked \|\| draft\.diagram \|\| kind === "explainer"/.test(writeText)],
+      [offPlan(warned.warnings, "explainer").length === 1, /mendAddsTextSum\(checks, c\)/.test(runText), /WRITERS_FAULT = \/[^\n]*وضع في المتن حساباً/.test(runText), /draft\.worked \|\| draft\.diagram \|\| kind === "explainer"/.test(writeText)],
       [true, true, true, true],
     );
   }
@@ -1800,7 +1800,7 @@ if (spawnSync("git", ["--version"]).status === 0) {
     const writeText = readFileSync(new URL("../pipeline/lib/write.mjs", import.meta.url), "utf8");
     check(
       "run.mjs sends the reason to the revision and the mend and takes unshown results out after them; the reviser is told once, inside its own call",
-      [/w\.startsWith\(WORKED_LOST\)\)\.concat\(structural/.test(runText), /asksForWorked\(\[\.\.\.issues, \.\.\.mendIssues\]\)/.test(runText), /unshownResults\(d\)/.test(runText), /kind === "explainer" && attempt === 1 \? workedFault\(/.test(writeText), asksForWorked(asked), asksForWorked(["جملة طويلة"])],
+      [offPlan([`${WORKED_LOST} سبب`], "explainer").length === 1 && offPlan([`${WORKED_LOST} سبب`], "idea").length === 1, /asksForWorked\(\[\.\.\.issues, \.\.\.mendIssues\]\)/.test(runText), /unshownResults\(d\)/.test(runText), /kind === "explainer" && attempt === 1 \? workedFault\(/.test(writeText), asksForWorked(asked), asksForWorked(["جملة طويلة"])],
       [true, true, true, true, true, false],
     );
   }
@@ -4258,7 +4258,7 @@ process.stdin.on("end", () => {
   const readsOut = (body, kind) => structural(styleIssues({ title: "دراسة: الري الليلي يوفر ثلث المياه", subtitle: "", lede: "يوفر الري الليلي ثلث المياه، بحسب باحثَين في جامعة زراعية.", body: body.join("\n\n"), whyItMatters: "", keyFacts: [] }, { kind }).warnings).filter((w) => w.includes("صفوف جدول")).length;
   check("a reading that reads its paper's table out goes back, as a news story does; one row among prose passes", [readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "paper"), readsOut([plainRow, tableRow, plainRow, tableRow, tableRow], "news"), readsOut([plainRow, tableRow, plainRow, plainRow, plainRow], "paper")], [1, 1, 0]);
   check("the critic of a reading asks for what its writer is told: figures chosen, the earlier series not read out", /paper: \{[\s\S]*Are its figures chosen\? Paragraphs that read out the paper's earlier series/.test(readFileSync("pipeline/lib/verify.mjs", "utf8")), true);
-  check("a reading's construction findings reach its revision, as an analysis's and the week's review's do", /kind === "analysis" \|\| kind === "paper" \|\| kind === "weekly" \? structural/.test(runSource), true);
+  check("a reading's construction findings reach its revision, as an analysis's and the week's review's do", ["analysis", "paper", "weekly", "feature"].map((kind) => offPlan(["البناء: ستة عناوين"], kind).length), [1, 1, 1, 0]);
 }
 
 if (failed) {

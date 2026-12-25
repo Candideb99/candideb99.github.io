@@ -6,11 +6,11 @@
  */
 import { readFileSync } from "node:fs";
 import { assumedResults, contributions, diagramFaults, groundWorked, lessonResults, normalizeDiagram, normalizeWorked, pointsTold, workedRefusal } from "../pipeline/lib/lesson.mjs";
-import { cutToSources, programmaticChecks, sumsIn } from "../pipeline/lib/verify.mjs";
+import { WORKED_LOST, cutToSources, offPlan, programmaticChecks, sumsIn } from "../pipeline/lib/verify.mjs";
 import { structural, styleIssues, titleEcho } from "../pipeline/lib/style.mjs";
 import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { olderNews } from "../pipeline/lib/article.mjs";
-import { keepDataChart, writeWeekly } from "../pipeline/lib/write.mjs";
+import { ANALYST_SYSTEM, keepDataChart, writeWeekly } from "../pipeline/lib/write.mjs";
 import { marketWeek } from "../pipeline/lib/weekly.mjs";
 import { figureStories, figuresInStories } from "../pipeline/lib/select.mjs";
 import { buildDataChart, halfYears, readBis } from "../pipeline/lib/datacharts.mjs";
@@ -395,14 +395,16 @@ check("a value's unit is counted as Arabic counts it", [
     lede: "زادت صادرات ست دول هذا الأسبوع، وبلغت في الأولى 11.5 مليار دولار، ويدفع المستورد العربي كلفة الشحن.",
     events: Array.from({ length: 6 }, (_, i) => ({ stories: [i + 1], paragraph: event(i) })), region: `${filler.repeat(3)}\n\n${filler.repeat(2)}`, ahead: filler.repeat(2), why_it_matters: filler, tags: ["حصاد الأسبوع", "الصادرات", "الشحن"], regions: ["عالمي"], image_queries: ["cargo ship", "grain port"], ...over,
   });
+  let weekHand = null;
   const write = async (data) => {
     try {
-      return (await writeWeekly({ articles, calendarText: "", market, date: "2026-12-25", log: () => {}, chatWith: async ({ validate }) => { validate(data); return { data, model: "offline" }; } })).draft;
+      return (await writeWeekly({ articles, calendarText: "", market, date: "2026-12-25", log: () => {}, chatWith: async ({ validate, system }) => { weekHand = system; validate(data); return { data, model: "offline" }; } })).draft;
     } catch (error) {
       return error.message;
     }
   };
   const draft = await write(answer());
+  check("the week's review keeps the analyst's hand, not the single argument's", weekHand === ANALYST_SYSTEM, true);
   check("the review's three parts stand under the site's subheads, its headline without the kicker, its table code's", [draft.title, (String(draft.body).match(/^## .+$/gm) ?? []), draft.table?.title, draft.dataTable], ["المستورد العربي يدفع أكثر لشحن القمح والوقود", ["## أبرز ما جرى", "## ما يعنيه للمنطقة", "## ما ننتظره الأسبوع المقبل"], "الأسواق في سبعة أيام", true]);
   const moved = async (move) => { const a = answer(); a.events[0].paragraph += ` وتحرك خام برنت ${move} في سبعة أيام.`; const got = await write(a); return typeof got === "string" ? got.slice(0, 8) : "written"; };
   check("a paragraph may take a move from the week's table, and no other", [await moved("10.0%"), await moved("12.7%")], ["written", "event 1:"]);
@@ -421,7 +423,7 @@ check("a value's unit is counted as Arabic counts it", [
 {
   const [run, write, select] = ["../pipeline/run.mjs", "../pipeline/lib/write.mjs", "../pipeline/lib/select.mjs"].map((f) => readFileSync(new URL(f, import.meta.url), "utf8"));
   check("the reviser of a lesson is shown the operations and figures it may answer with", /"worked" and "diagram" take these fields[\s\S]{0,80}\$\{LESSON_SCHEMA\}/.test(write), true);
-  check("a lesson's construction findings reach its revision and its mend", /startsWith\(WORKED_LOST\)\)\.concat\(structural\(c\.warnings\)\)/.test(run), true);
+  check("a lesson's construction findings reach its revision and its mend", [offPlan(["البناء: قسمان يبدآن بسؤال", `${WORKED_LOST} سبب`, "«حيث» مكررة"], "explainer").length, (run.match(/\.\.\.sentBack\(checks\)/g) ?? []).length], [2, 2]);
   check("a hub piece's revision and mend lose three faulty sentences at most, not the whole round of corrections", [(run.match(/= sentenceCut\(/g) ?? []).length, (run.match(/= sentenceCut\([^\n]*max: 3/g) ?? []).length], [4, 2]);
   check("the week's review is written from its news by weight, then its analyses, the order its sources are printed in", /weekStories\(existing\)\.sort\(\(x, y\) => \(x\.kind === "analysis"\) - \(y\.kind === "analysis"\)\)/.test(run), true);
   check("an analysis is chosen with what it adds", /"adds" is empty/.test(select), true);
@@ -442,7 +444,7 @@ check("a value's unit is counted as Arabic counts it", [
     req.on("data", (d) => (body += d)).on("end", () => {
       const said = JSON.parse(body).messages.map((m) => m.content).join("\n");
       seen.push(said);
-      const reply = /DRAFT ARTICLE \(JSON\)/.test(said) ? { score: 7, verdict: "revise", issues: ["ملاحظة"], summary: "خلاصة" } : answer;
+      const reply = /DRAFT ARTICLE \(JSON\)/.test(said) ? { score: 7, verdict: "revise", issues: ["ملاحظة"], summary: "خلاصة", reader: { holds: true, stops_at: "", why: "السبب.", repair: "" } } : answer;
       res.setHeader("content-type", "application/json");
       res.end(JSON.stringify({ choices: [{ message: { content: JSON.stringify(reply) }, finish_reason: "stop" }], usage: {} }));
     });

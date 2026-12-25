@@ -16,6 +16,7 @@
  */
 import { normalizeDigits } from "./util.mjs";
 import { unplacedActors, untradedActors } from "./regions.mjs";
+import { NAMED_EXAMPLE } from "./lesson.mjs";
 
 const AR = "؀-ۿ";
 
@@ -348,20 +349,28 @@ export function readoutRoute(draft, warnings, { floor, room }) {
  * Counted against 20 columns of الشرق الأوسط and 7 Arabic essays of the IMF's «التمويل والتنمية»: short sentences are no
  * fault (18% and 22% of theirs run to 12 words or fewer), the missing long ones are. Sentences of 25 words or more, which
  * carry a thought with its reason, are 56% and 25% of theirs and 15% of that piece's; sentences opening on a condition
- * 0% and 0%, and 12% of its. Read for this section alone. The copy desk joins what it can; the reviser is sent it too.
+ * 0% and 0%, and 12% of its. The copy desk joins what it can; the reviser is sent it too.
+ *
+ * Read for the explainers and the analyses too since 2026-12-25 (the owner: "Fix them too"), at the same bar: none of 12
+ * explainers and analyses of the Arabic desks read that day falls under it (their middle one has 60%, the lowest of the
+ * seven on economics 20%), 13 of our 99 before 22 December did, and 10 of the 12 since.
  */
 export const PROSE = "النثر:";
-export const ESSAY_LONG = { words: 25, share: 0.2 };
-export const ESSAY_CONDITIONS = { count: 4, share: 0.08 };
-export function choppedEssay(body) {
+export const PROSE_LONG = { words: 25, share: 0.2 };
+export const PROSE_CONDITIONS = { count: 4, share: 0.08 };
+export function choppedProse(body) {
   const sentences = sentencesOf(String(body ?? "").replace(/^##\s.*$/gm, ""));
   if (sentences.length < 12) return [];
   const size = (s) => s.split(/\s+/).length;
-  const long = sentences.filter((s) => size(s) >= ESSAY_LONG.words).length;
-  const conditions = sentences.filter((s) => CONDITION_OPENER.test(s));
+  const long = sentences.filter((s) => size(s) >= PROSE_LONG.words).length;
+  // An invented example keeps its conditions in front («ولو باع السند…»), which is how the checks know its amounts from
+  // reported ones (verify.mjs exampleIn): its paragraph and the one after it are left out of the count.
+  const lines = String(body ?? "").split("\n").filter((line) => line.trim());
+  const its = lines.map((line) => NAMED_EXAMPLE.test(line));
+  const conditions = lines.flatMap((line, i) => (/^##\s/.test(line) || its[i] || its[i - 1] ? [] : sentencesOf(line))).filter((s) => CONDITION_OPENER.test(s));
   const out = [];
-  if (long / sentences.length < ESSAY_LONG.share) out.push(`${PROSE} مقطّع إلى جمل متجاورة: ${long} من ${sentences.length} جملة فقط تبلغ ${ESSAY_LONG.words} كلمة أو تزيد، وهي في أعمدة الصحف العربية نصف الجمل؛ صِل الجمل المتتالية التي تحمل فكرة واحدة بسببها أو شرطها أو نتيجتها («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن») في جملة لا تتجاوز 45 كلمة، وأبقِ القصيرة حيث تحسم الفكرة، ولا تحذف حقيقة ولا تضف كلاماً لتطويل الجملة.`);
-  if (conditions.length >= ESSAY_CONDITIONS.count && conditions.length / sentences.length >= ESSAY_CONDITIONS.share) out.push(`${PROSE} ${conditions.length} جمل تبدأ بشرط («${conditions[0].split(/\s+/).slice(0, 5).join(" ")}…»)، فيُقرأ المقال برهاناً لا حكاية؛ أدخل الشرط في الجملة التي يحكمها، أو قل ما وقع في القصة بدل ما قد يقع.`);
+  if (long / sentences.length < PROSE_LONG.share) out.push(`${PROSE} مقطّع إلى جمل متجاورة: ${long} من ${sentences.length} جملة فقط تبلغ ${PROSE_LONG.words} كلمة أو تزيد، وهي في مقالات الصحف العربية وشروحها أكثر من ثلث الجمل؛ صِل الجمل المتتالية التي تحمل فكرة واحدة بسببها أو شرطها أو نتيجتها («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن») في جملة لا تتجاوز 45 كلمة، وأبقِ القصيرة حيث تحسم الفكرة، ولا تحذف حقيقة ولا تضف كلاماً لتطويل الجملة.`);
+  if (conditions.length >= PROSE_CONDITIONS.count && conditions.length / sentences.length >= PROSE_CONDITIONS.share) out.push(`${PROSE} ${conditions.length} جمل تبدأ بشرط («${conditions[0].split(/\s+/).slice(0, 5).join(" ")}…»)، فيُقرأ النص برهاناً يُحلّ خطوة خطوة؛ أدخل الشرط في الجملة التي يحكمها، أو قل ما وقع في القصة بدل ما قد يقع، واترك جمل المثال المفترض كما هي.`);
   return out;
 }
 
@@ -743,7 +752,7 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true, 
   // Sentences that run past forty words are translation, not Arabic news.
   const sentences = sentencesOf(body);
   const long = sentences.filter((s) => s.split(/\s+/).length > 45);
-  if (long.length) issues.push(`جمل طويلة جداً (${long.length}): «${long[0].split(/\s+/).slice(0, 12).join(" ")}…»؛ اقسم كل جملة تتجاوز 40 كلمة إلى جملتين، فكرة واحدة في كل جملة.`);
+  if (long.length) issues.push(`جمل طويلة جداً (${long.length}): «${long[0].split(/\s+/).slice(0, 12).join(" ")}…»؛ ${kind === "explainer" || kind === "analysis" ? "اقسم كل جملة تتجاوز 45 كلمة حيث ينتهي معنى ويبدأ آخر، ولا تقطّع ما بقي" : "اقسم كل جملة تتجاوز 40 كلمة إلى جملتين، فكرة واحدة في كل جملة"}.`);
 
   // A paragraph of five or more sentences is a wall; the desks write one to three.
   const paragraphs = body.split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !p.startsWith("## "));
@@ -982,7 +991,8 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true, 
   if (second.test(dek)) (kind === "analysis" ? issues : warnings).push(kind === "analysis" ? `الوصف الفرعي يضيف فكرة ثانية بـ«فيما/بينما» أو «أما… فـ»؛ وصف التحليل جملة واحدة تقول خلاصته: من يربح أو يخسر وماذا.` : `الوصف الفرعي يضيف تطوراً ثانياً بـ«فيما/بينما»؛ الوصف الفرعي جملة واحدة عن الخبر نفسه.`);
   // How the piece is built (structureFaults() above): handed to the revision, never to the desk.
   warnings.push(...structureFaults({ kind, title, lede, body, idea: Boolean(draft.lessonPlan?.idea), roundup }));
-  if (kind === "explainer" && draft.lessonPlan?.idea) warnings.push(...choppedEssay(body));
+  // Not the week's review («roundup»), whose own brief asks for short sentences, one idea each (2026-12-25).
+  if (kind === "explainer" || (kind === "analysis" && !roundup)) warnings.push(...choppedProse(body));
   // The same hedge again and again («والأرجح… والأرجح… فالأرجح»): 8 of the 27 published analyses said «الأرجح» three times
   // or more, against one news story of 478; the critic asks a reading to be framed as one, and the hedge rule above offered
   // «والأرجح أن» as the alternative. The desk keeps every hedge (its guard) but words each one differently.

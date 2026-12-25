@@ -320,6 +320,12 @@ has exactly our template. Now:
   or what came of it, and a short one lands the thought. It opens on the moment the question came to its author when there
   is one to tell, shows the idea at work in the week's story from beginning to end (no invented family, no invented sum),
   and works one objection through in that story instead of naming four. Its critic answers first whether a reader stays.
+- **An explainer and an analysis are read through, not looked up** (the owner, 2026-12-25: "Fix them too"). The texture rule
+  is for news here as well. The Arabic desks' explainers and analyses carry a thought with its reason in one sentence: more
+  than a third of theirs run to 25 words or more, about a fifth to 12 or fewer. Each kind has a writer of its own, short
+  sentences in a row are joined by what ties them, and a third long one in a row ends sooner. A figure is given where it
+  serves, and again only beside a result worked out from it. An invented example keeps «ولو» or «وإذا» in front of its
+  sentences. The week's review keeps short sentences, one event each.
 
 ## 2. The editing (فن التحرير الصحفي)
 
