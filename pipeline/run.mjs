@@ -29,11 +29,11 @@ import { marketData, repeatsInstrument } from "./lib/context.mjs";
 import { MARKET_QUOTE_URL } from "./lib/quotes.mjs";
 import { readPace } from "./lib/pace.mjs";
 import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories, keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories } from "./lib/select.mjs";
-import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
+import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, essayHeadline, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
 import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, programmaticChecks, TEXT_SUM, WORKED_LOST } from "./lib/verify.mjs";
 import { asksForWorked, assumedResults, lessonResults, unshownResults } from "./lib/lesson.mjs";
-import { READOUT, readoutRoute, structural } from "./lib/style.mjs";
+import { PROSE, READOUT, readoutRoute, structural } from "./lib/style.mjs";
 import { copyEdit } from "./lib/copydesk.mjs";
 import { keptBlock, lessonsBlock, lessonsHash, loadLessons } from "./lib/lessons.mjs";
 import { JUDGE_VERSION, draftWith, judge } from "./lib/paired.mjs";
@@ -1147,8 +1147,9 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // pass after the first (2026-11-08). A test piece's revision had swapped «إذا كان لدى مصر دولارات أكثر من أي وقت مضى،
   // فلماذا تقتصد الحكومة فيها؟» for an abstract question its body then answered, and the owner found the body
   // "disassociated from the headline".
-  const heldTitle = lesson === "explainer" ? draft.title : null;
+  const heldTitle = kind === "idea" ? essayHeadline(firstDraft.title, draft.title, idea) : lesson === "explainer" ? draft.title : null;
   const keepTitle = (d) => (heldTitle && d ? { ...d, title: heldTitle } : d);
+  draft = keepTitle(draft);
   // A reading's headline is held against the last four days' news too, never only against its own kind's.
   const newsTitles = (existing ?? []).filter((a) => a.kind === "news" && hoursSince(a.publishedAt) < (kind === "weekly" ? 24 * 7 : 96)).map((a) => a.title);
   const flags = { [kind]: true, [lesson]: true, newsTitles };
@@ -1173,6 +1174,9 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   for (const warning of checks.warnings.filter((w) => / dropped: /.test(w))) log(`  · ${String(warning).slice(0, 160)}`);
   const review = await critique({ draft, sources: checkSources, ...flags, brief, log });
   log(`critic ${kind}: ${review.verdict} score=${review.score} issues=${review.issues.length}`);
+  // What an essay's critic answered as its reader (verify.mjs, 2026-12-24): whether he stays, or where he stops.
+  const readerSaid = (r) => r && log(`  reader ${r.holds ? "stays" : `stops at «${String(r.stops_at).slice(0, 80)}»`}: ${String(r.why ?? "").slice(0, 200)}`);
+  readerSaid(review.reader);
   for (const issue of [...checks.issues, ...review.issues].slice(0, 4)) log(`  · ${String(issue).slice(0, 160)}`);
   const entry = { headline, section, outcome: "" };
   // A first pass under 5 is not worth a revision, except for the week's review, whose length and
@@ -1193,7 +1197,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // So does a reading whose lede names its researchers before it has said what they found (2026-12-16).
   // A sum worked in the text with no worked example to show it (`TEXT_SUM`, 2026-11-24) goes the same way.
   // So does a worked example the calculator refused or the checks dropped, with the reason (`WORKED_LOST`, 2026-12-17).
-  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)).concat(structural(c.warnings)) : kind === "analysis" || kind === "paper" || kind === "weekly" ? structural(c.warnings) : []);
+  // An essay chopped into statements (`PROSE`, 2026-12-24) goes too, for «الفكر الاقتصادي», the one kind it is read for.
+  const offPlan = (c) => (lesson === "explainer" ? c.warnings.filter((w) => w.startsWith("خارج الخطة") || w.startsWith(PROSE) || w.startsWith(TEXT_SUM) || w.startsWith(WORKED_LOST)).concat(structural(c.warnings)) : kind === "analysis" || kind === "paper" || kind === "weekly" ? structural(c.warnings) : []);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
   const straightOut = review.verdict === "publish" && review.score >= 6 && checks.ok && !offPlan(checks).length;
   if (!straightOut) {
@@ -1225,6 +1230,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     for (const warning of checks.warnings.filter((w) => w.startsWith(WORKED_LOST))) log(`  · after the revision: ${warning.slice(0, 160)}`);
     finalReview = await critique({ draft, sources: checkSources, ...flags, brief, previousIssues: issues, log });
     log(`critic (second pass) ${kind}: ${finalReview.verdict} score=${finalReview.score}`);
+    readerSaid(finalReview.reader);
     await keepVersion("after the cuts", draft, checks.issues);
     if (finalReview.verdict === "reject" || finalReview.score < 6) {
       entry.outcome = `rejected by critic after revision (${finalReview.score}): ${finalReview.summary}`;
@@ -1475,7 +1481,7 @@ function runIdea() {
         sources: [...references.map(({ text, summary, ...s }) => s), ...internalSources(related)],
         checkSources: [...references, ...stories],
         recentTitles: existing.filter((a) => a.kind === "idea" || a.kind === "explainer").map((a) => a.title),
-        // No wordLimits: the reviser then writes as the explainer's does (WRITER_SYSTEM, not the analyst's), within the
+        // No wordLimits: the reviser knows the essay by its plan (reviseArticle(), ESSAY_SYSTEM) and writes within the
         // validator's default bounds, which hold IDEA_WORDS' range.
         story: { angle: question },
         headlineHint: idea.economists[0].en,

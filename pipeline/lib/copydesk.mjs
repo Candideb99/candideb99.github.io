@@ -465,13 +465,17 @@ export async function copyEdit({ draft, includeBody = false, role = "desk", kind
   }
   const input = Object.fromEntries(fields.map((f) => [f, draft[f] ?? ""]));
   // Without the body in hand the desk cannot act on the body's faults, so the checker reads only what it may rewrite.
-  const found = styleIssues(input, { kind, sources });
+  // «الفكر الاقتصادي» is an essay, desked as one (2026-12-24): its plan says so, and the checker reads its prose by it.
+  const essay = kind === "explainer" && Boolean(draft.lessonPlan?.idea);
+  const found = styleIssues(essay ? { ...input, lessonPlan: draft.lessonPlan } : input, { kind, sources });
   // A fault that needs the sources (which outlet's figure stands) is the writer's; the desk would invent a way round it.
   const problems = [...new Set([...handed.map(String), ...found.issues, ...found.warnings])].filter((p) => !WRITER_ONLY.test(p)).slice(0, 14);
   // The desk's headline rule says "no question", which is right for news and wrong for an explainer: the desk turned an
   // explainer's question into a statement, the checker sent it back for not being a question, and the piece was thrown
   // away (2026-10-18; no explainer had been published since 1 October).
-  const kindNote = kind === "explainer"
+  const kindNote = essay
+    ? "\nTHIS PIECE IS AN ESSAY, «الفكر الاقتصادي», not news, and it is read for how it is written. Its headline is the question it answers, names whose idea it is and ends in «؟»: keep it a question, with the economist's name in it. The «Texture» rule above is for news: here a sentence that carries a thought with its reason or its condition may run to 45 words and stays whole, and it is the row of short statements that gives a machine away; join such a row where its sentences are one thought («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن»), with every fact kept and no word added to fill. Touch least: mend what is wrong, what is translated and what is said twice; a scene, a turn of phrase or a plain good sentence stays as its writer put it, and nothing is brought to the wires' register. A subhead may be reworded, never added or removed.\n"
+    : kind === "explainer"
     ? "\nTHIS PIECE IS AN EXPLAINER. Its headline is the one question the piece answers and ends in «؟» (e.g. «لماذا يرتفع عائد السند كلما انخفض سعره؟»). Keep the headline a question; the rule against question headlines is for news. Its lede opens on the news fact that raised the question: keep that opening, never turn it into a definition. A subhead may be reworded, never added or removed: into a short sentence with its verb that the reader understands before he reads its section, in words he already has (nouns stacked without a verb, «عتبة 50 نقطة توازن بين الإجابات», read as a riddle; the owner, 2026-10-31).\n"
     : kind === "paper"
       // The AI-agents reading of 2026-10-23, "robotic and less human" (the owner): its paper's English, carried over.

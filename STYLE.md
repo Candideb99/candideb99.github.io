@@ -315,6 +315,11 @@ has exactly our template. Now:
   that tells another of the week's stories goes. An explainer names only terms the field really uses. The week's review
   tells each story in 40-70 words with the two or three figures it turns on. `style.mjs` reports the first three as
   «البناء:» findings, which go to the revision and never reject a piece by themselves.
+- **«الفكر الاقتصادي» is an essay, not news** (the owner, 2026-12-24, on the Coase piece: "machine written"). The texture
+  rule above is not its rule: half a columnist's sentences run to 25 words or more, each carrying its reason, its condition
+  or what came of it, and a short one lands the thought. It opens on the moment the question came to its author when there
+  is one to tell, shows the idea at work in the week's story from beginning to end (no invented family, no invented sum),
+  and works one objection through in that story instead of naming four. Its critic answers first whether a reader stays.
 
 ## 2. The editing (فن التحرير الصحفي)
 

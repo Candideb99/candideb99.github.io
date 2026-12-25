@@ -414,8 +414,12 @@ export function groundWorked(given, sourceTexts, results = null) {
   return { worked };
 }
 
+/** The critic of an essay asking for a sum to go (verify.mjs, 2026-12-24): one made up beside a story that shows the thing itself. */
+const USELESS_SUM = /حساب لا يفيد/;
+export const uselessSum = (issues) => (issues ?? []).some((i) => USELESS_SUM.test(String(i)));
+
 /** The editor's problems that ask for the calculation: its name in the draft, or the labels of the checks and the critic. */
-export const asksForWorked = (issues) => (issues ?? []).some((i) => /\bworked\b|المثال المحسوب|مثالاً? محسوباً?|حساب بلا شرح|حساب في المتن/.test(String(i)));
+export const asksForWorked = (issues) => (issues ?? []).some((i) => !USELESS_SUM.test(String(i)) && /\bworked\b|المثال المحسوب|مثالاً? محسوباً?|حساب بلا شرح|حساب في المتن/.test(String(i)));
 
 /**
  * What is wrong with a reviser's worked example, or null: refused by the calculator, its figures not the stories', or

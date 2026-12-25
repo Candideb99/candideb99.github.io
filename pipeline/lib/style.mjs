@@ -343,6 +343,28 @@ export function readoutRoute(draft, warnings, { floor, room }) {
   return { send, short, withheld: !send, left };
 }
 
+/**
+ * An essay chopped into statements (2026-12-24; the owner, on the Coase piece of «الفكر الاقتصادي»: "feels machine written").
+ * Counted against 20 columns of الشرق الأوسط and 7 Arabic essays of the IMF's «التمويل والتنمية»: short sentences are no
+ * fault (18% and 22% of theirs run to 12 words or fewer), the missing long ones are. Sentences of 25 words or more, which
+ * carry a thought with its reason, are 56% and 25% of theirs and 15% of that piece's; sentences opening on a condition
+ * 0% and 0%, and 12% of its. Read for this section alone. The copy desk joins what it can; the reviser is sent it too.
+ */
+export const PROSE = "النثر:";
+export const ESSAY_LONG = { words: 25, share: 0.2 };
+export const ESSAY_CONDITIONS = { count: 4, share: 0.08 };
+export function choppedEssay(body) {
+  const sentences = sentencesOf(String(body ?? "").replace(/^##\s.*$/gm, ""));
+  if (sentences.length < 12) return [];
+  const size = (s) => s.split(/\s+/).length;
+  const long = sentences.filter((s) => size(s) >= ESSAY_LONG.words).length;
+  const conditions = sentences.filter((s) => CONDITION_OPENER.test(s));
+  const out = [];
+  if (long / sentences.length < ESSAY_LONG.share) out.push(`${PROSE} مقطّع إلى جمل متجاورة: ${long} من ${sentences.length} جملة فقط تبلغ ${ESSAY_LONG.words} كلمة أو تزيد، وهي في أعمدة الصحف العربية نصف الجمل؛ صِل الجمل المتتالية التي تحمل فكرة واحدة بسببها أو شرطها أو نتيجتها («لأن»، «حتى»، «بعد أن»، «الذي»، «غير أن») في جملة لا تتجاوز 45 كلمة، وأبقِ القصيرة حيث تحسم الفكرة، ولا تحذف حقيقة ولا تضف كلاماً لتطويل الجملة.`);
+  if (conditions.length >= ESSAY_CONDITIONS.count && conditions.length / sentences.length >= ESSAY_CONDITIONS.share) out.push(`${PROSE} ${conditions.length} جمل تبدأ بشرط («${conditions[0].split(/\s+/).slice(0, 5).join(" ")}…»)، فيُقرأ المقال برهاناً لا حكاية؛ أدخل الشرط في الجملة التي يحكمها، أو قل ما وقع في القصة بدل ما قد يقع.`);
+  return out;
+}
+
 /** The most words a lesson runs, lede and body (its brief asks for 400-600; structureFaults()). */
 export const LESSON_MAX_WORDS = 650;
 /** An analysis's (its brief asks for 500-700). */
@@ -905,7 +927,7 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true, 
     const copula = opening.findIndex((w, i) => i > 0 && i < 8 && /^(?:هو|هي|هما)$/.test(w));
     const defines = copula > 0 && !opening.slice(0, copula).some((w) => /^(?:و|ف)?(?:إن|أن|بأن|لأن|التي|الذي)$|\d/.test(normalizeDigits(w)));
     if (defines || /^(?:يُقصد|يقصد|يُعرَّف|يعرّف|يعرف|يطلق|يُطلق)(?![\p{L}\p{M}])/u.test(opening[0] ?? "")) issues.push("المقدمة تبدأ بتعريف («X هو…»)؛ الشرح يبدأ بالخبر الذي أثار السؤال، برقمه وتاريخه كما في القصة، ثم يجيب.");
-    else if (!/\d|(?:السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)/.test(normalizeDigits(lede))) issues.push("المقدمة لا تذكر الخبر الذي أثار السؤال؛ ابدأ بالواقعة من القصص المرفقة، برقمها أو تاريخها، ثم أجب.");
+    else if (!/\d|(?:السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)/.test(normalizeDigits(lede)) && !draft.lessonPlan?.idea) issues.push("المقدمة لا تذكر الخبر الذي أثار السؤال؛ ابدأ بالواقعة من القصص المرفقة، برقمها أو تاريخها، ثم أجب.");
     const units = prose.match(/وحد(?:ة|ات|تين|تان) (?:نقدية|محلية)/);
     if (units) issues.push(`مثال بعملة مخترعة («${units[0]}»)؛ احسب بالعملة الحقيقية وبالأرقام التي في القصص المرفقة، أو بالدولار إن كان الموضوع عالمياً.`);
     const last = body.split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !p.startsWith("## ")).pop() ?? "";
@@ -960,6 +982,7 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true, 
   if (second.test(dek)) (kind === "analysis" ? issues : warnings).push(kind === "analysis" ? `الوصف الفرعي يضيف فكرة ثانية بـ«فيما/بينما» أو «أما… فـ»؛ وصف التحليل جملة واحدة تقول خلاصته: من يربح أو يخسر وماذا.` : `الوصف الفرعي يضيف تطوراً ثانياً بـ«فيما/بينما»؛ الوصف الفرعي جملة واحدة عن الخبر نفسه.`);
   // How the piece is built (structureFaults() above): handed to the revision, never to the desk.
   warnings.push(...structureFaults({ kind, title, lede, body, idea: Boolean(draft.lessonPlan?.idea), roundup }));
+  if (kind === "explainer" && draft.lessonPlan?.idea) warnings.push(...choppedEssay(body));
   // The same hedge again and again («والأرجح… والأرجح… فالأرجح»): 8 of the 27 published analyses said «الأرجح» three times
   // or more, against one news story of 478; the critic asks a reading to be framed as one, and the hedge rule above offered
   // «والأرجح أن» as the alternative. The desk keeps every hedge (its guard) but words each one differently.

@@ -256,10 +256,11 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     // step of the plan carries comes from a fact the plan left out, as gold's fall in value did in two test pieces
     // in a row, a prompt rule notwithstanding. A warning, which an explainer's revision and mend are sent (run.mjs): the
     // writer cuts the sentence; it is never a reason to lose the piece.
-    if (explainer && draft.lessonPlan) {
+    if (explainer && draft.lessonPlan?.path) {
       const plan = draft.lessonPlan;
       // An idea piece's plan (write.mjs planIdea) names its centre `idea` where an explainer's names it `insight`.
-      const planText = [plan.insight, plan.idea, JSON.stringify(plan.path ?? []), plan.calculation, plan.ending].filter(Boolean).join("\n");
+      // …and, since it is an essay (2026-12-24), its way in, its case and its one objection beside the path.
+      const planText = [plan.insight, plan.idea, JSON.stringify([plan.path, plan.way_in, plan.case, plan.objection].filter(Boolean)), plan.calculation, plan.ending].filter(Boolean).join("\n");
       const planned = [planText, computedFigures(draft), assumedResults(draft.worked).join(" ")];
       const offPlan = [...new Set([...ungroundedNumbers(draft.lede ?? "", planned), ...lessonMissing(draft.body, () => planned)])];
       if (offPlan.length) warnings.push(`خارج الخطة: الأرقام ${offPlan.join("، ")} لا تحملها أي خطوة من خطة الشرح (lessonPlan)؛ احذف الجمل التي تحملها، فما تركته الخطة يبقى خارج المقال.`);
@@ -858,8 +859,10 @@ Judge it as a short story: never ask for a developed report, more words, subhead
   idea: {
     material:
       "(«الفكر الاقتصادي»: one economist's idea explained through a story of this week. The sources marked REFERENCE are texts on the idea the newsroom read: every fact about the economist, the work, its date, what it claims, its evidence and who disputes it must trace to them. The other sources are خازندار's own stories of the week: every fact of these weeks must trace to them. Standard definitions and mechanisms of economics need no source and are judged for correctness; a paragraph that works through a hypothesis («لو…»، «لنفترض…») may compute its own figures, and its arithmetic must be right.)",
-    facts: "Every fact about the economist and the idea (a name, a year, a work's title, what it claims, a finding, a critic): does it trace to a REFERENCE, with the same meaning, date and author? A claim the references do not make, a date or a title changed, an idea credited to the wrong person, or the idea stated as its popular distortion rather than as the references state it, is a real error. Every fact of these weeks: does it trace to the stories with the same magnitude, unit, direction, date and actor? Is any sentence saying the economist spoke of today's events (a real error)? Every calculation: is it right, and is a hypothesis written as one?",
-    check: "Read it as someone who wants to understand one great idea of economics through this week's news, and as a specialist in the idea's field. THE IDEA, NOT THE PERSON: a life story beyond one or two sentences (schooling, posts, prizes, honours, anecdotes) is «سيرة لا فكرة:», quoting it; praise words («عبقري»، «أعظم»، «عملاق»، «ثوري») are «مديح:». Does it say what the idea claims, how it works (with the field's term taught: the thing in plain words first, then its Arabic name with its English once), what it changed in economics or in policy, and what later evidence or another school says against it, naming who, from the references? A piece that tells the idea as settled truth, or a rival school as a caricature, is «بلا جدل:». The economist's words in «» must be verbatim from an Arabic reference; an English author's words put in «» are a translated quotation, a real error. Is the week's story used as the idea at work, in its facts only: it opens the piece in the lede and the last paragraph says what the idea shows about it, never a section retelling it («إعادة رواية الخبر:»)? The headline is the question the idea answers and is fixed: never ask for a new one; when the piece does not answer it, say what it lacks. Is it ONE line of reasoning, each step taking up the question the step before left open («قفزة:» where a paragraph does not follow, «خارج الخيط:» for one the answer does not need)? Would a reader with no economics follow every sentence («مجرد:» for abstract nouns where people and things should be doing something), and would a specialist find nothing wrong? Is the worked example (`worked`, its result computed by code) the calculation that shows the idea, its formula right? When it is missing or wrong, say which quantity it needs, never its values or the sentence; a sum worked in the text with no worked example to show it is «حساب بلا شرح:». Does the diagram (`diagram`) show the mechanism the right way (a floor above the market's price, a ceiling below, a tax or subsidy on the right side, the named curve the idea is drawn with)? A chain of boxes where the field draws a graph is «شكل ضعيف:», naming the graph to draw. An illustration priced in an invented currency unit («وحدات نقدية») rather than the story's own currency is one issue. Does each subhead read on its own as a short sentence with its verb («عنوان فرعي مبهم:»), at most one a question? No label subheads, no recap, no list to watch, at most one «لا X، بل Y», each idea said once. The piece has no «لماذا يهمّ» box: in reader_check, whatever concerns the box is not_applicable. Each failure is one issue.",
+    facts: "Every fact about the economist and the idea (a name, a year, a work's title, what it claims, a finding, a critic): does it trace to a REFERENCE, with the same meaning, date and author? A claim the references do not make, a date or a title changed, an idea credited to the wrong person, or the idea stated as its popular distortion rather than as the references state it, is a real error. Every fact of these weeks: does it trace to the stories with the same magnitude, unit, direction, date and actor? A motive given to someone in the story that it does not report, or a duty told as absolute where the story gives it exceptions, is a real error and never a slight remark. Is any sentence saying the economist spoke of today's events (a real error)? Every calculation: is it right, and is a hypothesis written as one?",
+    // Rewritten 2026-12-24 (the owner, on the Coase piece this rubric had scored 9: "feels machine written"). It had asked for
+    // every critic by name, for the sum when there was none, and for no anecdote: it now asks first whether a reader stays.
+    check: "READ IT FIRST AS ITS READER, and answer \"reader\": an educated Arab who likes good prose, came in from the headline and owes the piece nothing. Does the opening make him want the next paragraph? Does each paragraph give him something and leave him wanting the one after? Is there a scene, a person's predicament or a turn of the idea that he would tell a friend? Is it the voice of someone who knows the subject and enjoys it, or of a summary: definitions in turn, statements laid side by side, a dutiful list, an example made up to illustrate what the story itself shows? Being accurate and clear is not enough to hold him: a correct piece nobody would finish is \"holds\": false, with the paragraph where he stops. THEN READ IT AS A SPECIALIST in the idea's field. Does it say what the idea claims, how it works, seen at work in this week's story, and what one serious objection makes of that very case? A piece that tells the idea as settled truth, or a rival as a caricature, is «بلا جدل:»; a row of critics with a sentence each is «قائمة معترضين:», naming the one that bears on the story and asking for the others to go. THE IDEA, NOT THE PERSON: the moment the question came to its author, told because the idea begins there, is wanted and never a fault; a life told for itself (schooling, posts, prizes, honours) is «سيرة لا فكرة:», quoting it; praise words («عبقري»، «أعظم»، «عملاق»، «ثوري») are «مديح:». The economist's words in «» must be verbatim from an Arabic reference; an English author's words put in «» are a translated quotation, a real error. The week's story is the idea's example, in its facts only, its event told once: a section that retells it is «إعادة رواية الخبر:», and an everyday scene invented where the story could have shown the thing is «مثال مصطنع:», naming the story's fact to use. The headline is the question the idea answers and is fixed: never ask for a new one; when the piece does not answer it, say what it lacks. Is it ONE line of thought («قفزة:» where a paragraph does not follow, «خارج الخيط:» for one the answer does not need)? Would a reader with no economics follow every sentence («مجرد:» for abstract nouns where people and things should be doing something), and would a specialist find nothing wrong? Two terms at most, the thing before its name. PROSE: rows of short statements where one sentence would carry the thought, or sentence after sentence opening on a condition, are «نثر مقطّع:», quoting the row. A worked example (`worked`) or a figure (`diagram`) is optional and its absence is no fault. A sum made up from start to finish that shows nothing a sentence would not is «حساب لا يفيد:», asking for it to go; one on the stories' figures is held to its formula and its sense; a sum worked in the text, whose result the reader cannot rebuild, is «حساب بلا شرح:». A figure must show the mechanism the right way (a floor above the market's price, a ceiling below, a tax or subsidy on the right side, the named curve the idea is drawn with), and a chain of boxes where the field draws a graph is «شكل ضعيف:». An illustration priced in an invented currency unit («وحدات نقدية») is one issue. Does each subhead read on its own as a short sentence with its verb («عنوان فرعي مبهم:»), at most one a question? No label subheads, no recap, no list to watch, at most one «لا X، بل Y», each idea said once. The piece has no «لماذا يهمّ» box: in reader_check, whatever concerns the box is not_applicable. Each failure is one issue.",
   },
   paper: {
     material:
@@ -916,11 +919,11 @@ ${brief?.question_ar ? `THE QUESTION THIS ANALYSIS WAS COMMISSIONED TO ANSWER: $
 SCORING (apply exactly)
 ${full ? "For the synthesis box, distinguish reported premises from inference. Independently check why_basis against the numbered sources: these are the writer's assertions, not verified evidence. A bounded economic inference from supported premises is allowed even when no source states that conclusion. Invented premises, a faulty causal link or certainty beyond the evidence remain errors. An attributed recap or vague process attribution is a concrete editorial defect requiring revision." : ""}
 A real error is: a figure with a changed magnitude, direction, period, unit or actor; a reported claim, cause or consequence no source makes (subject to the synthesis distinction above); a wrong attribution; a quotation that is not verbatim from an Arabic source; a headline that says more than the sources. A faithful paraphrase, a synonym, a rounding the source's own headline makes (108 for 108.44), a large count rounded in thousands or millions with «نحو» (نحو 456 ألف for 455,758), a shorter attribution form, or the omission of a detail is NOT an error.
-Start from 10. Subtract 1 for each real error and 1 for each translationese fault (point 4)${full ? ", and 1 for each depth defect (point 3, DEPTH)" : ""}. A draft with no real error scores 8 or more whatever its style points${full ? ", unless it has depth defects: a news draft with three or more scores at most 6" : ""}. Verdict: "publish" at 7 or more with no real error or unresolved concrete editorial defect${full ? " and no depth defect" : ""}; "revise" for one to three real errors, translationese, incomplete wording${full ? ", a depth defect" : ""} or disconnected construction; "reject" only for a fabricated key fact, a misrepresented story, or a draft that cannot be fixed from the sources.
+Start from 10. Subtract 1 for each real error and 1 for each translationese fault (point 4)${full ? ", and 1 for each depth defect (point 3, DEPTH)" : ""}. A draft with no real error scores 8 or more whatever its style points${idea ? ", unless its reader would put it down: an essay whose \"reader\" answer is false scores at most 6 and is \"revise\", however accurate" : ""}${full ? ", unless it has depth defects: a news draft with three or more scores at most 6" : ""}. Verdict: "publish" at 7 or more with no real error or unresolved concrete editorial defect${full ? " and no depth defect" : ""}${idea ? ", for an essay that holds its reader" : ""}; "revise" for one to three real errors, translationese, incomplete wording${full ? ", a depth defect" : ""} or disconnected construction; "reject" only for a fabricated key fact, a misrepresented story, or a draft that cannot be fixed from the sources.
 List at most six issues, the real errors first, each quoting the offending text and naming the source that contradicts it; include demonstrated Arabic or construction defects after the factual errors, without padding the list with stylistic preferences.
 
 Return JSON:
-{"score": <0-10 as scored above>, "verdict": "publish" | "revise" | "reject", "issues": ["<one concrete, actionable problem in Arabic, quoting the offending text>", "..."], "summary": "<one sentence in Arabic>"${news ? ', "reader_check": {"scope": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "context": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "flow": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "precision": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}}' : ""}}`;
+{${idea ? '"reader": {"holds": true | false, "stops_at": "<the first words of the paragraph where he would put it down, copied from the draft; empty when he would not>", "why": "<one sentence in Arabic: what fails there, or what carried him through>", "repair": "<what should stand there instead, in Arabic: a direction drawn from the references or the story, never a sentence to paste; empty when nothing>"}, ' : ""}"score": <0-10 as scored above>, "verdict": "publish" | "revise" | "reject", "issues": ["<one concrete, actionable problem in Arabic, quoting the offending text>", "..."], "summary": "<one sentence in Arabic>"${news ? ', "reader_check": {"scope": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "context": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "flow": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}, "precision": {"status": "clear|revise|not_applicable", "evidence": "<specific observation>", "repair": "<repair if needed>"}}' : ""}}`;
 
   // Some models wrap the answer ({"review": {...}}) or rename keys; find the object that carries the verdict.
   const unwrap = (d) => {
@@ -944,10 +947,18 @@ Return JSON:
       // A verdict in words of its own is asked for again, never read from the score.
       if (criticVerdict(inner) === null) throw new Error('verdict must be exactly "publish", "revise" or "reject"');
       if (news) validateReaderCheck(inner.reader_check);
+      if (idea) validateEssayReader(inner.reader);
     },
   });
   const data = unwrap(raw);
-  return normalizeCritique(data, { news, model });
+  return normalizeCritique(data, { news, idea, model });
+}
+
+/** An essay's critic answers as its reader, and where a reader stops he says where and why (2026-12-24). */
+function validateEssayReader(reader) {
+  if (typeof reader?.holds !== "boolean") throw new Error('"reader".holds must be true or false');
+  if (reader.holds) return;
+  for (const key of ["stops_at", "why", "repair"]) if (typeof reader[key] !== "string" || !reader[key].trim()) throw new Error(`"reader".${key} missing: say where the reader stops, why, and what should stand there`);
 }
 
 /** Require observations rather than an unexplained high score, within the existing critic pass. */
@@ -1041,26 +1052,34 @@ function criticScore(value) {
 }
 
 /** Keep the critic's reader findings actionable even if its overall verdict overlooks them. */
-export function normalizeCritique(data, { news = false, model } = {}) {
+export function normalizeCritique(data, { news = false, idea = false, model } = {}) {
   if (news) validateReaderCheck(data.reader_check);
-  const score = criticScore(data.score);
+  let score = criticScore(data.score);
   let verdict = criticVerdict(data);
   // No verdict: the score's. A word that is none (critique() asks again, so only a caller of its own gets here) is never
   // a yes.
   if (!verdict) verdict = score >= 7 && verdict === "" ? "publish" : score >= 4 ? "revise" : "reject";
   const readerIssues = news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "revise").map(([, observation]) => `${observation.evidence} — ${observation.repair}`) : [];
   if (readerIssues.length && verdict === "publish") verdict = "revise";
+  // An essay its reader would put down goes back however accurate it is (2026-12-24: the critic had only ever taken points
+  // off for errors, and gave 9 to a piece the owner could not read). The rule is the code's: six at most, never lost for it.
+  if (idea && data.reader?.holds === false) {
+    if (verdict === "publish") verdict = "revise";
+    score = Math.min(score, 6);
+    readerIssues.push(`لا يشدّ القارئ: يتوقف عند «${data.reader.stops_at.trim()}»؛ ${data.reader.why.trim()} ${String(data.reader.repair ?? "").trim()}`.trim());
+  }
   // A repair the critic wrote beside "clear" is advice it thought too small to hold the story for, and it was dropped:
   // the headline «…مع امتداد بيع «وول ستريت»» went out with the critic's own «يُستحسن «مع امتداد موجة بيع…»» unread
   // (2026-11-22; 4 such repairs in the 34 stories whose reviews were kept, each a real wording point). It now rides with
   // the revision or mend the story gets anyway and never asks for one: the verdict is untouched.
-  const advice = news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "clear" && typeof observation.repair === "string" && observation.repair.trim().length > 8).map(([, observation]) => observation.repair.trim()) : [];
+  // An essay's critic may say the same beside a reader who stays.
+  const advice = idea ? (data.reader?.holds === true && String(data.reader.repair ?? "").trim().length > 8 ? [String(data.reader.repair).trim()] : []) : news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "clear" && typeof observation.repair === "string" && observation.repair.trim().length > 8).map(([, observation]) => observation.repair.trim()) : [];
   return {
     verdict,
     score,
     issues: [...new Set([...(Array.isArray(data.issues) ? data.issues.map(String).filter(Boolean) : []), ...readerIssues, ...advice])].slice(0, 10),
     summary: String(data.summary ?? ""),
     model,
-    ...(news ? { readerCheck: data.reader_check } : {}),
+    ...(news ? { readerCheck: data.reader_check } : idea && data.reader ? { reader: data.reader } : {}),
   };
 }

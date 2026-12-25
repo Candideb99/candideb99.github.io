@@ -107,6 +107,12 @@ const lessonRules = spawnSync(process.execPath, [path.join("scripts", "explainer
 if (lessonRules.status !== 0) fail("the explainers' rules (scripts/explainers-selftest.mjs)", lessonRules.stdout + lessonRules.stderr);
 console.log(`[ok] the explainers' and analyses' rules pass their known cases (${seconds(t)})`);
 
+// 1c-0. «الفكر الاقتصادي» is written, desked and judged as an essay (scripts/essay-selftest.mjs, 2026-12-24).
+t = Date.now();
+const essayRules = spawnSync(process.execPath, [path.join("scripts", "essay-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (essayRules.status !== 0) fail("the essay's rules (scripts/essay-selftest.mjs)", essayRules.stdout + essayRules.stderr);
+console.log(`[ok] the essay is written, desked and judged as one (${seconds(t)})`);
+
 // 1c-1. A total too large to be true is caught, and a sound one is not (scripts/sizecheck-selftest.mjs, 2026-12-22).
 t = Date.now();
 const sizes = spawnSync(process.execPath, [path.join("scripts", "sizecheck-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
