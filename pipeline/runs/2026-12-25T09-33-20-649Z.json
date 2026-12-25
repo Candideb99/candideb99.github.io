@@ -1,0 +1,29 @@
+{
+  "mode": "reports",
+  "run": 51763606053,
+  "startedAt": "2026-12-25T09:33:07.293Z",
+  "durationSec": 13,
+  "published": 0,
+  "refreshed": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
+  },
+  "log": [
+    "[09:33:07] newsroom start mode=reports limit=4 dry-run=false",
+    "[09:33:12] report iea-omr: www.iea.org/reports/oil-market-report-december-2026 not read (http-403)",
+    "[09:33:12] report iea-omr: www.iea.org/reports/oil-market-report-november-2026 not read (http-403)",
+    "[09:33:12] report iea-weo: www.iea.org/reports/world-energy-outlook-2026 not read (http-403)",
+    "[09:33:12] report iea-weo: www.iea.org/reports/world-energy-outlook-2026 not read (http-403)",
+    "[09:33:16] report un-tourism-barometer: page not read (http-403)",
+    "[09:33:20] reports: 0 new edition(s)"
+  ]
+}
