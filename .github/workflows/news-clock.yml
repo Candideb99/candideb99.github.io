@@ -80,7 +80,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           MODE: ${{ steps.decide.outputs.mode }}
-        # The mode reaches the shell through the environment, and only a mode newsroom.yml offers is sent.
+          LIMIT: ${{ steps.decide.outputs.limit }}
+        # Both reach the shell through the environment; only a mode newsroom.yml offers is sent, and one to four stories.
         run: |
           case "$MODE" in news|explainer|idea|analysis|paper|weekly|reports|lessons-test) ;; *) echo "not a mode the clock starts: $MODE"; exit 2;; esac
-          gh workflow run newsroom.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode="$MODE"
+          case "$LIMIT" in [1-4]) ;; *) LIMIT=4;; esac
+          gh workflow run newsroom.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode="$MODE" -f limit="$LIMIT"

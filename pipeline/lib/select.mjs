@@ -116,7 +116,7 @@ export function rotationSwap({ chosen, stories, quiet, runLimit, minImportance, 
     };
     const drop = chosen
       // `keep`: a story the section balance brought in for a section with nothing in three days (run.mjs) stays.
-      .filter((s) => !keep.has(s) && !arab(s) && (place.kind === "desk" || served(s)) && yields(s))
+      .filter((s) => !keep.has(s) && !(s === leadAgainst(chosen, pick) && s.importance >= DAY_LEAD) && !arab(s) && (place.kind === "desk" || served(s)) && yields(s))
       .sort((x, y) => tieRank(x, TIE_RANK.global) - tieRank(y, TIE_RANK.global) || x.importance - y.importance)[0];
     if (drop) return { pick, drop, place };
   }
@@ -147,6 +147,27 @@ export function sportCap({ chosen, stories, runLimit, minImportance, today = 0, 
   const arab = (s) => s.tie === "arab" || canonicalRegions(s.regions ?? [], { cap: Infinity }).some((r) => ARAB_DESKS.includes(r));
   if (dropped.some(arab) && !kept.some(arab)) next = [...next.filter(arab), ...next.filter((s) => !arab(s))];
   return { chosen: [...kept, ...next.slice(0, Math.max(0, runLimit - kept.length))], dropped };
+}
+
+/**
+ * The round's top story, which gives its place to no weaker one, or null: one of two equals may go, and any gives way to a
+ * story as strong. With four places the balances never reached it; the clock asks for two since 2026-12-25, and there a
+ * rate cut by the Fed (8) lost its place to a company's and a chip maker's story (7 each) in the review's trial. The
+ * rotation weighs a tie to the Arab reader above a point of size (the owner's weights, 21 November), so against it only a
+ * top story of DAY_LEAD or more is held.
+ */
+const DAY_LEAD = 8;
+const leadAgainst = (chosen, pick) => {
+  const top = Math.max(...chosen.map((s) => s.importance));
+  const first = chosen.filter((s) => s.importance === top);
+  return first.length === 1 && pick.importance < top ? first[0] : null;
+};
+
+/** The chosen story whose place a balance's `pick` takes, or null: the weakest `may` allows, at most a point stronger. */
+export function givesWay(chosen, pick, may = () => true) {
+  const lead = leadAgainst(chosen, pick);
+  const weakest = chosen.filter((s) => s !== lead && may(s)).sort((x, y) => x.importance - y.importance)[0];
+  return weakest && weakest.importance <= pick.importance + 1 ? weakest : null;
 }
 
 /**

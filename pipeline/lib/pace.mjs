@@ -15,7 +15,8 @@
  * with the clock's own decide() over 21 days of GitHub's late firings (delays of 4, 9 and 12 hours; the session's
  * pacesim.mjs): standard 4.2 news rounds a day with a longest daytime wait of 5.8 hours (4.1 measured in November);
  * a gap of 3 hours gave 5.5 rounds, 2.5 hours 6.3 rounds with a longest wait of 3.7 hours, 2 hours 7.2. A round writes
- * 2.6 stories on average, so 2.5 hours reaches the 15 and the cap holds it there. The timed pieces (explainer, analysis, reading, idea, the
+ * 2.6 stories on average, so 2.5 hours reaches the 15 and the cap holds it there; since 2026-12-25 the clock gives each
+ * round its share of the day (roundShare() in scripts/news-clock.mjs), or full rounds reached it by afternoon. The timed pieces (explainer, analysis, reading, idea, the
  * week's review) keep their own times and are not counted. No imports beyond Node's own, so the clock's job, which
  * installs nothing, can read it.
  */

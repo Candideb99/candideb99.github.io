@@ -189,7 +189,7 @@ check("asking for a useless sum to go is not asking for a sum", [asksForWorked([
     seen.length = replies.length = 0;
     replies.push(review, review, review);
     const silent = await critique({ draft: lesson, sources: references, analysis: true, log });
-    got.silent = [seen.length, silent.verdict, silent.score, /however|scores 6 when it is accurate/.test(seen[0].user)];
+    got.silent = [seen.length, silent.verdict, silent.score, /and its score is the count above or 6, whichever is lower/.test(seen[0].user)];
     got.readers = [await asked({ explainer: true }), await asked({ analysis: true }), await asked({ paper: true }), await asked({ weekly: true })];
   } catch (error) {
     got.error = String(error.stack ?? error).slice(0, 400);

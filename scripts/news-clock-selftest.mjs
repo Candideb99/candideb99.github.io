@@ -19,7 +19,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PAUSED_WORKFLOWS, setPaused } from "./desk-lib.mjs";
-import { CLOCK_ACTOR, GAP, PIECES, WINDOW, decide, gapAt, lastStart, quietHours, readReports } from "./news-clock.mjs";
+import { CLOCK_ACTOR, GAP, PIECES, WINDOW, decide, gapAt, lastStart, quietHours, readReports, roundShare } from "./news-clock.mjs";
 import { PACES, paceName } from "../pipeline/lib/pace.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -101,6 +101,49 @@ const news = (startedAt) => ({ mode: "news", startedAt });
   await check("at the launch pace, 2.4 hours after: none yet", () => assert.equal(verdict(withPace("launch"), "2026-11-19T12:24:00Z"), "none"));
   const night = (pace) => { const dir = withPace(pace); writeFileSync(path.join(dir, "pipeline", "runs", "2026-11-19T17-30-00Z-news.json"), JSON.stringify(news("2026-11-19T17:30:00Z"))); return dir; };
   await check("the night's gap is the same at either pace: 5 hours after, none", () => assert.deepEqual([verdict(night("launch"), "2026-11-19T22:30:00Z"), verdict(night("standard"), "2026-11-19T22:30:00Z")], ["none", "none"]));
+  // A round's share of the day (roundShare(), 2026-12-25): four a round spent the launch pace's 15 by early afternoon and
+  // the site stood still for eighteen hours. At the standard pace the share is the four a round always had.
+  await check("a round writes its share of the day since the one before, one to four; no record, or the standard pace's gap, is four", () => {
+    assert.deepEqual([2.5, 3.2, 3.3, 4.7, 7, 48, Infinity].map((h) => roundShare(h, PACES.launch.dailyCap)), [2, 2, 3, 3, 4, 4, 4]);
+    assert.deepEqual([4.5, 5.2, 7, Infinity].map((h) => roundShare(h, PACES.standard.dailyCap)), [4, 4, 4, 4]);
+    assert.deepEqual([0.1, 0, -0.2].map((h) => roundShare(h, 15)), [1, 1, 1]); // a machine whose clock is behind
+  });
+  // Counted from the last round of any kind, a round that wrote nothing lost its share of the day for good.
+  await check("the share is counted from the last round that wrote; the gap from the last that ran", () => {
+    const run = (id, at) => ({ id, status: "completed", conclusion: "success", event: "workflow_dispatch", created_at: at, actor: CLOCK_ACTOR, title: "Newsroom: news" });
+    const report = (id, startedAt, published) => ({ mode: "news", run: id, startedAt, published, llm: { calls: 9 } });
+    const runs = [run(1, "2026-11-19T04:58:00Z"), run(2, "2026-11-19T07:31:00Z")];
+    const at = (reports, now) => { const v = decide({ now: T(now), runs, reports, gap: { ...GAP, day: PACES.launch.gapDay }, cap: PACES.launch.dailyCap }); return [v.start && v.mode, v.limit]; };
+    const first = report(1, "2026-11-19T05:00:00Z", 4);
+    const empty = report(2, "2026-11-19T07:33:00Z", 0);
+    assert.deepEqual([at([first, empty], "2026-11-19T10:06:00Z"), at([first, { ...empty, published: 2 }], "2026-11-19T10:06:00Z"), at([first], "2026-11-19T10:06:00Z"), at([empty], "2026-11-19T10:06:00Z")], [["news", 4], ["news", 2], ["news", 2], ["news", 4]]);
+    assert.notEqual(at([first, empty], "2026-11-19T09:00:00Z")[0], "news");
+  });
+  await check("a report's count of stories is read", () => assert.ok(readReports(path.join(ROOT, "pipeline", "runs")).some((r) => r.mode === "news" && Number.isInteger(r.published))));
+  const said = (dir, at) => execFileSync(process.execPath, [SCRIPT, `--at=${at}`, "--offline"], { cwd: dir, encoding: "utf8", env: { ...process.env, GITHUB_OUTPUT: path.join(dir, "out.txt") } }) && readFileSync(path.join(dir, "out.txt"), "utf8");
+  await check("the clock hands the round its number, by the pace saved in the checkout", () => {
+    assert.match(said(withPace("launch"), "2026-11-19T12:36:00Z"), /^start=1\nmode=news\nlimit=2\n/);
+    assert.match(said(withPace("standard"), "2026-11-19T14:36:00Z"), /^start=1\nmode=news\nlimit=4\n/);
+  });
+  await check("over a day of 15, no wait is as long as with full rounds, and the day is filled", () => {
+    const day = (four) => {
+      const H = 3_600_000;
+      const from = T("2026-11-02T00:20:00Z");
+      const runs = [];
+      const stories = [];
+      for (let now = from; now < from + 10 * 24 * H; now += H) {
+        const v = decide({ now, runs: runs.slice(-40), gap: { ...GAP, day: PACES.launch.gapDay }, cap: PACES.launch.dailyCap });
+        if (!v.start) continue;
+        runs.push({ id: now, status: "completed", conclusion: "success", event: "workflow_dispatch", created_at: new Date(now).toISOString(), actor: CLOCK_ACTOR, title: `Newsroom: ${v.mode}` });
+        const room = PACES.launch.dailyCap - stories.filter((s) => now - s < 24 * H).length;
+        if (v.mode === "news") for (let i = 0; i < Math.min(four ? 4 : v.limit, room); i++) stories.push(now);
+      }
+      const warm = stories.filter((s) => s >= from + 3 * 24 * H);
+      return { a: warm.length / 7, wait: Math.max(...warm.slice(1).map((s, i) => (s - warm[i]) / H)) };
+    };
+    const [share, full] = [day(false), day(true)];
+    assert.ok(share.wait < full.wait && share.a >= full.a - 1, JSON.stringify({ share, full }));
+  });
   await check("the launch pace is more news by day, capped; the standard one is November's", () => {
     assert.ok(PACES.launch.gapDay < PACES.standard.gapDay && PACES.launch.dailyCap === 15 && PACES.standard.gapDay === GAP.day && PACES.standard.dailyCap === 20);
     assert.deepEqual([paceName({ pace: "launch" }), paceName({ pace: "x" }), paceName({}), paceName(null)], ["launch", "standard", "standard", "standard"]);
@@ -335,7 +378,9 @@ await check("news-clock.yml: paused with the newsroom, starts the mode decided, 
   assert.match(text, /if: vars\.KHAZENDAR_PAUSED != '1'/);
   assert.match(text, /node scripts\/news-clock\.mjs/);
   assert.match(text, /MODE: \$\{\{ steps\.decide\.outputs\.mode \}\}/);
-  assert.match(text, /gh workflow run newsroom\.yml [^\n]*-f mode="\$MODE"/);
+  assert.match(text, /gh workflow run newsroom\.yml [^\n]*-f mode="\$MODE" -f limit="\$LIMIT"/);
+  assert.match(text, /LIMIT: \$\{\{ steps\.decide\.outputs\.limit \}\}/);
+  assert.match(text, /case "\$LIMIT" in \[1-4\]\) ;; \*\) LIMIT=4;; esac/);
   const allowed = text.match(/case "\$MODE" in ([a-z|-]+)\)/)?.[1].split("|") ?? [];
   assert.deepEqual([...allowed].sort(), ["news", ...PIECES.map((p) => p.mode)].sort());
 });

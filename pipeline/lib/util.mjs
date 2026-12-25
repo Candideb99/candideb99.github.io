@@ -699,11 +699,11 @@ export function ungroundedNumbers(text, sources, { ignoreYears = true, everyFigu
   const values = [...pool].map(Number).filter((v) => Number.isFinite(v) && v > 0);
   const thresholds = new Set();
   const normalized = normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",");
-  for (const m of normalized.matchAll(/(?<![؀-ۿ])(?:و|ف)?(?:فوق|أكثر من|أعلى من|يتجاوز|تتجاوز|تجاوز|تجاوزت|متجاوز[اًة]*|يتخطى|تتخطى|تخطى|تخطت|يفوق|تفوق|يزيد على|تزيد على)\s+(?:مستوى\s+|حاجز\s+|عتبة\s+)?(\d[\d,]*(?:\.\d+)?)/g)) {
+  for (const m of normalized.matchAll(/(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف)?(?:فوق|أكثر من|أعلى من|يتجاوز|تتجاوز|تجاوز|تجاوزت|متجاوز[اًة]*|يتخطى|تتخطى|تخطى|تخطت|يفوق|تفوق|يزيد على|تزيد على)\s+(?:مستوى\s+|حاجز\s+|عتبة\s+)?(\d[\d,]*(?:\.\d+)?)/g)) {
     const t = Number(m[1].replace(/,/g, ""));
     if (values.some((v) => t < v && v <= t * 1.15)) thresholds.add(m[1].replace(/,/g, ""));
   }
-  for (const m of normalized.matchAll(/(?<![؀-ۿ])(?:و|ف)?(?:دون|أقل من|أدنى من|تحت|ما دون)\s+(?:مستوى\s+|حاجز\s+|عتبة\s+)?(\d[\d,]*(?:\.\d+)?)/g)) {
+  for (const m of normalized.matchAll(/(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف)?(?:دون|أقل من|أدنى من|تحت|ما دون)\s+(?:مستوى\s+|حاجز\s+|عتبة\s+)?(\d[\d,]*(?:\.\d+)?)/g)) {
     const t = Number(m[1].replace(/,/g, ""));
     if (values.some((v) => t > v && t <= v * 1.15)) thresholds.add(m[1].replace(/,/g, ""));
   }

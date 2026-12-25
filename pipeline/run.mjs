@@ -28,7 +28,7 @@ import { collectNewsEvidence, eventSourcesOf, independentOutletCount } from "./l
 import { marketData, repeatsInstrument } from "./lib/context.mjs";
 import { MARKET_QUOTE_URL } from "./lib/quotes.mjs";
 import { readPace } from "./lib/pace.mjs";
-import { SPORT_LIMITS, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories, keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories } from "./lib/select.mjs";
+import { SPORT_LIMITS, givesWay, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories, keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories } from "./lib/select.mjs";
 import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, essayHeadline, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
 import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, offPlan, programmaticChecks, straightOut, WORKED_LOST } from "./lib/verify.mjs";
@@ -970,8 +970,8 @@ async function runNews(report) {
     if (!pick) continue;
     if (chosen.length >= runLimit) {
       // Nor does a story the last round put off give way again: it would wait until it is stale.
-      const served = chosen.filter((x) => !waited.has(x)).filter((x) => chosen.filter((y) => y.section === x.section).length > 1 || (coverage24h[x.section] ?? 0) > 0).sort((x, y) => x.importance - y.importance)[0];
-      if (!served || served.importance > pick.importance + 1) continue;
+      const served = givesWay(chosen, pick, (x) => !waited.has(x) && (chosen.filter((y) => y.section === x.section).length > 1 || (coverage24h[x.section] ?? 0) > 0));
+      if (!served) continue;
       chosen.splice(chosen.indexOf(served), 1);
       log(`section balance: "${served.headlineHint}" (${served.section}, ${served.importance}) gives way`);
     }
@@ -993,9 +993,9 @@ async function runNews(report) {
       // Never the story the section balance has just brought in (`balanced`): a technology story added for a section
       // three days empty gave way at once to a Gulf markets story, and the run had two of markets and none of
       // technology, where the other markets story could have gone (2026-11-23).
-      const elsewhere = chosen.filter((s) => !arabWorld(s.regions) && !balanced.has(s) && !waited.has(s)).sort((x, y) => x.importance - y.importance)[0];
+      const elsewhere = chosen.length < runLimit ? null : givesWay(chosen, pick, (s) => !arabWorld(s.regions) && !balanced.has(s) && !waited.has(s));
       if (chosen.length < runLimit) chosen.push(pick);
-      else if (elsewhere && elsewhere.importance <= pick.importance + 1) {
+      else if (elsewhere) {
         chosen.splice(chosen.indexOf(elsewhere), 1, pick);
         log(`region balance: "${elsewhere.headlineHint}" (${elsewhere.importance}) gives way`);
       }

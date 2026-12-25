@@ -32,7 +32,7 @@
  * Simulated with GitHub's delay at 4, 9 and 12 hours (the session's sim2.mjs): 4.05 news rounds a day, as many as the
  * old line and the fill-in gave (4.1 measured), the longest daytime wait 5.5 hours against 7 measured, every piece on
  * every day it is due, 1 to 2.5 hours after its time.
- * Writes `start=1|0`, `mode` and `reason` to $GITHUB_OUTPUT and one line to the step summary. A check that cannot be
+ * Writes `start=1|0`, `mode`, `limit` (the stories a news round may write) and `reason` to $GITHUB_OUTPUT and one line to the step summary. A check that cannot be
  * made starts nothing and fails the run, so it shows. `--check-only` (or CHECK_ONLY=true) also proves that the
  * workflow's token may start a run, without starting one. `--at=<ISO time>` and `--offline` (no GitHub) are for trying
  * it by hand. scripts/news-clock-selftest.mjs holds the rules, the workflows and the pause.
@@ -81,6 +81,21 @@ export function gapAt(at, gap = GAP) {
   return hour >= DAY_HOURS[0] && hour < DAY_HOURS[1] ? gap.day : gap.night;
 }
 
+/** The most stories one round writes: newsroom.yml's own default, and what 35 minutes hold. */
+export const ROUND_MOST = 4;
+/**
+ * The stories a round may write, `since` hours after the last round that wrote any: its share of the day's `cap`, one to
+ * four. At the launch pace a round of four every 2.5 hours spent the day's 15 by early afternoon and the site then stood
+ * still: 18 hours without a story on 24-25 December 2026 (runs of 0 stories, the cap full). Simulated with decide() over
+ * 800 made-up days (the session's pacesim4.mjs): four a round, 13.2 stories a day with a usual longest wait of 12 hours;
+ * the share, 13.2 and 7.8, in 5.3 rounds that write in place of 3.6. Counted from the last round of any kind, a round that
+ * wrote nothing lost its share for good (one empty in five: 11.4 stories a day in place of 12.1). At the standard pace, 4.5
+ * hours and a cap of 20, the share is four: nothing changes. A round started by hand keeps the number chosen for it.
+ */
+export function roundShare(since, cap) {
+  return Number.isFinite(since) ? Math.max(1, Math.min(ROUND_MOST, Math.ceil((cap * since) / 24))) : ROUND_MOST;
+}
+
 /** The mode a newsroom run's name carries ("Newsroom: explainer", newsroom.yml `run-name`), or null for an older run. */
 export const runMode = (title) => String(title ?? "").match(/^Newsroom: ([a-z-]+)$/)?.[1] ?? null;
 
@@ -101,6 +116,13 @@ export function lastStart(mode, { runs = [], reports = [] } = {}) {
     if (named === mode || (named === null && mode === "news" && r.actor === CLOCK_ACTOR)) seen(Date.parse(r.created_at));
   }
   return last;
+}
+
+/** The same history without the news rounds whose report says they published nothing; a round with no report may have. */
+export function withoutEmpty({ runs = [], reports = [] }) {
+  const empty = reports.filter((r) => r?.mode === "news" && r.published === 0);
+  const ids = new Set(empty.map((r) => String(r.run)));
+  return { runs: runs.filter((r) => !ids.has(String(r.id))), reports: reports.filter((r) => !empty.includes(r)) };
 }
 
 /** A piece's time whose window holds `now` (today's or yesterday's, on a day it runs), or null. */
@@ -129,10 +151,11 @@ export function duePieces(now, history) {
 }
 
 /**
- * Which run starts at `now` (ms): { start, mode, reason }. `runs` are the newsroom's on GitHub, `reports` pipeline/runs,
- * `gap` the hours kept between news rounds (the pace's by day).
+ * Which run starts at `now` (ms): { start, mode, reason }, and for a news round its `limit` (roundShare()). `runs` are the
+ * newsroom's on GitHub, `reports` pipeline/runs, `gap` the hours kept between news rounds (the pace's by day), `cap` the
+ * pace's stories in 24 hours.
  */
-export function decide({ now, runs = [], reports = [], gap: gaps = GAP }) {
+export function decide({ now, runs = [], reports = [], gap: gaps = GAP, cap = PACES.standard.dailyCap }) {
   const busy = runs.find((r) => r.status !== "completed");
   if (busy) return { start: false, mode: null, reason: `newsroom run ${busy.id} is ${String(busy.status).replace("_", " ")}` };
   const history = withoutRefused({ runs, reports });
@@ -144,19 +167,20 @@ export function decide({ now, runs = [], reports = [], gap: gaps = GAP }) {
   const gap = gapAt(now, gaps);
   const since = last === null ? Infinity : (now - last) / H;
   if (since >= gap) {
-    return { start: true, mode: "news", reason: `${clock(now)} UTC; the last news round started ${last === null ? "before any record" : `at ${clock(last)} UTC, ${since.toFixed(1)} hours ago`}` };
+    const wrote = lastStart("news", withoutEmpty(history));
+    return { start: true, mode: "news", limit: roundShare(wrote === null ? Infinity : (now - wrote) / H, cap), reason: `${clock(now)} UTC; the last news round started ${last === null ? "before any record" : `at ${clock(last)} UTC, ${since.toFixed(1)} hours ago`}` };
   }
   if (pieces.length) return piece(pieces[0], "not started since");
   return { start: false, mode: null, reason: `the last news round started at ${clock(last)} UTC, ${since.toFixed(1)} hours ago, under the ${gap} hours kept ${gap === gaps.day ? "by day" : "at night"}; no piece is due` };
 }
 
-/** The run reports the newsroom commits (it keeps the newest 24 of every mode): { mode, startedAt, run, llm }. */
+/** The run reports the newsroom commits (it keeps the newest 24 of every mode): { mode, startedAt, run, llm, published }. */
 export function readReports(dir = path.join("pipeline", "runs")) {
   const out = [];
   for (const f of readdirSync(dir).filter((f) => /^\d{4}-.*\.json$/.test(f))) {
     try {
       const report = JSON.parse(readFileSync(path.join(dir, f), "utf8"));
-      if (report?.mode && report.startedAt) out.push({ mode: report.mode, startedAt: report.startedAt, run: report.run ?? null, llm: report.llm ?? null });
+      if (report?.mode && report.startedAt) out.push({ mode: report.mode, startedAt: report.startedAt, run: report.run ?? null, llm: report.llm ?? null, published: report.published ?? null });
     } catch {
       /* a damaged report says nothing about when a run began */
     }
@@ -192,11 +216,12 @@ function main() {
   const offline = process.argv.includes("--offline");
   const checkOnly = process.argv.includes("--check-only") || process.env.CHECK_ONLY === "true";
   const gh = (args) => execFileSync("gh", args, { encoding: "utf8" });
-  const finish = (start, mode, reason) => {
-    console.log(`${start ? `${checkOnly ? "would start" : "start"} ${mode === "news" ? "a news round" : mode}` : "no round"}: ${reason}`);
-    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `start=${start ? 1 : 0}\nmode=${start ? mode : ""}\nreason=${reason}\n`);
+  const finish = (start, mode, reason, limit = ROUND_MOST) => {
+    const round = `a news round of up to ${limit}`;
+    console.log(`${start ? `${checkOnly ? "would start" : "start"} ${mode === "news" ? round : mode}` : "no round"}: ${reason}`);
+    if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `start=${start ? 1 : 0}\nmode=${start ? mode : ""}\nlimit=${limit}\nreason=${reason}\n`);
     if (process.env.GITHUB_STEP_SUMMARY) {
-      const verdict = start ? `${checkOnly ? "Would start" : "Started"} ${mode === "news" ? "a news round" : mode}${checkOnly ? " (check only)" : ""}` : "No round";
+      const verdict = start ? `${checkOnly ? "Would start" : "Started"} ${mode === "news" ? round : mode}${checkOnly ? " (check only)" : ""}` : "No round";
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${verdict}: ${reason}\n`);
     }
   };
@@ -205,8 +230,9 @@ function main() {
     const runs = offline
       ? []
       : JSON.parse(gh(["api", `repos/${REPO}/actions/workflows/newsroom.yml/runs?per_page=40`, "--jq", "[.workflow_runs[] | {id, status, conclusion, event, created_at, actor: .triggering_actor.login, title: .display_title}]"]));
-    const verdict = decide({ now, runs, reports: readReports(), gap: { ...GAP, day: readPace().gapDay } });
-    finish(verdict.start, verdict.mode, verdict.reason);
+    const pace = readPace();
+    const verdict = decide({ now, runs, reports: readReports(), gap: { ...GAP, day: pace.gapDay }, cap: pace.dailyCap });
+    finish(verdict.start, verdict.mode, verdict.reason, verdict.limit);
     if (checkOnly && !offline) {
       // Enabling a workflow that is already enabled changes nothing, and needs the same `actions: write` that starting a
       // run needs, so it proves the token without starting a round.

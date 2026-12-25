@@ -711,9 +711,14 @@ export function sameBasis(worked, prose) {
   return [...new Set(rates)].map((value) => normalizeWorked({ title: "-", formula: "-", op: worked.op, terms: [{ label: "-", value, unit: "%" }], result: { label: "-" } })?.result.value).filter((v) => Number.isFinite(v));
 }
 
+/**
+ * An example the text says it invents, by name: «ولنفترض أن…»، «في مثالنا»، «في هذا المثال», or a sentence that opens on
+ * «على افتراض أن…» with a figure of its own («وعلى افتراض أن الأسرة تنفق 1000 جنيه…»). A bare «لو» is any condition, «على سبيل
+ * المثال» and «المثال الأبرز تركيا» name cases of the news, and «على افتراض…» further on is what a forecast rests on (all 8
+ * of the archive's; with it here an analysis's conditions were left out of choppedProse()'s count until 2026-12-25).
+ */
+export const NAMED_EXAMPLE = /(?<![\p{L}\p{M}])(?:[وفب]?(?:لنفترض|نفترض|افترضنا?|مثالنا)|[وف]?في\s+(?:هذا\s+)?المثال|المثال\s+(?:نفسه|السابق))(?![\p{L}\p{M}])|(?:^|[.؟!]\s+)[وف]?(?:بافتراض|على\s+افتراض)\s+أن(?![\p{M}])[^.؟!]{0,80}\d/u;
 /** An explainer's sentence that works through a hypothesis («لو…»، «بافتراض…»): the text's own illustrations. */
-/** An example the text says it invents, by name: «ولنفترض أن…»، «في مثالنا». A bare «لو» is any condition, and «على سبيل المثال» names a case of the news. */
-export const NAMED_EXAMPLE = /(?<![\p{L}\p{M}])(?<!سبيل )[وفب]?(?:لنفترض|نفترض|افترضنا?|افتراض|مثالنا|المثال)(?![\p{L}\p{M}])/u;
 export const HYPOTHESIS = /(?<![\p{L}\p{M}])(?:و|ف)?(?:لو|لنفترض|نفترض|افترض|افترضنا|بافتراض|على افتراض|فلنفترض)(?![\p{L}\p{M}])/u;
 
 /**

@@ -46,6 +46,11 @@ function asArray(value) {
   return Array.isArray(value) ? value : [value];
 }
 
+/**
+ * The Italian months an English reader does not know («ven, 25 dic 2026 06:30:00 GMT»). Sky TG24's feed was added in
+ * November, whose name is one in both, and lost every item from 1 December: 100 of 100 undated (2026-12-25).
+ */
+const IT_MONTHS = { gen: "Jan", mag: "May", giu: "Jun", lug: "Jul", ago: "Aug", set: "Sep", ott: "Oct", dic: "Dec" };
 const AR_MONTHS = { يناير: 1, فبراير: 2, مارس: 3, أبريل: 4, ابريل: 4, إبريل: 4, مايو: 5, يونيو: 6, يوليو: 7, أغسطس: 8, اغسطس: 8, سبتمبر: 9, أكتوبر: 10, اكتوبر: 10, نوفمبر: 11, ديسمبر: 12 };
 
 /**
@@ -65,13 +70,15 @@ export function zonedDate(value, zone = "+00:00") {
 const isoDate = (value, zone) => safeIsoDate(value ? zonedDate(value, zone) : value);
 
 /**
- * A feed date, in the standard forms or in Arabic as اليوم السابع writes it («الخميس، 24 سبتمبر 2026 12:00 ص»),
+ * A feed date, in the standard forms, in Italian, or in Arabic as اليوم السابع writes it («الخميس، 24 سبتمبر 2026 12:00 ص»),
  * read at +03:00 (the Gulf, and Cairo in summer); an hour either way does not move an item across the 36-hour
  * freshness line. Undated items are dropped by the reader, so a date it cannot read costs the whole feed.
  */
 function feedDate(value, zone) {
   const standard = isoDate(value, zone);
   if (standard || !value) return standard;
+  const it = String(value).match(/^(?:\p{L}{3,9},?\s+)?(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4}\b.*)$/iu);
+  if (it && IT_MONTHS[it[2].toLowerCase()]) return isoDate(`${it[1]} ${IT_MONTHS[it[2].toLowerCase()]} ${it[3]}`, zone);
   const m = String(value).match(/(\d{1,2})\s+([^\s\d،,]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2})\s*([صم])?)?/);
   const month = m && AR_MONTHS[m[2]];
   if (!month) return null;

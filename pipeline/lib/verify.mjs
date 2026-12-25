@@ -36,7 +36,7 @@ export function mendAddsTextSum(before, after) {
 }
 
 /** «…» after a verb of saying, within a few words: «وقال إن «…»»، «وصف القرار بأنه «…»»، «قائلاً: «…»». */
-const SPEECH_QUOTE = /(?<![؀-ۿ])[وف]?(?:قال|قالت|يقول|تقول|أضاف|أضافت|أكد|أكدت|ذكر|ذكرت|كتب|كتبت|تابع|تابعت|أوضح|أوضحت|وصف|وصفت|اعتبر|اعتبرت|صرح|صرّح|صرحت|صرّحت|شدد|شدّد|شددت|شدّدت|حذر|حذّر|حذرت|حذّرت|قائلا|قائلاً|قائلة|بقوله|بقولها)(?![؀-ۿ])[^«».؟!\n]{0,40}?«([^«»\n]{20,})»/g;
+const SPEECH_QUOTE = /(?<![\u0620-\u065F\u0670-\u06D3])[وف]?(?:قال|قالت|يقول|تقول|أضاف|أضافت|أكد|أكدت|ذكر|ذكرت|كتب|كتبت|تابع|تابعت|أوضح|أوضحت|وصف|وصفت|اعتبر|اعتبرت|صرح|صرّح|صرحت|صرّحت|شدد|شدّد|شددت|شدّدت|حذر|حذّر|حذرت|حذّرت|قائلا|قائلاً|قائلة|بقوله|بقولها)(?![\u0620-\u065F\u0670-\u06D3])[^«».؟!\n]{0,40}?«([^«»\n]{20,})»/g;
 
 /** The three sections of the week's review, matched loosely against its "## " subheads. */
 const WEEKLY_SECTIONS = [
@@ -139,7 +139,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   if (analysis) {
     // No fixed sections since 2026-10-23: all 12 analyses had carried the same four, the template removed from the
     // explainers that day; style.mjs now sends those labels back.
-    if (words < 500) issues.push(`التحليل قصير جداً (${words} كلمة)؛ يجب ألا يقل عن 600 كلمة. طوّر الحجة من المواد المرفقة دون اختراع أرقام.`);
+    if (words < 500) issues.push(`التحليل قصير جداً (${words} كلمة)؛ يجب ألا يقل عن 500 كلمة. طوّر الحجة من المواد المرفقة دون اختراع أرقام.`);
     else if (words > 1000) warnings.push(`long analysis: ${words} words`);
   } else if (feature) {
     if (words < 950) issues.push(`«في العمق» قصير جداً (${words} كلمة)؛ يجب ألا يقل عن 1200 كلمة. وسّع كل قسم بما في قصص الملف دون اختراع أرقام.`);
@@ -332,9 +332,18 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
     // A reading (analysis, week, في العمق…) is compared with the news too: its headline says the argument or the
     // question it answers, never the news it reads. On 2026-09-24 an analysis ran as «المركزي المصري يثبّت الفائدة عند
     // 19% للاجتماع الخامس على التوالي», an hour after the news story «…عند 19% و20% للمرة الخامسة على التوالي».
+    // An explainer's is the week's fact and then the reader's question («… يتفق على شراء حصة في «دبي الإسلامي» بلا نقد، فمن
+    // يدفع الثمن؟»), which its own brief asks for and keepTitle() holds: on 2026-12-24 that one shared half its words with the
+    // news of the deal, no hand could reword it, and the piece was thrown away after its revision (3 published ones would
+    // have been). It must ask something the news did not say: a question word the news lacks («… فلماذا؟»، «… فمن الخاسر؟»), or
+    // after «هل» a word of its own («… فهل يكفي ذلك؟»), or any two; the news with a question mark after it, or «هل» before it, is the news.
+    const why = /(?<![\p{L}\p{M}])(?:[وف]?(?:ب|ل|إلى\s+)?(?:لماذا|كيف|ماذا|كم|أين|متى|لمن|ممن)|[وف]ما|[وف]من|ما\s+الذي|من\s+الذي)(?![\p{L}\p{M}])|(?:^|[،:]\s*)(?:من\s+[يت]|ما\s+ال|أي\s)/u;
+    // «هل رفعت اليابان…؟» over «اليابان ترفع…» asks nothing of its own: a verb's other tense is no new word.
+    const verb = (w) => w.replace(/^[يتسن]+(?=.{3})/, "").replace(/(?:ت|وا|ا)$/, "").replace(/[اويأإآىئؤء]/g, "");
+    const asks = (t, theirs) => explainer && /[؟?]\s*$/.test(titleNorm) && ((why.test(titleNorm) && !why.test(t)) || [...mine].filter((w) => !theirs.has(w) && ![...theirs].some((x) => verb(x) === verb(w)) && !/^(?:[وف]?(?:ذلك|هذا|هذه)|بنك)$/.test(w)).length >= (/(?<![\p{L}\p{M}])[وف]?هل(?![\p{L}\p{M}])/u.test(titleNorm) ? 1 : 2));
     for (const t of newsTitles) {
       const theirs = titleWords(t);
-      if (theirs.size < 4) continue;
+      if (theirs.size < 4 || asks(t, theirs)) continue;
       let shared = 0;
       for (const w of mine) if (theirs.has(w)) shared += 1;
       if (shared / (mine.size + theirs.size - shared) >= 0.5) {
@@ -661,6 +670,96 @@ function movesTold(text, levels, rates) {
   }));
 }
 
+/** The words of a move, as a verb or a noun («نمت»، «زيادة»، «رفعت»، «هوت»، «بفارق»); a deficit or a debt is a thing a rate may be of. */
+const MOVE_NOUN = "(?:زيادة|زيادات|ارتفاع|نمو|انخفاض|تراجع|هبوط|صعود|قفزة|خسارة|خسائر|مكسب|مكاسب|فارق|رفع|خفض|انكماش|توسع|تخفيض|طفرة|وثبة|انهيار|تقلص|تقليص|ازدياد|تحسن|تحسّن|تعافي|انتعاش|تسارع)";
+const MOVE = `(?:[وف]?(?:قد\\s+)?(?:(?:ارتفع|انخفض|تراجع|هبط|نزل|خسر|زاد|قفز|صعد|انكمش|تقلص|تقلّص|قلص|قلّص|وسع|وسّع|ربح|كسب|فقد|تضاعف|رفع|خفض|خفّض|أضاف|اقتطع|استعاد|تبخر|تبخّر|توسع|ازداد|هوا?|تهاو|تدن|تنام|تخل|نم|تحسن|تحسّن|تعاف|انتعش|تسارع|تعزز|تعزّز|تآكل|تقدم|تقدّم|كبر|ضاق|تزايد|تضخم|تضخّم)(?:ت|وا|تا|ا|ى|ي|ه|ها)?|نما|محا|محت|زدت?|[يت](?:رتفع|نخفض|تراجع|هبط|نزل|خسر|زيد|قفز|صعد|نمو|نكمش|تقلص|تقلّص|فقد|رفع|خفض|زداد|هوي|محو))|[وفبل]{0,2}(?:ال)?${MOVE_NOUN}(?:اً|ًا|ا|ه|ها|هم)?|(?:مرتفع|منخفض|متراجع|صاعد|هابط|نازل|خاسر|رابح)(?:اً|ًا|ا|ة|ةً))`;
+const MOVES = new RegExp(`(?<![\\p{L}\\p{M}])${MOVE}(?![\\p{L}\\p{M}])`, "gu");
+/** A percentage said to be a share or a charge, a word from it at most («ليعادل 90%»، «وفائدته السنوية 6%»، «تمثل 35%»). */
+const A_SHARE = /(?<![\p{L}\p{M}])(?:[وفل]?[يت](?:عادل|شكل|شكّل|مثل|مثّل|ساوي|ملك|متلك|ستحوذ)|[وف]?(?:شكلت?|شكّلت?|مثلت?|مثّلت?|عادلت?|ملكت?|استحوذت?)|[وب]?(?:فائدت|كلفت|تكلفت|حصت|ضريبت|عمولت|نصيب)(?:ه|ها|هم)|[وب](?:فائدة|عائد|كوبون|ضريبة|عمولة|رسوم|رسم|هامش|حصة))(?:\s+[\p{L}\p{M}]+)?\s*$/u;
+/** A move that is a thing in the sentence: «الضريبة على المكاسب»، «نصيب الغذاء من الزيادة»، «مشاريع رفع الإنتاج»، «زيادة رأس المال». */
+const MOVE_AS_THING = new RegExp(`(?<![\\p{L}\\p{M}])(?:(?:على|من)\\s+(?:هذ[ها]\\s+)?ال${MOVE_NOUN}|(?:مشروع|مشاريع|خطة|خطط|برنامج|برامج|صندوق)\\s+(?:ال)?${MOVE_NOUN}|(?:ال)?(?:زيادة|رفع|خفض)\\s+رأس\\s+(?:ال)?مال\\p{L}*)(?![\\p{L}\\p{M}])`, "gu");
+/** The words that may stand between a figure and what is said of it («بنسبة نحو 7%»، «نسبتها 7%»، «بما يصل إلى 7%»). */
+const ABOUT = /(?<![\p{L}\p{M}])[وف]?(?:نحو|حوالي|قرابة|زهاء|ما\s+يقارب|ما\s+يعادل|(?:أكثر|أقل)\s+من|ب?(?:نسبة|معدل|واقع|ما\s+نسبته)|(?:نسبت|معدل|مقدار|قدر)(?:ه|ها)|(?:بما\s+)?(?:[يت]صل|وصلت?)\s+إلى|بـ?)\s*$/u;
+const bared = (text, of = ABOUT) => {
+  let t = text;
+  for (let was = null; was !== t; ) [was, t] = [t, t.replace(of, "")];
+  return t;
+};
+/** The same before an amount, whose «إلى» is what tells that the move reached it. */
+const ABOUT_AMOUNT = /(?<![\p{L}\p{M}])(?:نحو|حوالي|قرابة|زهاء|ما\s+يقارب|(?:أكثر|أقل)\s+من|مستوى)\s*$/u;
+const PAST = "(?:ال)?(?:عام|سنة|شهر|ربع|فترة|أسبوع|جلسة|إغلاق|مستوى|مستوا[\\p{L}]*|نظير[\\p{L}]*)(?![\\p{L}\\p{M}])";
+/** What an amount after a percentage is when the move led to it: «لتبلغ»، «وبلغت بذلك»، «وصارت قيمتها»، «وهو ما أوصلها إلى». Never «في سوق بلغ حجمه» or «ووصلت الصادرات إلى». */
+const CAME_TO = /(?<![\p{L}\p{M}])(?:[فل][يت]?(?:بلغ|صل|سجل|سجّل|صبح|ستقر|ساوي|تجاوز)ت?|و(?:بلغ|سجل|سجّل)ت?|[وف](?:وصل|صار|بات|أصبح|استقر|أغلق|تجاوز)ت?|(?:حتى|إذ)\s+(?:بلغ|وصل|سجل|سجّل|تجاوز)ت?|مسجّ?ل(?:اً|ًا|ة|ةً)|[\p{L}\p{M}]{3,}(?:ه|ها)\s+إلى)(?:\s+(?:إلى|عند|على|[يت]ساوي|ما\s+(?:دون|فوق)|بذلك|مستوى|(?:قيمت|حجم|سعر|عدد|كلفت|عائدات|إيرادات|مجموع|إجمالي)(?:ه|ها|هم)(?:\s+ال[\p{L}\p{M}]+ية)?))*\s*$/u;
+/** What before a percentage makes the amount before it one the move led to: «بعد أن نمت 7%»، «، بزيادة بلغت 7%»، «، مرتفعاً 7%». */
+const HAD_COME = new RegExp(`(?<![\\p{L}\\p{M}])(?:بعدما|بعد\\s+أن|(?:بعد|عقب|إثر)\\s+(?:ال)?${MOVE_NOUN}|ب${MOVE_NOUN}|بعد\\s+${MOVE_NOUN}(?:ه|ها)|(?:مرتفع|منخفض|متراجع|صاعد|هابط)(?:اً|ًا|ا|ة|ةً))(?![\\p{L}\\p{M}])[^\\d.؛،]{0,45}$`, "u");
+/** A percentage set against a time gone by: «7% عن العام السابق»، «7% مما كانت عليه»، «على أساس سنوي»; and before it, «أعلى من العام الماضي بنسبة 7%». */
+const AGAINST = new RegExp(`^\\s*(?:(?:عن|من|على|مقابل|مقارنة|قياساً|بالمقارنة)\\s+(?!(?:هذا|هذه|ذلك|تلك)\\s)[^\\d.؛،]{0,25}?(?:ب|مع\\s+)?${PAST}|مما\\s+كانت?|على\\s+أساس\\s)`, "u");
+const ABOVE = new RegExp(`(?<![\\p{L}\\p{M}])[وف]?(?:(?:أعلى|أقل|أكثر|أدنى|أكبر|أصغر)\\s+من|فوق|دون|تحت|متجاوز[\\p{L}\\p{M}]*|[يت]?تجاوزت?|[يت]?فوق)\\s+(?:[\\p{L}\\p{M}]+\\s+)?${PAST}[^\\d.؛،]{0,30}$`, "u");
+/** A move from the amount and not to it: «كان السعر 48»، «ثم ارتفع»، «لكنه هبط»، «منذ ذلك الحين»; supposed, decided or to come. */
+const FROM_IT = /(?<![\p{L}\p{M}])(?:ثم(?!\s+إن)|لكن[\p{L}]*|قبل\s+أن(?!\s+[يت]علن)|[وف]?منذ\s+(?:ذلك|تلك))(?![\p{L}\p{M}])/u;
+const NOT_YET = /(?<![\p{L}\p{M}])[وف]?(?:لو|إذا|كل|أي|قد\s+[يت][\p{L}\p{M}]+|[يت]مكن|س[يت][\p{L}\p{M}]+|(?:من\s+)?المتوقع|المقرر|المنتظر|[يت]?(?:توقع|خطط|عتزم|قترح|ستهدف|نوي|سعى|طالب|ريد|درس|بحث)(?:ت|ون)?|(?:تعهد|وعد|أعلن|طلب|قرر|اقترح)(?:ت|وا)?)(?![\p{L}\p{M}])/u;
+/** …unless the move is another thing's: «وتحتاج بعد ارتفاع الأسعار 7%»، «وتعهدت بخفض الدعم 15%». */
+const hadCome = (gap) => {
+  const told = bared(gap).match(HAD_COME)?.[0];
+  return !!told && !/(?<![\p{L}\p{M}])ال[\p{L}\p{M}]/u.test(told.replace(/(?<![\p{L}\p{M}])(?:في|خلال|منذ|على|عن|من|قبل)\s+[\p{L}\p{M}\d]+(?:\s+ال[\p{L}\p{M}]+)?/gu, " ").replace(/^بعد\s+ال/u, " "));
+};
+/** The clause a percentage stands in, up to it, and whether it tells a move. */
+function clauseOf(text, rate) {
+  const sentence = text.slice(Math.max(0, rate.at - 240), rate.at).split(/[.؟!؛](?=\s)|\n/).at(-1);
+  // Neither a bracket nor «بحسب بيانات البورصة،» between a verb and its percentage is a clause of its own.
+  const said = bared(sentence.replace(/\([^()]*\)/g, " ").replace(/،\s*(?:بحسب|وفق|وفقاً\s+ل|حسب)[^،]*،/gu, " "));
+  // «أي 7%» says the move before it over again.
+  const last = said.split(/[،:]/).at(-1).replace(/^\s*[وف]?(?:أي|أو|بما\s+يعادل|ما\s+يعادل)(?![\p{L}\p{M}])/u, "");
+  const own = (last.trim() ? last : said).replace(MOVE_AS_THING, " ");
+  // «تراجع نصيبها إلى 20% من سوق…»: a percentage told as a level reached is a share.
+  const moved = [...own.matchAll(MOVES)].length > 0 && !A_SHARE.test(own) && !/(?<![\p{L}\p{M}])(?:إلى|عند|لتبلغ|ليبلغ)\s*$/u.test(own);
+  return { own, moved };
+}
+/** «5% من 40 مليوناً»، «بفائدة 5% على قرض…»: said to be taken of something, and no move. */
+const takenFrom = (text, rate) => {
+  const { own, moved } = clauseOf(text, rate);
+  return !moved && (A_SHARE.test(own) || /(?<![\p{L}\p{M}])[وف]?(?:نصيب|حصة|وزن)\s/u.test(own) || new RegExp(`^\\s*(?:من|على)(?!\\s+أساس|\\s+${PAST})`, "u").test(text.slice(rate.end)));
+};
+/**
+ * Whether the text tells an amount as the level a move led to, so that the move's percentage is none of it: revenue of 140
+ * billion after a rise of 7% gained 9.2, never 9.8. movesTold() knew few of its wordings and let 25 of the archive's 57 moves
+ * told with both levels take a wrong sum (2026-12-25). It refuses what it refused; this adds the wordings that can mean
+ * nothing else, and everything in doubt stands: the critic reads it, and a refused sum takes the piece's answer with it.
+ * Four versions before it asked the text to prove the sum fair, or listed what is fair, and each refused sound sums the code
+ * before it took (a share, a charge, a move to come): three reviews in a day found them.
+ */
+function cameTo(text, rate, whole) {
+  const { own, moved } = clauseOf(text, rate);
+  if (whole.at > rate.end) {
+    // An amount in brackets is the one before it in another currency («إلى 195.8 مليون ريال (52.21 مليون دولار)»).
+    const between = bared(text.slice(rate.end, whole.at).replace(/\d[\d.,]*\s[^\d()]{0,30}\(\s*$/u, ""), ABOUT_AMOUNT);
+    // «12.9%، من 7.75 دولار إلى 8.75 دولار»، «21.7% خلال 2025 إلى 238.2 مليار»: from one level, or over a time, to the other.
+    const path = between.replace(/(?:من|في|خلال|عام|سنة)\s+(?:عام\s+)?20\d\d(?!\d)/gu, " ").replace(/^\s*،?\s*من\s+(?:نحو\s+)?\d[\d,]*(?:\.\d+)?\s/u, " ");
+    if (moved && path !== between && /^[^\d.؛،]{0,45}\sإلى\s*$/u.test(path) && !/^\s*على\s/.test(path)) return true;
+    // «تضيف الضريبة 14% إلى 250 جنيهاً» is a charge put on a price.
+    if (/(?<![\p{L}\p{M}])[وف]?[يت]ضيف\s[^\d]*(?:ضريبة|رسم|رسوم|عمولة)/u.test(own)) return false;
+    // «7% إلى 140 مليار» is a move and its level, whatever its verb.
+    if (/^(?!\s*(?:من|على)\s)\s*(?:[^\d.؛،]{0,30}\s)?إلى\s*$/u.test(between)) return true;
+    // So is «رفعت الإنفاق 7% على مشاريع الطرق إلى 140 مليار» and «خسرت …، أي 3.5%، إلى 3996»; not «7% من شركة وصلت قيمتها إلى».
+    if (moved && /^\s*(?:[\p{L}\p{M}]*،\s*|(?:من|على)\s[^\d.؛،]{0,45}\s)إلى\s*$/u.test(between) && !/(?<![\p{L}\p{M}])[وف]?[يت]?(?:بلغ|وصل|صل)ت?(?![\p{L}\p{M}])/u.test(between)) return true;
+    // «10% على واردات بلغت قيمتها 440»، «5% من سوق…»: a charge or a share, unless it is «7% من قيمتها» or «من العام الماضي».
+    if (!moved || new RegExp(`^\\s*(?:من|على)\\s+(?!أساس\\s|قيمت|سعر|حجم|وزن|${PAST})`, "u").test(between)) return false;
+    return CAME_TO.test(between);
+  }
+  const gap = text.slice(whole.end, rate.at);
+  // «تراجع من 31600 إلى 28900 ليرة، أي بنسبة 8.5%»: the move's own percentage, unless it is «35% منها»، a share.
+  if (/^\s*،?\s*(?:أي\s*)?$/u.test(bared(gap)) && /\sإلى\s*$/u.test(bared(text.slice(0, whole.at), ABOUT_AMOUNT)) && [...text.slice(Math.max(0, whole.at - 60), whole.at).split(/[،؛]/).at(-1).matchAll(MOVES)].length && !/^\s*من/u.test(text.slice(rate.end))) return true;
+  if (/^[^\d.؛،]{0,30}\(\s*(?:[+−–-]\s*)?$/u.test(gap) && /^\s*%?\s*\)/u.test(text.slice(rate.end)) && /[+−–-]/.test(text.slice(rate.at - 2, rate.at + 1))) return true;
+  if (hadCome(gap)) return true;
+  if (FROM_IT.test(gap) || NOT_YET.test(own) || /(?<![\p{L}\p{M}])[وف]?كانت?(?![\p{L}\p{M}])[^\d.؛]{0,60}$/u.test(text.slice(0, whole.at))) return false;
+  // «بلغت صادرات 2024 نحو 48 ملياراً، وانخفضت في 2025 بنسبة 12% عن العام السابق»: the amount is the year before's.
+  const years = (t) => t.match(/(?<!\d)20\d\d(?!\d)/g) ?? [];
+  const before = years(text.slice(Math.max(0, whole.at - 80), whole.at).split(/[.؟!؛](?=\s)|\n/).at(-1) + gap.split("،")[0]);
+  if (before.length && years(own).some((y) => !before.includes(y))) return false;
+  const compared = moved || /(?<![\p{L}\p{M}])[وف]?(?:أعلى|أقل|أكثر|أدنى|أكبر|أصغر)\s*$/u.test(own);
+  return (compared && AGAINST.test(text.slice(rate.end))) || ABOVE.test(own);
+}
+
 /**
  * The figures an analysis works out itself, as text: the distance between two of the stories' figures of one kind (two rates,
  * two sums in one currency, two amounts of oil), that distance as a percentage of either, or one as a share or a multiple of
@@ -701,12 +800,20 @@ export function derivedFigures(draft, sourceTexts) {
     const shareOf = (f) => carried.some((b) => [...stands].some((a) => a.family === "amount" && a.family === b.family && alike(a, b) && a.value > b.value && ((f.family === "rate" && near(f, (b.value / a.value) * 100)) || (f.family === "times" && near(f, a.value / b.value)))));
     // A percentage of an amount, or of another percentage in points: a rise of 7% on a spending of 132.6 thousand pounds is
     // 9.3 thousand, which the critic of a test piece on Egypt's inflation asked for twice while this check refused it; the
-    // last cut then took the answer out of the piece (2026-12-25). Its sentence prints one of the two, and never a move with
-    // the level it led to, whose percentage is of the level before.
-    const sentence = (g) => (plainFigures(paragraph).slice(0, g.at).match(/[.؟!](?=\s)/g) ?? []).length;
-    const partOf = (f) => ["amount", "points", "point"].includes(f.family) && f.raw.replace(/\D/g, "").replace(/^0+/, "").length > 1 && [...stands].some((rate) => rate.family === "rate" && rate.value < 100 && [...stands].some((whole) =>
-      whole !== rate && whole !== f && (f.family === "amount" ? whole.family === "amount" && whole.kind && whole.kind === f.kind : whole.family === "rate") &&
-      near(f, (whole.value * rate.value) / 100) && [whole, rate].some((g) => sentence(g) === sentence(f)) && !moves.some((m) => m.level === whole && m.rate === rate)));
+    // last cut then took the answer out of the piece (2026-12-25). Its sentence prints one of the two, one of the
+    // percentages is told as taken of something (takenOf()), and it is never a move with the level it led to, however often
+    // either is printed. A result of one digit has to come to it exactly, as a level before a move does: 5% of 40 million is
+    // 2 million, the writer's own brief says so, and the first version refused every one; and never of a move, which one digit
+    // meets by chance.
+    const plain = plainFigures(paragraph);
+    const sentence = (g) => (plain.slice(0, g.at).match(/[.؟!](?=\s)/g) ?? []).length;
+    const digitsOf = (f) => f.raw.replace(/\D/g, "").replace(/^0+/, "").length;
+    const partOf = (f) => ["amount", "points", "point"].includes(f.family) && [...stands].some((rate) => rate.family === "rate" && rate.value < 100 && [...stands].some((whole) => {
+      if (whole === rate || whole === f || (f.family === "amount" ? whole.family !== "amount" || !whole.kind || whole.kind !== f.kind : whole.family !== "rate")) return false;
+      const part = (whole.value * rate.value) / 100;
+      return (digitsOf(f) > 1 ? near(f, part) : Math.abs(part - f.value) <= 5e-4 * f.value && [...stands].some((r) => same(r, rate) && takenFrom(plain, r))) && [whole, rate].some((g) => sentence(g) === sentence(f)) &&
+        ![...stands].some((r) => same(r, rate) && [...stands].some((w) => same(w, whole) && w !== r && (moves.some((m) => m.level === w && m.rate === r) || cameTo(plain, r, w))));
+    }));
     const comesTo = (f) => before(f) || shareOf(f) || partOf(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
       if (b === f || a.family !== b.family || !alike(a, b)) return false;
       const apart = a.family === "rate" && (a.way * b.way < 0 || (a.way + b.way === -2 && a.way !== b.way));
@@ -943,7 +1050,7 @@ ${brief?.question_ar ? `THE QUESTION THIS ANALYSIS WAS COMMISSIONED TO ANSWER: $
 SCORING (apply exactly)
 ${full ? "For the synthesis box, distinguish reported premises from inference. Independently check why_basis against the numbered sources: these are the writer's assertions, not verified evidence. A bounded economic inference from supported premises is allowed even when no source states that conclusion. Invented premises, a faulty causal link or certainty beyond the evidence remain errors. An attributed recap or vague process attribution is a concrete editorial defect requiring revision." : ""}
 A real error is: a figure with a changed magnitude, direction, period, unit or actor; a reported claim, cause or consequence no source makes (subject to the synthesis distinction above); a wrong attribution; a quotation that is not verbatim from an Arabic source; a headline that says more than the sources. A faithful paraphrase, a synonym, a rounding the source's own headline makes (108 for 108.44), a large count rounded in thousands or millions with «نحو» (نحو 456 ألف for 455,758), a shorter attribution form, or the omission of a detail is NOT an error.
-Start from 10. Subtract 1 for each real error and 1 for each translationese fault (point 4)${full ? ", and 1 for each depth defect (point 3, DEPTH)" : ""}. A draft with no real error scores 8 or more whatever its style points${reads ? ", unless its reader would put it down: a piece whose \"reader\" answer is false is \"revise\" and scores 6 when it is accurate, less only for the real errors counted above" : ""}${full ? ", unless it has depth defects: a news draft with three or more scores at most 6" : ""}. Verdict: "publish" at 7 or more with no real error or unresolved concrete editorial defect${full ? " and no depth defect" : ""}${reads ? ", for a piece that holds its reader" : ""}; "revise" for one to three real errors, translationese, incomplete wording${full ? ", a depth defect" : ""} or disconnected construction; "reject" only for a fabricated key fact, a misrepresented story, or a draft that cannot be fixed from the sources.
+Start from 10. Subtract 1 for each real error and 1 for each translationese fault (point 4)${full ? ", and 1 for each depth defect (point 3, DEPTH)" : ""}. A draft with no real error scores 8 or more whatever its style points${reads ? ", unless its reader would put it down: a piece whose \"reader\" answer is false is \"revise\", and its score is the count above or 6, whichever is lower (two real errors leave 8, so it scores 6; five leave 5)" : ""}${full ? ", unless it has depth defects: a news draft with three or more scores at most 6" : ""}. Verdict: "publish" at 7 or more with no real error or unresolved concrete editorial defect${full ? " and no depth defect" : ""}${reads ? ", for a piece that holds its reader" : ""}; "revise" for one to three real errors, translationese, incomplete wording${full ? ", a depth defect" : ""} or disconnected construction; "reject" only for a fabricated key fact, a misrepresented story, or a draft that cannot be fixed from the sources.
 List at most six issues, the real errors first, each quoting the offending text and naming the source that contradicts it; include demonstrated Arabic or construction defects after the factual errors, without padding the list with stylistic preferences.
 
 Return JSON:
@@ -1088,23 +1195,26 @@ export function normalizeCritique(data, { news = false, reads = false, model } =
   if (readerIssues.length && verdict === "publish") verdict = "revise";
   // A piece its reader would put down goes back however accurate it is (2026-12-24: the critic had only ever taken points
   // off for errors, and gave 9 to a piece the owner could not read). The rule is the code's: six at most, never lost for it.
-  if (reads && data.reader?.holds === false) {
+  // Its last answer is read as it comes, so "false" in quotes is false and a list is its words (2026-12-25).
+  const said = (x) => (Array.isArray(x) ? x.join(" ") : typeof x === "object" ? "" : String(x ?? "")).trim();
+  const reader = reads && data.reader && typeof data.reader === "object" ? { holds: data.reader.holds === false || /^(?:false|no|لا)(?:$|\s*[^\p{L}\s])/iu.test(said(data.reader.holds)) ? false : data.reader.holds === true || /^(?:true|yes|نعم)(?:$|\s*[^\p{L}\s])/iu.test(said(data.reader.holds)) ? true : null, stops_at: said(data.reader.stops_at), why: said(data.reader.why), repair: said(data.reader.repair) } : null;
+  if (reader?.holds === false) {
     if (verdict === "publish") verdict = "revise";
     score = Math.min(score, 6);
-    readerIssues.push(`لا يشدّ القارئ: ${data.reader.stops_at?.trim() ? `يتوقف عند «${data.reader.stops_at.trim()}»؛ ` : ""}${[data.reader.why, data.reader.repair].map((x) => String(x ?? "").trim()).filter(Boolean).join(" ") || "اكتب المقطع الذي ينقطع عنده القارئ من جديد"}`.trim());
+    readerIssues.push(`لا يشدّ القارئ: ${reader.stops_at ? `يتوقف عند «${reader.stops_at}»؛ ` : ""}${[reader.why, reader.repair].filter(Boolean).join(" ") || "اكتب المقطع الذي ينقطع عنده القارئ من جديد"}`.trim());
   }
   // A repair the critic wrote beside "clear" is advice it thought too small to hold the story for, and it was dropped:
   // the headline «…مع امتداد بيع «وول ستريت»» went out with the critic's own «يُستحسن «مع امتداد موجة بيع…»» unread
   // (2026-11-22; 4 such repairs in the 34 stories whose reviews were kept, each a real wording point). It now rides with
   // the revision or mend the story gets anyway and never asks for one: the verdict is untouched.
   // The critic of an essay, an explainer or an analysis may say the same beside a reader who stays.
-  const advice = reads ? (data.reader?.holds === true && String(data.reader.repair ?? "").trim().length > 8 ? [String(data.reader.repair).trim()] : []) : news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "clear" && typeof observation.repair === "string" && observation.repair.trim().length > 8).map(([, observation]) => observation.repair.trim()) : [];
+  const advice = reads ? (reader?.holds === true && reader.repair.length > 8 ? [reader.repair] : []) : news ? Object.entries(data.reader_check).filter(([area, observation]) => ["scope", "context", "flow", "precision"].includes(area) && observation.status === "clear" && typeof observation.repair === "string" && observation.repair.trim().length > 8).map(([, observation]) => observation.repair.trim()) : [];
   return {
     verdict,
     score,
     issues: [...new Set([...(Array.isArray(data.issues) ? data.issues.map(String).filter(Boolean) : []), ...readerIssues, ...advice])].slice(0, 10),
     summary: String(data.summary ?? ""),
     model,
-    ...(news ? { readerCheck: data.reader_check } : reads && data.reader ? { reader: data.reader } : {}),
+    ...(news ? { readerCheck: data.reader_check } : reader && reader.holds !== null ? { reader } : {}),
   };
 }

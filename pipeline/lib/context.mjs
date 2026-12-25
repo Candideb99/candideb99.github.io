@@ -22,10 +22,10 @@ const NAMES = {
   brent: /برنت|\bBrent\b/i,
   wti: /غرب تكساس|الخام الأمريكي|\bWTI\b|West Texas/i,
   natgas: /الغاز الطبيعي|هنري هب|natural gas|Henry Hub/i,
-  gold: /(?<![؀-ۿ])(?:و|ف|ب|ل)?الذهب(?![؀-ۿ])|\bgold\b/i,
-  silver: /(?<![؀-ۿ])(?:و|ف|ب|ل)?الفضة(?![؀-ۿ])|\bsilver\b/i,
-  copper: /(?<![؀-ۿ])(?:و|ف|ب|ل)?النحاس(?![؀-ۿ])|\bcopper\b/i,
-  wheat: /(?<![؀-ۿ])(?:و|ف|ب|ل)?القمح(?![؀-ۿ])|\bwheat\b/i,
+  gold: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?الذهب(?![\u0620-\u065F\u0670-\u06D3])|\bgold\b/i,
+  silver: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?الفضة(?![\u0620-\u065F\u0670-\u06D3])|\bsilver\b/i,
+  copper: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?النحاس(?![\u0620-\u065F\u0670-\u06D3])|\bcopper\b/i,
+  wheat: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?القمح(?![\u0620-\u065F\u0670-\u06D3])|\bwheat\b/i,
   tasi: /تاسي|السوق السعودية|الأسهم السعودية|البورصة السعودية|\bTASI\b|Saudi (?:stocks|shares|bourse|index)/i,
   egx30: /البورصة المصرية|إيجي إكس|الأسهم المصرية|\bEGX ?30\b|Egyptian (?:stocks|shares|bourse|exchange)/i,
   // The index, never the rating agency: «ستاندرد آند بورز تثبّت تصنيف السعودية» is a rating, not a price.
@@ -39,8 +39,8 @@ const NAMES = {
   sse: /شنغهاي المركب|Shanghai Composite/i,
   usdegp: /الجنيه المصري|Egyptian pound/i,
   usdtry: /الليرة التركية|Turkish lira/i,
-  usdcny: /(?<![؀-ۿ])(?:و|ف|ب|ل)?اليوان(?![؀-ۿ])|\byuan\b|renminbi/i,
-  usdjpy: /(?<![؀-ۿ])(?:و|ف|ب|ل)?الين(?![؀-ۿ])|\byen\b/i,
+  usdcny: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?اليوان(?![\u0620-\u065F\u0670-\u06D3])|\byuan\b|renminbi/i,
+  usdjpy: /(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ف|ب|ل)?الين(?![\u0620-\u065F\u0670-\u06D3])|\byen\b/i,
   dxy: /مؤشر الدولار|dollar index/i,
   // The yield, not the bonds: «الإمارات ترفع حيازتها من سندات الخزانة» is a holding, not a price.
   us10y: /عائد(?:ات)? (?:سندات الخزانة|السندات الأمريكية)|Treasury yields?/i,
@@ -55,16 +55,16 @@ const MARKET_SECTIONS = new Set(["markets", "energy"]);
  * steps): Bloomberg and Reuters gave China's third-quarter growth with the yuan and the bond yield; ours had no market at
  * all. A forecast is not a release and fetches nothing.
  */
-const MACRO = /الناتج المحلي|الناتج الإجمالي|نمو الاقتصاد|النمو الاقتصادي|الاقتصاد [؀-ۿ]+ (?:ينمو|ينكمش|يتسارع|يتباطأ)|(?<![؀-ۿ])(?:و|ل|ب)?التضخم(?![؀-ۿ])|أسعار المستهلكين|البطالة|الوظائف|مبيعات التجزئة|الإنتاج الصناعي|مديري المشتريات|الميزان التجاري|الفائض التجاري|العجز التجاري/;
+const MACRO = /الناتج المحلي|الناتج الإجمالي|نمو الاقتصاد|النمو الاقتصادي|الاقتصاد [؀-ۿ]+ (?:ينمو|ينكمش|يتسارع|يتباطأ)|(?<![\u0620-\u065F\u0670-\u06D3])(?:و|ل|ب)?التضخم(?![\u0620-\u065F\u0670-\u06D3])|أسعار المستهلكين|البطالة|الوظائف|مبيعات التجزئة|الإنتاج الصناعي|مديري المشتريات|الميزان التجاري|الفائض التجاري|العجز التجاري/;
 // Rates fetch the market only as a central bank's own decision: «الفائدة» anywhere gave two Fed presidents' remarks the S&P
 // 500, the ten-year yield and the dollar index, whose day the story then printed as the remarks' reaction (2026-10-30),
 // and would have given a bank's card rates the same.
 const RATE_MOVE = /(?:^|[^\p{L}])[وف]?[يت](?:ثبّ?ت|ُ?بقي|رفع|خفّ?ض|قرّ?ر)(?![\p{L}])\s+(?:(?!توقعات|رهانات)\S+\s+){0,3}?(?:الفائدة|أسعار الفائدة|سعر الفائدة|سعر الأساس)(?![\p{L}])/u;
 const RATE_SETTER = /المركزي|الفيدرالي|الاحتياطي|بنك (?:اليابان|إنجلترا|كندا|الشعب)/;
-const FORECAST = /(?<![؀-ۿ])(?:يتوقع|تتوقع|يتوقعان|تتوقعان|يتوقعون|توقعات|يرجح|ترجح|يرجّح|ترجّح|يُرجّح|تُرجّح|يرجحان|يرجّحان|ترجحان|ترجّحان|يرجحون|يرجّحون)(?![؀-ۿ])/;
+const FORECAST = /(?<![\u0620-\u065F\u0670-\u06D3])(?:يتوقع|تتوقع|يتوقعان|تتوقعان|يتوقعون|توقعات|يرجح|ترجح|يرجّح|ترجّح|يُرجّح|تُرجّح|يرجحان|يرجّحان|ترجحان|ترجّحان|يرجحون|يرجّحون)(?![\u0620-\u065F\u0670-\u06D3])/;
 // A place as a whole word, through its clitics and nisba: «مصر» inside «مصرف» gave «مصرف الإمارات المركزي» and «مصرف قطر
 // المركزي» Egypt's index and pound (the review of 2026-10-30), «ترك» inside «مشتركة» Turkey's lira.
-const placeWord = (...stems) => new RegExp(`(?<![؀-ۿ])[وفبلك]?(?:ال|لل)?(?:${stems.join("|")})(?:ية|ي|ة|يا|ا)?(?![؀-ۿ])`);
+const placeWord = (...stems) => new RegExp(`(?<![\u0620-\u065F\u0670-\u06D3])[وفبلك]?(?:ال|لل)?(?:${stems.join("|")})(?:ية|ي|ة|يا|ا)?(?![\u0620-\u065F\u0670-\u06D3])`);
 const MARKET_OF = [
   { place: placeWord("صين", "بكين", "بنك الشعب"), ids: ["sse", "usdcny"] },
   { place: placeWord("مصر"), ids: ["egx30", "usdegp"] },

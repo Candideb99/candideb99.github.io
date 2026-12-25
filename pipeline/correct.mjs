@@ -215,7 +215,7 @@ Answer with one JSON object: {"correct": false, "title": "...", "subtitle": "...
     if (moved.length || JSON.stringify(before.keyFacts) !== JSON.stringify(after.keyFacts)) problems.push(`a rewrite of «لماذا يهمّ» moved other fields (${[...moved, ...(JSON.stringify(before.keyFacts) !== JSON.stringify(after.keyFacts) ? ["keyFacts"] : [])].join(", ")})`);
     const words = after.whyItMatters.split(/\s+/).filter(Boolean).length;
     if (words < 25 || words > 110 || arabicRatio(after.whyItMatters) < 0.85) problems.push(`the new «لماذا يهمّ» is not a box (${words} words)`);
-    if (/^(?:و|ف)?(?:يعكس|تعكس|يمثل|تمثل|يُمثّل|يُعدّ|يعد|تعد|تُعد|يُعد)(?![؀-ۿ])/.test(after.whyItMatters)) problems.push("the new «لماذا يهمّ» opens with «يعكس/يمثل/يُعدّ»");
+    if (/^(?:و|ف)?(?:يعكس|تعكس|يمثل|تمثل|يُمثّل|يُعدّ|يعد|تعد|تُعد|يُعد)(?![\u0620-\u065F\u0670-\u06D3])/.test(after.whyItMatters)) problems.push("the new «لماذا يهمّ» opens with «يعكس/يمثل/يُعدّ»");
   }
   if (WHY && (nextVisuals.table !== visuals.table || nextVisuals.chart !== visuals.chart)) problems.push("a rewrite of «لماذا يهمّ» touched the table or the chart");
   // A language fix moves no figure and touches only the sentences the slip stands in.

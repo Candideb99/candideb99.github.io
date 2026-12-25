@@ -33,7 +33,7 @@ import { createHash } from "node:crypto";
 import { chat, getActiveModel, getActiveProvider } from "./llm.mjs";
 import { extractArticle } from "./extract.mjs";
 import { ARTICLES_DIR } from "./article.mjs";
-import { extractNumbers, fingerprint, normalizeDigits, sourceNumbers, ungroundedNumbers } from "./util.mjs";
+import { extractNumbers, fingerprint, normalizeDigits, sourceNumbers, ungroundedNumbers, writtenFigures } from "./util.mjs";
 import { loadSnapshot, snapshotSource } from "./snapshots.mjs";
 import { MARKET_QUOTE_URL } from "./quotes.mjs";
 import { WEEK_TABLE } from "./weekly.mjs";
@@ -184,7 +184,7 @@ async function internalSource(url) {
  * saved at publication (lib/snapshots.mjs, since 2026-09-26), marked `snapshot`; without a copy it keeps its headline
  * only. Every source also carries `saved`, its text as it read at publication when a copy exists, so a figure the page
  * no longer carries can be told from a figure it never carried. `fetcher` and `snapshot` stand in for the network and
- * the saved copy in the self-test.
+ * the saved copy in the self-test. `cut` marks a text that reached the cap, whose end was not read.
  */
 export async function loadSources(story, { log = () => {}, fetcher = extractArticle, snapshot = undefined } = {}) {
   const internal = (story.sources ?? []).filter((s) => String(s.url ?? "").startsWith("/")).length;
@@ -218,7 +218,7 @@ export async function loadSources(story, { log = () => {}, fetcher = extractArti
         fromCopy = true;
       }
     }
-    out.push({ n: out.length + 1, name: s.nameEn || s.name || "", title: s.title ?? "", url: s.url, publishedAt: s.publishedAt ?? null, text, reason, snapshot: fromCopy || undefined, saved: copy ? [copy.text, copy.summary].filter(Boolean).join("\n") : undefined });
+    out.push({ n: out.length + 1, name: s.nameEn || s.name || "", title: s.title ?? "", url: s.url, publishedAt: s.publishedAt ?? null, text, reason, snapshot: fromCopy || undefined, cut: text.length >= cap - 1 || undefined, saved: copy ? [copy.text, copy.summary].filter(Boolean).join("\n") : undefined });
     if (reason) log(`  source ${String(s.url).slice(0, 80)}: ${reason}`);
   }
   return out;
@@ -479,11 +479,18 @@ export function settleDrift(checks, savedPool) {
  * publication, after both pages were rewritten at the same addresses; a French ministry's arrests, after the Guardian's
  * live blog was retitled. When the saved passages carry the quote too, the check before publication missed a real error,
  * and it stays confirmed.
+ *
+ * "supported" there is code's word for a verdict whose own quote carries the sentence's figures. The same verdict on a
+ * quote without them is "weak", and until 2026-12-25 it protected nothing: on the 24th Asharq Business had Brent
+ * "holding above 90 dollars" when the story ran, then rewrote its page with Brent below 90; the body's sentence was
+ * kept as drift and the dek's, the same fact marked weak, was "corrected" with a printed note telling readers it had
+ * been wrong. A weak one is drift too, but only on rewrittenSince()'s evidence.
  */
 export function settleChanged(checks, claims, savedPool, savedSources = [], liveSources = []) {
   if (!claims?.length) return checks;
   const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
   const supported = new Map(claims.filter((c) => c.status === "supported").map((c) => [norm(c.sentence), c]));
+  const weak = new Map(claims.filter((c) => c.status === "weak" && c.verdict === "supported").map((c) => [norm(c.sentence), c]));
   // The source that bore the sentence out at publication and the one contradicting it now are compared by address (their
   // numbers can shift between the copy and the page's list), else by either name: the copy keeps a source's Arabic name
   // and its English one, and the check names it in English («Asharq Business»). Compared Arabic to English until the
@@ -498,10 +505,15 @@ export function settleChanged(checks, claims, savedPool, savedSources = [], live
   return checks.map((c) => {
     if (c.status !== "confirmed" || c.source === 0) return c;
     const was = supported.get(norm(c.sentence));
-    if (!was) return c;
+    const half = was ? null : weak.get(norm(c.sentence));
+    if (!was && !half) return c;
     // A story of ours that we corrected after this one was written: its page changed because it was wrong, so what it
     // says now is the correction this story still lacks, never drift (Codex, 2026-12-22).
     if (liveSources[c.source - 1]?.corrected) return c;
+    if (half) {
+      const copy = savedSources[half.source - 1] ?? null;
+      return sameSource(copy, c) && rewrittenSince(c, copy?.passages, liveSources[c.source - 1]) ? { ...c, status: "drift", atPublication: "carried" } : c;
+    }
     // Another source than the one that bore it out: the sources disagree and the story followed one of them, which the
     // check calls a conflict and lists, never corrects (2026-10-31: the Saudi tariff support «مع بدء تطبيق التعريفة»,
     // as Asharq Al-Awsat had it, was "corrected" toward The National's "ahead of tariff changes").
@@ -511,6 +523,57 @@ export function settleChanged(checks, claims, savedPool, savedSources = [], live
     if (other && was.quote) return { ...c, status: "conflict", atPublication: "supported", backedBy: backer?.nameEn ?? backer?.name ?? was.source, backing: was.quote };
     if (c.quote && savedPool.some((t) => quoteFound(c.quote, t))) return c;
     return { ...c, status: "drift", atPublication: "supported" };
+  });
+}
+
+const UPWARD = /(?<![\p{L}\p{M}])(?:above|over|exceed\w*|top(?:s|ped)|ros[e]|rises?n?|rising|climb\w*|jump\w*|gain\w*|soar\w*|rall(?:y|ied)|advanc\w*|grew|grow\w*|increas\w*|surg\w*|up|higher|more\s+than|[وف]?(?:فوق|أعلى|أكثر\s+من|[يت]?(?:تجاوزت?|تخطّ?ى|تخطت|ارتفعت?|رتفع|زادت?|زيد|قفزت?|قفز|صعدت?|صعد|نمت?|نما|نمو)|ب?(?:ارتفاع|زيادة|نمو|صعود)))(?![\p{L}\p{M}])/giu;
+const DOWNWARD = /(?<![\p{L}\p{M}])(?:below|under|fell|falls?|fallen|falling|declin\w*|drop\w*|slid\w*|slump\w*|plung\w*|tumbl\w*|slip\w*|sank|sinks?|shed|crash\w*|collaps\w*|shrank|decreas\w*|lost|loses?|loss(?:es)?|down|lower|less\s+than|[وف]?(?:دون|تحت|أدنى|أقل\s+من|[يت]?(?:انخفضت?|نخفض|تراجعت?|هبطت?|هبط|نزلت?|خسرت?|تقلصت?|انكمشت?|هو[تى]|تهاوت?|انهارت?)|ب?(?:انخفاض|تراجع|هبوط|خسارة|خسائر)))(?![\p{L}\p{M}])/giu;
+/** Which side a text puts a figure on, by the last such word before it («فوق 90»: 1, "fell 12.5%": −1), or 0 where none says. */
+function sideOf(text, token) {
+  const plain = normalizeDigits(String(text ?? ""));
+  const at = [...plain.matchAll(/\d[\d.,]*/g)].find((m) => sourceNumbers(m[0]).has(token))?.index;
+  if (at == null) return 0;
+  const before = plain.slice(Math.max(0, at - 90), at).split(/[.؟!?](?=\s)/).at(-1);
+  const last = (re) => [...before.matchAll(re)].at(-1)?.index ?? -1;
+  return Math.sign(last(UPWARD) - last(DOWNWARD));
+}
+
+/** Which of a company's three lines a text names. */
+const measuresOf = (text) => [/\b(?:profits?|earned|earnings|net income)\b|(?<!\p{L})[وفبل]?(?:ال)?أ?رباح|(?<!\p{L})[وفبل]?(?:ال)?ربح/iu, /\blost\b|\bloss(?:es)?\b|خسارة|خسائر|خسرت/iu, /\brevenues?\b|\bsales\b|إيرادات|مبيعات/iu].flatMap((re, i) => (re.test(text) ? [i] : []));
+
+/**
+ * Whether a source's page has been rewritten under a sentence since the story ran: its saved copy carried every figure of
+ * the sentence and never the words that contradict it now; no saved sentence that carried one of its figures stands on the
+ * page any more; and those words speak of that figure, or the page has it nowhere («فوق 90 دولاراً» at publication, «دون 90»
+ * a day later). Anything less leaves the contradiction what it is, a real error the check before publication let through:
+ * a sentence whose figures are a date's alone (a page's «updated 23 December» changes daily), one figure still standing
+ * where it stood, a light edit of the same sentence, or a text we cut short ourselves (`cut`, loadSources()), where a line
+ * is missing because we did not read that far. Nor does a page that says the same thing in other words count: where the
+ * words now carry the figure, the copy has to have put it on the other side, and a copy that put it on the other side from
+ * the story bore nothing out ("declined 12.5%" then, "fell 12.5%" now, under our «ترتفع 12.5%»). Two reviews of
+ * 2026-12-25 found the first two versions letting such errors stand.
+ */
+function rewrittenSince(c, saved, live) {
+  const page = live?.text;
+  if (!saved || !page || live.cut || quoteFound(c.quote, saved)) return false;
+  const figures = writtenFigures(c.sentence).filter((f) => f.kind || f.scale !== 1 || f.token.includes(".") || (f.value > 31 && !(f.value >= 1900 && f.value <= 2100)));
+  const lines = String(saved).split(/(?<=[.؟!?])\s+/).filter((line) => line.split(/\s+/).length >= 4); // quoteFound() takes no shorter one
+  const against = sourceNumbers(c.quote);
+  const now = sourceNumbers(page);
+  // Words with no figure of their own contradict something else, and figures the copy had already contradicted it then.
+  if (!figures.some((f) => against.has(f.token)) && [...against].every((n) => sourceNumbers(saved).has(n))) return false;
+  // «4.2» still stands where the page now says 4.21.
+  const stands = (token) => now.has(token) || (token.includes(".") && [...now].some((n) => Number(n).toFixed(token.split(".")[1].length) === token));
+  return figures.length > 0 && figures.every(({ token }) => {
+    const bearing = lines.filter((line) => sourceNumbers(line).has(token));
+    if (!bearing.length || bearing.some((line) => quoteFound(line, page))) return false;
+    const [ours, theirs] = [sideOf(c.sentence, token), sideOf(c.quote, token)];
+    const then = bearing.map((line) => sideOf(line, token));
+    if (ours && then.every((side) => side === -ours)) return false;
+    // A loss or a revenue told as a profit was never borne out.
+    const line = measuresOf(c.sentence);
+    if (line.length && bearing.every((text) => measuresOf(text).length && !measuresOf(text).some((m) => line.includes(m)))) return false;
+    return against.has(token) ? theirs !== 0 && then.some((side) => side === -theirs) : !stands(token);
   });
 }
 

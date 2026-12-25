@@ -68,16 +68,16 @@ const EXAMPLES = `EXAMPLES (before → after)
 /** The clitic a count word, a dual or a hedge may carry attached (وثلاث، بألفي، لعامين، وقد): the guard reads through it. */
 const CLITIC = "(?:و|ف|ب|ل|ك)?";
 /** Quantities written in letters: a rewrite that turns "جزأين من أربعة" into "جزئي" has changed a fact. The word itself is group 1. */
-const NUMBER_WORDS = new RegExp(`(?<![؀-ۿ])${CLITIC}(?:ال)?(واحد|واحدة|اثنان|اثنين|اثني|اثنتان|اثنتين|اثنتي|ثلاث|ثلاثة|أربع|أربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثماني|ثمانية|تسع|تسعة|عشر|عشرة|عشرون|عشرين|ثلاثون|ثلاثين|أربعون|أربعين|خمسون|خمسين|ستون|ستين|سبعون|سبعين|ثمانون|ثمانين|تسعون|تسعين|مئة|مائة|مئتان|مئتين|مئتي|مائتان|مائتين|مائتي|ألف|ألفا|ألفي|ألفان|ألفين|آلاف|مليون|مليونا|مليوني|مليونان|مليونين|ملايين|مليار|مليارا|ملياري|ملياران|مليارين|مليارات|تريليون|تريليونا|تريليوني|تريليونان|تريليونين|تريليونات|نصف|ربع|ثلث|ثلثي|ثلثين|ثلثان|ضعف|ضعفي|ضعفين|ضعفان|أضعاف)(?![؀-ۿ])`, "g");
+const NUMBER_WORDS = new RegExp(`(?<![\u0620-\u065F\u0670-\u06D3])${CLITIC}(?:ال)?(واحد|واحداً|واحدًا|واحدا|واحدة|اثنان|اثنين|اثني|اثنتان|اثنتين|اثنتي|ثلاث|ثلاثة|أربع|أربعة|خمس|خمسة|ست|ستة|سبع|سبعة|ثماني|ثمانية|تسع|تسعة|عشر|عشرة|عشرون|عشرين|ثلاثون|ثلاثين|أربعون|أربعين|خمسون|خمسين|ستون|ستين|سبعون|سبعين|ثمانون|ثمانين|تسعون|تسعين|مئة|مائة|مئتان|مئتين|مئتي|مائتان|مائتين|مائتي|ألف(?:اً|ًا|ا)?|ألفي|ألفان|ألفين|آلاف|مليون(?:اً|ًا|ا)?|مليوني|مليونان|مليونين|ملايين|مليار(?:اً|ًا|ا)?|ملياري|ملياران|مليارين|مليارات|تريليون(?:اً|ًا|ا)?|تريليوني|تريليونان|تريليونين|تريليونات|نصف|ربع|ثلث|ثلثي|ثلثين|ثلثان|ضعف|ضعفي|ضعفين|ضعفان|أضعاف)(?![\u0620-\u065F\u0670-\u06D3])`, "g");
 /** Count-bearing duals (جزأين، شركتين، عامين): a curated list, because the plural suffix ين looks the same. The word itself is group 1. */
-const DUALS = new RegExp(`(?<![؀-ۿ])${CLITIC}(?:ال)?(جزأين|جزءان|جزءين|شركتين|شركتان|عامين|عامان|يومين|يومان|شهرين|شهران|أسبوعين|أسبوعان|ساعتين|ساعتان|سنتين|سنتان|مرتين|مرتان|ضعفين|ضعفان|نقطتين|نقطتان|بلدين|بلدان|دولتين|دولتان|ولايتين|ولايتان|مدينتين|مدينتان|قطاعين|قطاعان|مصنعين|مصنعان|بنكين|بنكان|طرفين|طرفان|جانبين|جانبان|مرحلتين|مرحلتان|جولتين|جولتان|صفقتين|صفقتان|اتفاقيتين|اتفاقيتان|خطوتين|خطوتان|حزمتين|حزمتان|سفينتين|سفينتان|ناقلتين|ناقلتان|محطتين|محطتان|مشروعين|مشروعان|عقدين|عقدان|فصلين|فصلان|ربعين|ربعان|نصفين|نصفان|ثلثين|ثلثان|رقمين|رقمان|سهمين|سهمان|منتجين|منتجان|مصدرين|مصدران|وزيرين|وزيران|رئيسين|رئيسان|قرارين|قراران|تقريرين|تقريران|حالتين|حالتان|سيناريوهين|سيناريوهان)(?![؀-ۿ])`, "g");
+const DUALS = new RegExp(`(?<![\u0620-\u065F\u0670-\u06D3])${CLITIC}(?:ال)?(جزأين|جزءان|جزءين|شركتين|شركتان|عامين|عامان|يومين|يومان|شهرين|شهران|أسبوعين|أسبوعان|ساعتين|ساعتان|سنتين|سنتان|مرتين|مرتان|ضعفين|ضعفان|نقطتين|نقطتان|بلدين|بلدان|دولتين|دولتان|ولايتين|ولايتان|مدينتين|مدينتان|قطاعين|قطاعان|مصنعين|مصنعان|بنكين|بنكان|طرفين|طرفان|جانبين|جانبان|مرحلتين|مرحلتان|جولتين|جولتان|صفقتين|صفقتان|اتفاقيتين|اتفاقيتان|خطوتين|خطوتان|حزمتين|حزمتان|سفينتين|سفينتان|ناقلتين|ناقلتان|محطتين|محطتان|مشروعين|مشروعان|عقدين|عقدان|فصلين|فصلان|ربعين|ربعان|نصفين|نصفان|ثلثين|ثلثان|رقمين|رقمان|سهمين|سهمان|منتجين|منتجان|مصدرين|مصدران|وزيرين|وزيران|رئيسين|رئيسان|قرارين|قراران|تقريرين|تقريران|حالتين|حالتان|سيناريوهين|سيناريوهان)(?![\u0620-\u065F\u0670-\u06D3])`, "g");
 
 /**
  * One stem per quantity, whatever its case or gender: the desk's own grammar fixes (ألفين رحلة → ألفي رحلة,
  * ثلاثة شركات → ثلاث شركات) change no fact and must pass the guard; ألفين → ألف (a different count) must not.
  */
 const NUMBER_STEMS = [
-  [/^(?:واحد|واحدة)$/, "واحد"],
+  [/^(?:واحد|واحداً|واحدًا|واحدا|واحدة)$/, "واحد"],
   [/^(?:اثنان|اثنين|اثني|اثنتان|اثنتين|اثنتي)$/, "اثنان"],
   [/^(?:ثلاث|ثلاثة)$/, "ثلاثة"],
   [/^(?:أربع|أربعة)$/, "أربعة"],
@@ -97,13 +97,13 @@ const NUMBER_STEMS = [
   [/^(?:تسعون|تسعين)$/, "تسعون"],
   [/^(?:مئة|مائة)$/, "مئة"],
   [/^(?:مئتان|مئتين|مئتي|مائتان|مائتين|مائتي)$/, "مئتان"],
-  [/^(?:ألف|ألفا)$/, "ألف"],
+  [/^ألف(?:اً|ًا|ا)?$/, "ألف"],
   [/^(?:ألفان|ألفين|ألفي)$/, "ألفان"],
-  [/^(?:مليون|مليونا)$/, "مليون"],
+  [/^مليون(?:اً|ًا|ا)?$/, "مليون"],
   [/^(?:مليونان|مليونين|مليوني)$/, "مليونان"],
-  [/^(?:مليار|مليارا)$/, "مليار"],
+  [/^مليار(?:اً|ًا|ا)?$/, "مليار"],
   [/^(?:ملياران|مليارين|ملياري)$/, "ملياران"],
-  [/^(?:تريليون|تريليونا)$/, "تريليون"],
+  [/^تريليون(?:اً|ًا|ا)?$/, "تريليون"],
   [/^(?:تريليونان|تريليونين|تريليوني)$/, "تريليونان"],
   [/^(?:ثلثان|ثلثين|ثلثي)$/, "ثلثان"],
   [/^(?:ضعفان|ضعفين|ضعفي)$/, "ضعفان"],
@@ -115,16 +115,72 @@ function numberStem(word) {
 /** A quantity in letters and the same quantity in digits are one fact (سبع سفن / 7 سفن); fractions and multiples stay words. */
 const NUMBER_VALUES = { واحد: "1", اثنان: "2", ثلاثة: "3", أربعة: "4", خمسة: "5", ستة: "6", سبعة: "7", ثمانية: "8", تسعة: "9", عشرة: "10", عشرون: "20", ثلاثون: "30", أربعون: "40", خمسون: "50", ستون: "60", سبعون: "70", ثمانون: "80", تسعون: "90", مئة: "100", مئتان: "200", ألف: "1000", ألفان: "2000", مليون: "1000000", مليونان: "2000000", مليار: "1000000000", ملياران: "2000000000", تريليون: "1000000000000", تريليونان: "2000000000000" };
 
+/** A time, a sum or a measure: beside it «واحد» is a figure a rewrite may not bring in («10 أيام» for «يوم واحد» is a changed fact). */
+const MEASURE = /^(?:ثانية|دقيقة|ساعة|يوم|ليلة|أسبوع|شهر|ربع|فصل|عام|سنة|عقد|قرن|جلسة|مرة|دفعة|نقطة|درجة|خانة|مئوية|أساس|مئة|مائة|ألف|مليون|مليار|تريليون|دولار|سنت|يورو|ريال|درهم|دينار|جنيه|ليرة|روبية|ين|يوان|روبل|برميل|طن|كيلوغرام|غرام|جرام|أونصة|لتر|متر|كيلومتر|ميل|قدم|فدان|هكتار|سهم|وحدة|صوت|عضو|شخص|قتيل|جريح)$/;
+/** What may stand before a «واحد» that is a number of its own: no noun, so it agrees with none. */
+const NO_NOUN = /^[وف]?(?:سوى|إلا|غير|فقط|كل|بينما|لكن|على|إلى|عن|حتى|من|في|مع|أو|أي|ثم|هو|هي|ما|لا|كان|كانت|منها|منهم|بينها|بينهم)$/u;
+/** «واحدة من أكبر الشركات» is «إحدى أكبر الشركات»: no count. */
+const ONE_OF_THE_MOST = /^\s+من\s+(?:بين\s+)?(?:ال)?(?:أكبر|أهم|أبرز|أقدم|أفضل|أسرع|أعلى|أكثر|أقوى|أغنى|أقل|أشد|أشهر|أوسع|أضخم|أحدث|أوائل|أسوأ|أدنى|أغلى|أصغر|أطول|كبرى|كبريات)(?![\p{L}\p{M}])/u;
+/** A percentage, a scale, a compound («واحد وعشرون») or a share of a count («واحدة من خمس سفن»، «واحد من كل عشرة») makes «واحد» a number of its own. */
+const ONE_COUNTED = /^\s*%|^\s+(?:من\s+(?:(?:كل|أصل|بين)\s|\d|(?:ال)?(?:اثن|ثلاث|أربع|خمس|ست|سبع|ثماني|تسع|عشر|مئ|مائ|ألف|آلاف|مليون|ملايين)[\p{L}]*(?![\p{L}\p{M}]))|و(?:عشر|ثلاث|أربع|خمس|ست|سبع|ثمان|تسع)(?:ون|ين)(?![\p{L}\p{M}])|ألف|مليون|مليار|تريليون|فاصل)/u;
+/** The ways a word may stand in a text: as written, and without the clitics and the article it may carry. «بلد» is not «لد»، so every reading is kept and two words are one when any of theirs meet. */
+function readingsOf(word) {
+  const w = String(word).replace(/\p{M}/gu, "");
+  const out = new Set([w]);
+  for (const re of [/^[وف]/, /^[بلك]/, /^[وف][بلك]/, /^[وف]?[بك]?ال/, /^[وف]?لل/]) if (re.test(w)) out.add(w.replace(re, ""));
+  for (const x of [...out]) if (/.{2}ا$/.test(x)) out.add(x.slice(0, -1));
+  return new Set([...out].filter((x) => x.length >= 2));
+}
+const sameWord = (a, b) => [...readingsOf(a)].some((x) => readingsOf(b).has(x));
+/** Whether a noun stands in a text in the singular «واحد» agreed with. */
+const standsIn = (noun, text) => (String(text ?? "").match(/[\p{L}\p{M}]+/gu) ?? []).some((w) => sameWord(w, noun));
+/**
+ * What «واحد» is where it stands: "figure", a number of its own; null, no number at all («واحدة من أكبر الشركات»); or the
+ * noun it agrees with. After a noun it says what the singular said already («في مدينة واحدة»، «للتر الواحد»), so a rewrite may
+ * add or drop it, but only beside that singular: «ثلاث محطات» → «محطة واحدة» and «دولة واحدة» → «الدول» change the count
+ * (oneChanged(), below). Read as a bare "1" since September, it refused six of the desk's 87 rewrites in the two days after
+ * the move to Opus 5.6, nearly all «لماذا يهمّ» (2026-12-25); read as no number at all, the first cure let those two through
+ * (the review of the same day). «واحداً» was read by nothing until then, and is `soft`: it holds a rewrite only where one and
+ * many are plainly exchanged («مصنعاً واحداً» → «مصانع»), since most of its uses count nothing («ما زال واحداً من كبار…»).
+ */
+function oneIn(text, m) {
+  const after = text.slice(m.index + m[0].length, m.index + m[0].length + 32);
+  if (ONE_OF_THE_MOST.test(after)) return null;
+  if (ONE_COUNTED.test(after)) return "figure";
+  const soft = /ا$|اً$|ًا$/.test(m[1]);
+  const noun = text.slice(Math.max(0, m.index - 40), m.index).match(/([\p{L}\p{M}]{2,})\s+$/u)?.[1];
+  // «غرقت واحدة من السفن الثلاث»: a word ending in «ت» before «واحدة» is her verb, not her noun.
+  if (soft) return noun && /(?:ا|اً|ًا|ء|ءً)$/.test(noun) && !NO_NOUN.test(noun) ? { noun, the: false, soft } : null;
+  // «لليلة واحدة» is the name of a rate, overnight, and «الأثر واحد» says the same, not how many.
+  if (/^[وف]?لليلة$/.test(noun ?? "")) return { noun: "ليلة", the: false, soft: true };
+  if (!noun || NO_NOUN.test(noun) || (/ت$/.test(noun) && /ة$/.test(m[1]))) return "figure";
+  // The adjective takes the article its noun takes: «أغرقت الحرب واحدة من السفن» counts a ship, not the war.
+  const the = /^[وف]?(?:لل|[بك]?ال)/.test(noun);
+  if (the && m[0] === m[1] && !/^\s+من(?![\p{L}\p{M}])/u.test(after)) return null;
+  return the === /^ال/.test(m[0]) && (the || m[0] === m[1]) ? { noun, the } : "figure";
+}
+const isFigure = (text, m) => !/الاثنين$/.test(m[0]) && (numberStem(m[1]) !== "واحد" || oneIn(text, m) === "figure");
+/** The nouns a text counts as one («يوم واحد»، «للتر الواحد»), each with where it stands. «في آن واحد»، «في وقت واحد» is "together". */
+const onesOf = (text) =>
+  [...normalizeDigits(String(text ?? "")).matchAll(NUMBER_WORDS)]
+    .filter((m) => numberStem(m[1]) === "واحد")
+    .map((m) => ({ ...oneIn(m.input, m), at: m.index }))
+    .filter((o) => o.noun && !/^[وف]?(?:آن|وقت)$/.test(o.noun));
+const ONE_IN_DIGITS = /(?<![\d١-٩.,٫])[1١](?![\d٠-٩]|[.,٫]\d)/u;
+/** «إحدى الدول» and «واحدة من الدول» are one fact. */
+const ONE_OF = /(?<![\p{L}\p{M}])[وفبلك]{0,2}(?:إحدى|أحد)\s+(?!عشر)/gu;
+const oneOfs = (text) => (String(text ?? "").match(ONE_OF) ?? []).length;
+
 /** Digits and number words of a text, as a list of tokens a rewrite may rearrange but never invent or lose. */
 function numberTokens(text) {
   // "13 بالمئة" and "13%" are one figure: the percent phrase is a unit, not the quantity مئة.
   const t = normalizeDigits(String(text ?? ""))
     .replace(/٬/g, ",")
     .replace(/٫/g, ".")
-    .replace(/\s*(?:بالمئة|بالمائة|في المئة|في المائة)(?![؀-ۿ])/g, "%");
+    .replace(/\s*(?:بالمئة|بالمائة|في المئة|في المائة)(?![\u0620-\u065F\u0670-\u06D3])/g, "%");
   // A thousands separator is formatting, not fact: "4,000" and "4000" are one figure.
   const digits = (t.match(/\d[\d.,]*\d|\d/g) ?? []).map((n) => n.replace(/[.,]+$/, "").replace(/,(?=\d{3}(?!\d))/g, ""));
-  const words = [...t.matchAll(NUMBER_WORDS)].map((m) => NUMBER_VALUES[numberStem(m[1])] ?? numberStem(m[1]));
+  const words = [...t.matchAll(NUMBER_WORDS)].filter((m) => isFigure(t, m)).map((m) => NUMBER_VALUES[numberStem(m[1])] ?? numberStem(m[1]));
   return [...digits, ...words];
 }
 /**
@@ -175,13 +231,24 @@ function quotedNames(text) {
     .filter((n) => n && n.split(/\s+/).length <= 4 && !BANNED.some((r) => r.hard && n.match(r.re)) && !ARAB_OUTLET_NAMES.includes(n));
 }
 /**
+ * A text with every dash written one way, for looking a name up: «شرق–غرب» and «شرق-غرب»، «إيجيترانس – نوسكو» and
+ * «إيجيترانس-نوسكو» are one name, and a desk that typed the other dash was refused for a lost fact (2026-12-25: three
+ * rewrites in two days, an analysis's whole body among them).
+ */
+const oneDash = (text) => String(text ?? "").replace(/\s*[-‐‑‒–—−]\s*/g, "-");
+/**
  * The duals a text holds, each read whatever its case: «شركتان» and «شركتين» are one fact, and a desk that put the case
  * right («مع شركتان» → «مع شركتين») was refused for a changed number (a review of 2026-11-01).
  */
-const dualsOf = (text) => [...String(text ?? "").matchAll(DUALS)].map((m) => m[1].replace(/^جزأ/, "جزء").replace(/ان$/, "ين"));
+// «المنتجين»، «المصدرين» with the article are producers and exporters, a plural of the same letters.
+const dualsOf = (text) => [...String(text ?? "").matchAll(DUALS)].filter((m) => !/ال(?:منتج|مصدر)ين$/.test(m[0]) || /عن\s+$/.test(m.input.slice(0, m.index))).map((m) => m[1].replace(/^جزأ/, "جزء").replace(/ان$/, "ين"));
+
+/** The days of the week a text names, each time it does. */
+const dayList = (text) => [...String(text ?? "").replace(/\p{M}/gu, "").matchAll(/(?<![\p{L}])[وفبك]{0,2}(?:ال|لل)([أإا]حد|[إا]ثنين|ثلاثاء|[أا]ربعاء|خميس|جمعة|سبت)(?![\p{L}])/gu)].map((m) => m[1].replace(/^[أإ]/, "ا"));
+const daysOf = (text) => new Set(dayList(text));
 
 /** The same word twice in a row (the back-reference is the point: "يتوسعون يتوسعون"). */
-const STUTTER = /(?<![؀-ۿ])([؀-ۿ]{3,})\s+\1(?![؀-ۿ])/;
+const STUTTER = /(?<![\u0620-\u065F\u0670-\u06D3])([\u0620-\u065F\u0670-\u06D3]{3,})\s+\1(?![\u0620-\u065F\u0670-\u06D3])/;
 /**
  * The hedges an expectation is written with, read through an attached clitic (وقد، ومن المتوقع), in two
  * kinds (see hedgeKind): what is uncertain and what is promised. A rewrite may say a hedge another way of
@@ -253,6 +320,121 @@ function assertedClaim(before, after) {
     const next = target[best + 1]?.p === target[best].p ? target[best + 1].s : "";
     const kept = hedgeKinds(`${target[best].s} ${next}`);
     if ([...kinds].some((k) => !kept.has(k))) return sentence;
+  }
+  return null;
+}
+
+/** Each list's words, once: a body is read against itself sentence by sentence. */
+const WORDS_OF = new WeakMap();
+/** The sentence of `list` that tells what `sentence` does, by the content words they share, or -1. */
+function tellsSame(sentence, list) {
+  const words = contentWords(sentence);
+  let best = -1;
+  let score = 0;
+  if (!WORDS_OF.has(list)) WORDS_OF.set(list, list.map((s) => new Set(contentWords(s))));
+  WORDS_OF.get(list).forEach((has, i) => {
+    const share = words.filter((w) => has.has(w)).length / Math.max(1, words.length);
+    if (share > score) [best, score] = [i, share];
+  });
+  return score >= 0.34 ? best : -1;
+}
+/** Two forms of one noun, singular and plural, by the consonants they share («بنك» and «بنوك»، «فرع» and «فروعه»). */
+const bareNoun = (word) => String(word).replace(/\p{M}/gu, "").replace(/^[وف]?ل(?=لي(?:لة|ال))|^[وف]?[بك]?(?:ال|لل)|^[وف](?=.{4})/, "").replace(/(?<=.{3})(?:ه|ها|هم|ا)$/, "");
+const rootOf = (word) => (/^أيام/.test(bareNoun(word)) ? "يوم" : bareNoun(word) === "يوم" ? "يوم" : bareNoun(word).replace(/(?:اء|ات|ون|ين|ان|ية|ة|ت|اً|ا)$/, "").replace(/[اويأإآىئؤء]/g, ""));
+const kin = (a, b) => rootOf(a).length >= 2 && rootOf(a) === rootOf(b);
+/** The plurals of a noun a text has («بنوك»، «أشهراً»، «مصانعها»، «دول» of «دولة»), by their form; never another word of its root («اتفاقية» beside «اتفاق»). */
+const pluralsOf = (noun, text) =>
+  (String(text).match(/[\p{L}\p{M}]+/gu) ?? []).filter((w) => {
+    if (!kin(w, noun) || sameWord(w, noun)) return false;
+    const bare = bareNoun(w).replace(/ا$/, "");
+    return /^أ.+|(?:ات|ون|ين|اء)$|^.{2}[وا].{1,2}$|^.{2}ا.{3}$/.test(bare) || (/ة$/.test(noun) && bare.length === 3 && !/[ةت]$/.test(bare));
+  });
+/** «مصنعاً من مصانعها»، «مصنعاً من بين مصانعها» is one. */
+const oneFrom = (noun, text) => [...String(text).matchAll(/([\p{L}\p{M}]+)\s+من\s+(?:بين\s+)?([\p{L}\p{M}]+)/gu)].some((m) => sameWord(m[1], noun) && pluralsOf(noun, m[2]).length);
+/** «إحدى الدول» counts a country as «دولة واحدة» does; «أحد المحللين» counts none. */
+const oneOfThem = (noun, text) => [...String(text).matchAll(/(?<![\p{L}\p{M}])[وفبلك]{0,2}(?:إحدى|أحد)\s+([\p{L}\p{M}]+)/gu)].some((m) => kin(m[1], noun));
+/**
+ * Whether a text has a noun as one of its kind: in the singular, without the article when `the` is false («ديون الشركة» is no
+ * «شركة واحدة»); and, for a measure, as an amount and no name of a time («خلال عام»، «خسر دولاراً», never «يوم الثلاثاء»،
+ * «عام 2026»، «كل يوم»), unless the name will do (`named`: «في يوم واحد» → «يوم الثلاثاء»).
+ */
+function singlyIn({ noun, the, named = false }, text) {
+  const words = [...String(text).matchAll(/(?:([\p{L}\p{M}]+)\s+)?(?<![\p{L}\p{M}])(?=([\p{L}\p{M}]+)(?:\s+([\p{L}\p{M}\d]+))?)/gu)];
+  const measure = !named && [...readingsOf(noun)].some((w) => MEASURE.test(w));
+  return words.some(([, before, word, after]) =>
+    sameWord(word, noun) && (the || !/^[وف]?(?:لل|[بك]?ال)/.test(word)) &&
+    !(measure && (/^\d|^(?:ال(?:[أا]حد|[إا]ثنين|ثلاثاء|[أا]ربعاء|خميس|جمعة|سبت)|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)$/.test(after ?? "") || /^[وف]?(?:كل|أي|هذا|هذه)$/.test(before ?? ""))));
+}
+/**
+ * The noun whose count a rewritten field changed by way of «واحد», or null. «واحد» says over again what a singular says, so it
+ * may come or go beside that singular, for another word of the same count («تقدير واحد» → «رقم واحد»), or for «إحدى الدول».
+ * It may not go where the noun goes plural («ناقلة واحدة» → «ناقلات»), nor come where the sentence had another count («ثلاث
+ * محطات» → «محطة واحدة») or, in a story with no "one" of its own (`knownOne`), where nothing counted one. Read sentence by
+ * sentence, with the ones beside it, since the desk splits and joins them: read over the whole story, any «أحد المحللين»
+ * switched it off (the second review of 2026-12-25). A sentence that leaves the field is the whole story's to answer for
+ * (judgeRewrite()).
+ */
+function oneChanged(was, now, knownOne) {
+  const [old, fresh] = [sentencesOf(was), sentencesOf(now)];
+  const near = (list, i) => list.slice(Math.max(0, i - 1), i + 2).join(" ");
+  const counts = (text) => new Set([...numberTokens(text).filter((t) => t !== "1"), ...dualsOf(text)]);
+  const same = (ones, { noun }) => ones.some((o) => sameWord(o.noun, noun));
+  // As many of that noun as before, wherever a split or a join has put them.
+  const times = (text, { noun }) => onesOf(text).filter((o) => sameWord(o.noun, noun)).length;
+  // The noun's plural stands in the one text and not in the other, which has no «أحد» of them either: one and many were exchanged.
+  const manyFor = ({ noun }, many, one) => pluralsOf(noun, many).length > 0 && !pluralsOf(noun, one).length && !oneOfThem(noun, many) && !oneFrom(noun, many);
+  for (const [i, sentence] of fresh.entries()) {
+    const ones = onesOf(sentence);
+    if (!ones.length) continue;
+    const at = tellsSame(sentence, old);
+    const source = at >= 0 ? near(old, at) : was;
+    for (const one of ones) {
+      if (at >= 0 && times(now, one) > times(was, one) && manyFor(one, source, near(fresh, i))) return one.noun;
+      const had = onesOf(source);
+      if (one.soft || same(had, one) || had.length >= onesOf(at >= 0 ? near(fresh, i) : now).length || oneOfThem(one.noun, source) || singlyIn(one, source)) continue;
+      if (!knownOne || (at >= 0 && [...counts(old[at])].some((t) => !counts(sentence).has(t)))) return one.noun;
+    }
+  }
+  for (const [i, sentence] of old.entries()) {
+    const ones = onesOf(sentence);
+    const at = ones.length ? tellsSame(sentence, fresh) : -1;
+    if (at < 0) continue;
+    const around = near(fresh, at);
+    const left = onesOf(around);
+    for (const one of ones) {
+      if (times(now, one) >= times(was, one)) continue;
+      if (manyFor(one, around, near(old, i))) return one.noun;
+      if (!one.soft && !same(left, one) && left.length < onesOf(near(old, i)).length && !oneOfThem(one.noun, around) && !singlyIn({ ...one, named: true }, around) && !numberTokens(around).includes("1")) return one.noun;
+    }
+  }
+  return null;
+}
+
+/**
+ * The day of the week a rewritten field put in another's place, or null. «الاثنين» had been read as "2" and the other six as
+ * nothing, so «الثلاثاء» could come back as «الجمعة». A day may leave (the desk cuts a story's own day) and one may come in
+ * for «اليوم» or a date, which the desk is asked to write: seven of the desk's rewrites in the history do. A day told
+ * no more often than before has only moved with its fact, as when two sentences are joined; and one the story tells of
+ * something else is a swap only in the place of the day that went, beside the same word («قبل اجتماع أوبك الخميس» may come in
+ * where the story's own «الثلاثاء» left).
+ */
+const besideDay = (text, day) => {
+  const words = String(text).replace(/\p{M}/gu, "").match(/[\p{L}\d]+/gu) ?? [];
+  return words.flatMap((w, i) => (dayList(w)[0] === day ? [words[i - 1] === "يوم" ? words[i - 2] : words[i - 1], words[i + 1]] : [])).filter((w) => w && w.length > 2);
+};
+function daySwapped(was, now) {
+  const old = sentencesOf(was);
+  const fresh = sentencesOf(now);
+  const times = (text, day) => dayList(text).filter((d) => d === day).length;
+  for (const [i, sentence] of old.entries()) {
+    const days = [...daysOf(sentence)];
+    // «غداة قرار الأربعاء» is Thursday.
+    const at = days.length && !/غداة|(?<![\p{L}])(?:اليوم|يوم)\s+(?:التالي|السابق|نفسه)|(?:قبل|بعد)\s+(?:ذلك\s+)?بيوم|أمس/u.test(sentence) ? tellsSame(sentence, fresh) : -1;
+    if (at < 0) continue;
+    const near = daysOf(fresh.slice(Math.max(0, at - 1), at + 2).join(" "));
+    const came = [...daysOf(fresh[at])].find((d) => !days.includes(d) && times(now, d) > times(was, d));
+    const gone = days.filter((d) => !near.has(d));
+    if (came && gone.length && (!times(was, came) || gone.some((d) => besideDay(sentence, d).some((w) => besideDay(fresh[at], came).includes(w))))) return `ال${came}`;
   }
   return null;
 }
@@ -345,14 +527,14 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
   const before = storyText(draft);
   // The current year is the one figure a rewrite may drop (the desks print the year only when it is not this
   // one); it is exempt from the loss check below, never from the invention check.
-  const had = { numbers: new Set(numberTokens(before)), latin: new Set(latinTokens(before)), duals: new Set(dualsOf(before)), names: [...new Set(quotedNames(before))] };
+  const had = { numbers: new Set(numberTokens(before)), latin: new Set(latinTokens(before)), duals: new Set(dualsOf(before)), names: [...new Set(quotedNames(before))], ones: onesOf(before).filter((o) => !o.soft).map((o) => o.noun) };
   // The body may shrink by what repeats, never below 55% of itself unless the caller lowers that floor for a
   // story that is nearly all repetition (pipeline/copydesk.mjs --floor=…, reviewed by hand).
   const floor = minFloor < 0.55 ? minFloor : Math.max(0.55, Math.min(0.8, 1 - repeatedShare(draft) - 0.05));
   // A large count rounded the desks' way (455758 → «نحو 456 ألف») is the same fact; a scale word comes with it.
   const rounded = roundingsOf(had.numbers);
   // (a rounding may coincide with a figure the story has: «50 ألفاً في المئة» for 50000% beside «نحو 50 من أسهمه»)
-  const known = (t, tokens) => had.numbers.has(t) || rounded.has(t) || (SCALE_TOKENS.has(t) && tokens.some((x) => rounded.has(x)));
+  const known = (t, tokens, swapsOneOf, after) => had.numbers.has(t) || (t === "1" && (had.ones.length > 0 || (swapsOneOf && !ONE_IN_DIGITS.test(after)))) || rounded.has(t) || (SCALE_TOKENS.has(t) && tokens.some((x) => rounded.has(x)));
   const accepted = {};
   const rejected = [];
   for (const f of fields) {
@@ -367,9 +549,19 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
     // A rounding is the same fact under its own scale word alone: «نحو 456 مليون مستثمر» for 455758 passed, the 456
     // being a known rounding and its word unread (2026-11-22).
     const misScaled = scaledCounts(after).filter((c) => !had.numbers.has(c.token) && rounded.has(c.token) && ![...had.numbers].some((n) => roundsTo(c, Number(n)))).map((c) => c.token);
-    const invented = [...misScaled, ...tokens.filter((t) => !known(t, tokens)), ...latinTokens(after).filter((t) => !had.latin.has(t)), ...dualsOf(after).filter((t) => !had.duals.has(t))];
+    const invented = [...misScaled, ...tokens.filter((t) => !known(t, tokens, oneOfs(draft[f]) > oneOfs(after), after)), ...latinTokens(after).filter((t) => !had.latin.has(t)), ...dualsOf(after).filter((t) => !had.duals.has(t))];
     if (invented.length) {
       rejected.push({ field: f, reason: `numbers changed (${[...new Set(invented)].slice(0, 4).join("، ")})`, proposal: f === "body" ? undefined : after });
+      continue;
+    }
+    const one = oneChanged(String(draft[f] ?? ""), after, had.ones.length > 0 || had.numbers.has("1"));
+    if (one) {
+      rejected.push({ field: f, reason: `numbers changed (واحد: ${one})`, proposal: f === "body" ? undefined : after });
+      continue;
+    }
+    const day = daySwapped(String(draft[f] ?? ""), after);
+    if (day) {
+      rejected.push({ field: f, reason: `the day changed (${day})`, proposal: f === "body" ? undefined : after });
       continue;
     }
     const turned = changedMeaning(before, after);
@@ -396,6 +588,9 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
     const current = { ...draft, ...accepted };
     const now = storyText(current);
     const nums = new Set(numberTokens(now));
+    const ones = onesOf(now).map((o) => o.noun);
+    // Said another way, «واحدة من ثلاث» as «إحدى الثلاث»; a «شهراً واحداً» that stood there all along is no lost 1%.
+    if (ones.length > onesOf(before).length || oneOfs(now) > oneOfs(before)) nums.add("1");
     const latin = new Set(latinTokens(now));
     const duals = new Set(dualsOf(now));
     const roundedNow = new Set([...rounded].filter(([r]) => nums.has(r)).map(([, n]) => n));
@@ -403,14 +598,16 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
       ...[...had.numbers].filter((t) => !nums.has(t) && t !== String(year) && !roundedNow.has(t)).map((t) => ["number", t]),
       ...[...had.latin].filter((t) => !latin.has(t)).map((t) => ["latin", t]),
       ...[...had.duals].filter((t) => !duals.has(t)).map((t) => ["dual", t]),
-      ...had.names.filter((n) => !now.includes(n)).map((n) => ["name", n]),
+      ...had.names.filter((n) => !oneDash(now).includes(oneDash(n))).map((n) => ["name", n]),
+      // «دولة واحدة» may leave its «واحدة» where «دولة» stays; with the singular gone, so is the count.
+      ...had.ones.filter((n) => ones.length < had.ones.length && !(nums.has("1") && !had.numbers.has("1") && !ones.length) && !ones.some((x) => sameWord(x, n)) && !standsIn(n, now)).map((n) => ["one", n]),
     ];
     const asserted = assertedClaim(before, now);
     if (!lost.length && !asserted) break;
     // A field is to blame when its original carried what went missing and its rewrite does not. Tokens are
     // compared as tokens: the digit "1" is not carried by a field that only says "10%".
     const carries = (text, [type, t]) =>
-      type === "number" ? numberTokens(text).includes(t) : type === "latin" ? latinTokens(text).includes(t) : type === "dual" ? dualsOf(text).includes(t) : String(text).includes(t);
+      type === "number" ? numberTokens(text).includes(t) : type === "latin" ? latinTokens(text).includes(t) : type === "dual" ? dualsOf(text).includes(t) : type === "one" ? standsIn(t, text) : oneDash(text).includes(oneDash(t));
     const culprits = Object.keys(accepted).filter((f) => {
       const was = String(draft[f] ?? "");
       if (lost.some((x) => carries(was, x) && !carries(accepted[f], x))) return true;

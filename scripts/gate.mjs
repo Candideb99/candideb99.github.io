@@ -147,6 +147,9 @@ console.log(`[ok] the review of 22 December stays fixed: verdicts, signs, correc
 t = Date.now();
 const figures = spawnSync(process.execPath, [path.join("scripts", "codex-dec23-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (figures.status !== 0) fail("the review of 23 December (scripts/codex-dec23-selftest.mjs)", figures.stdout + figures.stderr);
+// The audit of 25 December: a public correction that was wrong, percentages of an amount, words before a comma, feeds.
+const auditDec25 = spawnSync(process.execPath, [path.join("scripts", "audit-dec25-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (auditDec25.status !== 0) fail("the audit of 25 December (scripts/audit-dec25-selftest.mjs)", auditDec25.stdout + auditDec25.stderr);
 const deskPage = spawnSync(process.execPath, [path.join("scripts", "desk-page-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (deskPage.status !== 0) fail("the desk's page (scripts/desk-page-selftest.mjs)", deskPage.stdout + deskPage.stderr);
 console.log(`[ok] figures keep their unit, sign and direction, and the desk's page answers its buttons (${seconds(t)})`);

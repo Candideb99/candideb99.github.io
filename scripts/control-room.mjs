@@ -1665,14 +1665,21 @@ function listenOn(i = 0) {
 // halfway through a draft, push or login. If the host crashes, finish active work first.
 if (desktop) {
   const busy = () => job.running || chat.running || cloudAccountChanging || loginState().running || writes;
+  // No new request is taken, then a moment for Node's own background threads: one that reports back to a process already
+  // ending crashes it (0xC0000409, "UV_HANDLE_CLOSING"; about one close in seven straight after a job, 2026-12-25).
+  const leave = () => {
+    server.close();
+    server.closeAllConnections();
+    setTimeout(() => process.exit(0), 250);
+  };
   const host = createInterface({ input: process.stdin });
   host.on("line", command => {
     if (command !== "close") return;
     if (busy()) console.log("busy");
-    else process.exit(0);
+    else leave();
   });
   host.on("close", () => {
-    const finish = () => busy() ? setTimeout(finish, 1000) : process.exit(0);
+    const finish = () => busy() ? setTimeout(finish, 1000) : leave();
     finish();
   });
 }
