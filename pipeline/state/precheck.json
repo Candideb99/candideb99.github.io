@@ -1,34 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "xrg-absheron-final-investment-decision-azerbaijan-58c717": {
-      "at": "2026-09-26T12:04:09.221Z",
-      "title": "«إكس آر جي» تقرّ الاستثمار في المرحلة التالية من حقل أبشيرون للغاز",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "egypt-gdp-growth-5-1-percent-2025-2026-f2e096": {
       "at": "2026-09-26T16:45:16.720Z",
       "title": "نمو الاقتصاد المصري يتسارع إلى 5.1% في العام المالي 2025/2026",
@@ -22712,6 +22684,34 @@
             "read": 8,
             "impossible": 0
           }
+        }
+      ]
+    },
+    "why-global-trade-withstood-policy-uncertainty-861d8a": {
+      "at": "2026-12-25T11:54:11.405Z",
+      "title": "باحثون في الفيدرالي: غموض الرسوم الجمركية وحده لا يكفي لإضعاف التجارة العالمية",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 39,
+            "checked": 39,
+            "supported": 37,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }
