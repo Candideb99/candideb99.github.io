@@ -3723,6 +3723,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-25T11:38:21.828Z",
+      "slug": "watec-desalination-ipo-casablanca-oversubscribed-45-times-aa381b",
+      "checker": "91146bc6a2.2",
+      "lessons": "v81",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 28,
+        "notFound": 0,
+        "checked": 31,
+        "words": 426,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 1,
+        "checked": 30,
+        "words": 416,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 1
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 1,
+        "checked": 30,
+        "words": 416,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 1
+      }
     }
   ]
 }

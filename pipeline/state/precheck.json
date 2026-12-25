@@ -1,118 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "trump-takaichi-yen-weakness-concern-e6a74d": {
-      "at": "2026-09-26T05:19:16.049Z",
-      "title": "ترامب يبدي لتاكايتشي قلقه من ضعف الين",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "china-us-30-billion-tariff-cut-6ee1e4": {
-      "at": "2026-09-26T11:48:20.921Z",
-      "title": "بكين وواشنطن تتفقان على خفض الرسوم عن سلع بقيمة 30 مليار دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 17,
-            "checked": 17,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "trump-rejects-iran-hormuz-seven-day-proposal-e5cd3c": {
-      "at": "2026-09-26T11:53:44.390Z",
-      "title": "تقارير: ترامب يرفض مقترحاً إيرانياً لإعادة فتح هرمز خلال سبعة أيام",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 27,
-            "checked": 27,
-            "supported": 26,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "sp-raises-oman-growth-forecast-2026-94f282": {
-      "at": "2026-09-26T11:57:44.527Z",
-      "title": "«ستاندرد آند بورز» ترفع توقع نمو اقتصاد عُمان في 2026 إلى 3.5%",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v10",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "xrg-absheron-final-investment-decision-azerbaijan-58c717": {
       "at": "2026-09-26T12:04:09.221Z",
       "title": "«إكس آر جي» تقرّ الاستثمار في المرحلة التالية من حقل أبشيرون للغاز",
@@ -22690,6 +22578,138 @@
           "noted": [],
           "totals": {
             "read": 18,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "trump-to-sign-china-ai-chip-curbs-7813d0": {
+      "at": "2026-12-25T11:17:15.653Z",
+      "title": "ترامب يعتزم توقيع قانون يقيّد تصدير الرقائق المتقدمة إلى الصين رغم تحفظاته",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 32,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 29,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وكانت واشنطن وبكين قد اتفقتا الأربعاء، قبل تصريحات ترامب، على تمديد هدنتهما التجارية ستة أشهر.",
+              "quote": "The deal was extended on Thursday.",
+              "source": "Al Jazeera English",
+              "sourceN": 1,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "china-pledges-faster-fiscal-spending-2027-3c91a0": {
+      "at": "2026-12-25T11:24:01.485Z",
+      "title": "الصين تتعهد بتسريع الإنفاق الحكومي في 2027 بعد أبطأ وتيرة منذ الجائحة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "adnoc-logistics-buys-four-gas-carriers-af586b": {
+      "at": "2026-12-25T11:30:55.251Z",
+      "title": "«أدنوك للإمداد والخدمات» تشتري أربع ناقلات غاز عملاقة بنحو 525 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 27,
+            "checked": 27,
+            "supported": 26,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 6,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "watec-desalination-ipo-casablanca-oversubscribed-45-times-aa381b": {
+      "at": "2026-12-25T11:38:21.813Z",
+      "title": "طرح «واتيك» لتحلية المياه يسجل أعلى تغطية في المغرب هذا العام بنحو 45 مرة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 26,
+            "weak": 4,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 8,
             "impossible": 0
           }
         }

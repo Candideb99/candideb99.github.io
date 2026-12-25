@@ -9623,35 +9623,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [
-        {
-          "status": "drift",
-          "class": "term",
-          "field": "subtitle",
-          "sentence": "أكبر قفزة للواردات منذ 2021 تقلّص فائض أكتوبر إلى 105.3 مليار دولار، أدنى مستوى منذ أبريل",
-          "quote": "Surplus growth in October slowed to a six-month low as imports surged, undershooting market estimates.",
-          "source": "CNBC",
-          "correction": "The source says the growth of the surplus fell to a six-month low, not that the $105.3 billion surplus was the lowest level since April."
-        }
-      ],
-      "notFound": [
-        "وتحققت الوتيرة الأسرع هذا العام رغم أن الواردات سجلت في أكتوبر أكبر زيادة لها منذ 2021؛ فقد قفزت 41.6% على أساس سنوي، صعوداً من 31% في سبتمبر، متجاوزة بفارق واسع توقعات محللين استطلعت رويترز آراءهم بارتفاع 32%.",
-        "وأسهمت قفزة الواردات في انكماش الفائض الشهري إلى 105.3 مليار دولار في أكتوبر، نزولاً من 133.5 مليار دولار في سبتمبر، وهو مستوى جاء دون التوقعات، والأدنى منذ أبريل بحسب بيانات مجموعة بورصة لندن."
-      ],
-      "weak": [
-        {
-          "sentence": "تجاوز الفائض التجاري للصين تريليون دولار للمرة الثانية في تاريخها، بعدما بلغ 1.04 تريليون دولار من يناير إلى أكتوبر، أي قبل شهر من موعد بلوغه هذا الحاجز في العام الماضي، وفق بيانات الجمارك الرسمية.",
-          "quote": "China’s exports exceeded imports by $1 trillion in the first 10 months of this year, reaching that milestone one month earlier than last year."
-        },
-        {
-          "sentence": "وتباطأ قليلاً عن 36.3% في سبتمبر، لكنه بقي فوق 35% للشهر الثاني على التوالي.",
-          "quote": "China’s trade surplus ballooned to just over $1 trillion for the year despite the biggest surge in imports since 2021, with exports growing faster than 35% for a second month."
-        },
-        {
-          "sentence": "يتزايد إلحاح الشركاء التجاريين على بكين لتعزيز الطلب المحلي وإعادة التوازن إلى اقتصادها، في حين بقي استهلاك الأسر ضعيفاً، ولم تنمُ مبيعات التجزئة سوى 1.1% في سبتمبر.",
-          "quote": "That milestone came as calls from trading partners have grown louder for Beijing to boost domestic demand and balance its economy."
-        }
-      ],
       "outcome": "listed"
     },
     "saudi-industrial-production-rises-september-mining-8795ed": {
@@ -14043,6 +14014,69 @@
           "quote": "Cette enveloppe accompagne trois projets de loi définitivement adoptés mercredi 23 décembre par la Chambre des représentants."
         }
       ],
+      "outcome": "clean"
+    },
+    "iraq-tanker-attacks-damage-700-million-4514b5": {
+      "at": "2026-12-25T11:07:34.694Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T07:20:39.260Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 9,
+        "checked": 9,
+        "supported": 9,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "saudi-irish-consortium-new-abha-airport-30-years-72defd": {
+      "at": "2026-12-25T11:07:34.702Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-25T07:13:27.449Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 27,
+        "checked": 27,
+        "supported": 25,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "تمويل التحالف للمطار يخفف العبء الأولي عن المال العام، لكنه يربط أداء مرفق رئيسي في عسير بتحالف واحد طوال ثلاثة عقود.",
+        "وإذا جاء نمو الزوار أبطأ من المستهدف، فقد يكون التحالف قد موّل سعة لم تمتلئ بعد، وتضعف الحاجة إلى التعجيل بالمراحل اللاحقة."
+      ],
+      "weak": [],
       "outcome": "clean"
     }
   }
