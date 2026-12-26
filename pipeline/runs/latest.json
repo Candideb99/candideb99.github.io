@@ -1,39 +1,111 @@
 {
-  "mode": "news",
-  "run": 51911001058,
-  "startedAt": "2026-12-26T06:45:27.918Z",
-  "durationSec": 24,
-  "published": 0,
+  "mode": "explainer",
+  "run": 51917830766,
+  "startedAt": "2026-12-26T07:50:47.133Z",
+  "durationSec": 296,
+  "published": 1,
   "refreshed": 0,
-  "report": [],
+  "report": [
+    {
+      "headline": "لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟",
+      "section": "explainers",
+      "outcome": "published",
+      "slug": "why-watec-ipo-orders-reached-35-billion-dirhams-c4256e",
+      "title": "لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟",
+      "score": 10,
+      "image": "none"
+    }
+  ],
   "llm": {
-    "calls": 0,
+    "calls": 10,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 0,
-    "completionTokens": 0,
-    "cacheReadTokens": 0,
-    "costUsd": 0,
-    "byModel": {},
-    "byRole": {}
+    "promptTokens": 150551,
+    "completionTokens": 37977,
+    "cacheReadTokens": 30424,
+    "costUsd": 1.3121,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 10
+    },
+    "byRole": {
+      "editor": {
+        "calls": 2,
+        "in": 15230,
+        "read": 0,
+        "out": 1359,
+        "usd": 0.0881
+      },
+      "planner": {
+        "calls": 1,
+        "in": 6117,
+        "read": 0,
+        "out": 6619,
+        "usd": 0.163
+      },
+      "writer": {
+        "calls": 2,
+        "in": 28387,
+        "read": 3090,
+        "out": 13486,
+        "usd": 0.4123
+      },
+      "desk": {
+        "calls": 3,
+        "in": 31408,
+        "read": 27334,
+        "out": 11030,
+        "usd": 0.3831
+      },
+      "critic": {
+        "calls": 2,
+        "in": 38985,
+        "read": 0,
+        "out": 5483,
+        "usd": 0.2656
+      }
+    }
   },
   "log": [
-    "[06:45:27] newsroom start mode=news limit=4 dry-run=false",
-    "[06:45:27] lessons: version 81, 10 active, read by the desk notes and the writer",
-    "[06:45:29] feed independentarabia: HTTP 403",
-    "[06:45:29] feed masrawy: HTTP 403",
-    "[06:45:29] feed hespress: HTTP 403",
-    "[06:45:29] feed gulftimes: HTTP 403",
-    "[06:45:29] feed alriyadh: fetch failed",
-    "[06:45:33] feed bangkokpost-business: HTTP 451",
-    "[06:45:36] feed challenge-ma: fetch failed",
-    "[06:45:37] feed algerie-eco: fetch failed",
-    "[06:45:37] feed saharamedias: HTTP 415",
-    "[06:45:42] feed sabc-business: fetch failed",
-    "[06:45:42] feed financialafrik: fetch failed",
-    "[06:45:47] feed sudantribune-ar: HTTP 415",
-    "[06:45:48] feed lefaso: HTTP 415",
-    "[06:45:51] candidates: 968 fresh unseen items",
-    "[06:45:51] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
+    "[07:50:47] newsroom start mode=explainer limit=4 dry-run=false",
+    "[07:51:00] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=923 in=11716 read=0 out=1350 attempt=1 ms=11966",
+    "[07:51:00] explainer question: لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟ (Excess demand and pro-rata rationing at a fixed price); opens on \"طرح «واتيك» لتحلية المياه يسجل أعلى تغطية في المغرب هذا العام بنحو 45 مرة\"",
+    "[07:51:54] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2739 in=6117 read=0 out=6619 attempt=1 ms=54356",
+    "[07:51:54] explainer plan: حين يثبت السعر وتُوزَّع الأسهم بنسبة ما طلبه كل مكتتب، يصبح الطلب وسيلة لزيادة الحصة، فيكتب من يتوقع الزحام رقماً أكبر مما يريد شراءه، وتجمع 35 مليار درهم رغبة ",
+    "[07:51:54]   plan step 1: في السوق المعتادة يرتفع السعر حين يكثر الطالبون، فينسحب بعضهم ويقلل بعضهم ما يطلبه حتى يتساوى المطلوب والمعروض، أما في ط → لماذا لم يرتفع سعر الطرح حتى تتراجع الطلبات إلى حجم المعروض؟",
+    "[07:51:54]   plan step 2: ما دام السعر لا يُخرج أحداً من الصف، فلا بد من قاعدة أخرى تقسم أسهماً قليلة على طلبات تفوقها عشرات المرات. → كم ينال المكتتب مما طلبه حين لا تكفي الأسهم للجميع؟",
+    "[07:51:54]   plan step 3: قاعدة تعطي الأكثر لمن يطلب الأكثر يعرفها المكتتب قبل أن يكتب طلبه، وقد رأى في العام نفسه طرحاً مغربياً آخر غُطي 43 مرة. → ماذا يكتب في طلبه من يتوقع أن ينال جزءاً صغيراً منه؟",
+    "[07:51:54]   plan leaves out: توزيع الحصيلة بين زيادة رأس المال (288 مليون درهم) وبيع الأسهم القائمة (نحو 494 مليون درهم): يجيب عمن يقبض المال ولا يفس",
+    "[07:51:54]   plan leaves out: انخفاض حصة «إيه إم إنفست موروكو» من 65% إلى 25%، ونسبة الأسهم المطروحة من رأس المال (54.5%)",
+    "[07:51:54]   plan leaves out: إيرادات «واتيك» وأرباحها ودفتر طلبياتها وتوقعاتها لعام 2031: تتصل بقيمة السهم لا بآلية تضخم الطلب",
+    "[07:51:54]   plan leaves out: خطة المغرب لرفع قدرة تحلية المياه إلى نحو 1.8 مليار متر مكعب سنوياً بحلول 2030",
+    "[07:51:54]   plan leaves out: تراجع حصيلة طروحات العام 25% إلى نحو 4.45 مليار درهم، وعدد الشركات المدرجة وقيمتها السوقية",
+    "[07:51:54]   plan leaves out: تغطية «جيت إنرجي» (32 مرة) و«لابروفان» (7 مرات): مقارنة مغرية تفتح سؤالاً آخر عن أسباب اختلاف الإقبال",
+    "[07:51:54]   plan leaves out: قول ناصر صديقي إن حجم الطلب يدل على توجه المدخرات إلى قطاع استراتيجي: قراءة صاحبها للرقم، ولا يحتاج إليها الجواب",
+    "[07:51:54]   plan leaves out: متوسط الطلب لكل مكتتب، بقسمة 35.08 مليار درهم على نحو 41 ألفاً: قد يخلط صغار المدخرين بالمؤسسات فلا يصف أحداً منهم",
+    "[07:51:54]   plan leaves out: أسباب تسعير الطروحات دون ما قد تدفعه السوق: باب واسع في أدبيات التمويل لا يحتاج إليه الجواب",
+    "[07:52:52] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=4549 in=13505 read=1545 out=7581 attempt=1 ms=57594",
+    "[07:52:54] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3514 read=0 out=9 attempt=1 ms=1258",
+    "[07:52:54] data chart: none fits this piece",
+    "[07:53:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1902 in=20050 read=0 out=4424 attempt=1 ms=31858",
+    "[07:53:26] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[07:53:26] desk \"لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟\": rewrote subtitle, body",
+    "[07:53:26] checks explainer \"لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟\": 499 words, 0 issues, 1 warnings",
+    "[07:53:26]   · diagram dropped: ungrounded values 0.78",
+    "[07:53:57] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2424 in=18964 read=0 out=3702 attempt=1 ms=30822",
+    "[07:53:57] critic explainer: revise score=8 issues=3",
+    "[07:53:57]   reader stays: يمضي القارئ من لغز الرقمين إلى سعر لا يرتفع مع الزحام، ثم إلى قاعدة التوزيع، ثم إلى المكتتب الذي يحسب حسابها، وكل خطوة تجيب عما تركته السابقة، بمثال واحد من 100 ألف درهم يسهل تتبعه.",
+    "[07:53:57]   · سبب مفترض صيغ حقيقة عن هذا الطرح: «ففي الرقم رغبة حقيقية في السهم ومعها مبالغة يغذيها الزحام نفسه»، وقبلها «وهذا يفسر جزءاً من الطلبات، ويأتي جزء آخر من طريقة ت",
+    "[07:53:57]   · معلومة عن الطرح لا ترد في المصدر: «لأن سعر الطرح ثابت لا يرتفع مع الزحام». لا يصف المصدر 1 طريقة تسعير «واتيك»، ولا يذكر سوى إغلاق السهم عند 281 درهماً مرتفعاً ",
+    "[07:53:57]   · الخاتمة لا تستعمل نتيجة المثال المحسوب: تعيد الفقرة الأخيرة رقمي العنوان (35 ملياراً و783 مليوناً) والسببين، وتغفل النتيجة التي بُني عليها القسم الثالث، وهي الط",
+    "[07:54:41] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3034 in=14882 read=1545 out=5905 attempt=1 ms=44537",
+    "[07:55:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1707 in=6314 read=13667 out=4255 attempt=1 ms=30569",
+    "[07:55:28] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=540 in=5044 read=13667 out=2351 attempt=1 ms=16456",
+    "[07:55:28] desk: body accepted on the second try",
+    "[07:55:28] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[07:55:28] desk \"لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟\": rewrote lede, body",
+    "[07:55:42] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1439 in=20021 read=0 out=1781 attempt=1 ms=14139",
+    "[07:55:42] critic (second pass) explainer: publish score=10",
+    "[07:55:42]   reader stays: يبدأ النص من مفارقة 35 ملياراً مقابل 783 مليوناً، ثم ينتقل من السعر المحدد إلى قاعدة التوزيع إلى سلوك المكتتب، ومثال المئة ألف درهم يرافق القارئ حتى الجواب.",
+    "[07:55:42] published explainer \"لماذا طلب المكتتبون في «واتيك» أسهماً بـ35 مليار درهم والمعروض 783 مليوناً فقط؟\" -> why-watec-ipo-orders-reached-35-billion-dirhams-c4256e"
   ]
 }
