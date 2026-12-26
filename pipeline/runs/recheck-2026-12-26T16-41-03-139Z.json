@@ -1,0 +1,58 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-26T16:41:03.139Z",
+  "durationSec": 63,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "gold-heads-for-worst-year-since-2013-1c3619",
+      "title": "الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 45,
+        "checked": 45,
+        "supported": 40,
+        "weak": 3,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 11298,
+    "completionTokens": 9184,
+    "cacheReadTokens": 0,
+    "costUsd": 0.2289,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 11298,
+        "read": 0,
+        "out": 9184,
+        "usd": 0.2289
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[16:41:04] second look: 1 to read now (1 published pieces not yet read; 362 read clean before publication and left out of the audit sample)",
+    "[16:41:04] gold-heads-for-worst-year-since-2013-1c3619:   source https://www.ft.com/content/785df7b2-734c-4cba-85da-c88e57dade7d?syn-25a6b1a6=1: http-403",
+    "[16:42:06] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1651 in=11298 read=0 out=9184 attempt=1 ms=60069",
+    "[16:42:06] gold-heads-for-worst-year-since-2013-1c3619: 45 of 45 sentences checked · 40 supported · 2 without a source · 0 confirmed error(s)"
+  ]
+}

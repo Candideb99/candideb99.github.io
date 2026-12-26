@@ -3855,6 +3855,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-26T16:55:13.378Z",
+      "slug": "ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5",
+      "checker": "91146bc6a2.2",
+      "lessons": "v82",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 29,
+        "notFound": 2,
+        "checked": 34,
+        "words": 457,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 33,
+        "notFound": 1,
+        "checked": 37,
+        "words": 463,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 33,
+        "notFound": 1,
+        "checked": 37,
+        "words": 463,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }

@@ -286,10 +286,11 @@
     "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:f859e435",
     "acwa-hamriyah-sharjah-desalination-financial-close-f9ea64:b6dc8e4b",
     "nadec-buys-nada-dairy-herd-milk-supply-aa9088:e5026fed",
-    "iraq-oil-profit-sharing-contracts-basra-exports-434f77:d6044cf5"
+    "iraq-oil-profit-sharing-contracts-basra-exports-434f77:d6044cf5",
+    "gold-heads-for-worst-year-since-2013-1c3619:907d0614"
   ],
-  "version": 81,
-  "updatedAt": "2026-12-23T00:49:33.465Z",
+  "version": 82,
+  "updatedAt": "2026-12-26T16:42:06.667Z",
   "lessons": [
     {
       "id": "L1",
@@ -848,11 +849,12 @@
         "ad-ports-q3-profit-jumps-hormuz-closure-28cdcd:c335546f",
         "nasdaq-jumps-huang-returns-nvidia-ceo-8e6215:9badf1e2",
         "egypt-central-bank-holds-rates-fuel-hike-63196f:6251eb2b",
-        "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701"
+        "egypt-central-bank-holds-rates-fuel-hike-63196f:3c485701",
+        "gold-heads-for-worst-year-since-2013-1c3619:907d0614"
       ],
-      "seen": 16,
+      "seen": 17,
       "createdAt": "2026-10-28T05:52:18.463Z",
-      "lastSeen": "2026-12-17T23:57:45.184Z",
+      "lastSeen": "2026-12-26T16:42:06.667Z",
       "status": "active",
       "activatedAt": "2026-10-30T18:06:12.820Z",
       "previous": [
@@ -865,14 +867,6 @@
   ],
   "model": "claude-cli/claude-opus-5-6",
   "history": [
-    {
-      "at": "2026-09-29T01:09:21.531Z",
-      "mistakes": 5,
-      "applied": [
-        "reinforce L4 (+4; reworded at most once a week)",
-        "reinforce L2 (+1; reworded at most once a week)"
-      ]
-    },
     {
       "at": "2026-09-29T10:03:47.635Z",
       "mistakes": 6,
@@ -1326,6 +1320,13 @@
       "mistakes": 1,
       "applied": [
         "reinforce L2 (+1; reworded at most once a week)"
+      ]
+    },
+    {
+      "at": "2026-12-26T16:42:06.667Z",
+      "mistakes": 1,
+      "applied": [
+        "reinforce L12 (+1)"
       ]
     }
   ],

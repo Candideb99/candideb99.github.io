@@ -14313,6 +14313,53 @@
       ],
       "weak": [],
       "outcome": "clean"
+    },
+    "gold-heads-for-worst-year-since-2013-1c3619": {
+      "at": "2026-12-26T16:41:04.050Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-26T14:01:57.099Z",
+      "sourcesRead": 4,
+      "sourcesAll": 5,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 45,
+        "checked": 45,
+        "supported": 40,
+        "weak": 3,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "ولم تمنع مشتريات البنوك المركزية الضخمة تراجع السعر، فالطلب الرسمي لا يكفي على ما يبدو لتعويض عزوف المستثمرين ما دامت الفائدة ترتفع.",
+        "فقد أظهر مسح نشرته صحيفة «فاينانشيال تايمز» لتقديرات غالبية هذه البنوك أن السعر سيبلغ في المتوسط 4500 دولار للأوقية بنهاية العام المقبل."
+      ],
+      "weak": [
+        {
+          "sentence": "الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
+          "quote": "Gold is on course for its biggest annual decline since 2013, though analysts say a weaker dollar and an eventual reversal in U.S. monetary policy could support a recovery in 2027."
+        },
+        {
+          "sentence": "وخسر الذهب في المعاملات الفورية نحو 0.5% في الأسبوع الأخير، وسط مخاوف التضخم في الولايات المتحدة وتوقعات برفع جديد للفائدة في يناير.",
+          "quote": "Persistent inflation in the United States has reinforced expectations of another interest rate hike by the Federal Reserve in January, limiting the appeal of gold, which pays no interest."
+        },
+        {
+          "sentence": "فبنك «ستاندرد تشارترد»، أكثر البنوك تفاؤلاً، يتوقع 5100 دولار في الربع الرابع من 2027، بينما لا يتوقع «بيل هنت» البريطاني أن يتجاوز السعر 4 آلاف دولار في الربع نفسه.",
+          "quote": "ومن بين هؤلاء بنك \"بيل هنت\" الاستثماري البريطاني، الذي لا يتوقع ارتفاع أسعار الذهب إلى أكثر من 4 آلاف دولار للأوقية في الربع الرابع من العام المقبل."
+        }
+      ],
+      "outcome": "clean"
     }
   }
 }

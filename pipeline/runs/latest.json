@@ -1,86 +1,400 @@
 {
-  "mode": "analysis",
-  "run": 51961150332,
-  "startedAt": "2026-12-26T14:28:06.439Z",
-  "durationSec": 237,
-  "published": 0,
+  "mode": "news",
+  "run": 51976862667,
+  "startedAt": "2026-12-26T16:42:09.871Z",
+  "durationSec": 946,
+  "published": 2,
   "refreshed": 0,
   "report": [
     {
-      "headline": "القيمة الحقيقية لمدخرات الذهب المحسوبة بالدولار مع تراجع سعره وتسارع التضخم الأمريكي في 2026",
-      "section": "analysis",
-      "outcome": "rejected after revision: أرقام لا تظهر في المصادر: 37, 4280. احذف كل رقم غير مذكور في المصادر أو صحّحه. ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة."
+      "headline": "قناة السويس ترفع الرسوم الإضافية على 12 فئة من السفن اعتباراً من مارس 2027",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://asharqbusiness.com/economics/161853/%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%AA%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-12-%D9%81%D8%A6%D8%A9-%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%81%D9%86-%D8%AD%D8%AA%D9%89-10/",
+        "https://www.annahar.com/economy/378223/%D9%82%D9%86%D8%A7%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D9%8A%D8%B3-%D8%AA%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B1%D8%B3%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%B6%D8%A7%D9%81%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D9%86%D8%A7%D9%82%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A7%D9%84%D9%85%D8%AD%D9%85%D9%84%D8%A9-%D8%A5%D9%84%D9%89-47-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7-%D9%85%D9%86-%D8%B0%D8%A7%D8%B1-2027"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الجهة والفئة والنسبة، وقناة السويس معروفة للقارئ العربي من دون ذكر البلد. ويمنع العنوان الفرعي فهم 47% على أنها زيادة في الفاتورة، إذ يبيّن أن الإجمالي يرتفع إلى 147% من التعرفة العادية مقابل 137%. وتذكر المقدمة الفئات الـ12 وموعد التطبيق في 15 مارس 2027.",
+              "repair": "تحسين اختياري: إضافة موعد التطبيق إلى العنوان ليعرف قارئ البطاقة أن الرسوم لم تسرِ بعد: «قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47% من مارس 2027»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يورد النص ما ربطت به الهيئة الرسوم، وهو متغيرات سوق النقل البحري، مع احتفاظها بحق التعديل أو الإلغاء. ويذكر النسب السابقة وتمديد التخفيضات وتعافي الملاحة بعد اضطرابات البحر الأحمر. ولا يورد المصدران توقعاً سابقاً للقرار ولا رد فعل من جهة مسماة، أما الأثر المحتمل في تكاليف النقل فيرد في المصدر 2 تعليقاً عاماً مشروطاً، ولا يخل غيابه بخبر قصير.",
+              "repair": "تحسين اختياري: إضافة جملة من المصدر 2 بصيغتها المشروطة: «وقد ينعكس ارتفاع الرسوم على تكاليف نقل النفط والمنتجات البترولية، تبعاً لظروف السوق والعقود وأسعار الشحن»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، أي رسوم الناقلات المحمّلة، في المقدمة ثم في الفقرة التالية مباشرة بشرح طريقة احتساب النسبة ومقارنتها بالناقلات غير المحمّلة. وتأتي بعد ذلك الفئات الأقل زيادة، ثم أساس القرار، ثم سياق تعافي الملاحة الذي يرتبط به توقع إيرادات القناة في الختام.",
+              "repair": "تحسين اختياري للصياغة في «وترتفع على ناقلات المواد الكيميائية والسوائل الأخرى إلى 42% من 32%»: «كما ترتفع الرسوم الإضافية على ناقلات المواد الكيميائية والسوائل الأخرى إلى 42% من 32%»، ليكون الفاعل صريحاً."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "النسب كلها مطابقة للمصدرين: 47% من 37% للناقلات المحمّلة، و37% من 27% لغير المحمّلة، و42% من 32% للكيميائيات، و17% من 12% للحاويات، و31% شمالاً و17% جنوباً لناقلات السيارات. ويعبّر النص عن الزيادة بالنقاط المئوية منسوبة إلى رسوم العبور العادية، ويحفظ صفة «المؤقتة» وقيد «قبل أي حسومات»، وينسب توقع 6.4 مليار دولار إلى الحكومة المصرية.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 166,
+        "calls": 17,
+        "tiers": [
+          "handout got 9 0s: rights 9",
+          "plan 11s 1c",
+          "place got 298 new 127 fit 21 saw 13 43s 6c: rights 4 file 80 used 6 quality 47 subject 20 front 1 abroad 11 judge 1",
+          "sources got 95 new 30 fit 3 saw 3 27s 2c: unread 4 file 11 used 14 quality 16 subject 5 rights 1 abroad 9 judge 1",
+          "writer got 46 new 13 fit 6 saw 6 25s 1c: file 3 used 2 quality 5 rights 5 subject 6 judge 1",
+          "subject got 136 new 34 fit 9 saw 7 44s 4c: unread 6 file 20 used 19 quality 27 subject 11 rights 3 abroad 2",
+          "people got 13 2s: rights 2 file 11",
+          "last got 53 new 3 5s 1c: file 16 quality 14 used 1 rights 1 subject 1",
+          "rested fit 4 saw 4 10s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "suez-canal-raises-surcharges-laden-oil-tankers-c5e868",
+      "title": "قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47%",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "«المكتب الشريف للفوسفاط» يجمع 5 مليارات درهم من سندات دائمة في السوق المغربية",
+      "section": "companies",
+      "importance": 7,
+      "sources": [
+        "https://www.challenge.ma/ocp-reussit-une-nouvelle-levee-de-fonds-de-5-milliards-de-dh-328662/",
+        "https://www.hespress.com/%d9%85%d8%a4%d8%b3%d8%b3%d8%a7%d8%aa%d9%8a%d9%88%d9%86-%d9%8a%d8%b6%d8%ae%d9%88%d9%86-5-%d9%85%d9%84%d9%8a%d8%a7%d8%b1%d8%a7%d8%aa-%d8%af%d8%b1%d9%87%d9%85-%d9%81%d9%8a-%d8%b3%d9%86%d8%af%d8%a7-1861798.html",
+        "https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride-5-milliards-dirhams-decembre-2026/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الجهة وبلدها ونشاطها («المكتب الشريف للفوسفاط» المغربي) والمبلغ ونوع الأداة، ويوضح العنوان الفرعي أن الإصدار يحل محل أداة من 2016 سُددت في ديسمبر، وأن حصيلة السوق المحلية بلغت 10 مليارات درهم.",
+              "repair": "للتحسين فقط: تسمية الشيء الواحد باسم واحد، «سندات هجينة صدرت في 2016»، بدلاً من «أداة هجينة» في العنوان الفرعي و«اقتراض يعود إلى عام 2016» في المقدمة."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تورد المسودة سبب التجديد ناقصاً: «فلم تعد تؤدي لديها وظيفة رأس المال»، من دون القول إن السندات الجديدة تُحتسب أموالاً ذاتية بنسبة 100% محاسبياً و50% لدى وكالات التصنيف بشروط (المصدران 1 و2). كما تغفل إصدار أبريل الدولي (المصدر 2). ولا تقدم المصادر توقعاً سابقاً يقارن به الإصدار. أما موقف المجموعة من ثقة المستثمرين فمذكور ومنسوب، والدرجة الاستثمارية مشروحة.",
+              "repair": "إضافة المعاملة المحاسبية بشرطها بعد فقرة سندات 2016، وإضافة إصدار أبريل بقيمة 1.5 مليار دولار إلى فقرة إصدار يونيو. ويمكن أن تُذكر معهما بإيجاز ملاءمة الآجال للأصول المنجمية والصناعية التي يمتد استغلالها عقوداً (المصدر 2)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "جديد العنوان هو جمع 5 مليارات درهم من سندات دائمة. يشرح المتن الأداة بعد المقدمة مباشرة، ثم تقطع فقرة «ولا ترافق هذه السندات ضمانات للسداد» الطريق إلى سبب الإصدار، وتعيد فقرتا الشرائح أرقام الجدول. أما «لماذا يهمّ» فيقدم استنتاجاً خاصاً بالموقع: ارتفاع العلاوة حافز للاستبدال، والمراجعة السنوية تعرّض أكثر من نصف الإصدار لتحرك عوائد الخزينة. ومقدماته مدعومة وشرطه واضح.",
+              "repair": "تقديم فقرة سندات 2016 إلى ما بعد التعريف، ونقل الضمانات والقيمة الاسمية والتداول إلى قسم الشروط، والاكتفاء في فقرتي الشرائح بدلالة الأرقام."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "المبالغ والنسب وأسعار الفائدة وتواريخ السداد المبكر والعلاوات مطابقة للمصدرين 1 و2، وخلايا الجدول صحيحة، والمقابل بالدولار (485 مليوناً) وارد في المصدر 3.",
+              "repair": "للتحسين فقط: «وهذا ثاني إصدار من نوعه في السوق المغربية هذا العام» قد يُفهم على أنه الثاني في السوق كلها، والأدق «وهذا ثاني إصدار من نوعه للمجموعة في السوق المغربية هذا العام»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يذكر العنوان أن الجهة مغربية، ويدل اسمها على نشاطها في الفوسفات، ويحدد المبلغ ونوع السندات. ويوضح العنوان الفرعي أن الإصدار يحل محل سندات هجينة صدرت في 2016، وأن 10 مليارات درهم هي حصيلة السوق المحلية وحدها في 2026، فلا تختلط بالإصدار الدولي.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر سبب الإصدار، وهو فقدان سندات 2016 صفة الأموال الذاتية لدى وكالات التصنيف، والمتن يورده مع معاملة السندات الجديدة: 100% محاسبياً و50% لدى الوكالات بشروطها. وتقدم المصادر أيضاً موقف المجموعة من ثقة المستثمرين، وهو مذكور ومنسوب إليها. ولا يورد أي مصدر توقعاً سابقاً يقارن به الإصدار. وأضيف إصدار أبريل الدولي بقيمة 1.5 مليار دولار مع مقارنة التغطية، وشُرحت السندات الدائمة والثانوية والهجينة والدرجة الاستثمارية وهيئات التوظيف الجماعي.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو جمع 5 مليارات درهم من سندات دائمة، ويطوره المتن بعد المقدمة مباشرة: تعريف الأداة، ثم سبب استبدال سندات 2016، ثم أثره في رأس المال الهجين، ثم موقعه بين إصدارات العام. وانتقلت الضمانات والقيمة الاسمية والتداول إلى قسم الشروط، واكتفى نص الشرائح بدلالة أرقام الجدول. ويضيف «لماذا يهمّ» استنتاجاً مستقلاً مشروطاً: ارتفاع العلاوة حافز للاستبدال، والمراجعة السنوية تعرّض أكثر من نصف الإصدار لارتفاع عوائد الخزينة.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق خلايا الجدول المصدر 2 في المبالغ والحصص والفائدة وفترات المراجعة. وتطابق المصادر أيضاً تغطية 1.14 مرة، وتاريخا السداد المبكر في 23 مارس 2037 و23 ديسمبر 2038، وزيادتا العلاوة 25 ثم 75 نقطة أساس. ومعادل 485 مليون دولار وارد في المصدر 3، وبقي شرط استيفاء معايير وكالات التصنيف مذكوراً.",
+              "repair": "للتحسين فقط: «ويجري تداولها بالتراضي بين البائع والمشتري» الأدق فيها «ويمكن تداولها بالتراضي بين البائع والمشتري خارج البورصة»، لأن المصدر 2 يتحدث عن «إمكانية تداولها»."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 171,
+        "calls": 18,
+        "tiers": [
+          "handout got 11 0s: rights 11",
+          "plan 11s 1c",
+          "sources got 77 new 61 fit 10 saw 7 55s 10c: unread 4 file 11 subject 22 used 1 abroad 12 quality 2",
+          "writer got 31 new 8 fit 4 saw 4 32s 2c: unread 1 file 18 quality 3 subject 5",
+          "subject got 131 new 68 fit 18 saw 12 41s 3c: unread 6 subject 14 used 4 file 31 quality 13 abroad 1",
+          "brand got 54 new 33 fit 3 saw 3 20s 1c: unread 4 subject 32 file 6 judge 1",
+          "people got 6 5s: file 6",
+          "compare nothing 5s 1c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يرتفع هامش الفائدة 25 نقطة أساس بدءاً من أول تاريخ للسداد المبكر لكل شريحة، ثم 75 نقطة أساس إضافية في آجال لاحقة",
+          "source": 2
+        },
+        {
+          "fact": "تمثل الشريحة «A» ذات الفائدة القابلة للمراجعة سنوياً 58.6% من الإصدار",
+          "source": 2
+        },
+        {
+          "fact": "تُحدد أسعار الفائدة على أساس منحنى سندات الخزينة الذي ينشره بنك المغرب مضافة إليه علاوة مخاطر",
+          "source": 1
+        },
+        {
+          "fact": "فائدة الشريحة «B» ثابتة خمس سنوات وثلاثة أشهر، وفائدة الشريحة «C» ثابتة عشر سنوات وثلاثة أشهر",
+          "source": 2
+        }
+      ],
+      "slug": "ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5",
+      "title": "«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة",
+      "score": 10,
+      "image": "photo"
     }
   ],
   "llm": {
-    "calls": 7,
+    "calls": 56,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 119852,
-    "completionTokens": 31604,
-    "cacheReadTokens": 28940,
-    "costUsd": 1.0562,
+    "promptTokens": 806227,
+    "completionTokens": 99250,
+    "cacheReadTokens": 63830,
+    "costUsd": 5.0808,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 7
+      "claude-cli/claude-opus-5-6": 56
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 15850,
+        "in": 150619,
         "read": 0,
-        "out": 2003,
-        "usd": 0.1035
-      },
-      "writer": {
-        "calls": 2,
-        "in": 22430,
-        "read": 1606,
-        "out": 14208,
-        "usd": 0.3966
+        "out": 2513,
+        "usd": 0.6527
       },
       "desk": {
-        "calls": 3,
-        "in": 32258,
+        "calls": 6,
+        "in": 65066,
         "read": 27334,
-        "out": 11599,
-        "usd": 0.3987
+        "out": 21206,
+        "usd": 0.7204
+      },
+      "writer": {
+        "calls": 11,
+        "in": 112236,
+        "read": 36496,
+        "out": 22700,
+        "usd": 0.9932
       },
       "critic": {
-        "calls": 1,
-        "in": 20374,
+        "calls": 14,
+        "in": 167797,
         "read": 0,
-        "out": 3794,
-        "usd": 0.1574
+        "out": 13014,
+        "usd": 0.9315
+      },
+      "checker": {
+        "calls": 7,
+        "in": 65177,
+        "read": 0,
+        "out": 27749,
+        "usd": 0.8157
+      },
+      "vision": {
+        "calls": 17,
+        "in": 181502,
+        "read": 0,
+        "out": 12068,
+        "usd": 0.9673
       }
     }
   },
   "log": [
-    "[14:28:06] newsroom start mode=analysis limit=4 dry-run=false",
-    "[14:28:23] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=957 in=15850 read=0 out=2003 attempt=1 ms=16332",
-    "[14:28:23] analysis adds: تقدّر المادة الخسارة الحقيقية لحائز الذهب منذ بداية العام بنحو 18% بعد احتساب التضخم، وتقارنها بخسارة اسمية تبلغ نحو 35% لمن اشترى عند ذروة يناير.",
-    "[14:28:23] analysis theme: القيمة الحقيقية لمدخرات الذهب المحسوبة بالدولار مع تراجع سعره وتسارع التضخم الأمريكي في 2026 (The real value of gold savings measured in dollars as the price falls and US inflation accelerates in 2026); question: كم خسر المدخر العربي الذي يحسب مدخراته بالدولار من القوة الشرائية لذهبه في 2026، بعد احتساب التضخم الأمريكي إلى جانب تراجع السعر؟",
-    "[14:28:23] analysis measure: القوة الشرائية بالدولار لمدخرات الذهب، ويتحمل تراجعها حائز الذهب بحسب توقيت شرائه; figures: تراجع الذهب الفوري منذ بداية 2026: أكثر من 15%؛ الذروة القياسية للذهب في يناير 2026: 5594.82 دولاراً للأوقية؛ التضخم العام السنوي في الولايات المتحدة في نوفمبر: 3.8%؛ التضخم الأساسي السنوي في الولايات المتحدة في نوفمبر: 3.4%; joined by: يضيف التضخم الأمريكي العام البالغ 3.8% إلى تراجع سعر الذهب خسارة ثانية في القوة الشرائية للدولار، فترتفع الخسارة الحقيقية من أكثر من 15% إلى نحو 18% على وجه التقريب.",
-    "[14:28:23]   related: الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
-    "[14:28:23]   related: التضخم الأساسي الأمريكي يتسارع إلى 3.4%، الأعلى منذ أواخر 2023",
-    "[14:29:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=5083 in=11617 read=0 out=8015 attempt=1 ms=61833",
-    "[14:30:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1847 in=20252 read=0 out=5019 attempt=1 ms=35661",
-    "[14:30:19] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=403 in=5335 read=13667 out=2499 attempt=1 ms=16780",
-    "[14:30:19] desk: body accepted on the second try",
-    "[14:30:19] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[14:30:19] desk \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": rewrote lede, body",
-    "[14:30:19] checks analysis \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": 596 words, 0 issues, 0 warnings",
-    "[14:30:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2207 in=20374 read=0 out=3794 attempt=1 ms=29003",
-    "[14:30:48] critic analysis: revise score=8 issues=6",
-    "[14:30:48]   reader stays: يخرج القارئ من الفقرة الثانية بنتيجة لم يقلها الخبران: خسارة السعر وتضخم 3.8% يجتمعان في نحو 18% من القوة الشرائية، ثم يتابع حجة التوقيت بسهولة حتى الفقرة الأخيرة التي تعود إلى أخبار الفيدرالي.",
-    "[14:30:48]   · خارج الحجة: الفقرة الأخيرة «غير أن الطريق إلى خفض الفائدة يمر أولاً برفعها… ويجتمع الاحتياطي الفيدرالي يومي 26 و27 يناير… بنحو 82.7% قبل صدور بيانات الأربعاء» ت",
-    "[14:30:48]   · مقياسان مختلفان في مقارنة واحدة: خسارة مشتري مطلع العام محسوبة بالقوة الشرائية («نحو 18%»)، وخسارة مشتري الذروة بالسعر وحده («كلّف صاحبه 35% قبل احتساب الغلاء»)",
-    "[14:30:48]   · تكرار الاستنتاج في «لماذا يهمّ»: جملة «يبقى مشتري ذروة يناير خاسراً حتى لو عاد السعر إليها، لأن الدولارات التي يستردها تشتري أقل» تعيد ما ورد في المتن: «يسترد ب",
-    "[14:30:48]   · تكرار فكرة التوقيت: ترد في الفقرة الأولى من المتن «كان توقيت الشراء أثقل على المدخر من الغلاء نفسه»، ثم في العنوان الفرعي «شهر واحد كلّف أكثر من سنة غلاء»، ثم ف",
-    "[14:31:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3216 in=10813 read=1606 out=6193 attempt=1 ms=46367",
-    "[14:32:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1235 in=6671 read=13667 out=4081 attempt=1 ms=28146",
-    "[14:32:02] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
-    "[14:32:02] desk \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": rewrote subtitle, body",
-    "[14:32:02] last cut: nothing that can be cut (a figure in the headline, the dek or a subhead, or a stitch in the lede)",
-    "[14:32:02] reject analysis \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\" after revision: أرقام لا تظهر في المصادر: 37, 4280. احذف كل رقم غير مذكور في المصادر أو صحّحه. ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة."
+    "[16:42:09] newsroom start mode=news limit=2 dry-run=false",
+    "[16:42:09] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[16:42:13] feed alriyadh: fetch failed",
+    "[16:42:13] feed arabianbusiness: HTTP 405",
+    "[16:42:20] feed financialexpress: HTTP 403",
+    "[16:42:25] feed milenio-negocios: HTTP 403",
+    "[16:42:28] feed epravda: HTTP 403",
+    "[16:42:32] feed kontan: HTTP 403",
+    "[16:42:35] feed sabc-business: fetch failed",
+    "[16:42:35] feed indianexpress-business: HTTP 403",
+    "[16:42:41] feed report-az: HTTP 403",
+    "[16:42:51] feed leconomistemaghrebin: The operation was aborted due to timeout",
+    "[16:42:52] candidates: 1 price-service items left out (gold, dollar and share price tables)",
+    "[16:42:52] candidates: 1045 fresh unseen items",
+    "[16:42:52] rotation: quiet الأمريكتان (52d), روسيا وأوروبا الشرقية والبلقان (45d), آسيا الوسطى والقوقاز (41d), أفريقيا جنوب الصحراء (7d)",
+    "[16:43:12] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1350 in=150619 read=0 out=2513 attempt=1 ms=20712",
+    "[16:43:12] editor raw: 4 stories; first ids=[\"c35\",\"c914\"] section=economy",
+    "[16:43:12] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[16:43:12]   [8] economy (arab) — قناة السويس ترفع الرسوم الإضافية على 12 فئة من السفن اعتباراً من مارس 2027 (c35,c914)",
+    "[16:43:12]   [7] companies (arab) — «المكتب الشريف للفوسفاط» يجمع 5 مليارات درهم من سندات دائمة في السوق المغربية (c710,c135,c100)",
+    "[16:43:12]   [6] economy (none) — كولومبيا تقر إصلاحاً ضريبياً قد يضيف 0.70 نقطة إلى التضخم (c676,c104,c207,c1038,c28) (rotation for الأمريكتان: not run)",
+    "[16:43:12]   [6] energy (none) — ضربات روسية على منشآت الطاقة في كييف تقطع التدفئة عن آلاف المباني (c111,c673,c322,c126,c79) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[16:43:13] already published, for the desk notes to judge: \"تركيا ترفع الحد الأدنى للأجور 30% في 2027 بما يقارب التضخم السنوي\"",
+    "[16:43:38] desk notes: 8 of 25 facts dropped (not in their source or copied from it)",
+    "[16:43:38] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=832 in=11408 read=0 out=3449 attempt=1 ms=24831",
+    "[16:43:38] desk notes: 17 facts (? 1, news 7, driver 1, next 1, numbers 2, background 5), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[16:43:38] short story: \"قناة السويس ترفع الرسوم الإضافية على 12 فئة من السفن اعتباراً من مارس 2027\" has 1 facts explaining it (causes and reactions), fewer than 2 (3 of 7 short stories in 24 hours)",
+    "[16:43:53] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=815 in=24583 read=0 out=1885 attempt=1 ms=14676",
+    "[16:44:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=915 in=18159 read=0 out=2335 attempt=1 ms=18592",
+    "[16:44:12] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,body] rejected=[]",
+    "[16:44:12] desk \"قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47%\": rewrote subtitle, lede, body",
+    "[16:44:33] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1358 in=17760 read=0 out=2718 attempt=1 ms=21152",
+    "[16:44:33] critic \"قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47%\": publish score=10 issues=3",
+    "[16:44:33]   · تحسين اختياري: إضافة موعد التطبيق إلى العنوان ليعرف قارئ البطاقة أن الرسوم لم تسرِ بعد: «قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47% من م",
+    "[16:44:33]   · تحسين اختياري: إضافة جملة من المصدر 2 بصيغتها المشروطة: «وقد ينعكس ارتفاع الرسوم على تكاليف نقل النفط والمنتجات البترولية، تبعاً لظروف السوق والعقود وأسعار الشح",
+    "[16:44:33]   · تحسين اختياري للصياغة في «وترتفع على ناقلات المواد الكيميائية والسوائل الأخرى إلى 42% من 32%»: «كما ترتفع الرسوم الإضافية على ناقلات المواد الكيميائية والسوائل ",
+    "[16:44:35] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=6149 read=0 out=37 attempt=1 ms=1489",
+    "[16:44:35] size check: 1 sentence(s) with a large total, none shown impossible",
+    "[16:44:55] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=759 in=6468 read=0 out=3147 attempt=1 ms=21440",
+    "[16:44:55] precheck \"قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47%\": clean",
+    "[16:45:53] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[16:45:53] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[16:45:53] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[16:47:41] published \"قناة السويس ترفع الرسوم الإضافية على ناقلات النفط المحمّلة إلى 47%\" -> suez-canal-raises-surcharges-laden-oil-tankers-c5e868",
+    "[16:47:44] evidence financialafrik: subscribers-only",
+    "[16:48:08] desk notes: the context fact is not grounded in its source or copies it; left out",
+    "[16:48:08] desk notes: 5 of 27 facts dropped (not in their source or copied from it)",
+    "[16:48:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=505 in=12880 read=0 out=3376 attempt=1 ms=23869",
+    "[16:48:08] desk notes: 22 facts (news 2, numbers 10, driver 3, background 4, reaction 1, next 2), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[16:48:58] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3192 in=12130 read=18248 out=6437 attempt=1 ms=50284",
+    "[16:49:32] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1620 in=5895 read=13667 out=4649 attempt=1 ms=33634",
+    "[16:49:32] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
+    "[16:49:32] desk \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": rewrote subtitle, whyItMatters, body",
+    "[16:50:05] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1658 in=24838 read=0 out=4192 attempt=1 ms=32900",
+    "[16:50:05] critic \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": revise score=6 issues=8",
+    "[16:50:05]   · ينقص التقرير: الدافع المحاسبي للإصدار. يقول المتن إن سندات 2016 «قد فقدت الاعتراف بها ضمن الأموال الذاتية لدى وكالات التصنيف»، ولا يذكر ما تكسبه المجموعة من الس",
+    "[16:50:05]   · ينقص التقرير: الخلفية الدولية للإصدار. يذكر المتن عملية يونيو وحدها، ويغفل أن المجموعة أنجزت في أبريل أول إصدار هجين دولي لها بقيمة 1.5 مليار دولار على شريحتين،",
+    "[16:50:05]   · المتن يقرأ صفوف الجدول: «واستقطبت الشريحة «A»… 58.6% من الإصدار. وتبلغ فائدتها في السنة الأولى 3.12%» ثم «تبلغ 4.08% و4.86% على التوالي، مقابل تثبيتها خمس سنوات",
+    "[16:50:05]   · ترتيب المتن يؤخر سبب الإصدار: تفصل فقرة «ولا ترافق هذه السندات ضمانات للسداد… ويجري تداولها بالتراضي» بين تعريف الأداة الهجينة وفقرة «وكانت السندات الهجينة الصا",
+    "[16:50:38] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1028 in=18502 read=18248 out=4666 attempt=1 ms=33128",
+    "[16:51:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1341 in=6543 read=13667 out=4312 attempt=1 ms=30355",
+    "[16:51:08] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
+    "[16:51:08] desk \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": rewrote subtitle, lede, whyItMatters, body",
+    "[16:51:30] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1537 in=27224 read=0 out=2774 attempt=1 ms=21702",
+    "[16:51:30] critic (second pass) \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": publish score=10 issues=1",
+    "[16:51:44] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=554 in=11408 read=0 out=1977 attempt=1 ms=14308",
+    "[16:51:44] size check: 10 sentence(s) with a large total, none shown impossible",
+    "[16:52:21] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=678 in=10900 read=0 out=7832 attempt=1 ms=50536",
+    "[16:52:22] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=9152 read=0 out=68 attempt=1 ms=1655",
+    "[16:52:22] precheck: 2 sentence(s) no source bears on, all kept (definition, definition)",
+    "[16:52:22] precheck \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": clean",
+    "[16:54:02] image: dropped \"A modern tram travels over a scenic bridge with a cityscape backdrop i\" — names too little of phosphate, train",
+    "[16:54:02] image: dropped \"A majestic falcon perched on a handler's glove in a vibrant desert set\" — names too little of phosphate, train",
+    "[16:54:06] commons \"Moroccan dirham notes\": 2 usable of 2",
+    "[16:54:06] image: dropped \"Enseigne du crédit du Maroc Holmarcom.jpg\" — names too little of dirham, notes",
+    "[16:54:07] commons \"phosphate mine Morocco\": 19 usable of 24",
+    "[16:54:07] image: dropped \"Explore the vibrant mining landscape of Minas de Riotinto, Spain, with\" — names too little of phosphate, mine",
+    "[16:54:07] image: dropped \"Yellow Hyundai excavator operating in a rocky quarry under a clear blu\" — names too little of phosphate, mine",
+    "[16:54:07] image: dropped \"An underground tunnel with stored bricks and industrial equipment, evo\" — names too little of phosphate, mine",
+    "[16:54:15] commons \"Moroccan dirham banknotes\": 10 usable of 24",
+    "[16:54:15] image: dropped \"Dirhams marocains (MAD).jpeg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Back 100 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Front 100 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Back 200 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Front 200 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Back 50 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Back 20 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Front 20 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:15] image: dropped \"Front 50 Dirham.jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[16:54:21] commons \"phosphate mine\": 13 usable of 24",
+    "[16:54:21] image: dropped \"Mine phosphate Kalaat Senam.JPG\" — dated 1930, an archival picture",
+    "[16:54:21] image: dropped \"Phosphate mine de Redeyef, Gafsa, Tunisia 02.jpg\" — dated 1910, an archival picture",
+    "[16:54:21] image: set aside \"Phosphate mine (52726859085).jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[16:54:21] image: dropped \"Railway of phosphate mine Nauru.jpg\" — dated 1908, an archival picture",
+    "[16:54:21] image: dropped \"Chinese labourers phosphate mine Nauru.jpg\" — dated 1908, an archival picture",
+    "[16:54:21] image: dropped \"Old mining structures on a rugged mountain slope, showcasing industria\" — names too little of phosphate, mine",
+    "[16:54:21] image: dropped \"Top-down drone shot of an industrial mining site in Rumpin, West Java,\" — names too little of phosphate, mine",
+    "[16:54:21] image: dropped \"Simplot Vernal Phosphate Ore Mine in Utah.jpg\" — taken in United States, which the story does not name",
+    "[16:54:27] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=190 in=12500 read=0 out=457 attempt=1 ms=5151",
+    "[16:54:27] image: \"ONCF E 1200 Moualine el Oued - Tamdrost.jpg\" names the story's topic without saying its point (A loaded phosphate train bound for Casablanca shows the story's own sector at work in Morocco. It is a sharp, professional daylight frame whose subject is plain); checked now and kept in reserve while the desk looks further",
+    "[16:54:35] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=694 in=9677 read=0 out=782 attempt=1 ms=7472",
+    "[16:54:35] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"ONCF E 1200 Moualine el Oued - Tamdrost.jpg\": A sharp, well-composed frame of a loaded phosphate train in Morocco shows OCP's own commodity on the move in the story's",
+    "[16:54:42] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=338 in=11865 read=0 out=593 attempt=1 ms=5914",
+    "[16:54:42] image: \"A large yellow mining truck in a rocky quarry under a clear \" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[16:54:42] image: the company's own brand (OCP Group / OCP): OCP Group sign | OCP Group Morocco | OCP Khouribga | OCP Group headquarters",
+    "[16:54:42] pexels \"OCP Group Morocco\": 8 usable",
+    "[16:54:42] commons \"OCP Group sign 2026\": 1 usable of 1",
+    "[16:54:42] pexels \"OCP Khouribga\": 8 usable",
+    "[16:54:42] commons \"OCP Group sign\": 2 usable of 2",
+    "[16:54:42] pexels \"OCP Group headquarters\": 8 usable",
+    "[16:54:43] pexels \"OCP Group sign\": 8 usable",
+    "[16:54:43] image: dropped \"Protesters hold a sign stating governmental accountability at a rally \" — an event's photograph, people and banners",
+    "[16:54:43] image: dropped \"A peaceful protest in Towson, Maryland advocating for American decency\" — names too little of sign",
+    "[16:54:43] commons \"OCP Group Morocco 2026\": 3 usable of 3",
+    "[16:54:44] commons \"OCP Group Morocco\": 4 usable of 8",
+    "[16:54:44] image: dropped \"Explore the serene desert landscapes on camelback with family, capturi\" — names too little of ocp, group",
+    "[16:54:44] image: dropped \"A tranquil beach with waves, Moroccan flag, and surfers enjoying the o\" — names too little of ocp, group",
+    "[16:54:44] image: dropped \"Camel caravan traversing the sunlit dunes of the Moroccan Sahara near \" — names too little of ocp, group",
+    "[16:54:44] image: dropped \"Discover thrilling buggy tours and adventure circuits with vibrant veh\" — names too little of ocp, group",
+    "[16:54:44] image: dropped \"Military camp in a desert with camels and soldiers in uniform next to \" — names too little of ocp, group",
+    "[16:54:48] commons \"OCP Khouribga 2026\": 3 usable of 3",
+    "[16:54:49] commons \"OCP Khouribga\": 3 usable of 5",
+    "[16:54:49] image: dropped \"Street view of Chichaoua, Morocco with vibrant sky and traditional arc\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"Bustling 1950s city street scene with classic cars parked along the ur\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"Aerial view of a cargo ship sailing in calm blue ocean under a clear s\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"A military officer uses a radio in Hargeisa, Somalia, demonstrating pe\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"A cityscape featuring a modern bridge, clear road markings, and traffi\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"A sunny day view of an urban alleyway featuring residential buildings \" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"A lively street market in Sfax, Tunisia, capturing the everyday life w\" — names too little of ocp, khouribga",
+    "[16:54:49] image: dropped \"A busy industrial port featuring storage silos, containers, and a crui\" — names too little of ocp, khouribga",
+    "[16:54:49] commons \"OCP Group headquarters 2026\": 0 usable of 0",
+    "[16:54:55] commons \"OCP Group headquarters\": 0 usable of 0",
+    "[16:54:55] image: dropped \"Contemporary business office building with curved architecture and tre\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"A modern glass-facade building against a blue sky, featuring innovativ\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"Modern skyscraper, Great American Tower, with arch top set against cle\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"Glass facade skyscraper with trees in downtown urban scene, perfect fo\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"Contemporary architectural office building exterior with sleek design \" — names too little of headquarters",
+    "[16:54:55] image: dropped \"A modern office building with illuminated interior, captured at dusk.\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"Modern architectural marvel with reflective glass panels by a water bo\" — names too little of headquarters",
+    "[16:54:55] image: dropped \"A contemporary office building featuring a striking glass facade and l\" — names too little of headquarters",
+    "[16:54:55] image: 9 file(s) dropped for not naming OCP Group or OCP",
+    "[16:55:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=372 in=11701 read=0 out=628 attempt=1 ms=6443",
+    "[16:55:02] image: vision rejected all candidates (None fits. 1 is the front of Khouribga railway station, with no OCP brand or activity visible. 2 is a coding school OCP funds, which has nothing to do with a bond issue or its mines and plants, and it shows private individuals at computers. 3 is OCP's own sign and legible, but it dates from 2013, carries the old full name and emblem rather than the current OCP brand, and has a person's shadow across it and satellite dishes cluttering the frame. It also names the Phosboucraa unit in El Aaiún, Western Sahara, a disputed territory the story does not mention, so it could mislead beside this headline. A current OCP logo, or its mines, plants or port at work, would be a better search.)",
+    "[16:55:02] image: the story's people first: Mostafa Terrab 2026 | Mostafa Terrab | مصطفى التراب",
+    "[16:55:06] commons \"Mostafa Terrab 2026\": 0 usable of 0",
+    "[16:55:07] commons \"Mostafa Terrab\": 0 usable of 2",
+    "[16:55:07] commons \"Mostafa Terrab\": 0 usable of 2",
+    "[16:55:07] commons \"مصطفى التراب\": 0 usable of 2",
+    "[16:55:07] image: no photograph of the story's people",
+    "[16:55:13] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=135 in=10509 read=0 out=386 attempt=1 ms=5408",
+    "[16:55:13] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"ONCF E 1200 Moualine el Oued - Tamdrost.jpg\"",
+    "[16:55:13] published \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\" -> ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5",
+    "[16:56:01] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1121 in=10498 read=0 out=7338 attempt=1 ms=48540",
+    "[16:56:23] desk notes: 3 of 27 facts dropped (not in their source or copied from it)",
+    "[16:56:23] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=389 in=10181 read=0 out=3085 attempt=1 ms=21842",
+    "[16:57:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2538 in=27844 read=0 out=5833 attempt=1 ms=43958",
+    "[16:57:55] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=737 in=10602 read=0 out=7350 attempt=1 ms=47929",
+    "[16:57:55] evidence pair \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\": 0 proved error(s) live (v82), 0 with the kept lessons (v0); the private drafts are not published"
   ]
 }
