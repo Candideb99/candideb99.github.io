@@ -1,0 +1,86 @@
+{
+  "mode": "analysis",
+  "run": 51961150332,
+  "startedAt": "2026-12-26T14:28:06.439Z",
+  "durationSec": 237,
+  "published": 0,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "القيمة الحقيقية لمدخرات الذهب المحسوبة بالدولار مع تراجع سعره وتسارع التضخم الأمريكي في 2026",
+      "section": "analysis",
+      "outcome": "rejected after revision: أرقام لا تظهر في المصادر: 37, 4280. احذف كل رقم غير مذكور في المصادر أو صحّحه. ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة."
+    }
+  ],
+  "llm": {
+    "calls": 7,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 119852,
+    "completionTokens": 31604,
+    "cacheReadTokens": 28940,
+    "costUsd": 1.0562,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 7
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 15850,
+        "read": 0,
+        "out": 2003,
+        "usd": 0.1035
+      },
+      "writer": {
+        "calls": 2,
+        "in": 22430,
+        "read": 1606,
+        "out": 14208,
+        "usd": 0.3966
+      },
+      "desk": {
+        "calls": 3,
+        "in": 32258,
+        "read": 27334,
+        "out": 11599,
+        "usd": 0.3987
+      },
+      "critic": {
+        "calls": 1,
+        "in": 20374,
+        "read": 0,
+        "out": 3794,
+        "usd": 0.1574
+      }
+    }
+  },
+  "log": [
+    "[14:28:06] newsroom start mode=analysis limit=4 dry-run=false",
+    "[14:28:23] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=957 in=15850 read=0 out=2003 attempt=1 ms=16332",
+    "[14:28:23] analysis adds: تقدّر المادة الخسارة الحقيقية لحائز الذهب منذ بداية العام بنحو 18% بعد احتساب التضخم، وتقارنها بخسارة اسمية تبلغ نحو 35% لمن اشترى عند ذروة يناير.",
+    "[14:28:23] analysis theme: القيمة الحقيقية لمدخرات الذهب المحسوبة بالدولار مع تراجع سعره وتسارع التضخم الأمريكي في 2026 (The real value of gold savings measured in dollars as the price falls and US inflation accelerates in 2026); question: كم خسر المدخر العربي الذي يحسب مدخراته بالدولار من القوة الشرائية لذهبه في 2026، بعد احتساب التضخم الأمريكي إلى جانب تراجع السعر؟",
+    "[14:28:23] analysis measure: القوة الشرائية بالدولار لمدخرات الذهب، ويتحمل تراجعها حائز الذهب بحسب توقيت شرائه; figures: تراجع الذهب الفوري منذ بداية 2026: أكثر من 15%؛ الذروة القياسية للذهب في يناير 2026: 5594.82 دولاراً للأوقية؛ التضخم العام السنوي في الولايات المتحدة في نوفمبر: 3.8%؛ التضخم الأساسي السنوي في الولايات المتحدة في نوفمبر: 3.4%; joined by: يضيف التضخم الأمريكي العام البالغ 3.8% إلى تراجع سعر الذهب خسارة ثانية في القوة الشرائية للدولار، فترتفع الخسارة الحقيقية من أكثر من 15% إلى نحو 18% على وجه التقريب.",
+    "[14:28:23]   related: الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
+    "[14:28:23]   related: التضخم الأساسي الأمريكي يتسارع إلى 3.4%، الأعلى منذ أواخر 2023",
+    "[14:29:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=5083 in=11617 read=0 out=8015 attempt=1 ms=61833",
+    "[14:30:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1847 in=20252 read=0 out=5019 attempt=1 ms=35661",
+    "[14:30:19] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=403 in=5335 read=13667 out=2499 attempt=1 ms=16780",
+    "[14:30:19] desk: body accepted on the second try",
+    "[14:30:19] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[14:30:19] desk \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": rewrote lede, body",
+    "[14:30:19] checks analysis \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": 596 words, 0 issues, 0 warnings",
+    "[14:30:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2207 in=20374 read=0 out=3794 attempt=1 ms=29003",
+    "[14:30:48] critic analysis: revise score=8 issues=6",
+    "[14:30:48]   reader stays: يخرج القارئ من الفقرة الثانية بنتيجة لم يقلها الخبران: خسارة السعر وتضخم 3.8% يجتمعان في نحو 18% من القوة الشرائية، ثم يتابع حجة التوقيت بسهولة حتى الفقرة الأخيرة التي تعود إلى أخبار الفيدرالي.",
+    "[14:30:48]   · خارج الحجة: الفقرة الأخيرة «غير أن الطريق إلى خفض الفائدة يمر أولاً برفعها… ويجتمع الاحتياطي الفيدرالي يومي 26 و27 يناير… بنحو 82.7% قبل صدور بيانات الأربعاء» ت",
+    "[14:30:48]   · مقياسان مختلفان في مقارنة واحدة: خسارة مشتري مطلع العام محسوبة بالقوة الشرائية («نحو 18%»)، وخسارة مشتري الذروة بالسعر وحده («كلّف صاحبه 35% قبل احتساب الغلاء»)",
+    "[14:30:48]   · تكرار الاستنتاج في «لماذا يهمّ»: جملة «يبقى مشتري ذروة يناير خاسراً حتى لو عاد السعر إليها، لأن الدولارات التي يستردها تشتري أقل» تعيد ما ورد في المتن: «يسترد ب",
+    "[14:30:48]   · تكرار فكرة التوقيت: ترد في الفقرة الأولى من المتن «كان توقيت الشراء أثقل على المدخر من الغلاء نفسه»، ثم في العنوان الفرعي «شهر واحد كلّف أكثر من سنة غلاء»، ثم ف",
+    "[14:31:34] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3216 in=10813 read=1606 out=6193 attempt=1 ms=46367",
+    "[14:32:02] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1235 in=6671 read=13667 out=4081 attempt=1 ms=28146",
+    "[14:32:02] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[14:32:02] desk \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\": rewrote subtitle, body",
+    "[14:32:02] last cut: nothing that can be cut (a figure in the headline, the dek or a subhead, or a stitch in the lede)",
+    "[14:32:02] reject analysis \"مشتري الذهب مطلع 2026 خسر نحو 18% من قوته الشرائية بالدولار\" after revision: أرقام لا تظهر في المصادر: 37, 4280. احذف كل رقم غير مذكور في المصادر أو صحّحه. ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة."
+  ]
+}
