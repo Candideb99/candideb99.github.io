@@ -1,0 +1,267 @@
+{
+  "mode": "reports",
+  "run": 51926017080,
+  "startedAt": "2026-12-26T09:08:14.171Z",
+  "durationSec": 344,
+  "published": 1,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "صادرات السعودية السلعية (أكتوبر 2026)",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://www.stats.gov.sa/documents/20117/2435267/ITR+Oct2026+EN.pdf/b3c0baeb-d27d-7235-a846-d5b0f092e4b2?t=1798090550800",
+        "https://www.stats.gov.sa/documents/20117/2435267/ITR+Sep2026+EN.pdf/34c9e90c-6ca2-e701-cfc3-d9a0a5e56b64?t=1795537734394"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والمؤشر والنسبة والشهر ودور النفط، ويوضح العنوان الفرعي أن الصادرات غير النفطية تراجعت، فلا يظن القارئ أن الارتفاع شمل كل المكونات.",
+              "repair": "يمكن تدقيق العنوان الفرعي: «الصادرات غير النفطية تواصل تراجعها السنوي تحت ضغط هبوط إعادة التصدير»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يورد المصدر 1 سبباً واحداً لهبوط إعادة التصدير هو تراجع الآلات والمعدات الكهربائية، وقد نقله النص، لكنه أغفل حجم الهبوط نفسه في «وعزت الهيئة هبوط إعادة التصدير إلى…». ولا يقدم المصدران سبباً لقفزة الصادرات النفطية ولا توقعات سابقة ولا ردود فعل، فلا يؤخذ غيابها على النص.",
+              "repair": "إضافة انخفاض إعادة التصدير 28.7% في أكتوبر (المصدر 1) مقابل 20.1% في سبتمبر (المصدر 2) قبل ذكر السبب."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر النفط مباشرة بعد المقدمة عبر حصته من الصادرات، ثم تأتي الصادرات غير النفطية فالميزان فالشركاء بترتيب منطقي. لكن جملة «وتسارع بذلك نمو الصادرات الإجمالية من 14.2%… إلى أعلى مستوى شهري لها» مختلة البناء لأنها تنتقل من نسبة إلى قيمة.",
+              "repair": "«وتسارع نمو الصادرات السلعية من 14.2% في سبتمبر، حين بلغت قيمتها 116 مليار ريال، لتسجل في أكتوبر أعلى قيمة شهرية منذ أكتوبر 2025 على الأقل»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "النسب والقيم والفترات مطابقة للمصدرين، وقيد «على الأقل» سليم لأن السلسلة تبدأ في أكتوبر 2025، والإشارة إلى أن بيانات 2026 أولية محفوظة. غير أن «وبذلك ارتفع فائض الميزان التجاري السلعي» تربط اتساع الفائض بالواردات وحدها، مع أن معظمه يأتي من زيادة الصادرات.",
+              "repair": "«ومع نمو الصادرات وتراجع الواردات على أساس سنوي، ارتفع فائض الميزان التجاري السلعي 159.8%، بعد زيادة نسبتها 74.5% في سبتمبر»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والمؤشر والنسبة والشهر والعامل الدافع: «الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط». ويضيف العنوان الفرعي القيد اللازم، وهو استمرار تراجع الصادرات غير النفطية بضغط إعادة التصدير، فلا يفهم القارئ أن الارتفاع شمل كل المكونات.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يورد المصدر 1 سبباً واحداً لهبوط إعادة التصدير، هو تراجع الآلات والمعدات الكهربائية 41.8%، وقد نقله النص بعد ذكر حجم الهبوط (28.7% مقابل 20.1% في سبتمبر). ولا يقدم المصدران سبباً لقفزة الصادرات النفطية ولا توقعات ولا ردود فعل، فلا يؤخذ غيابها على النص. والمقارنات بسبتمبر وبالعام السابق تخدم فهم الخبر ولا تبدو حشواً.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر النفط بعد المقدمة مباشرة عبر حصته من الصادرات، ثم تأتي الصادرات غير النفطية فإعادة التصدير فالواردات والفائض فالشركاء، ولكل فقرة موضوع واحد. وزال الخلط السابق بين معدل النمو والقيمة، وزالت «وبذلك» التي ربطت الفائض بالواردات وحدها.",
+              "repair": "تحسين اختياري لتفادي تكرار «قيمة» في «وقيمة أكتوبر هي أعلى قيمة شهرية منذ أكتوبر 2025 على الأقل»: «وكانت صادرات أكتوبر الأعلى شهرياً من حيث القيمة منذ أكتوبر 2025 على الأقل»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "القيم 134 و116 مليار ريال للصادرات و79 و75 ملياراً للواردات مطابقة لسلسلة الشكل 1 في المصدر 1. وقيد «على الأقل» سليم لأن السلسلة تبدأ في أكتوبر 2025، ونسبة 37.2% منسوبة إلى السلع المعاد تصديرها لا إلى إجمالي الصادرات. وغياب عُمان عن أكبر عشر وجهات في سبتمبر تثبته قائمة المصدر 2، والإشارة إلى أن بيانات 2026 أولية محفوظة.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "neutral",
+        "s": 170,
+        "calls": 13,
+        "tiers": [
+          "plan 3s 1c",
+          "place got 236 new 91 fit 28 saw 17 25s 3c: file 89 quality 16 used 6 subject 9 unread 12 front 1 abroad 3 judge 3",
+          "writer got 29 new 13 fit 3 saw 3 40s 1c: file 8 used 3 unread 2 quality 3 subject 3 judge 1",
+          "subject got 180 new 99 fit 8 saw 8 45s 2c: unread 2 file 29 front 1 quality 13 used 25 subject 23 rights 2 abroad 7 judge 2",
+          "last got 72 new 11 fit 2 saw 2 25s 2c: unread 1 rights 2 file 19 used 9 quality 3 subject 3 abroad 5 judge 1",
+          "rested fit 1 saw 1 5s 1c: judge 1",
+          "neutral got 190 new 34 fit 24 saw 6 27s 3c: file 23 front 1 quality 8 used 26 unread 2 subject 13 rights 2"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "saudi-merchandise-exports-rise-october-2026-e72051",
+      "title": "الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط",
+      "score": 10,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 22,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 275902,
+    "completionTokens": 26068,
+    "cacheReadTokens": 31915,
+    "costUsd": 1.5646,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 22
+    },
+    "byRole": {
+      "desk": {
+        "calls": 3,
+        "in": 31013,
+        "read": 13667,
+        "out": 9354,
+        "usd": 0.3363
+      },
+      "writer": {
+        "calls": 5,
+        "in": 52031,
+        "read": 18248,
+        "out": 3625,
+        "usd": 0.3226
+      },
+      "critic": {
+        "calls": 3,
+        "in": 46565,
+        "read": 0,
+        "out": 5812,
+        "usd": 0.3025
+      },
+      "checker": {
+        "calls": 2,
+        "in": 15035,
+        "read": 0,
+        "out": 3245,
+        "usd": 0.1251
+      },
+      "vision": {
+        "calls": 9,
+        "in": 99343,
+        "read": 0,
+        "out": 4032,
+        "usd": 0.4781
+      }
+    }
+  },
+  "log": [
+    "[09:08:14] newsroom start mode=reports limit=4 dry-run=false",
+    "[09:08:20] report iea-omr: www.iea.org/reports/oil-market-report-december-2026 not read (http-403)",
+    "[09:08:20] report iea-omr: www.iea.org/reports/oil-market-report-november-2026 not read (http-403)",
+    "[09:08:20] report iea-weo: www.iea.org/reports/world-energy-outlook-2026 not read (http-403)",
+    "[09:08:20] report iea-weo: www.iea.org/reports/world-energy-outlook-2026 not read (http-403)",
+    "[09:08:23] report un-tourism-barometer: page not read (http-403)",
+    "[09:08:28] reports: 1 new edition(s): sa-trade «International Trade in Goods, October 2026»",
+    "[09:08:34] release sa-trade: International Trade in Goods, October 2026 read (1 pages, 6059 chars)",
+    "[09:08:37] release sa-trade: previous release September 2026 read",
+    "[09:09:07] desk notes: 3 of 31 facts dropped (not in their source or copied from it)",
+    "[09:09:07] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=970 in=8588 read=0 out=4317 attempt=1 ms=29691",
+    "[09:09:07] desk notes: 28 facts (? 1, news 4, numbers 12, background 7, driver 3, remark 1), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[09:09:07] short story: \"صادرات السعودية السلعية (أكتوبر 2026)\" is a data release",
+    "[09:09:19] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=612 in=27237 read=0 out=1656 attempt=1 ms=12783",
+    "[09:09:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1021 in=18023 read=0 out=2552 attempt=1 ms=19198",
+    "[09:09:40] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,body] rejected=[]",
+    "[09:09:40] desk \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\": rewrote title, subtitle, body",
+    "[09:10:05] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1370 in=18434 read=0 out=3454 attempt=1 ms=25591",
+    "[09:10:05] critic \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\": revise score=8 issues=7",
+    "[09:10:05]   · «وتسارع بذلك نمو الصادرات الإجمالية من 14.2% في سبتمبر، حين بلغت قيمتها 116 مليار ريال، إلى أعلى مستوى شهري لها منذ أكتوبر 2025 على الأقل»: تخلط الجملة بين معدل",
+    "[09:10:05]   · «وبذلك ارتفع فائض الميزان التجاري السلعي 159.8%»: تأتي «وبذلك» بعد جملة عن الواردات وحدها، آخرها أن الواردات زادت على مستوى سبتمبر، فيبدو اتساع الفائض نتيجة لحر",
+    "[09:10:05]   · «وعزت الهيئة هبوط إعادة التصدير إلى انخفاض المعاد تصديره من الآلات…»: يفسر النص هبوطاً لم يذكر حجمه، مع أن العنوان الفرعي قائم عليه. يورد المصدر 1 أن إعادة التص",
+    "[09:10:05]   · يورد المصدر 1 سبباً واحداً لهبوط إعادة التصدير هو تراجع الآلات والمعدات الكهربائية، وقد نقله النص، لكنه أغفل حجم الهبوط نفسه في «وعزت الهيئة هبوط إعادة التصدير ",
+    "[09:10:14] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=11172 read=18248 out=1117 attempt=1 ms=8326",
+    "[09:10:33] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1097 in=4402 read=13667 out=2485 attempt=1 ms=19271",
+    "[09:10:33] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[09:10:33] desk \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\": rewrote body",
+    "[09:10:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=728 in=20296 read=0 out=1825 attempt=1 ms=14321",
+    "[09:10:47] critic (second pass) \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\": publish score=10 issues=1",
+    "[09:10:51] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=275 in=7881 read=0 out=368 attempt=1 ms=4226",
+    "[09:10:51] size check: 3 sentence(s) with a large total, none shown impossible",
+    "[09:11:07] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=692 in=7154 read=0 out=2877 attempt=1 ms=19766",
+    "[09:11:07] precheck \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\": clean",
+    "[09:13:19] commons \"oil tanker loading terminal\": 13 usable of 24",
+    "[09:13:19] image: dropped \"Tanker offshore terminal.jpg\" — dated 2003, an archival picture",
+    "[09:13:19] image: dropped \"Snowfall at night over Brofjorden and Preemraff oil refinery.jpg\" — names too little of oil, tanker, loading, terminal",
+    "[09:13:19] image: dropped \"Drift River Terminal 2009 3.jpg\" — names too little of oil, tanker, loading, terminal",
+    "[09:13:19] image: dropped \"PIPELINE TERMINAL. VIEW SOUTH TO THE SITE OF FORMER FT. LISCUM BUILT I\" — names too little of oil, tanker, loading, terminal",
+    "[09:13:21] commons \"oil tanker loading terminal industrial\": 0 usable of 0",
+    "[09:13:21] commons \"oil tanker\": 19 usable of 24",
+    "[09:13:21] image: dropped \"An oil tanker sails past Cochin Port, Vallarpadam Island.jpg\" — taken in India, which the story does not name",
+    "[09:13:21] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
+    "[09:13:21] image: dropped \"MT Alaskan Navigator at Valdez Marine Terminal (Deck).jpg\" — taken in United States, which the story does not name",
+    "[09:13:21] image: dropped \"Oil pier WHV 2.JPG\" — taken in Germany, which the story does not name",
+    "[09:13:21] image: dropped \"Preemraff product terminal at night.jpg\" — taken in Sweden, which the story does not name",
+    "[09:13:25] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=10094 read=0 out=296 attempt=1 ms=3755",
+    "[09:13:25] image: vision rejected all candidates (fallback pass) (Neither photograph fits a story about Saudi oil exports. Candidate 1 is a grey Japanese naval (JMSDF) fuel vessel moored at a quay, flying the Japanese flag: it is a military support ship from another country, its hull is cut by the frame's edge, and it does not read as a commercial crude tanker. Candidate 2 is placed by its file in Scapa Flow, Orkney, Scotland: green fields and a fence dominate the frame, the tankers are tiny and distant, the light is dull and hazy, and it is an amateur snapshot from 2009. Both are placed outside Saudi Arabia, and neither says that surging oil shipments lifted the kingdom's exports. Better to run without a photograph and look for a Saudi oil terminal, a tanker loading or a refinery at work.)",
+    "[09:13:25] image: before any illustration from elsewhere; 1 photograph(s) taken in the story's own country that other stories ran 30 days or more ago may run again: Jeddah Islamic Port.jpg",
+    "[09:13:30] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=381 in=9143 read=0 out=564 attempt=1 ms=5353",
+    "[09:13:30] image: vision rejected all candidates (The only candidate is in the right country, but the port is a thin, hazy strip on the horizon and most of the frame is empty water with rocks at the edge, so at thumbnail size it reads as open sea. It looks like a casual shoreline snapshot. It also shows container cranes, which suggest the non-oil and re-export trade that fell, not the oil shipments that drove exports up 28.9%. A Saudi oil terminal, a tanker loading or a refinery at work would fit better.)",
+    "[09:13:30] image: last pass, a neutral illustration: tanker loading | crude oil tanker | oil tanker sea | oil terminal | oil tanker",
+    "[09:13:30] commons \"tanker loading\": 19 usable of 24",
+    "[09:13:30] image: dropped \"Trinkwasserwagen auf dem Gurten.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[09:13:30] image: dropped \"Loading diesel fuel into a tanker at Cam Ranh Bay.jpg\" — dated 1966, an archival picture",
+    "[09:13:30] image: set aside \"Product terminal at Preemraff Lysekil with tankers.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:30] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:13:30] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:13:30] openverse \"oil tanker\": 10 usable of 20",
+    "[09:13:30] openverse \"oil tanker sea\": 10 usable of 20",
+    "[09:13:30] pexels \"oil tanker\": 8 usable",
+    "[09:13:30] openverse \"tanker loading\": 10 usable of 20",
+    "[09:13:30] pexels \"crude oil tanker\": 8 usable",
+    "[09:13:30] pexels \"oil terminal\": 8 usable",
+    "[09:13:30] pexels \"oil tanker sea\": 8 usable",
+    "[09:13:30] pexels \"tanker loading\": 8 usable",
+    "[09:13:30] image: dropped \"A large red cargo ship docked at an industrial port with scenic mounta\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"A massive road train parked at sunset in Camooweal, showcasing the rug\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"An industrial ship navigating through a canal with another vessel in t\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"1974. Tanker loading DDT to haul to field supply locations. DDT mixing\" — dated 1974, an archival picture",
+    "[09:13:30] image: dropped \"1974. Tanker loading DDT to haul to field supply locations. DDT mixing\" — dated 1974, an archival picture",
+    "[09:13:30] image: dropped \"Mega-Mover\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"Cargo Loaded\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"044704:Tyne Dock South Shields unknown c.1946\" — names too little of tanker, loading",
+    "[09:13:30] image: dropped \"60 019\" — names too little of tanker, loading",
+    "[09:13:32] commons \"crude oil tanker\": 24 usable of 24",
+    "[09:13:32] image: dropped \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another frame of a series a published story runs",
+    "[09:13:32] image: dropped \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another frame of a series a published story runs",
+    "[09:13:32] image: set aside \"Oil & Chemical Tanker Jo Kari and Crude Oil Tanker SFL Lion at BP Oil \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: set aside \"Oil & Chemical Tanker Atlantic Prince and Crude Oil Tanker STI Guard a\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: \"Oil & Chemical Tanker Atlantic Prince and Crude Oil Tanker STI Guard a\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[09:13:32] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: set aside \"Aerial shot of an oil tanker on the ocean at sunset in Galveston, Texa\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: set aside \"Large oil tanker on the ocean near the coast, sailing under a vibrant \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:32] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] commons \"oil tanker sea\": 16 usable of 24",
+    "[09:13:33] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] image: set aside \"Solomon Sea (oil tanker), in the Solent, England.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] image: set aside \"Oil Tanker Koala. Saint Petersburg. 2026.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] image: set aside \"Oil tanker approaching FPSO.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] image: dropped \"BARC carrying a fuel tanker approaches an oiler.jpg\" — dated 1967, an archival picture",
+    "[09:13:33] image: dropped \"Grootste tanker in Europoort, de Sea Spray aan de loskade, Bestanddeel\" — dated 1967, an archival picture",
+    "[09:13:33] image: dropped \"Grootste tanker in Europoort, de 116.000 ton metende Zweed Sea Spray, \" — dated 1967, an archival picture",
+    "[09:13:33] image: set aside \"A large LNG tanker ship on the ocean at sunset, capturing the tranquil\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:33] image: dropped \"Show me the energy sources!\" — names too little of oil, tanker, sea",
+    "[09:13:39] commons \"oil terminal\": 17 usable of 24",
+    "[09:13:39] image: dropped \"Large storage tanks at an industrial port facility by the water under \" — names too little of oil, terminal",
+    "[09:13:39] image: dropped \"Monochrome photo of a cargo ship docked at an industrial port with cra\" — names too little of oil, terminal",
+    "[09:13:39] image: set aside \"Aerial shot of large oil storage tanks in an industrial district with \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:39] image: set aside \"Aerial shot of oil tankers and storage facility in North Jakarta, Indo\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:39] image: dropped \"A red cargo ship docked at an industrial port during sunset, capturing\" — names too little of oil, terminal",
+    "[09:13:39] image: dropped \"Aerial view of a large cargo ship at an industrial harbor in Libya dur\" — names too little of oil, terminal",
+    "[09:13:39] commons \"oil tanker\": 19 usable of 24",
+    "[09:13:39] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:39] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:39] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
+    "[09:13:39] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
+    "[09:13:39] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[09:13:39] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:39] image: set aside \"KAKARIKI Oil. Tanker Oil.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[09:13:49] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=734 in=10442 read=0 out=983 attempt=1 ms=10159",
+    "[09:13:52] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=186 in=1253 read=0 out=206 attempt=1 ms=2674",
+    "[09:13:57] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=450 in=7835 read=0 out=533 attempt=1 ms=5568",
+    "[09:13:57] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Romantic Oil Tanker\": A lone tanker in clean silhouette on the open sea reads at a glance as oil exports, the headline's stated driver, with n",
+    "[09:13:57] image: \"Romantic Oil Tanker\" stands in: its record places it in none of the story's countries; captioned «صورة تعبيرية»",
+    "[09:13:57] published \"الصادرات السلعية السعودية ترتفع 28.9% في أكتوبر بدعم من النفط\" -> saudi-merchandise-exports-rise-october-2026-e72051"
+  ]
+}

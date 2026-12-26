@@ -122,11 +122,11 @@
     },
     "sa-trade": {
       "edition": 202610,
-      "label": "International trade in goods for Saudi Arabia in October 2026",
+      "label": "International Trade in Goods, October 2026",
       "url": "https://www.stats.gov.sa/en/statistics-tabs?tab=436312&category=123481#",
-      "at": "2026-12-20T08:46:34.704Z",
-      "outcome": "retry",
-      "tries": 1
+      "at": "2026-12-26T09:13:57.936Z",
+      "outcome": "published saudi-merchandise-exports-rise-october-2026-e72051",
+      "tries": 0
     },
     "sa-gdp": {
       "edition": 202606,
