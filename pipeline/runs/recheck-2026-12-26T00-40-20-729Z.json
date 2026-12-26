@@ -1,0 +1,57 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-26T00:40:20.729Z",
+  "durationSec": 65,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "week-in-review-2026-12-25-8aa1fb",
+      "title": "العراق يواجه خطر الهجمات على ميناء البصرة بعدما محا النفط قفزة الثلاثاء",
+      "kind": "weekly",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 44,
+        "checked": 44,
+        "supported": 35,
+        "weak": 2,
+        "noEvidence": 0,
+        "notFound": 7,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 34914,
+    "completionTokens": 9663,
+    "cacheReadTokens": 0,
+    "costUsd": 0.3329,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 34914,
+        "read": 0,
+        "out": 9663,
+        "usd": 0.3329
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[00:40:21] second look: 1 to read now (1 published pieces not yet read; 360 read clean before publication and left out of the audit sample)",
+    "[00:41:25] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2376 in=34914 read=0 out=9663 attempt=1 ms=64217",
+    "[00:41:25] week-in-review-2026-12-25-8aa1fb: 44 of 44 sentences checked · 35 supported · 7 without a source · 0 confirmed error(s)"
+  ]
+}
