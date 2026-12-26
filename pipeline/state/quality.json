@@ -560,104 +560,105 @@
       "read": 3,
       "confirmedPerStory": 0,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-26",
+      "published": 16,
+      "news": 13,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 10,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-25T14:54:07.514Z",
+  "updatedAt": "2026-12-26T14:17:52.836Z",
   "week": {
     "published": 82,
-    "news": 65,
-    "revisedShare": 0.97,
+    "news": 63,
+    "revisedShare": 0.98,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.29,
-    "corrections": 6,
+    "styleWarningsPerStory": 0.32,
+    "corrections": 5,
     "usefulness": {
       "withLessons": {
-        "stories": 47,
-        "words": 414,
-        "keyFacts": 3.1
+        "stories": 43,
+        "words": 416,
+        "keyFacts": 3.5
       },
       "control": {
-        "stories": 16,
-        "words": 436,
-        "keyFacts": 3.9
+        "stories": 19,
+        "words": 420,
+        "keyFacts": 3.6
       }
     },
     "precheck": {
       "checked": 75,
-      "clean": 69,
-      "repaired": 6,
+      "clean": 68,
+      "repaired": 7,
       "held": 0,
-      "errorsFound": 7,
+      "errorsFound": 8,
       "unsourcedCut": 0,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 7,
-      "correctionsVerifiedClean": 3,
+      "repairedBeforePublication": 8,
+      "correctionsVerifiedClean": 2,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 35,
-      "clean": 27,
-      "corrected": 3,
+      "read": 37,
+      "clean": 30,
+      "corrected": 2,
       "stands": 0,
       "refused": 0,
       "listed": 5,
       "unverifiable": 0,
-      "confirmedPerStory": 0.09,
+      "confirmedPerStory": 0.05,
       "withLessons": {
-        "read": 22,
-        "confirmedPerStory": 0.05
+        "read": 23,
+        "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 13,
-        "confirmedPerStory": 0.15
+        "read": 14,
+        "confirmedPerStory": 0.14
       }
     },
     "runs": {
       "count": 24,
-      "written": 36,
+      "written": 42,
       "refused": 1,
-      "callsPerStory": 21.8,
-      "tokensPerStory": 415057,
-      "costPerStory": 2.26,
+      "callsPerStory": 23.4,
+      "tokensPerStory": 436151,
+      "costPerStory": 2.36,
       "note": "from the run reports kept (the newest 24)"
     },
-    "recurring": [
-      {
-        "what": "second look: attribution errors",
-        "stories": 2,
-        "examples": [
-          "houthis-claim-attacks-saudi-refineries-jazan-71c5ba: وهذا ثاني اعتداء على منشآت الكهرباء في المدينة خلال ثلاثة أيام، بحسب السلطات السعودية؛ فقد عطّل هجوم الأربعاء على محطة ك",
-          "nadec-buys-nada-dairy-herd-milk-supply-aa9088: وبلغ قطيع «نادك» 108.4 ألف رأس بنهاية 2025 وفق تقريرها السنوي، وتتوقع الشركة أن يرتفع إلى 129.5 ألف رأس، بزيادة 19.5%، إ"
-        ]
-      }
-    ]
+    "recurring": []
   },
   "weekBefore": {
-    "published": 20,
-    "news": 15,
-    "revisedShare": 1,
+    "published": 36,
+    "news": 30,
+    "revisedShare": 0.97,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.67,
-    "corrections": 0,
+    "styleWarningsPerStory": 0.5,
+    "corrections": 1,
     "usefulness": {
       "withLessons": {
-        "stories": 14,
-        "words": 498,
-        "keyFacts": 4.3
+        "stories": 26,
+        "words": 459,
+        "keyFacts": 3.3
       },
       "control": {
-        "stories": 0,
-        "words": null,
-        "keyFacts": null
+        "stories": 1,
+        "words": 587,
+        "keyFacts": 3
       }
     },
     "precheck": {
-      "checked": 18,
-      "clean": 16,
+      "checked": 33,
+      "clean": 31,
       "repaired": 2,
       "held": 0,
       "errorsFound": 4,
@@ -666,26 +667,26 @@
     },
     "outcomes": {
       "repairedBeforePublication": 4,
-      "correctionsVerifiedClean": 0,
+      "correctionsVerifiedClean": 1,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 6,
-      "clean": 5,
-      "corrected": 0,
+      "read": 14,
+      "clean": 10,
+      "corrected": 1,
       "stands": 0,
       "refused": 0,
-      "listed": 1,
+      "listed": 3,
       "unverifiable": 0,
-      "confirmedPerStory": 0,
+      "confirmedPerStory": 0.07,
       "withLessons": {
-        "read": 5,
-        "confirmedPerStory": 0
+        "read": 11,
+        "confirmedPerStory": 0.09
       },
       "claudeWithout": {
-        "read": 1,
+        "read": 3,
         "confirmedPerStory": 0
       }
     },
@@ -756,7 +757,7 @@
     }
   },
   "evidence": {
-    "pairs": 83,
+    "pairs": 85,
     "vsKept": {
       "n": 0,
       "better": 0,
