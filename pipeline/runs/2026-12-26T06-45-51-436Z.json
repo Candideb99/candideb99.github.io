@@ -1,0 +1,39 @@
+{
+  "mode": "news",
+  "run": 51911001058,
+  "startedAt": "2026-12-26T06:45:27.918Z",
+  "durationSec": 24,
+  "published": 0,
+  "refreshed": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
+  },
+  "log": [
+    "[06:45:27] newsroom start mode=news limit=4 dry-run=false",
+    "[06:45:27] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[06:45:29] feed independentarabia: HTTP 403",
+    "[06:45:29] feed masrawy: HTTP 403",
+    "[06:45:29] feed hespress: HTTP 403",
+    "[06:45:29] feed gulftimes: HTTP 403",
+    "[06:45:29] feed alriyadh: fetch failed",
+    "[06:45:33] feed bangkokpost-business: HTTP 451",
+    "[06:45:36] feed challenge-ma: fetch failed",
+    "[06:45:37] feed algerie-eco: fetch failed",
+    "[06:45:37] feed saharamedias: HTTP 415",
+    "[06:45:42] feed sabc-business: fetch failed",
+    "[06:45:42] feed financialafrik: fetch failed",
+    "[06:45:47] feed sudantribune-ar: HTTP 415",
+    "[06:45:48] feed lefaso: HTTP 415",
+    "[06:45:51] candidates: 968 fresh unseen items",
+    "[06:45:51] daily budget spent: 15 news stories in the last 24 hours (cap 15); nothing more today"
+  ]
+}

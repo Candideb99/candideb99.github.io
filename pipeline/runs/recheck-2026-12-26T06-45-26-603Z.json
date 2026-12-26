@@ -1,0 +1,23 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-26T06:45:26.603Z",
+  "durationSec": 1,
+  "read": 0,
+  "corrected": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {},
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[06:45:27] second look: 0 to read now (0 published pieces not yet read; 360 read clean before publication and left out of the audit sample)"
+  ]
+}
