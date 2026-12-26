@@ -1,0 +1,430 @@
+{
+  "mode": "news",
+  "run": 51956276892,
+  "startedAt": "2026-12-26T13:46:51.487Z",
+  "durationSec": 906,
+  "published": 2,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار",
+      "section": "energy",
+      "importance": 8,
+      "sources": [
+        "https://aawsat.com/node/5357100",
+        "https://asharqbusiness.com/power/161816/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%8A%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%B1%D9%81%D8%B9-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A5%D9%84%D9%89-300-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1/",
+        "https://www.annahar.com/economy/378407/%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82-%D9%8A%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%AC%D8%B0%D8%A8-%D8%A7%D8%B3%D8%AA%D8%AB%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D9%86%D9%81%D8%B7%D9%8A%D8%A9-%D8%A8%D9%80300-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D9%88%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يحدد العنوان والعنوان الفرعي البلد والمتحدث بصفته واسمه، ويميزان بين الهدف والاتفاقات الموقعة. لكن «تستهدف رفع استثمارات القطاع النفطي إلى 300 مليار دولار» ترد بلا أفق زمني، ولا يُذكر أن الزيدي لم يحدد جدولاً لذلك (SOURCE 3).",
+              "repair": "إضافة «خلال الفترة المقبلة، من دون أن يحدد جدولاً زمنياً» إلى المقدمة."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تورد المصادر الغرض من الاستثمارات، أي رفع الإنتاج إلى 7 ملايين برميل يومياً بحلول 2030 ثم 10 ملايين في 2032، وسبب البحث عن منافذ بديلة، أي مرور نحو 90% من الصادرات عبر هرمز (SOURCE 2)، والمسودة تغفل الاثنين. وهي تنقل موقف الزيدي من أثر السلاح في الاستثمار، ولا تورد المصادر رد فعل من طرف آخر على الهدف.",
+              "repair": "إدراج مستهدفي الإنتاج بعد المقدمة ونسبة هرمز قبل ذكر الأنبوب، ويمكن اختصار ذكر برنامج «ديوان الحوار» للبقاء ضمن 250 كلمة."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "عنصر العنوان هو هدف 300 مليار دولار، لكن الفقرة التالية للمقدمة تبدأ بـ«وتحدث الزيدي في برنامج «ديوان الحوار»، وكان قد أشرف في 16 ديسمبر…»، فتجمع مناسبة التصريح وتوقيعاً سابقاً ولا تشرح ما يراد من الاستثمارات. وينتهي الخبر بتصريح 7 نوفمبر عن الإنتاج منفصلاً عما قبله.",
+              "repair": "بدء المتن بمستهدفات الإنتاج مقارنة بالإنتاج المعلن في نوفمبر، ثم اتفاقات «إكسون موبيل» و«شيفرون»، ثم التحديات الأمنية ومنافذ التصدير، والختام باعتماد الإيرادات على النفط وأثر الصراع فيها."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصادر أرقام 300 و160 مليار دولار و5 مليارات دولار و88% وأكثر من خمسة ملايين برميل يومياً، وكذلك تاريخا 16 ديسمبر و7 نوفمبر، واقتباس «شهادة وفاة السلاح خارج الدولة» حرفي من SOURCE 2، وصيغ هدف الاتفاقات غايةً لا نتيجة متحققة.",
+              "repair": ""
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والرقم، ويذكر العنوان الفرعي صاحب التصريح بصفته واسمه. وتميّز المقدمة بين هدف 300 مليار دولار والاتفاقات الموقّعة التي تتجاوز 160 ملياراً، وتنص على أن الزيدي لم يحدد موعداً لبلوغ الهدف، كما في SOURCE 3.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر الغرض من التوجه، وهو رفع الإنتاج إلى 7 ملايين برميل يومياً بحلول 2030 ثم 10 ملايين في 2032، وتورد عقبتي السلاح ومنافذ التصدير، والمسودة تنقل ذلك كله. ويقارن المتن المستهدف بالإنتاج المعلن في نوفمبر، ويشرح سبب البحث عن مسارات بديلة بمرور نحو 90% من الصادرات عبر هرمز. ولا تقدم المصادر توقعاً سابقاً يقاس عليه الهدف ولا رد فعل من طرف آخر عليه.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، أي هدف الاستثمارات، بعد المقدمة مباشرة بمستهدفات الإنتاج ثم باتفاقات «إكسون موبيل» و«شيفرون»، وتليها العقبات. وتنتهي القصة باعتماد الإيرادات على النفط وأثر الصراع في الصادرات، وهو ختام متصل بموضوعها. ولا ينطبق تقييم صندوق «لماذا يهمّ» على هذا الشكل القصير.",
+              "repair": "تحسين اختياري في الجملة الأخيرة، لأن الضمير في «ويحرم الدولة من عوائدها» قد يعود إلى الدولة أو الصادرات: «وألحق الصراع في العراق أضراراً بالغة بالقطاع، إذ أجبره على خفض صادراته بشكل كبير وحرم الدولة من عوائد النفط، التي شكّلت 88% من إيرادات الحكومة العام الماضي»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصادر أرقام 300 و160 مليار دولار و7 و10 ملايين برميل يومياً ونحو 90% ونحو 5 مليارات دولار و88%، بتواريخها ووحداتها. وعبارة «شهادة وفاة السلاح خارج الدولة» منقولة حرفياً من SOURCE 2 ومنسوبة إلى الزيدي، ويوم الجمعة وارد في SOURCE 3.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 99,
+        "calls": 8,
+        "tiers": [
+          "handout got 11 0s: rights 11",
+          "plan 9s 1c",
+          "place got 138 new 74 fit 6 saw 6 17s 1c: file 31 quality 30 subject 20 unread 2 used 5 rights 2 abroad 5 judge 1",
+          "sources got 91 new 32 fit 2 saw 2 23s 2c: unread 4 file 20 quality 12 subject 21 used 3 rights 3 abroad 10 judge 1",
+          "writer got 36 new 3 fit 2 saw 2 15s 1c: file 15 quality 6 subject 6 used 2 judge 1",
+          "subject got 142 new 61 fit 9 saw 9 35s 3c: unread 6 file 42 subject 32 used 11 rights 2 quality 16 abroad 2 judge 1",
+          "compare nothing 0s"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "iraq-targets-300-billion-oil-investment-c1c302",
+      "title": "العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "الذهب يتجه إلى أسوأ أداء سنوي منذ 2013",
+      "section": "markets",
+      "importance": 7,
+      "sources": [
+        "https://www.ft.com/content/785df7b2-734c-4cba-85da-c88e57dade7d?syn-25a6b1a6=1",
+        "https://www.albayan.ae/economy/1574414",
+        "https://www.independentarabia.com/node/666033/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%A3%D8%B3%D9%87%D9%85-%D9%88%D8%A8%D9%88%D8%B1%D8%B5%D8%A9/%D8%A8%D8%B9%D8%AF-%D8%AE%D8%B3%D8%A7%D8%A6%D8%B1-2026-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%B9%D9%84%D9%89-%D9%85%D9%88%D8%B9%D8%AF-%D9%85%D8%B9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%81%D9%8A-%D9%81%D9%8A-2027",
+        "https://www.hurriyetdailynews.com/analysts-see-2027-rebound-as-gold-heads-for-worst-year-since-2013-231033"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن الذهب متجه إلى أكبر خسارة سنوية منذ 2013 وأن التعافي توقع للعام المقبل لا واقع، ويحفظ الفعل «يتجه» أن السنة لم تنته بعد. والفائدة المقصودة محددة بأنها الأمريكية.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يحمل المتن سبب الهبوط (رفع الفائدة مرتين وصعود عوائد السندات) والتوقع الذي خاب (تجاوز 6 آلاف دولار) وآراء المحللين. لكنه يغفل قوة الدولار والعوائد الحقيقية (المصدر 4)، وأعلى توقعات البنوك وأدناها (المصدر 3). ويقوم استنتاج الصندوق عن مشتري الذروة على مقدمة خاطئة هي «فأعلاها للربع الأخير 5 آلاف دولار»، أما استنتاجه عن حدود الطلب الرسمي فمتناسب ومشروط باستمرار ارتفاع الفائدة.",
+              "repair": "إضافة أثر الدولار منسوباً إلى أوراز تشاي بجوار فقرة الفائدة، وذكر 5100 دولار لـ«ستاندرد تشارترد» و4 آلاف دولار حداً أعلى لدى «بيل هنت»، وتصحيح رقم الصندوق إلى 5100 دولار."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، الخسارة السنوية، مباشرة بعد المقدمة عبر الذروة ثم سبب التحول، وهذا سليم. لكن قسم «مخاوف من هبوط إضافي» يضم توقع مجلس الذهب العالمي «صعود المعدن بين 10% و20%» وينتهي بتحسن النصف الثاني، فلا يطابق عنوانه.",
+              "repair": "نقل جملة مجلس الذهب العالمي والفقرة الختامية عن مسار الفائدة إلى قسم «رهان على النصف الثاني»، وإبقاء تحذيري تشاي وشيلدز في قسم الهبوط. وتُصاغ جملة كوبر بسلاسة أكبر: «ورأت سوكي كوبر أن الهبوط الأخير يعود إلى حاجات السيولة أكثر مما يعكس تحولاً هيكلياً في السوق»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام السعر الفوري والعقود الآجلة والفضة والذروة ومشتريات البنوك المركزية مطابقة للمصادر بفتراتها ووحداتها. الخلل في «فأعلاها للربع الأخير 5 آلاف دولار» وفي «يستعيد الذهب جزءاً من خسائره»، وفي حذف توقع شيلدز الأساسي فوق 4 آلاف دولار.",
+              "repair": "تصحيح أعلى توقع إلى 5100 دولار، واستبدال «جزءاً من خسائره» بارتفاع نحو 20% عن المستويات الحالية، وإعادة توقع شيلدز الأساسي قبل نطاق التقلب."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الخسارة السنوية وحجمها وأساس مقارنتها (منذ 2013)، ويبقيها في صيغة «يتجه إلى» لأن العام لم ينته. ويضيف العنوان الفرعي توقع التعافي في 2027 وقيده، وهو استمرار ضغط الفائدة الأمريكية في النصف الأول، فلا يبدو التعافي أمراً محسوماً.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل المتن التفسيرات الثلاثة التي توفرها المصادر: السبب (رفع الفائدة مرتين وصعود عوائد السندات وقوة الدولار، المصدران 3 و4)، والتوقع الذي خاب (تجاوز 6 آلاف دولار، المصدر 3)، وآراء البنوك والمحللين بصفاتهم ومؤسساتهم. ويستنتج صندوق «لماذا يهمّ» من ذروة يناير وأعلى توقعات البنوك (5100 دولار) أن مشتري الذروة قد يبقى خاسراً، ويقيد استنتاجه عن الطلب الرسمي باستمرار ارتفاع الفائدة، وهو استنتاج متناسب مع مقدماته.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "تتطور الخسارة السنوية الواردة في العنوان بعد المقدمة مباشرة: الذروة والتوقع الذي خاب، ثم أسباب التحول، ثم أداء الأسبوع. وانتقلت جملة مجلس الذهب العالمي ومسار الفائدة إلى قسم «رهان على النصف الثاني»، فاقتصر قسم «مخاوف من هبوط إضافي» على تحذيري تشاي وشيلدز وصار مطابقاً لعنوانه.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "أرقام السعر الفوري (3636 دولاراً) والعقود الآجلة (3646.70 دولاراً) والفضة والذروة ومشتريات البنوك المركزية مطابقة للمصادر بفتراتها ووحداتها، وخلايا الجدول صحيحة ويميز عمود «الفترة» بين المتوسط السنوي ونهاية العام والربع الرابع. وصُحح أعلى توقعات البنوك إلى 5100 دولار، واستعيد توقع شيلدز الأساسي فوق 4 آلاف دولار.",
+              "repair": "تحسين اختياري: إضافة الوحدة في جملة الفضة «إلى 42.81 دولاراً للأوقية»، وإضافة صف في الجدول لتوقع «بنك أوف أمريكا» للربع الرابع من 2027 (5000 دولار، المصدر 3) إلى جانب متوسطه السنوي 4438 دولاراً، ليتسق الجدول مع المتن."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 1,
+        "rounds": 2,
+        "found": 1
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 150,
+        "calls": 20,
+        "tiers": [
+          "handout got 8 0s: rights 8",
+          "plan 6s 1c",
+          "sources nothing 5s 1c",
+          "writer got 60 new 27 fit 3 saw 3 12s 1c: file 22 subject 2 used 2 rights 2 quality 2 abroad 4 judge 1",
+          "subject got 169 new 82 fit 16 saw 7 50s 4c: unread 6 file 49 quality 6 subject 35 used 8 abroad 2",
+          "last got 48 fit 3 saw 3 13s 2c: file 24 used 4 abroad 3 judge 1",
+          "neutral got 169 fit 18 saw 9 52s 9c: unread 6 file 49 quality 6 subject 36 used 8 abroad 1",
+          "rested fit 7 saw 6 12s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "سجل الذهب ذروة قياسية عند 5594.82 دولاراً للأوقية في يناير، وجرى تداوله قرب 3636 دولاراً في 24 ديسمبر",
+          "source": 4
+        },
+        {
+          "fact": "يتوقع ستاندرد تشارترد، الأكثر تفاؤلاً بين البنوك، ارتفاع الذهب إلى 5100 دولار للأوقية في الربع الرابع من 2027",
+          "source": 3
+        },
+        {
+          "fact": "يتوقع بنك أوف أمريكا وصول الذهب إلى 5 آلاف دولار في الربع الرابع من 2027، ويتوقع غولدمان ساكس 4650 دولاراً بنهاية العام نفسه",
+          "source": 3
+        },
+        {
+          "fact": "أضافت البنوك المركزية 675 طناً من الذهب إلى حيازاتها في الأشهر التسعة الأولى من 2026",
+          "source": 3
+        }
+      ],
+      "slug": "gold-heads-for-worst-year-since-2013-1c3619",
+      "title": "الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
+      "score": 10,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 50,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 802257,
+    "completionTokens": 98862,
+    "cacheReadTokens": 123079,
+    "costUsd": 4.8244,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 50
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 148770,
+        "read": 0,
+        "out": 2806,
+        "usd": 0.6512
+      },
+      "desk": {
+        "calls": 8,
+        "in": 66447,
+        "read": 68335,
+        "out": 27550,
+        "usd": 0.8751
+      },
+      "writer": {
+        "calls": 11,
+        "in": 120060,
+        "read": 54744,
+        "out": 20200,
+        "usd": 0.9563
+      },
+      "critic": {
+        "calls": 11,
+        "in": 152258,
+        "read": 0,
+        "out": 15530,
+        "usd": 0.9197
+      },
+      "checker": {
+        "calls": 4,
+        "in": 36384,
+        "read": 0,
+        "out": 21993,
+        "usd": 0.5854
+      },
+      "vision": {
+        "calls": 15,
+        "in": 155259,
+        "read": 0,
+        "out": 10783,
+        "usd": 0.8367
+      }
+    }
+  },
+  "log": [
+    "[13:46:51] newsroom start mode=news limit=2 dry-run=false",
+    "[13:46:51] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[13:46:54] feed arabianbusiness: HTTP 405",
+    "[13:46:54] feed alriyadh: fetch failed",
+    "[13:47:01] feed financialexpress: HTTP 403",
+    "[13:47:08] feed epravda: HTTP 403",
+    "[13:47:12] feed kontan: HTTP 403",
+    "[13:47:14] feed sabc-business: fetch failed",
+    "[13:47:15] feed indianexpress-business: HTTP 403",
+    "[13:47:18] feed report-az: HTTP 403",
+    "[13:47:32] feed leconomistemaghrebin: The operation was aborted due to timeout",
+    "[13:47:32] candidates: 2 price-service items left out (gold, dollar and share price tables)",
+    "[13:47:32] candidates: 1039 fresh unseen items",
+    "[13:47:32] rotation: quiet الأمريكتان (52d), روسيا وأوروبا الشرقية والبلقان (45d), آسيا الوسطى والقوقاز (41d), أفريقيا جنوب الصحراء (7d)",
+    "[13:47:55] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1940 in=148770 read=0 out=2806 attempt=1 ms=23234",
+    "[13:47:55] editor raw: 3 stories; first ids=[\"c600\",\"c38\",\"c245\"] section=energy",
+    "[13:47:55] editor (claude-cli/claude-opus-5-6) selected 3 stories",
+    "[13:47:55]   [8] energy (arab) — العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار (c600,c38,c245)",
+    "[13:47:55]   [7] markets (global) — الذهب يتجه إلى أسوأ أداء سنوي منذ 2013 (c768,c427,c1025,c55,c295)",
+    "[13:47:55]   [5] energy (none) — روسيا تركّب وحدات جديدة في مصافي النفط لزيادة إمدادات الوقود (c750,c249) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[13:48:22] desk notes: 1 identification(s) not grounded in their source or copied; left out",
+    "[13:48:22] desk notes: 12 of 28 facts dropped (not in their source or copied from it)",
+    "[13:48:22] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=931 in=10827 read=0 out=3661 attempt=1 ms=25894",
+    "[13:48:22] desk notes: 16 facts (? 2, news 3, numbers 2, background 5, next 3, remark 1), 1 quotes (claude-cli/claude-opus-5-6)",
+    "[13:48:22] short story: \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\" has 0 facts explaining it (causes and reactions), fewer than 2 (3 of 7 short stories in 24 hours)",
+    "[13:48:38] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=849 in=24473 read=0 out=1823 attempt=1 ms=15066",
+    "[13:48:56] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1061 in=17971 read=0 out=2327 attempt=1 ms=17893",
+    "[13:48:56] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[13:48:56] desk \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": rewrote subtitle, body",
+    "[13:49:20] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=957 in=18100 read=0 out=3081 attempt=1 ms=23826",
+    "[13:49:20] critic \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": revise score=8 issues=7",
+    "[13:49:20]   · يغيب الغرض من الاستثمارات، وهو ما يفسر رقم العنوان. لا يذكر المتن مستهدفات الإنتاج: 7 ملايين برميل يومياً بحلول 2030 ثم 10 ملايين في 2032 (SOURCE 2)، ويكتفي بعب",
+    "[13:49:20]   · تقول المقدمة «تستهدف رفع استثمارات القطاع النفطي إلى 300 مليار دولار» بلا أي إشارة إلى الأفق الزمني، مع أن SOURCE 3 ينص على أن الهدف أُعلن «من دون تحديد جدول زم",
+    "[13:49:20]   · ترد جملة «ويبحث العراق مسارات بديلة، منها أنبوب «البصرة-حديثة»» بلا سببها، فلا يعرف القارئ بديلة عن ماذا. السبب في SOURCE 2: نحو 90% من صادرات النفط العراقية يم",
+    "[13:49:20]   · الفقرة الأخيرة مفككة ومرجعها ناقص: ترد «الصراع» معرّفة بلا تحديد سابق، ثم تليها جملة إنتاج «أكثر من خمسة ملايين برميل يومياً» بعد الحديث عن أضرار بالغة وخفض الص",
+    "[13:49:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=789 in=9853 read=18248 out=1919 attempt=1 ms=14476",
+    "[13:49:54] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1083 in=4433 read=13667 out=2591 attempt=1 ms=19457",
+    "[13:49:54] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede] rejected=[body:a figure changed its meaning (5 × 1000000000 دولار → 5 × 1000000)]",
+    "[13:49:54] desk \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": rewrote subtitle, lede; refused body (a figure changed its meaning (5 × 1000000000 دولار → 5 × 1000000))",
+    "[13:49:54] last desk pass for 1 fault(s): نسبة النقل الحرفي من مصدر عربي مرتفعة (13%). أعد صياغة كل جم",
+    "[13:50:16] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1160 in=4683 read=13667 out=2703 attempt=1 ms=21204",
+    "[13:50:16] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede] rejected=[body:a figure changed its meaning (5 × 1000000000 دولار → 5 × 1000000)]",
+    "[13:50:16] desk \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": rewrote subtitle, lede; refused body (a figure changed its meaning (5 × 1000000000 دولار → 5 × 1000000))",
+    "[13:50:16] last desk pass: clean",
+    "[13:50:34] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1180 in=19981 read=0 out=2333 attempt=1 ms=18869",
+    "[13:50:34] critic (second pass) \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": publish score=10 issues=1",
+    "[13:50:37] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=6837 read=0 out=121 attempt=1 ms=2059",
+    "[13:50:37] size check: 4 sentence(s) with a large total, none shown impossible",
+    "[13:50:56] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=523 in=6916 read=0 out=3253 attempt=1 ms=21631",
+    "[13:50:56] precheck \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\": clean",
+    "[13:51:06] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[13:52:35] published \"العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار\" -> iraq-targets-300-billion-oil-investment-c1c302",
+    "[13:52:37] market data: بيانات السوق: الذهب",
+    "[13:52:37] control group: \"الذهب يتجه إلى أسوأ أداء سنوي منذ 2013\" is written without the lessons",
+    "[13:53:07] desk notes: 3 of 30 facts dropped (not in their source or copied from it)",
+    "[13:53:07] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=814 in=10929 read=0 out=4083 attempt=1 ms=29340",
+    "[13:53:07] desk notes: 27 facts (? 4, news 2, numbers 3, driver 3, background 2, reaction 11, next 2), 3 quotes (claude-cli/claude-opus-5-6)",
+    "[13:53:49] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2419 in=9673 read=18248 out=5628 attempt=1 ms=42554",
+    "[13:53:49] desk: spelling table fixed body",
+    "[13:54:24] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1941 in=6491 read=13667 out=4809 attempt=1 ms=34732",
+    "[13:54:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1502 in=4808 read=13667 out=3208 attempt=1 ms=23509",
+    "[13:54:48] desk: body accepted on the second try",
+    "[13:54:48] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[13:54:48] desk \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\": rewrote whyItMatters, body",
+    "[13:55:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2233 in=25068 read=0 out=5091 attempt=1 ms=39637",
+    "[13:55:27] critic \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\": revise score=6 issues=9",
+    "[13:55:27]   · خطأ في «لماذا يهمّ»: «فأعلاها للربع الأخير 5 آلاف دولار» يناقضه المصدر 3، إذ يصف «ستاندرد تشارترد» بأنه الأكثر تفاؤلاً بين البنوك بتوقعه 5100 دولار للأوقية في ا",
+    "[13:55:27]   · عبارة غير مسندة: «أن يستعيد الذهب جزءاً من خسائره في 2027». تراجع يتجاوز 15% إلى 3636 دولاراً (المصدر 4) يعني أن السعر بدأ العام قرب 4300 دولار، ومتوسط التوقعات",
+    "[13:55:27]   · ينقص التقرير: الأرقام في سياقها، أي مدى تباين توقعات البنوك. يغفل المتن والجدول أعلى تقدير بينها، 5100 دولار لـ«ستاندرد تشارترد»، مع أن المتن يستشهد بمديرة أبحا",
+    "[13:55:27]   · ينقص التقرير: المحرك، إذ لا يذكر المتن قوة الدولار وارتفاع العوائد الحقيقية اللذين قال أوراز تشاي إنهما يواصلان الضغط على المعادن النفيسة (المصدر 4)، ولا أن ضعف",
+    "[13:56:07] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1794 in=17193 read=18248 out=5623 attempt=1 ms=40035",
+    "[13:56:37] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1199 in=6305 read=13667 out=4168 attempt=1 ms=29532",
+    "[13:56:37] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[13:56:37] desk \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\": rewrote lede, body",
+    "[13:57:04] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2175 in=27991 read=0 out=3347 attempt=1 ms=26669",
+    "[13:57:04] critic (second pass) \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\": publish score=10 issues=1",
+    "[13:58:07] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1825 in=11319 read=0 out=9517 attempt=1 ms=63795",
+    "[13:58:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=148 in=28042 read=0 out=2881 attempt=1 ms=19433",
+    "[13:58:27] precheck: repair 1 accepted (1 sentence(s) changed); checking the repaired text again",
+    "[13:59:26] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1237 in=11312 read=0 out=9102 attempt=1 ms=59533",
+    "[13:59:27] precheck \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\": 1 proved error(s) repaired (1 repair(s)); the repaired text checked clean",
+    "[14:00:53] image: dropped \"Verso The United States 60 dollars 1779 urn-3 HBS.Baker.AC 1085988.jpe\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:00:53] image: dropped \"Vídeo component cable (video on right side - green, blue, and red) and\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Sony Playstation 2 SCPH-5001 V9 - Cabo vídeo componente Component cabl\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"History of Yuba County, California, with illustrations descriptive of \" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Boundary Cone Near Oatman, Arizona (5) (4354855023).jpg\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Oatman, Arizona (10) (4354862573).jpg\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Oatman, Arizona (29) (4354875413).jpg\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Abby, Oatman, Arizona (6) (4354859677).jpg\" — names too little of gold, bars, dollars",
+    "[14:00:53] image: dropped \"Oatman, Arizona (1) (4355601674).jpg\" — names too little of gold, bars, dollars",
+    "[14:00:53] pexels \"gold bullion bars stacked\": 8 usable",
+    "[14:00:53] pexels \"gold bullion bars\": 8 usable",
+    "[14:00:53] pexels \"gold bars US dollars\": 8 usable",
+    "[14:00:53] image: dropped \"Bundles of US hundred-dollar bills and Scrabble tiles spelling 'busine\" — a stock cliché («Scrabble»)",
+    "[14:00:53] commons \"traders watching screens trading floor\": 0 usable of 0",
+    "[14:00:53] commons \"traders watching\": 12 usable of 24",
+    "[14:00:53] image: dropped \"The boy traders, or, The sportsman's club among the Boers (1877) (1472\" — dated 1877, an archival picture",
+    "[14:00:53] image: dropped \"The Watch Seller (DSCF9819).jpg\" — a scan of a note's or a coin's face, not a photograph",
+    "[14:00:53] image: dropped \"Nkomkana1.jpg\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"Commercialisation plantes et médécine traditionnelle au Cameroun 01.jp\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] image: dropped \"OSLO Norway 2026-10-29 Dronning Sonja KunstStall (Royal Collections) U\" — names too little of traders, watching",
+    "[14:00:53] pexels \"gold ingots stack\": 8 usable",
+    "[14:00:53] pexels \"gold bars\": 8 usable",
+    "[14:00:54] pexels \"traders watching screens trading floor\": 8 usable",
+    "[14:00:54] image: dropped \"A businessman in a suit looks at a screen displaying stock market char\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] image: dropped \"A man analyzes cryptocurrency graphs on a touchscreen monitor in a mod\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] image: dropped \"A professional examines financial graphs on a laptop, indicating marke\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] image: dropped \"Adult male reviewing stock market data on a large display screen indoo\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] image: dropped \"Two business professionals analyzing financial data on multiple comput\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] image: dropped \"Two businessmen discussing financial data on a tablet during a meeting\" — names too little of traders, watching, screens, trading, floor",
+    "[14:00:54] commons \"gold bullion bars stacked\": 1 usable of 1",
+    "[14:00:54] image: set aside \"Gold bullion bars.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: set aside \"A collection of precious gold bars stacked elegantly, symbolizing weal\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: \"A collection of gold bars and coins symbolizing wealth and investment.\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[14:00:54] image: \"A collection of shining gold bars and coins symbolizing wealth and inv\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[14:00:54] image: set aside \"A detailed image of gold bars and coins symbolizing wealth and financi\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: set aside \"Array of fine gold bars displayed on rich red fabric, symbolizing weal\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] commons \"gold bars\": 16 usable of 24",
+    "[14:00:54] image: set aside \"Gold ingot and bar of Banque de France.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: set aside \"Gold Ingots on white background.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: set aside \"400-oz-Gold-Bars-AB-01.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] image: dropped \"Photograph of a vault with gold bars - NARA - 296609.jpg\" — dated 1935, an archival picture",
+    "[14:00:54] commons \"gold bullion bars\": 18 usable of 24",
+    "[14:00:54] image: set aside \"Gold bullion 1.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[14:00:54] commons \"gold ingots stack\": 15 usable of 24",
+    "[14:00:54] image: dropped \"Akan MHNT.ETH.2010.25.191.jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Akan MHNT.ETH.2010.25.183.jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Akan MHNT.ETH.2010.25.182.jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Akan MHNT.ETH.2010.25.187.jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age cast torc (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age quoit headed pin detail (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age reworked blade (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age twisted torc detail (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age shield palstave (FindID 538672-423129).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Bronze Age twisted torc (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: dropped \"Narrow bladed palstave (FindID 538672).jpg\" — names too little of gold, ingots, stack",
+    "[14:00:54] image: \"A close-up of gold bars and coins symbolizing wealth and investment on\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[14:00:54] image: \"Detailed image of gold bar labeled Global Intergold on textured surfac\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[14:01:07] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=1091 in=11258 read=0 out=1413 attempt=1 ms=13085",
+    "[14:01:09] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=169 in=1219 read=0 out=192 attempt=1 ms=2596",
+    "[14:01:12] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=60 in=8508 read=0 out=156 attempt=1 ms=2828",
+    "[14:01:12] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"A collection of fine gold bars displayed on a textured woode\": The bars and their packaging prominently show the readable name and logo of «Global InterGold», an online gold shop the ",
+    "[14:01:22] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=672 in=11342 read=0 out=971 attempt=1 ms=9503",
+    "[14:01:26] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=207 in=1225 read=0 out=226 attempt=1 ms=4321",
+    "[14:01:29] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=69 in=8495 read=0 out=152 attempt=1 ms=2546",
+    "[14:01:29] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Close-up image of high-quality gold bars, symbolizing wealth\": The bar's large, legible \"GLOBAL INTERGOLD\" name and globe logo dominate the frame, so it reads as a promotional picture",
+    "[14:01:38] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=568 in=11363 read=0 out=835 attempt=1 ms=8438",
+    "[14:01:41] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=220 in=1252 read=0 out=252 attempt=1 ms=3107",
+    "[14:01:45] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=177 in=8544 read=0 out=275 attempt=1 ms=3495",
+    "[14:01:45] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Detailed view of gold bullion bars placed on European curren\": The gold bars lie on euro banknotes with the word «EURO» and the EU flag plainly legible, bringing in a currency and reg",
+    "[14:01:45] image: dropped \"Gold ingot and bar of Banque de France.jpg\" — taken in France, which the story does not name",
+    "[14:01:45] image: nothing new was found; 7 photograph(s) other stories ran 30 days or more ago may run again: Gold bullion bars.jpg | A collection of precious gold bars stacked elegant | A detailed image of gold bars and coins symbolizin | Array of fine gold bars displayed on rich red fabr | Gold Ingots on white background.jpg | 400-oz-Gold-Bars-AB-01.jpg | Gold bullion 1.jpg",
+    "[14:01:52] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=345 in=11346 read=0 out=587 attempt=1 ms=6989",
+    "[14:01:57] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=216 in=9135 read=0 out=298 attempt=1 ms=4436",
+    "[14:01:57] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"400-oz-Gold-Bars-AB-01.jpg\": A sharp, professional photograph of real stacked 400 oz gold bars shows the metal in the form the headline prices, reads",
+    "[14:01:57] image: a photograph another story ran 30 days or more ago runs again: \"400-oz-Gold-Bars-AB-01.jpg\"",
+    "[14:01:57] published \"الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%\" -> gold-heads-for-worst-year-since-2013-1c3619"
+  ]
+}

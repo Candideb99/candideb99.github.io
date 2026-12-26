@@ -1,62 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "berkshire-nearly-doubles-lennar-stake-2b77a3": {
-      "at": "2026-09-27T05:55:53.849Z",
-      "title": "«بيركشاير» تكاد تضاعف حصتها في «لينار» إلى 10.9%",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v16",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "egypt-food-exports-exceed-5-billion-eight-months-7f3799": {
-      "at": "2026-09-27T12:23:26.135Z",
-      "title": "صادرات مصر الغذائية تتجاوز 5 مليارات دولار في 8 أشهر",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v17",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 20,
-            "checked": 20,
-            "supported": 17,
-            "weak": 2,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "sczone-nafeza-sokhna-digital-truck-yard-219151": {
       "at": "2026-09-27T12:27:06.225Z",
       "title": "اقتصادية قناة السويس توقّع عقداً يتجاوز مليار جنيه لساحة شاحنات رقمية بالسخنة",
@@ -22714,6 +22658,101 @@
             "weak": 0,
             "noEvidence": 0,
             "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "iraq-targets-300-billion-oil-investment-c1c302": {
+      "at": "2026-12-26T13:52:35.602Z",
+      "title": "العراق يستهدف رفع استثمارات النفط إلى 300 مليار دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 12,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "gold-heads-for-worst-year-since-2013-1c3619": {
+      "at": "2026-12-26T14:01:57.112Z",
+      "title": "الذهب يتجه إلى أكبر خسارة سنوية منذ 2013 بتراجع يتجاوز 15%",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 1,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 45,
+            "checked": 45,
+            "supported": 40,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 20,
+              "field": "body",
+              "class": "internal",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "وتتوقع البنوك الاستثمارية الكبرى أن يرتفع الذهب في 2027 بنحو 20% عن مستوياته الحالية.",
+              "quote": "فقد أظهر مسح نشرته صحيفة «فاينانشيال تايمز» لتقديرات غالبية هذه البنوك أن السعر سيبلغ في المتوسط 4500 دولار للأوقية بنهاية العام المقبل.",
+              "source": "the story itself",
+              "sourceN": 0,
+              "correction": "A rise from the story's current spot price of about $3,636 to the average forecast of $4,500 is about 24%, not about 20%, although source 3 prints the same approximate 20% figure."
+            }
+          ],
+          "noted": [],
+          "repaired": {
+            "attempt": 1,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 45,
+            "checked": 45,
+            "supported": 42,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
             "confirmed": 0,
             "listed": 0,
             "drift": 0,

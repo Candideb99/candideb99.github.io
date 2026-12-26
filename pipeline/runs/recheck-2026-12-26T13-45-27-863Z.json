@@ -1,0 +1,103 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-26T13:45:27.863Z",
+  "durationSec": 83,
+  "read": 3,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "egypt-nine-oil-gas-exploration-areas-march-2027-ad62f7",
+      "title": "مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 27,
+        "checked": 27,
+        "supported": 24,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 3,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "damascus-gateway-26-billion-consortium-offer-owners-0f15f2",
+      "title": "تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 39,
+        "checked": 39,
+        "supported": 38,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    },
+    {
+      "slug": "iran-third-oil-tanker-fire-east-hormuz-73b869",
+      "title": "إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 24,
+        "checked": 24,
+        "supported": 23,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 3,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 26301,
+    "completionTokens": 22273,
+    "cacheReadTokens": 0,
+    "costUsd": 0.5507,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 3
+    },
+    "byRole": {
+      "checker": {
+        "calls": 3,
+        "in": 26301,
+        "read": 0,
+        "out": 22273,
+        "usd": 0.5507
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[13:45:29] second look: 3 to read now (3 published pieces not yet read; 361 read clean before publication and left out of the audit sample)",
+    "[13:46:13] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=622 in=6531 read=0 out=6570 attempt=1 ms=42846",
+    "[13:46:13] egypt-nine-oil-gas-exploration-areas-march-2027-ad62f7: 27 of 27 sentences checked · 24 supported · 3 without a source · 0 confirmed error(s)",
+    "[13:46:44] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1300 in=14373 read=0 out=10763 attempt=1 ms=69520",
+    "[13:46:44] damascus-gateway-26-billion-consortium-offer-owners-0f15f2: 39 of 39 sentences checked · 38 supported · 0 without a source · 0 confirmed error(s)",
+    "[13:46:50] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1129 in=5397 read=0 out=4940 attempt=1 ms=33307",
+    "[13:46:50] iran-third-oil-tanker-fire-east-hormuz-73b869: 24 of 24 sentences checked · 23 supported · 1 without a source · 0 confirmed error(s)"
+  ]
+}

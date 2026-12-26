@@ -14212,6 +14212,107 @@
         }
       ],
       "outcome": "clean"
+    },
+    "egypt-nine-oil-gas-exploration-areas-march-2027-ad62f7": {
+      "at": "2026-12-26T13:45:29.076Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-26T11:04:20.483Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 27,
+        "checked": 27,
+        "supported": 24,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 3,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "قد يضطر المستثمرون إلى تقييم مناطق البحر الأحمر قبل اكتمال بيانات المسح القاعي، ما دام تنفيذه يبدأ في ربع الطرح نفسه.",
+        "وإذا تأخرت البيانات، فقد تطلب الشركات مهلة أطول أو شروطاً تعوضها عن مخاطرة أعلى.",
+        "وقد يزيد سداد مستحقات الشركاء استعدادهم لتحمّل هذه المخاطرة."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "damascus-gateway-26-billion-consortium-offer-owners-0f15f2": {
+      "at": "2026-12-26T13:45:29.084Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v81",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-26T10:52:20.303Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 39,
+        "checked": 39,
+        "supported": 38,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [],
+      "weak": [
+        {
+          "sentence": "كشفت محافظة دمشق، في بيان نقلته وكالة «سانا» السورية الرسمية الجمعة، عن عرض يتولى بموجبه تحالف شركات من قطر ومصر وتركيا تطوير مشروع «بوابة دمشق» خلال 10 سنوات، باستثمار يقدر بنحو 26 مليار دولار.",
+          "quote": "Qatar’s Assets Group, Egypt’s Hassan Allam Holding and Turkey’s FTG Development will develop the project over 10 years, the Syrian Arab News Agency reported on Friday, quoting a statement from the Damascus governorate."
+        }
+      ],
+      "outcome": "clean"
+    },
+    "iran-third-oil-tanker-fire-east-hormuz-73b869": {
+      "at": "2026-12-26T13:46:13.360Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-26T10:46:09.833Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 24,
+        "checked": 24,
+        "supported": 23,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "إذا كانت الصواريخ والمسيّرات مصدر الخطر الأكبر، فإن تطهير الممرات من الألغام لا يكفي لتأمين الناقلات."
+      ],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }
