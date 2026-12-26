@@ -9843,9 +9843,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [],
-      "weak": [],
       "outcome": "clean"
     },
     "cib-egypt-q3-profit-falls-17-percent-b37d44": {
@@ -9873,30 +9870,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [
-        {
-          "status": "conflict",
-          "field": "body",
-          "sentence": "أما محفظة القروض الإجمالية للعملاء فنمت 21.3% منذ بداية العام إلى نحو 662.69 مليار جنيه، و3.8% على أساس فصلي، أي بوتيرة أبطأ من الودائع، فتراجعت نسبة القروض إلى الودائع إلى 49% من 52%.",
-          "quote": "The gross loan portfolio reached EGP 705bn, growing by 22% during the first nine months of 2026.",
-          "source": "Daily News Egypt"
-        }
-      ],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "تراجع صافي دخل البنك التجاري الدولي-مصر 17.3% على أساس سنوي إلى 23.77 مليار جنيه في الربع الثالث، إذ ارتفعت قاعدة المقارنة برد استثنائي لمخصصات بقيمة 13.1 مليار جنيه في الربع نفسه من 2025.",
-          "quote": "Commercial International Bank (CIB) reported consolidated net income of EGP 63.1bn, equivalent to EGP 16.7 per share, for the first nine months of 2026, marking a 2% increase year-on-year (YoY), despite an exceptional EGP 13.1bn provision release recorded in the third quarter of 2025 following the recalibration of the bank’s Expected Credit Loss (ECL) model."
-        },
-        {
-          "sentence": "تتجاوز أرباح الربع الثالث، البالغة 23.77 مليار جنيه، أعلى ما قدّرت «الأهلي فاروس» أن البنك يحتاجه في الربع الأخير لبلوغ مستهدف الإدارة، لكنها تعود إلى نطاق 17 إلى 22 مليار جنيه بعد خصم 3.4 مليار جنيه صافية أضافها البندان غير المتكرران.",
-          "quote": "وتشير تقديرات \"الأهلي فاروس\" إلى أن البنك يحتاج إلى تحقيق أرباح تتراوح بين 17 و22 مليار جنيه في الربع الأخير من العام للوفاء بمستهدف الإدارة لصافي أرباح 2026 البالغ 80 إلى 85 مليار جنيه."
-        },
-        {
-          "sentence": "وبلغت إيراداته المجمعة في الفترة نفسها 103 مليارات جنيه، وربحية السهم 16.7 جنيه، والعائد على متوسط حقوق الملكية 34.3%.",
-          "quote": "The bank’s consolidated revenue reached EGP 103bn during the period, reflecting its sustained business expansion and the resilience of its core operating performance amid ongoing global uncertainties."
-        }
-      ],
       "outcome": "listed"
     },
     "dip-holding-shares-rise-dubai-debut-da4063": {

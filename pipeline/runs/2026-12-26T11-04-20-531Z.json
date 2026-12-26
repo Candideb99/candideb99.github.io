@@ -1,0 +1,572 @@
+{
+  "mode": "news",
+  "run": 51935761373,
+  "startedAt": "2026-12-26T10:38:25.377Z",
+  "durationSec": 1555,
+  "published": 3,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز",
+      "section": "energy",
+      "importance": 8,
+      "sources": [
+        "https://tejaratnews.com/%d8%a7%d8%b1%d8%aa%d8%b4-%d8%b3%d9%88%d9%85%db%8c%d9%86-%d9%86%d9%81%d8%aa%da%a9%d8%b4-%d9%85%d8%aa%d8%ae%d9%84%d9%81-%d8%af%d8%b1-%d8%b4%d8%b1%d9%82-%d8%aa%d9%86%da%af%d9%87-%d9%87%d8%b1%d9%85%d8%b2",
+        "https://en.mehrnews.com/news/250342/Two-tankers-explode-near-the-Strait-of-Hormuz",
+        "https://gulfnews.com/world/mena/irgc-navy-claims-3-oil-tankers-suffered-after-striking-naval-mines-in-hormuz-1.500795626"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يحددان البلد (إيران) والجهة المعلنة (بحرية الجيش) والمكان، وينسبان سبب الحريق إلى الرواية الإيرانية مع ذكر الموقف الأمريكي من تطهير الممرات. والمقدمة تضيف «بحسب روايتها»، فلا يُعرض اللغم حقيقة ثابتة.",
+              "repair": "يُستحسن ألا يُفهم الموقف الأمريكي رداً على حادث السبت، فهو سابق له في المصدر 3: «وواشنطن سبق أن أكدت تطهير ممرات الشحن المعترف بها دولياً من الألغام»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تقدم المصادر السبب المعلن (دخول منطقة محظورة والاصطدام بلغم)، وموقف الأطراف (بيسنت والقيادة المركزية الأمريكية وتحذير الحرس الثوري)، والتفسير البديل (الصواريخ والمسيّرات وتحقيق فرانس برس)، والمسودة تنقلها كلها. ولا تذكر المصادر توقعات أو أثراً في الأسعار. وصندوق «لماذا يهمّ» يستند إلى مقدمات مدعومة من المصدرين 2 و3، ويستنتج أن تطهير الألغام وحده لا يؤمّن الناقلات وأن الخطر يمتد إلى ما بعد العبور، بشرط صريح في «إذا كانت»، وهو استنتاج متناسب.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور حدث العنوان مباشرة بعد المقدمة، ثم تأتي سلسلة الحوادث والخلاف على السبب. لكن حادثة الأربعاء، «انفجار ناقلتين قرب المضيق، في موقعين منفصلين»، معزولة في الفقرة الأخيرة بعيداً عن السلسلة التي تنتمي إليها، وتحت عنوان فرعي عن التحذير.",
+              "repair": "تُنقل حادثة الأربعاء إلى الفقرة التي تبدأ بـ«وتضاف الحرائق الثلاثة إلى سلسلة حوادث» قبل إعلان الخميس، ويُختم الخبر بتحذير الحرس الثوري من أن رده لن يقتصر على المضيق."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«بنحو 11 سفينة» تقريب لا يرد في المصدر 3 الذي يذكر 11، والحصيلة بلا تاريخ يبين أنها سابقة لحرائق ليل الجمعة وفجر السبت. أما بقية الأرقام والأيام فمطابقة للمصادر: ثلاث ناقلات، وأربع إضافية، ونحو 200 هجوم، و28 فبراير.",
+              "repair": "تُحذف «نحو» من المتن، ويُوضح أن الحصيلة أُعلنت قبل حرائق ليل الجمعة. ويُستحسن أيضاً استبدال «وأفادت التقارير بأن إحداها أصيبت» بصيغة أوضح إسناداً، مثل «وذكرت صحيفة «غلف نيوز» أن إحداها أصيبت، بحسب ما أُفيد،»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان الجهة المعلنة (إيران) والحدث (اشتعال ناقلة ثالثة) والمكان (شرق مضيق هرمز). وينسب العنوان الفرعي سبب الحريق إلى بحرية الجيش، ويوضح بعبارة «سبق أن أكدت» أن الموقف الأمريكي سابق للحادث وليس رداً عليه.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تحمل المسودة ما توفره المصادر من تفسير: السبب المعلن وهو لغم في منطقة محظورة (المصدر 1)، وسلسلة حوادث الأسبوع (المصدران 2 و3)، والتشكيك الأمريكي وتحقيق فرانس برس وترجيح الخبراء للصواريخ والمسيّرات (المصدر 3). ويستنتج صندوق «لماذا يهمّ» من هذه المقدمات أن تطهير الألغام وحده لا يكفي لتأمين الناقلات، وهو استنتاج مشروط بـ«إذا» ومتناسب مع الوقائع.",
+              "repair": "يُستحسن حصر الاستنتاج الثاني في الصندوق بمن يشملهم التهديد في المصدر 2: «وتهديد طهران بالرد خارج المضيق يُبقي الخطر قائماً بعد العبور على السفن التي تعدّها مخالفة»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "تتطور الناقلة الثالثة مباشرة بعد المقدمة في فقرة تشرح دخولها المنطقة المحظورة وتحذير الجيش. ثم تأتي الحوادث مجتمعة: الأربعاء فالخميس فحصيلة الجيش، ويليها الخلاف على السبب، وتُختم بتحذير الحرس الثوري. ويغطي العنوان الفرعي الوحيد أربع فقرات تطابق مضمونه.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام مطابقة للمصادر: ثلاث ناقلات منذ ليل الجمعة، وناقلتان منذ الأربعاء، وثلاث في إعلان الخميس، وأربع أخرى أعلنها الجيش، و11 سفينة خلال يومين من دون «نحو»، ونحو 200 هجوم منذ 28 فبراير. وأُوضح أن حصيلة الجيش سابقة لحرائق ليل الجمعة، وبقي سبب الحرائق منسوباً إلى الجهات الإيرانية.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 184,
+        "calls": 15,
+        "tiers": [
+          "handout got 21 0s: rights 20",
+          "plan 12s 1c",
+          "place got 274 new 114 fit 16 saw 16 22s 3c: file 44 quality 9 used 12 subject 17 abroad 15 judge 3",
+          "sources got 91 new 63 fit 4 saw 4 41s 2c: quality 12 subject 29 used 8 file 6 front 2 rights 1 unread 2 abroad 9 judge 1",
+          "writer got 12 new 6 11s: unread 11 rights 1 file 3 abroad 3",
+          "subject got 142 new 44 fit 8 saw 8 34s 2c: unread 6 quality 9 subject 13 used 23 file 13 front 3 rights 1 abroad 4 judge 2",
+          "last got 57 new 22 fit 5 saw 5 54s 5c: file 24 subject 13 unread 1 rights 1 used 4 quality 4 abroad 3",
+          "rested fit 6 saw 6 10s 2c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "رجّح خبراء في الأمن البحري أن الصواريخ والطائرات المسيّرة، لا الألغام، سبب كثير من الهجمات على السفن التجارية.",
+          "source": 3
+        },
+        {
+          "fact": "سبق أن أكدت القيادة المركزية الأمريكية أن ممرات الشحن المعترف بها دولياً طُهّرت من الألغام.",
+          "source": 3
+        },
+        {
+          "fact": "حذرت بحرية الحرس الثوري من أن ردها على المخالفات البحرية لن يقتصر على نطاق المضيق.",
+          "source": 2
+        },
+        {
+          "fact": "أبلغت بحرية الحرس الثوري مالكي السفن وشركات الشحن أن مغادرة المضيق لا تعفي السفن الضالعة في مخالفات من المسؤولية.",
+          "source": 2
+        }
+      ],
+      "slug": "iran-third-oil-tanker-fire-east-hormuz-73b869",
+      "title": "إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "تحالف قطري مصري تركي لبناء «بوابة دمشق» بـ26 مليار دولار",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://alwatan.sy/%d8%a8%d9%88%d8%a7%d8%a8%d8%a9-%d8%af%d9%85%d8%b4%d9%82-%d8%ad%d9%82%d9%88%d9%82-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%83%d9%8a%d9%86-%d9%81%d9%8a-%d9%85%d9%8a%d8%b2%d8%a7%d9%86-%d8%a7%d9%84%d8%aa%d9%82/",
+        "https://www.thenationalnews.com/business/property/2026/12/26/companies-from-qatar-turkey-and-egypt-to-build-26bn-damascus-gateway-project/",
+        "https://alwatan.sy/%d8%a8%d9%88%d8%a7%d8%a8%d8%a9-%d8%af%d9%85%d8%b4%d9%82-%d8%a8%d8%aa%d8%ad%d8%a7%d9%84%d9%81-%d8%af%d9%88%d9%84%d9%8a-%d8%a5%d8%b9%d9%85%d8%a7%d8%b1-%d8%a8%d8%ad%d8%ac%d9%85-%d8%a7%d9%84%d8%b7/"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن الأمر عرض وليس اتفاقاً، ويحددان المدينة وجنسيات الشركات ومهلة الاعتراض. لكن المتن يكتفي بعبارة «جوبر والقابون والمناطق المشمولة بالعرض» فلا يعرف القارئ النطاق كاملاً.",
+              "repair": "تسمية المناطق الأربع كما في المصدر 3: جوبر والقابون وشرقي باب شرقي وجزء من حرستا."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تنقل المسودة آلية الاسترداد العيني وتحذير المحافظة ومخاوف المالكين، وتعرّف بالخبيرين مصري ووردة. لكنها تغفل دفاع الجهات الرسمية عن الحصص، وانخفاضها إلى 38 متراً لكل 100 متر في الأبنية المخالفة، وكلاهما في المصدر 3. أما صندوق «لماذا يهمّ» فاستنتاجه متناسب ومشروط: الإعفاء من الدفع نقداً تقابله مخاطر الانتظار.",
+              "repair": "إضافة حجة الجهات الرسمية (التفوق على البناء الفردي والتنظيم التقليدي، وتوظيف عشرات الهكتارات من الأملاك العامة) وحصة الـ38 متراً في قسم «شراكة تُسدَّد بالأمتار»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يطوّر المتن ما أعلنه العنوان بعد المقدمة مباشرة: مهلة الاعتراض، فأعضاء التحالف ومكونات الاستثمار، فجدول التسليم، ثم آلية الحصص والاعتراضات عليها، فالأثر في الإيجارات والوظائف. ولكل عنوان فرعي فقرتان أو أكثر.",
+              "repair": "يُستحسن نقل تحذير المحافظة من عواقب رفض العرض إلى جوار فقرة مهلة الشهر، لأنه يبين ما يترتب على الاعتراض."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "عبارة «حصة الـ77 متراً مربعاً الواردة في العرض» بلا مقام ولا إشارة إلى أنها حد أدنى، فيتعذر فهم «57% لا 77%». كما أن «وتوقع مصري أن يسهم» أقوى من «قد تسهم» في المصدر 3. أما الكلفة والمدة ومواعيد التسليم وأعداد العمال فمطابقة للمصادر.",
+              "repair": "كتابة «ما لا يقل عن 77 متراً مربعاً مقابل كل 100 متر مربع من ملكيته السابقة»، و«ورأى مصري أن دخول… قد يسهم في كبح الارتفاعات الكبيرة في الإيجارات»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يبين العنوان والعنوان الفرعي أن المطروح عرض وليس اتفاقاً، ويحددان المدينة وجنسيات الشركات والقيمة ومهلة الشهر. وتسمي الفقرة الأولى من المتن المناطق الأربع كما في المصدر 3، ويوضح النص أن القرار النهائي للمالكين كما في المصدر 1.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تنقل المسودة آلية الاسترداد العيني، وتحذير المحافظة من رفض العرض، ودفاع الجهات الرسمية عن الحصص، واعتراضات المالكين، وتعرّف بمصري ووردة بصفتيهما. ولا تذكر المصادر توقعات سابقة يقاس عليها العرض. وفي «لماذا يهمّ» مقدمات مسندة (الإعفاء من الدفع نقداً، وموعد التسليم، ونقص تفاصيل الضمانات والسكن البديل)، والاستنتاج منها أن المالك يتحمل جانباً من كلفة الانتظار، وهو مشروط بتعثر التنفيذ.",
+              "repair": "يُستحسن تخفيف «ويحمّلهم في المقابل مخاطر التأخير» إلى «ويحمّلهم في المقابل جانباً من مخاطر التأخير»، لأن العرض ينص على بدل شهري قدره دولاران لكل متر مربع عند تأخر التسليم (المصدر 3)."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو عرض التحالف، ويتناوله المتن بعد المقدمة مباشرة: مهلة الاعتراض وعاقبة الرفض، ثم أطراف التحالف ونطاق الاستثمار ومواعيد التسليم. ويجمع قسم «شراكة تُسدَّد بالأمتار» الحصص والدفاع عنها والاعتراض عليها، ويختم التقرير بأثر المشروع في الإيجارات والوظائف.",
+              "repair": "يُستحسن نقل فقرة البنك الدولي ومشروع «أرادا» إلى ما بعد شرح شروط العرض، ليصل القارئ إلى حصص المالكين قبل الخلفية."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "ذُكر مقام الحصة وحدها الأدنى: «ما لا يقل عن 77 متراً مربعاً مقابل كل 100 متر مربع من ملكيته السابقة»، فصار قول وردة «57% لا 77%» مفهوماً. وصيغ أثر الإيجارات بعبارة «قد يسهم» كما في المصدر 3. وتطابق المصادرَ حصةُ الـ38 متراً وبدل الدولارين ومواعيد التسليم وأعداد العمال، وبقي تقدير البنك الدولي في المتن وحده خارج صندوق الأرقام.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "place",
+        "s": 32,
+        "calls": 3,
+        "tiers": [
+          "handout got 11 0s: rights 11",
+          "plan 10s 1c",
+          "place got 86 new 45 fit 11 saw 6 23s 2c: unread 4 file 38 subject 6 abroad 6"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "تسترد الشركات كلفة إزالة الأنقاض والبنية التحتية والإكساء الأساسي عينياً من فارق المساحات، لا نقداً من المالكين",
+          "source": 3
+        },
+        {
+          "fact": "تسليم الوحدات السكنية مقرر بين نهاية السنة الثالثة ونهاية السنة الخامسة",
+          "source": 2
+        },
+        {
+          "fact": "تتزايد مخاوف المالكين لغياب تفاصيل كافية عن السكن البديل والضمانات القانونية والمالية الملزمة للشركات إذا تعثر التنفيذ",
+          "source": 3
+        },
+        {
+          "fact": "يهدف المشروع إلى تهيئة الظروف اللازمة لعودة العائلات التي هجّرها النزاع",
+          "source": 2
+        }
+      ],
+      "slug": "damascus-gateway-26-billion-consortium-offer-owners-0f15f2",
+      "title": "تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار",
+      "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "مصر تطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027",
+      "section": "energy",
+      "importance": 6,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/26/3099457/%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84-%D8%AA%D8%B3%D8%AA%D8%B9%D8%AF-%D9%84%D8%B7%D8%B1%D8%AD-9-%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D9%84%D8%A8%D8%AD%D8%AB-%D8%B9%D9%86-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%88%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D9%81%D9%8A-%D9%85%D8%A7%D8%B1%D8%B3-2027",
+        "https://alborsaanews.com/2026/12/26/2016151"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد (مصر) والفعل بصيغة الاستعداد «تستعد لطرح» وعدد المناطق والموعد، ويوضح العنوان الفرعي توزيعها بين الجنوب والبحر الأحمر، فلا يفهم القارئ أن الطرح تم أو أن اكتشافاً تحقق.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "يقدم المصدران غرض الخطة وآلية خفض المخاطر بالمسوح، وقد نقلتهما المسودة، ولا يقدمان توقعاً سابقاً أو رد فعل من السوق. لكن المسودة أغفلت دخول «بي بي» القطاع رقم 6 ومعالجة «TGS» لبيانات المسح تمهيداً للطرح. واستنتاج الصندوق عن فجوة البيانات في البحر الأحمر متناسب ومشروط، ومقدماته مدعومة.",
+              "repair": "إضافة دخول «بي بي» إلى فقرة عروض البحر الأحمر، وإضافة معالجة «TGS» للبيانات بعد جملة «أرديسيز» مع ربطها بطرح مناطق الجنوب (المصدران 1 و2)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتابع المتن عنصر العنوان، أي المناطق التسع، بعد المقدمة مباشرة ثم ينتقل إلى المسوح، وهذا بناء مفهوم. لكن الخاتمة «في حين لم يبدأ بعد تنفيذ المسح القاعي في البحر الأحمر» تكرر ما سبق، وجملة الصندوق «فيبقى اختباراً عملياً لجاذبية الاستثمار» عامة ومنفصلة عما قبلها.",
+              "repair": "إنهاء المتن بمعالجة بيانات الجنوب تمهيداً للطرح بدلاً من التكرار، وحذف جملة المستحقات من الصندوق أو ربطها باستعداد الشركات لتحمل المخاطرة."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأعداد والمساحات والتواريخ مطابقة للمصدرين، ومقارنة 100 ألف بـ56 ألف كيلومتر مربع بعبارة «تقترب من ضعف» مقبولة. لكن «وتُجرى بالتوازي مسوح جيولوجية» تخالف التسلسل الزمني، و«قبل أن تلتزم بالإنفاق على الاستكشاف» لا سند لها.",
+              "repair": "ذكر أن المسح السيزمي اكتمل في ديسمبر وأن المسح القاعي مخطط للربع الأول من 2027، وحذف عبارة الالتزام بالإنفاق."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والعدد والموعد، ويصف فعل «تستعد» خطة لم تُنفذ بعد. ويوضح العنوان الثاني توزيع المناطق بين 6 في الجنوب و3 في البحر الأحمر، وأن المسح القاعي لم يبدأ. ويميز المتن المناطق الثلاث الجديدة في البحر الأحمر من الثلاث التي طُرحت في مزايدة 2026، فلا يختلط الأمر على القارئ.",
+              "repair": "المناطق لم تُعرض بعد، فالأدق في «ثلثي المناطق المعروضة» أن يقال: «ثلثي المناطق المزمع طرحها»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يقدم المصدران غرض الخطة (جاذبية الاستثمار وسداد مستحقات الشركاء) وآلية خفض المخاطر بالمسوح، وقد نقلتهما المسودة. ولا يقدمان توقعاً سابقاً ولا رد فعل من السوق أو الشركات. وأضيف دخول «بي بي» القطاع رقم 6 ومعالجة «TGS» للبيانات تمهيداً للطرح. ويستند الصندوق إلى تزامن بدء المسح القاعي مع ربع الطرح، ويستنتج منه بصيغة مشروطة احتمال أن تطلب الشركات مهلة أطول أو شروطاً تعوض المخاطرة، وهو استنتاج متناسب مع مقدماته.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتابع المتن المناطق التسع بعد المقدمة مباشرة: توزيعها والجهة التي تعدّها ومكان عرضها، ثم هدف الخطة ونشاط البحر الأحمر وخليج السويس، ثم المسحان في قسم واحد من أربع فقرات تحت عنوان فرعي يصفه. وينتهي المتن بمعالجة البيانات تمهيداً للطرح بدلاً من الخاتمة المكررة السابقة. ويبقى تكرار طفيف: جملة «ويختلف وضع البيانات بين المنطقتين المشمولتين بالطرح…» تستبق ما يفصله القسم الأخير.",
+              "repair": "يحسن حذف جملة «ويختلف وضع البيانات بين المنطقتين…» وما يتبعها من الفقرة الثانية اكتفاءً بتفصيلها تحت العنوان الفرعي، وحذف «لتتولى بذلك التحضير للمسح وللطرح معاً» لأنها لا تضيف معلومة. ويمكن أن تنتهي الفقرة الأخيرة عند «تمهيداً لطرح المناطق الجديدة للاستثمار»، لأن «قبل نحو 3 أشهر من موعد عرضها على الشركات» تعيد موعد مارس."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأعداد (9 و6 و3 و4) والمساحتان (100 ألف و56 ألف كيلومتر مربع) والتواريخ (نوفمبر 2025 وديسمبر 2026 والربع الأول ومارس 2027 وعام 2030) مطابقة للمصدرين. وعبارتا «تقترب من ضعف» و«أكثر من عام» حسابان سليمان. وصُحح خطأ «بالتوازي»، وحُذف ادعاء الالتزام بالإنفاق، ونُسب التطبيق الأول للتقنية في مصر إلى الوزارة، وبقي أثر المسح القاعي غرضاً معلناً لا نتيجة محققة.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "neutral",
+        "s": 239,
+        "calls": 19,
+        "tiers": [
+          "handout got 4 0s: rights 4",
+          "plan 13s 1c",
+          "place got 105 new 55 fit 13 saw 13 43s 3c: unread 3 rights 2 file 25 quality 8 subject 7 front 1 used 2 abroad 6 judge 3",
+          "sources got 83 new 31 fit 6 saw 6 40s 2c: unread 6 file 21 rights 2 quality 3 used 6 subject 10 abroad 15 judge 1",
+          "writer got 19 new 6 fit 1 saw 1 33s 1c: file 10 quality 6 subject 1 unread 2 abroad 1 judge 1",
+          "subject got 194 new 87 fit 17 saw 7 49s 4c: unread 8 file 48 used 4 subject 26 front 2 quality 5 rights 3 abroad 6",
+          "last got 48 new 24 fit 4 saw 4 35s 4c: file 16 subject 7 unread 1 abroad 4 judge 1",
+          "neutral got 166 new 27 fit 21 saw 6 26s 4c: unread 6 file 41 used 6 subject 18 quality 3 rights 3 front 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "من المقرر عرض المناطق التسع، ومنها 3 في البحر الأحمر، خلال مؤتمر «إيجبس» في مارس 2027",
+          "source": 1
+        },
+        {
+          "fact": "من المخطط أن يبدأ تنفيذ المسح القاعي في البحر الأحمر خلال الربع الأول من 2027",
+          "source": 2
+        },
+        {
+          "fact": "يهدف المسح القاعي إلى إتاحة بيانات تعين المستثمرين على تقييم الفرص وتخفّض مخاطر الاستثمار",
+          "source": 1
+        },
+        {
+          "fact": "تستهدف الوزارة رفع جاذبية بيئة الاستثمار وسداد المستحقات العائدة لشركائها من الشركات العالمية",
+          "source": 1
+        }
+      ],
+      "slug": "egypt-nine-oil-gas-exploration-areas-march-2027-ad62f7",
+      "title": "مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027",
+      "score": 9,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 70,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 1146179,
+    "completionTokens": 169974,
+    "cacheReadTokens": 173242,
+    "costUsd": 7.5318,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 70
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 144310,
+        "read": 0,
+        "out": 2550,
+        "usd": 0.6282
+      },
+      "desk": {
+        "calls": 13,
+        "in": 135752,
+        "read": 82002,
+        "out": 44075,
+        "usd": 1.5304
+      },
+      "writer": {
+        "calls": 14,
+        "in": 160652,
+        "read": 91240,
+        "out": 40260,
+        "usd": 1.5824
+      },
+      "critic": {
+        "calls": 14,
+        "in": 213997,
+        "read": 0,
+        "out": 27252,
+        "usd": 1.4012
+      },
+      "checker": {
+        "calls": 6,
+        "in": 69084,
+        "read": 0,
+        "out": 42082,
+        "usd": 1.1179
+      },
+      "vision": {
+        "calls": 22,
+        "in": 249142,
+        "read": 0,
+        "out": 13755,
+        "usd": 1.2717
+      }
+    }
+  },
+  "log": [
+    "[10:38:25] newsroom start mode=news limit=4 dry-run=false",
+    "[10:38:25] lessons: version 81, 10 active, read by the desk notes and the writer",
+    "[10:38:28] feed alriyadh: fetch failed",
+    "[10:38:28] feed arabianbusiness: HTTP 405",
+    "[10:38:33] feed financialexpress: HTTP 403",
+    "[10:38:37] feed milenio-negocios: HTTP 403",
+    "[10:38:41] feed epravda: HTTP 403",
+    "[10:38:43] feed kontan: HTTP 403",
+    "[10:38:47] feed indianexpress-business: HTTP 403",
+    "[10:38:48] feed sabc-business: fetch failed",
+    "[10:38:51] feed report-az: HTTP 403",
+    "[10:39:02] candidates: 10 price-service items left out (gold, dollar and share price tables)",
+    "[10:39:02] candidates: 1004 fresh unseen items",
+    "[10:39:02] rotation: quiet الأمريكتان (52d), روسيا وأوروبا الشرقية والبلقان (45d), آسيا الوسطى والقوقاز (41d)",
+    "[10:39:22] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1408 in=144310 read=0 out=2550 attempt=1 ms=20428",
+    "[10:39:22] editor raw: 4 stories; first ids=[\"c90\",\"c836\",\"c999\"] section=energy",
+    "[10:39:22] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[10:39:22]   [8] energy (global) — إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز (c90,c836,c999)",
+    "[10:39:22]   [7] economy (arab) — تحالف قطري مصري تركي لبناء «بوابة دمشق» بـ26 مليار دولار (c58,c641,c42)",
+    "[10:39:22]   [6] energy (arab) — مصر تطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027 (c93,c1)",
+    "[10:39:22]   [5] economy (none) — عجز الموازنة الكندية يتراجع إلى 10.97 مليار دولار كندي في 7 أشهر (c610,c832) (rotation for الأمريكتان: not run)",
+    "[10:39:25] control group: \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\" is written without the lessons",
+    "[10:39:25] \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\" reads as \"إيران تعلن تسهيل عبور سفن صينية مضيق هرمز رغم الحصار الأمريكي\" again; the desk notes say whether anything happened since",
+    "[10:39:25] already published, for the desk notes to judge: \"إيران تعلن تسهيل عبور سفن صينية مضيق هرمز رغم الحصار الأمريكي\" | \"الهند تعلن فقدان اثنين من بحارتها في حادث ناقلة نفط قبالة عُمان\"",
+    "[10:39:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=800 in=7106 read=0 out=3039 attempt=1 ms=22198",
+    "[10:39:48] desk notes: 21 facts (numbers 2, news 2, driver 2, reaction 4, remark 1, background 8, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[10:40:18] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1707 in=26712 read=0 out=4157 attempt=1 ms=30782",
+    "[10:40:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1017 in=19228 read=0 out=2996 attempt=1 ms=21135",
+    "[10:40:41] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[10:40:41] desk \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\": rewrote whyItMatters, body",
+    "[10:41:23] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3275 in=19733 read=0 out=5558 attempt=1 ms=42560",
+    "[10:41:23] critic \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\": revise score=8 issues=6",
+    "[10:41:23]   · الدقة والتوقيت: «وقدّر عدد السفن التي أصابتها الألغام خلال يومين بنحو 11 سفينة». المصدر 3 يذكر أن الجيش حدد العدد بـ11 من دون تقريب، فكلمة «نحو» مضافة هنا وفي ص",
+    "[10:41:23]   · صندوق «الأرقام» يخرج عن حدث العنوان، وهو احتراق الناقلة الثالثة فجر السبت. البنود الأربعة الأخيرة خلفية: «ناقلات أعلن الحرس الثوري إصابتها في 24 ديسمبر»، و«ناقل",
+    "[10:41:23]   · بناء المتن: «وصدر هذا التحذير مع إعلانها انفجار ناقلتين قرب المضيق، في موقعين منفصلين، اعتباراً من الساعات الأولى ليوم الأربعاء» (المصدر 2). هذه الحادثة حلقة من",
+    "[10:41:23]   · يتطور حدث العنوان مباشرة بعد المقدمة، ثم تأتي سلسلة الحوادث والخلاف على السبب. لكن حادثة الأربعاء، «انفجار ناقلتين قرب المضيق، في موقعين منفصلين»، معزولة في الف",
+    "[10:41:50] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1230 in=9870 read=18248 out=3684 attempt=1 ms=27037",
+    "[10:42:18] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1472 in=5334 read=13667 out=3878 attempt=1 ms=27850",
+    "[10:42:18] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[10:42:18] desk \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\": rewrote body",
+    "[10:42:36] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=975 in=21193 read=0 out=2074 attempt=1 ms=17490",
+    "[10:42:36] critic (second pass) \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\": publish score=9 issues=1",
+    "[10:43:05] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=862 in=5397 read=0 out=4428 attempt=1 ms=29396",
+    "[10:43:05] precheck \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\": clean",
+    "[10:44:31] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[10:44:31] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[10:44:31] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[10:46:09] published \"إيران تعلن اشتعال ناقلة نفط ثالثة شرق مضيق هرمز\" -> iran-third-oil-tanker-fire-east-hormuz-73b869",
+    "[10:46:40] desk notes: 4 of 29 facts dropped (not in their source or copied from it)",
+    "[10:46:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=598 in=16234 read=0 out=3950 attempt=1 ms=27604",
+    "[10:46:40] desk notes: 25 facts (? 3, news 2, numbers 5, driver 1, next 4, reaction 8, background 2), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[10:47:18] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1790 in=30028 read=0 out=5068 attempt=1 ms=37540",
+    "[10:47:56] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2085 in=19930 read=0 out=5246 attempt=1 ms=38428",
+    "[10:48:13] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=451 in=4917 read=13667 out=2432 attempt=1 ms=16910",
+    "[10:48:13] desk: body accepted on the second try",
+    "[10:48:13] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,body] rejected=[]",
+    "[10:48:13] desk \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": rewrote subtitle, lede, body",
+    "[10:48:47] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1856 in=28178 read=0 out=4278 attempt=1 ms=33916",
+    "[10:48:47] critic \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": revise score=6 issues=10",
+    "[10:48:47]   · «وتتوزع حصة الـ77 متراً مربعاً الواردة في العرض»: تظهر الحصة كأنها معروفة للقارئ، ولا يذكر النص في أي موضع أنها مقابل كل 100 متر مربع من الملكية السابقة، ولا أن",
+    "[10:48:47]   · «وتوقع مصري أن يسهم دخول عشرات آلاف الوحدات… في كبح ارتفاع الإيجارات»: صياغة أقوى من المصدر 3 الذي يقول إن هذه التطورات «قد تسهم في كبح الارتفاعات الكبيرة في ال",
+    "[10:48:47]   · ينقص التقرير: الأرقام في سياقها. تنخفض الحصة إلى 38 متراً مربعاً لكل 100 متر في الأبنية المخالفة والعقارات الواقعة ضمن التنظيم (المصدر 3)، أي نحو نصف حصة العقار",
+    "[10:48:47]   · ينقص التقرير: رد الجهات الرسمية على الجدل بشأن عدالة الحصص. فهي، كما ينقل مصري، تدافع عن المعادلة لأنها تتفوق على البناء الفردي أو التنظيم التقليدي عبر المقاولي",
+    "[10:49:19] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1024 in=17563 read=18248 out=4698 attempt=1 ms=31867",
+    "[10:49:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1742 in=6582 read=13667 out=5395 attempt=1 ms=39048",
+    "[10:50:16] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=282 in=5487 read=13667 out=2611 attempt=1 ms=18098",
+    "[10:50:16] desk: body accepted on the second try",
+    "[10:50:16] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[10:50:16] desk \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": rewrote whyItMatters, body",
+    "[10:50:43] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1978 in=30648 read=0 out=3184 attempt=1 ms=26490",
+    "[10:50:43] critic (second pass) \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": publish score=10 issues=2",
+    "[10:50:45] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=14813 read=0 out=149 attempt=1 ms=2187",
+    "[10:50:45] size check: 5 sentence(s) with a large total, none shown impossible",
+    "[10:51:47] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1155 in=14373 read=0 out=10107 attempt=1 ms=64731",
+    "[10:51:48] precheck \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": clean",
+    "[10:52:20] published \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\" -> damascus-gateway-26-billion-consortium-offer-owners-0f15f2",
+    "[10:53:29] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1482 in=14019 read=0 out=10518 attempt=1 ms=68730",
+    "[10:53:58] desk notes: 4 of 31 facts dropped (not in their source or copied from it)",
+    "[10:53:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=691 in=13535 read=0 out=4005 attempt=1 ms=28902",
+    "[10:54:41] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2537 in=9210 read=18248 out=5775 attempt=1 ms=42830",
+    "[10:55:47] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1843 in=13951 read=0 out=10058 attempt=1 ms=66089",
+    "[10:55:47] evidence pair \"تحالف قطري مصري تركي يعرض تطوير «بوابة دمشق» بـ26 مليار دولار\": 0 proved error(s) live (v81), 0 with the kept lessons (v0); the private drafts are not published",
+    "[10:56:00] desk notes: 2 of 17 facts dropped (not in their source or copied from it)",
+    "[10:56:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=9396 read=0 out=1839 attempt=1 ms=12596",
+    "[10:56:00] desk notes: 15 facts (? 3, news 3, driver 2, background 5, next 2), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[10:56:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1175 in=9247 read=18248 out=3451 attempt=1 ms=26794",
+    "[10:56:53] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1432 in=19038 read=0 out=3555 attempt=1 ms=25965",
+    "[10:56:53] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
+    "[10:56:53] desk \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\": rewrote subtitle, lede, whyItMatters, body",
+    "[10:57:31] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2764 in=20366 read=0 out=5290 attempt=1 ms=38489",
+    "[10:57:31] critic \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\": revise score=5 issues=9",
+    "[10:57:31]   · «وتُجرى بالتوازي مسوح جيولوجية في الصحراء والبحر توفر للشركات بيانات عن المناطق قبل أن تلتزم بالإنفاق على الاستكشاف»: خطأ في التوقيت وادعاء بلا سند. فالمسح السي",
+    "[10:57:31]   · ينقص التقرير: (الخلفية) دخول شركة «بي بي» العالمية مستثمراً في البحث عن النفط والغاز بالقطاع رقم 6 في البحر الأحمر (المصدران 1 و2). هذا هو المستثمر الوحيد الذي ",
+    "[10:57:31]   · ينقص التقرير: (الخطوة التالية) تولي شركة «TGS» العالمية حالياً معالجة بيانات المسح السيزمي تمهيداً لطرح المناطق الجديدة (المصدران 1 و2). هذه هي الحلقة التي تربط",
+    "[10:57:31]   · طول المقدمة والمتن نحو 290 كلمة، أي دون الحد الأدنى البالغ 300 كلمة. يُستكمل بالحقيقتين الناقصتين عن «بي بي» و«TGS» وبربطهما بالطرح، لا بالحشو أو بتكرار موعد ما",
+    "[10:58:31] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=5692 in=13578 read=18248 out=8262 attempt=1 ms=60022",
+    "[10:58:57] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1358 in=5629 read=13667 out=3443 attempt=1 ms=26324",
+    "[10:59:10] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=425 in=3336 read=13667 out=1686 attempt=1 ms=12199",
+    "[10:59:10] desk: body accepted on the second try",
+    "[10:59:10] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[whyItMatters:a fact left the story (ثلثان)]",
+    "[10:59:10] desk \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\": rewrote subtitle, body; refused whyItMatters (a fact left the story (ثلثان))",
+    "[10:59:36] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1925 in=22977 read=0 out=3436 attempt=1 ms=26566",
+    "[10:59:36] critic (second pass) \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\": publish score=9 issues=2",
+    "[11:00:21] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=834 in=6531 read=0 out=6822 attempt=1 ms=44277",
+    "[11:00:21] precheck \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\": clean",
+    "[11:02:54] image: dropped \"\"Thumper\" Truck (33151207713).jpg\" — taken in United States, which the story does not name",
+    "[11:02:54] image: dropped \"Dynamic low angle view of an oil rig structure in Al Wafrah, Kuwait.\" — taken in Kuwait, which the story does not name",
+    "[11:03:00] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=275 in=12046 read=0 out=514 attempt=1 ms=5994",
+    "[11:03:00] image: \"Distant view of an offshore oil rig in a calm, blue ocean un\" names the story's topic without saying its point (An offshore drilling rig, whole and plain in daylight, fits a story about oil and gas exploration areas that include the Red Sea. Nothing in the file or frame p); checked now and kept in reserve while the desk looks further",
+    "[11:03:05] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=302 in=8980 read=0 out=397 attempt=1 ms=4470",
+    "[11:03:05] image: second check (claude-cli/claude-opus-5-6) UNCLEAR — refused \"Distant view of an offshore oil rig in a calm, blue ocean un\": The platform is a small, distant shape boxed in by a dark blurred wall and tree trunk, and with four jack-up legs and no",
+    "[11:03:13] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=589 in=12034 read=0 out=888 attempt=1 ms=8195",
+    "[11:03:13] image: \"Distant view of an offshore oil rig with cranes on a sunny d\" names the story's topic without saying its point (Fallback choice: a whole offshore oil rig in daylight, readable at a glance, with no recognisable faces and nothing in the file placing it in another country. I); checked now and kept in reserve while the desk looks further",
+    "[11:03:19] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=414 in=8972 read=0 out=522 attempt=1 ms=5684",
+    "[11:03:19] image: second check (claude-cli/claude-opus-5-6) UNCLEAR — refused \"Distant view of an offshore oil rig with cranes on a sunny d\": The rig is a small, distant subject behind a cluttered foreground of concrete blocks, a crowd barrier, rocks and a wall ",
+    "[11:03:20] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=2953 read=0 out=38 attempt=1 ms=1650",
+    "[11:03:20] image: last resort: offshore oil rig sea Egypt | offshore oil rig sea | offshore oil rig sea industrial",
+    "[11:03:21] commons \"offshore oil rig sea Egypt\": 0 usable of 0",
+    "[11:03:22] commons \"sea Egypt\": 19 usable of 24",
+    "[11:03:25] commons \"offshore oil rig sea\": 13 usable of 24",
+    "[11:03:25] image: dropped \"US Navy 100510-N-6141B-001 A U.S. Navy offshore vessel skimmer is load\" — a warship or weapon, and the story is not about the military",
+    "[11:03:25] image: dropped \"MV ART CARLSON - OFFSHORE - panoramio.jpg\" — names too little of offshore, oil, rig, sea",
+    "[11:03:25] image: dropped \"VOSS on Seacor Vanguard in Gulf of Mexico 2010-05-16 3.jpg\" — a warship or weapon, and the story is not about the military",
+    "[11:03:25] image: dropped \"VOSS on Seacor Vanguard in Gulf of Mexico 2010-05-16 1.jpg\" — a warship or weapon, and the story is not about the military",
+    "[11:03:25] image: dropped \"VOSS on Seacor Vanguard in Gulf of Mexico 2010-05-16 2.jpg\" — a warship or weapon, and the story is not about the military",
+    "[11:03:25] image: dropped \"Defense.gov News Photo 050403-D-0000X-001.jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[11:03:31] commons \"offshore oil rig sea industrial\": 0 usable of 0",
+    "[11:03:39] commons \"offshore oil\": not answered (cirrussearch-too-busy-error)",
+    "[11:03:39] image: dropped \"Oil Rig Graveyard Near Inverness.jpg\" — taken in United Kingdom, which the story does not name",
+    "[11:03:39] image: dropped \"Oil Rig in the Irish Sea - panoramio.jpg\" — taken in United Kingdom, which the story does not name",
+    "[11:03:39] image: dropped \"Northstar Offshore Island Beaufort Sea.jpg\" — taken in United States, which the story does not name",
+    "[11:03:39] image: dropped \"Oil Rig - panoramio (3).jpg\" — taken in Ivory Coast, which the story does not name",
+    "[11:03:48] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=563 in=11632 read=0 out=845 attempt=1 ms=9004",
+    "[11:03:51] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=103 in=9101 read=0 out=194 attempt=1 ms=2698",
+    "[11:03:51] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"ISS035-E-007148 Nile - Sinai - Dead Sea - Wide Angle View.jp\": An astronaut's view from orbit of Egypt, Sinai and the neighbouring countries shows geography, not oil and gas explorati",
+    "[11:03:54] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=11031 read=0 out=209 attempt=1 ms=2745",
+    "[11:03:54] image: vision rejected all candidates (fallback pass) (None of the three shows oil and gas exploration. Photo 1 is a Red Sea shipwreck with recreational divers, which would read as a tourism or accident story and be misleading beside the headline. Photo 2 is a sea star close-up, a wildlife picture unrelated to the sector. Photo 3 is a distant skyline of Alexandria on the Mediterranean, which is barred as a cityscape and is also the wrong part of Egypt. Better to look further for an Egyptian rig, a seismic survey crew or vessel, or a desert oil field.)",
+    "[11:03:54] image: last pass, a neutral illustration: oil drilling rig desert | offshore drilling rig | seismic vibrator trucks desert | oil rig | offshore oil platform | drilling rig",
+    "[11:03:54] pexels \"offshore oil platform\": 8 usable",
+    "[11:03:54] pexels \"oil rig\": 8 usable",
+    "[11:03:54] pexels \"oil drilling rig desert\": 8 usable",
+    "[11:03:54] pexels \"offshore drilling rig\": 8 usable",
+    "[11:03:54] pexels \"drilling rig\": 8 usable",
+    "[11:03:54] pexels \"seismic vibrator trucks desert\": 8 usable",
+    "[11:03:54] commons \"oil drilling rig desert\": 1 usable of 3",
+    "[11:03:54] image: set aside \"Oil pipelines, jubail desert, Saudi Arabia - panoramio.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:54] image: set aside \"Aerial view of an oil rig amidst desert rock formations, showcasing in\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:54] image: dropped \"Oil pumpjack surrounded by barren landscape under overcast skies, show\" — names too little of oil, drilling, rig, desert",
+    "[11:03:54] image: dropped \"Dramatic silhouette of an oil pump jack against a vibrant sunset sky, \" — names too little of oil, drilling, rig, desert",
+    "[11:03:54] image: dropped \"High-angle view of an offshore oil platform with helipad surrounded by\" — names too little of oil, drilling, rig, desert",
+    "[11:03:54] image: set aside \"An offshore drilling rig floats on a calm sea with a clear blue sky in\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:54] commons \"offshore drilling rig\": 15 usable of 24",
+    "[11:03:54] image: dropped \"Oil platform P-51 (Brazil).jpg\" — names too little of offshore, drilling, rig",
+    "[11:03:54] image: dropped \"00 3783 Oil and gas platform in Norway.jpg\" — names too little of offshore, drilling, rig",
+    "[11:03:54] image: set aside \"Dramatic view of a large oil platform in Norway's North Sea, symbolizi\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:54] commons \"seismic vibrator trucks desert\": 0 usable of 0",
+    "[11:03:54] commons \"seismic vibrator\": 16 usable of 19",
+    "[11:03:54] image: dropped \"Geophone Cables and Seismic Vibrator Trucks.jpeg\" — dated 2004, an archival picture",
+    "[11:03:54] image: dropped \"Vibroseis Vehicle.jpg\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"Bobrka muzeum 13.jpg\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"VibroseisAzerbaijan.jpg\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"Bóbrka, Muzeum Przemysłu, 011.jpg\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"Muzeum PNiG lipiec 2012 037.jpg\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"Sp104DSC 0099.JPG\" — names too little of seismic, vibrator",
+    "[11:03:54] image: dropped \"A dump truck and workers at a red soil extraction site, highlighting i\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:54] image: dropped \"Row of heavy-duty dump trucks parked on a sandy construction site unde\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:54] image: dropped \"A blue truck drives through a winding road in a rocky mountain landsca\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:54] image: dropped \"A semi-truck travels on a scenic highway with mountains in the backgro\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:54] image: dropped \"A rusty cargo truck at the Turkey-Iran border in Sistan and Baluchesta\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:54] image: dropped \"Large mining truck at a quarry in Thabazimbi, South Africa, under clea\" — names too little of seismic, vibrator, trucks, desert",
+    "[11:03:56] commons \"oil rig\": 12 usable of 24",
+    "[11:03:56] image: dropped \"Various modern construction cranes located near harbor during shipbuil\" — names too little of oil, rig",
+    "[11:03:59] commons \"offshore oil platform\": 11 usable of 24",
+    "[11:03:59] image: set aside \"Holstein at Dusk.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:59] image: dropped \"Mubarek Offshore Platforms.jpg\" — dated 2000, an archival picture",
+    "[11:03:59] image: dropped \"An oil rig offshore Vungtau.jpg\" — dated 2004, an archival picture",
+    "[11:03:59] image: set aside \"Offshore oil platform in urban harbor, showcasing industrial scenery a\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[11:03:59] commons \"drilling rig\": 19 usable of 24",
+    "[11:03:59] image: dropped \"Dramatic silhouette of an oil pump jack against a vibrant sunset sky, \" — names too little of drilling, rig",
+    "[11:03:59] image: dropped \"Blue piling rig machine at a construction site in Faridabad, India, wi\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[11:04:07] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=569 in=11353 read=0 out=836 attempt=1 ms=7895",
+    "[11:04:11] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=333 in=1267 read=0 out=366 attempt=1 ms=4056",
+    "[11:04:16] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=406 in=8551 read=0 out=504 attempt=1 ms=5427",
+    "[11:04:16] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Refurbishment Platform for Drilling Rigs -- Corpus Christi.j\": Sharp, well-lit frame of offshore drilling rigs on blue water, the oil and gas exploration sector's own object, recognis",
+    "[11:04:20] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=236 in=1254 read=0 out=263 attempt=1 ms=3526",
+    "[11:04:20] published \"مصر تستعد لطرح 9 مناطق للتنقيب عن النفط والغاز في مارس 2027\" -> egypt-nine-oil-gas-exploration-areas-march-2027-ad62f7"
+  ]
+}

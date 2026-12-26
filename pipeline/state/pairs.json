@@ -3811,6 +3811,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-26T10:52:20.350Z",
+      "slug": "damascus-gateway-26-billion-consortium-offer-owners-0f15f2",
+      "checker": "91146bc6a2.2",
+      "lessons": "v81",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 37,
+        "notFound": 0,
+        "checked": 38,
+        "words": 539,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 34,
+        "notFound": 0,
+        "checked": 35,
+        "words": 541,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 34,
+        "notFound": 0,
+        "checked": 35,
+        "words": 541,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }
