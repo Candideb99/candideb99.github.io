@@ -1,118 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "boeing-737-max-navigation-software-glitch-cab9a6": {
-      "at": "2026-09-27T12:35:14.652Z",
-      "title": "«بوينغ» تبلغ مشغلي «737 ماكس» بخلل ملاحي قد يزيد عبء الهبوط على الطيار",
-      "writer": "claude-cli",
-      "lessons": "v17",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 2,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "egypt-developers-federation-draft-project-accounts-09096d": {
-      "at": "2026-09-27T17:11:07.319Z",
-      "title": "مسودة قانون مصرية تُلزم المطورين العقاريين بحساب مصرفي منفصل لكل مشروع",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v17",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 12,
-            "checked": 12,
-            "supported": 12,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "savills-egypt-developers-bank-facilities-financing-18dfae": {
-      "at": "2026-09-27T17:14:34.587Z",
-      "title": "سافلز: 52.2 مليار جنيه تسهيلات مصرفية لستة مطورين عقاريين خلال 18 شهراً",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "egypt-oil-refining-growth-q3-fy2025-2026-a251e6": {
-      "at": "2026-09-27T17:19:03.045Z",
-      "title": "تكرير البترول في مصر ينمو 22.4% في الربع الثالث من العام المالي",
-      "writer": "claude-cli",
-      "lessons": "v17",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 19,
-            "checked": 19,
-            "supported": 19,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "turkey-akp-deputy-resigns-fund-crisis-1afa4a": {
       "at": "2026-09-27T21:39:17.558Z",
       "title": "نائبة رئيس حزب إردوغان تستقيل مع اتساع أزمة الصناديق التركية",
@@ -22784,6 +22672,141 @@
             ],
             "removed": []
           }
+        }
+      ]
+    },
+    "beirut-airport-suspends-sunday-flights-road-blockade-cbd758": {
+      "at": "2026-12-27T00:19:41.282Z",
+      "title": "مطار بيروت يعلّق رحلاته 6 ساعات الأحد بعد قطع الطرق المؤدية إليه",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 29,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "algeria-sim-bakers-yeast-plant-imports-cae57c": {
+      "at": "2026-12-27T00:30:24.155Z",
+      "title": "الجزائر تدشّن مصنعاً لخميرة الخبز بـ250 مليون دولار لتقليص الواردات",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 18,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 4,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 2,
+            "impossible": 0
+          },
+          "unsourced": {
+            "asked": 2,
+            "kept": [
+              {
+                "sentence": "ويعتمد بلوغ هذا الوفر على إحلال الخميرة المنتجة محلياً محل المستوردة، فتتراجع المبالغ التي تدفعها الجزائر لشراء هذه المادة من الخارج.",
+                "reason": "definition"
+              }
+            ],
+            "removed": [
+              {
+                "sentence": "وكلما اقترب الإنتاج من هذا السقف، اتسع المجال لتقليص المشتريات الخارجية.",
+                "said": "unsourced"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "egypt-parliament-customs-facilitation-clearance-time-cost-010596": {
+      "at": "2026-12-27T00:37:33.044Z",
+      "title": "البرلمان المصري يناقش خلال أيام تسهيلات لخفض زمن الإفراج الجمركي وكلفته",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 2,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "colombia-president-orders-40-percent-bureaucracy-cut-108a0d": {
+      "at": "2026-12-27T00:41:38.262Z",
+      "title": "رئيس كولومبيا يأمر بإصلاح يستهدف خفض تكلفة الجهاز الحكومي 40%",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 31,
+            "checked": 31,
+            "supported": 28,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }
