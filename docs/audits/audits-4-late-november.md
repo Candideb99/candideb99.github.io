@@ -1,9 +1,3 @@
----
-paths:
-  - "pipeline/**/*.mjs"
-  - "scripts/**/*.mjs"
----
-
 # Audit log: from 23 November 2026
 
 Continues audits-3-november.md, which neared its size limit. The Codex reviews of 23 November on ranking, intake, gathering and the search are in sources-and-coverage-2.md and -3.md.

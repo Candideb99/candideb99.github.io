@@ -1,9 +1,3 @@
----
-paths:
-  - "pipeline/**/*.mjs"
-  - "scripts/**/*.mjs"
----
-
 # Audit log: the second and third audits of 31 October 2026
 
 Continues audits-1-october.md.

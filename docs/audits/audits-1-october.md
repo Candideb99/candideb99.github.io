@@ -1,9 +1,3 @@
----
-paths:
-  - "pipeline/**/*.mjs"
-  - "scripts/**/*.mjs"
----
-
 # Audit log: 28 to 31 October 2026
 
 What each audit of the published stories and the code found and fixed, across every desk, and what it looked at and left. Read the "left" lists before investigating the same thing again. Continued in audits-2 and audits-3.

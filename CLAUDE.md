@@ -16,14 +16,15 @@ This file holds only what every session needs. The dated notes (what the owner s
 | `writing-hub-pieces.md`, `writing-hub-pieces-2.md`, `writing-hub-pieces-3.md` | the same modules, `lesson.mjs`, `ideas.mjs`, the lesson components | explainers, analyses, paper readings, the weekly, «في العمق» (stopped), «الفكر الاقتصادي» |
 | `labels-and-corrections.md` | `keyfacts`, `tags`, `regions`, `tidy`, `correct`, `rechart`, the topic files | the «الأرقام» box, tags, regions, one page per subject, corrections, chart forms |
 | `pictures-1-foundations.md`, `pictures-2-people-brands.md`, `pictures-3-november.md`, `pictures-4-late-november.md` | `images`, `commons`, `photolibs`, the picture scripts, `Photo.astro` | the cascade, every picture rule and the owner's ruling behind it, what the free libraries lack |
-| `sources-and-coverage.md`, `sources-and-coverage-2.md` | `sources.json`, `reports.json`, `feeds`, `extract`, `reports`, `select` | which outlets and why, ownership labels, the reports desk, politics that moves money, world coverage |
+| `sources-and-coverage.md`, `sources-and-coverage-2.md`, `sources-and-coverage-3.md` | `sources.json`, `reports.json`, `feeds`, `extract`, `reports`, `select`, `intake`, `events` | which outlets and why, ownership labels, the reports desk, politics that moves money, world coverage |
 | `market-data.md` | `markets.mjs`, `calendar.mjs`, `quotes`, `context`, the market components | the board's moves, the price line a story gets, the calendar |
 | `fact-check.md` | `factcheck`, `precheck`, `sizecheck`, `snapshots`, `recheck` | the check before publication, the saved evidence, recovery without a person |
 | `loops-and-lessons.md` | `lessons`, `paired`, `evidence`, `health`, the morning round | the second look, the lessons and how they are proved, the stress test |
 | `site.md`, `site-2.md`, `site-3.md` | everything in `src/`, DESIGN.md, the site checks | type scale, front page, masthead, menus, sections, the site's own bugs |
 | `models-and-usage.md` | `llm.mjs`, the provider modules | providers, effort levels and their tests, the Claude CLI, what the plan costs |
 | `operations.md`, `operations-2.md` | the control room, the gate, sync, the workflows | the gate, deploys, schedules, the control room, security |
-| `audits-1-october.md`, `audits-2-31-october.md`, `audits-3-november.md`, `audits-4-late-november.md` | any script in `pipeline/` or `scripts/` | what each audit fixed across desks, and what it looked at and left |
+
+The audit logs are in `docs/audits/` (`audits-1-october.md` to `audits-4-late-november.md`) and never load by themselves: what each audit or outside review fixed across desks, and what it looked at and left. Before an audit, a bug scan or judging a reviewer's findings, read the newest and Grep the folder for the file or function in hand. A new cross-desk audit is logged there; a rule it leaves behind goes in the area's note.
 
 ## Where things live
 

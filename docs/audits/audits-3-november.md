@@ -1,9 +1,3 @@
----
-paths:
-  - "pipeline/**/*.mjs"
-  - "scripts/**/*.mjs"
----
-
 # Audit log: Codex's reviews and the bug scans of November 2026
 
 Continues audits-2-31-october.md.
