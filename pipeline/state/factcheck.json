@@ -9963,22 +9963,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "الأول صكوك تقوم عليها، تخفف كلفة خدمة الدين إذا حلّت حصيلتها محل اقتراض أعلى كلفة، لكنها تبقى التزاماً على الموازنة.",
-        "وتقول المصادر إن الهدف تعظيم العائد من الأرض، وتقليص الاحتياجات التمويلية للموازنة، وخفض الاعتماد على الاقتراض مرتفع الكلفة، على أن تذهب الوفورات إلى الإنفاق على القطاعات الأساسية.",
-        "ووصف مدبولي خفض الدين بأنه أولوية قصوى للحكومة، لتخفيف كلفة خدمته وتوفير موارد للقطاعات ذات الأولوية والخدمات العامة، ووجّه بإعداد خطة تفصيلية تحدد مهام كل وزارة وجهة حكومية في خفض الدين، على أن تُعرض على رئيس الجمهورية."
-      ],
-      "weak": [
-        {
-          "sentence": "مصر توسّع أغراض تخصيص 26.7 ألف فدان بالبحر الأحمر لتشمل خفض الدين",
-          "quote": "أصدر الرئيس عبدالفتاح السيسى قراراً بتعديل تخصيص قطعة أرض مملوكة للدولة بمحافظة البحر الأحمر لصالح وزارة المالية، ليسمح باستخدامها فى خفض الدين العام، إلى جانب الغرض الأصلى من تخصيصها والمتمثل فى إصدار الصكوك السيادية."
-        },
-        {
-          "sentence": "أضاف الرئيس المصري عبدالفتاح السيسي خفض الدين العام إلى أغراض تخصيص نحو 26.7 ألف فدان من أراضي الدولة في محافظة البحر الأحمر لوزارة المالية، بعدما كان التخصيص مقصوراً على إصدار الصكوك السيادية.",
-          "quote": "The original text allocated the same plot, about 112.1mn sq m of land owned privately by the state, for issuing sovereign sukuk only. The amendment adds public debt reduction to its permitted uses."
-        }
-      ],
       "outcome": "clean"
     },
     "fab-15-billion-dirham-rights-issue-7229cc": {
@@ -10006,32 +9990,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "ويطلب الإصدار من المساهمين تمويل هذا التوسع مقدماً."
-      ],
-      "weak": [
-        {
-          "sentence": "يعتزم البنك طرح الأسهم الجديدة بسعر 13.52 درهماً، ويعرض الإصدار على مساهميه في 7 ديسمبر، متوقعاً إتمامه في الربع الأول من 2027",
-          "quote": "وسيعرض بنك أبوظبي الأول إصدار حقوق الأولوية المقترح على المساهمين للموافقة عليه خلال اجتماع الجمعية العمومية المقرر عقده في 7 ديسمبر 2026، وذلك بعد الحصول على الموافقات اللازمة."
-        },
-        {
-          "sentence": "أعلن بنك أبوظبي الأول، أكبر بنوك الإمارات، الأربعاء أن مجلس إدارته أقرّ إصدار حقوق أولوية لجمع ما يصل إلى 15 مليار درهم (4.08 مليار دولار) بخصم 30% عن سعر السهم، لتمويل المرحلة التالية من نموه في الدولة وخارجها.",
-          "quote": "The UAE's biggest bank will be offering 1,109,467,456 new shares, with each to be offered at Dh13.52, a 30 per cent discount on its closing share price on Tuesday, a FAB statement on Wednesday said."
-        },
-        {
-          "sentence": "يسعى البنك إلى هدفين يستهلكان رأس المال معاً: قروض تنمو بين 10% و15% سنوياً، وتوزيعات تراكمية تتجاوز 50 مليار درهم حتى 2031، مع إبقاء نسبة CET1 فوق 14%.",
-          "quote": "FAB is targeting annual loan growth of between 10 percent and 15 percent and revenue growth within the same range."
-        },
-        {
-          "sentence": "ولأن الاكتتاب نسبي، تعتزم مبادلة الاكتتاب في كامل حصتها المستحقة وفق ملكيتها البالغة 37.9%، أما الباقي فبيد بقية المساهمين: يكتتبون بخصم 30% عن الإغلاق، أو يبيعون حقوقهم في فترة التداول فتتراجع حصصهم.",
-          "quote": "Shareholders who take up their full entitlement can maintain their proportional ownership, while those who do not participate may see their holdings diluted."
-        },
-        {
-          "sentence": "ويخطط البنك لتوزيعات أرباح تراكمية تتجاوز 50 مليار درهم خلال الفترة نفسها، مقابل 44 مليار درهم دفعها نقداً لمساهميه بين 2020 و2025، قال إنها تعادل نحو 20% من مجمل التوزيعات النقدية في سوق أبوظبي خلال تلك السنوات.",
-          "quote": "FAB also returned AED44 billion in cash dividends to shareholders between 2020 and 2025, which the bank said represented nearly 20 percent of all cash dividends paid by companies listed on ADX during the period."
-        }
-      ],
       "outcome": "clean"
     },
     "turkey-central-bank-raises-loan-growth-caps-902a92": {
@@ -14355,6 +14313,115 @@
         "الشريحة: A · المبلغ المخصص: 2.932 مليار درهم · الحصة من الإصدار: 58.6% · الفائدة في الفترة الأولى: 3.12% · مراجعة الفائدة: كل سنة"
       ],
       "weak": [],
+      "outcome": "clean"
+    },
+    "egypt-parliament-customs-facilitation-clearance-time-cost-010596": {
+      "at": "2026-12-27T06:38:56.843Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-27T00:37:33.037Z",
+      "sourcesRead": 2,
+      "sourcesAll": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 23,
+        "checked": 23,
+        "supported": 21,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "كل يوم تنتظره مدخلات الإنتاج في الميناء كلفة يتحملها المصنع قبل أن يبيع، وقد تنتقل إلى سعر المنتج المصدَّر وموعد تسليمه.",
+        "وإذا بُسّطت الإجراءات ولم تقصر أيام الانتظار، بقي هذا العبء على المستورد والمصنّع، ولم تكسب الموانئ ميزة إضافية في جذب الصناعة وتجارة العبور."
+      ],
+      "weak": [],
+      "outcome": "clean"
+    },
+    "algeria-sim-bakers-yeast-plant-imports-cae57c": {
+      "at": "2026-12-27T06:38:56.848Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-27T00:30:24.134Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 22,
+        "checked": 22,
+        "supported": 19,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "يفترض الوفر المعلن أن تحل خميرة المصنع محل كل الكميات المستوردة تقريباً.",
+        "وإذا لم تغطِّ سوى جزء من الطلب المحلي، فستواصل الجزائر دفع ثمن الباقي بالعملة الأجنبية، ويأتي الوفر دون التقدير الرسمي."
+      ],
+      "weak": [
+        {
+          "sentence": "افتتح وزير الصناعة الجزائري فريد كورتل، السبت، مصنعاً لإنتاج خميرة الخبز في ولاية عين وسارة، باستثمار قدره 35 مليار دينار (250 مليون دولار)، تعوّل عليه الحكومة في خفض ما تنفقه البلاد على استيراد هذه المادة.",
+          "quote": "Le ministre de l’Industrie, Farid Kourtel, a procédé ce samedi 26 décembre à l’inauguration d’une usine de production de levure boulangère dans la wilaya d’Aïn Oussera."
+        }
+      ],
+      "outcome": "clean"
+    },
+    "beirut-airport-suspends-sunday-flights-road-blockade-cbd758": {
+      "at": "2026-12-27T06:39:25.817Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-27T00:19:41.255Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 32,
+        "checked": 32,
+        "supported": 30,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا تكرر التعليق، فقد تتجاوز الخسارة تباطؤ الموسم في الداخل إلى إيرادات شركات الطيران وأعداد الوافدين التي صمدت حتى عيد الميلاد."
+      ],
+      "weak": [
+        {
+          "sentence": "وألغت شركة «طيران الشرق الأوسط» اللبنانية 36 رحلة، في موسم سفر مزدحم وصل فيه إلى لبنان أكثر من 226 ألف مسافر منذ بداية ديسمبر.",
+          "quote": "Mohammad Chatila, the airport's director general, said 226,164 passengers had arrived in Lebanon since the beginning of December, including 13,266 on Christmas Eve."
+        }
+      ],
       "outcome": "clean"
     }
   }

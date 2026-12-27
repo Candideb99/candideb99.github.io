@@ -1,85 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "turkey-akp-deputy-resigns-fund-crisis-1afa4a": {
-      "at": "2026-09-27T21:39:17.558Z",
-      "title": "نائبة رئيس حزب إردوغان تستقيل مع اتساع أزمة الصناديق التركية",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 16,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 3,
-              "field": "lede",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "استقالت فاطمة بتول صايان كايا، نائبة رئيس حزب العدالة والتنمية في تركيا، من جميع مناصبها السبت، مع اتساع التحقيقات في أزمة صناديق استثمار طالت أكثر من 455 ألف مستثمر فرد، بحسب مجلس أسواق المال التركي.",
-              "quote": "وبحسب أحدث المعطيات، ارتفع عدد المحتجزين على ذمة التحقيقات إلى 51 شخصاً، بينما تأثر نحو 355 ألف مستثمر بالأزمة المرتبطة بصناديق استثمارية شملتها إجراءات التصفية والرقابة.",
-              "source": "Al Khaleej",
-              "sourceN": 2,
-              "correction": ""
-            },
-            {
-              "id": 4,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "المستثمرون الأفراد المتضررون من الأزمة: أكثر من 455 ألف مستثمر",
-              "quote": "وبحسب أحدث المعطيات، ارتفع عدد المحتجزين على ذمة التحقيقات إلى 51 شخصاً، بينما تأثر نحو 355 ألف مستثمر بالأزمة المرتبطة بصناديق استثمارية شملتها إجراءات التصفية والرقابة.",
-              "source": "Al Khaleej",
-              "sourceN": 2,
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "brent-above-107-trump-rejects-iran-proposal-f2ef22": {
-      "at": "2026-09-28T05:44:46.340Z",
-      "title": "برنت يتجاوز 107 دولارات بعد رفض ترامب المقترح الإيراني بشأن هرمز",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v19",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "gold-falls-below-4200-fed-hike-bets-c9d78a": {
       "at": "2026-09-28T05:49:41.083Z",
       "title": "الذهب يهبط دون 4200 دولار مع رهانات رفع الفائدة الأمريكية",
@@ -22798,6 +22719,66 @@
             "weak": 0,
             "noEvidence": 0,
             "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "stc-agrees-to-buy-96-percent-umniah-jordan-9176a8": {
+      "at": "2026-12-27T06:49:32.819Z",
+      "title": "«إس تي سي» السعودية تتفق على شراء 96% من «أمنية» الأردنية للاتصالات",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 32,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 5,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "hezbollah-suspends-beirut-airport-road-blockade-35c8de": {
+      "at": "2026-12-27T06:54:24.941Z",
+      "title": "حزب الله يعلّق إغلاق طريق مطار بيروت لتشييع أحد قادته",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 10,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
             "confirmed": 0,
             "listed": 0,
             "drift": 0,
