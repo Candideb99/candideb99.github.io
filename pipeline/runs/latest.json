@@ -1,111 +1,469 @@
 {
-  "mode": "explainer",
-  "run": 52077346457,
-  "startedAt": "2026-12-27T07:50:15.073Z",
-  "durationSec": 294,
-  "published": 1,
+  "mode": "news",
+  "run": 52088250690,
+  "startedAt": "2026-12-27T09:29:44.620Z",
+  "durationSec": 1193,
+  "published": 2,
   "refreshed": 0,
   "report": [
     {
-      "headline": "لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد لردّ أموالهم؟",
-      "section": "explainers",
+      "headline": "«طاقة عربية» توقّع الاتفاقيات النهائية لشراء 10% من «كويك فيول» المالكة لمحطات «وطنية»",
+      "section": "companies",
+      "importance": 7,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/27/3099877/%D8%B7%D8%A7%D9%82%D8%A9-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D8%AA%D9%88%D9%82%D8%B9-%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D9%84%D8%A7%D8%B3%D8%AA%D9%83%D9%85%D8%A7%D9%84-%D8%B5%D9%81%D9%82%D8%A9-%D9%85%D8%AD%D8%B7%D8%A7%D8%AA-%D9%88%D8%B7%D9%86%D9%8A%D8%A9-",
+        "https://alborsaanews.com/2026/12/27/2016291"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يوضحان ما تغيّر: توقيع العقود النهائية لشراء 10% من شركة محطات وقود في مصر، والبائع جهاز مشروعات الخدمة الوطنية، والمشتري شريك من القطاع الخاص. ويفهم القارئ أن الحصة محدودة وأن الصفقة لا تشمل ملكية المحطات كلها.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تورد المسودة اتفاقية المبادئ في 11 يونيو وخطة إعادة الهيكلة وتصريح الوزير وخطط المشتري، لكنها تُسقط السبب الذي أعلنه مدير الجهاز البائع، وهو توسيع قاعدة الملكية وجذب الاستثمارات (المصدران 1 و2). ولا يقدّم المصدران توقعات سابقة ولا قيمة للصفقة. أما «لماذا يهمّ» فيستند إلى مقدمات مدعومة، هي حصة 10% واتفاقية المساهمين وهدف الاستفادة من الخبرة، ويستنتج منها بصيغة مشروطة أن دور المجموعة في الإدارة قد يفوق حجم الحصة أثراً، وهو استنتاج متناسب.",
+              "repair": "إضافة: «وقال اللواء مجدي أنور، المدير العام للجهاز، إن استحواذ «طاقة عربية» على الحصة يأتي في إطار استراتيجية الدولة لتوسيع قاعدة الملكية وجذب مزيد من الاستثمارات»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو العقود النهائية لشراء الحصة، ويتطور بعد المقدمة مباشرة: مكونات الاتفاقيات، ثم طبيعة «كويك فيول» وآلية الشراكة، ثم الانتقال من اتفاقية المبادئ إلى التنفيذ. بعد ذلك تأتي خطط المشتري ثم موقف الحكومة، وكل قسم فرعي من فقرتين أو أكثر.",
+              "repair": "ينتهي النص بتفصيل إداري عن المستشار المالي «سي آي كابيتال». الأفضل نقله إلى جوار فقرة مكونات الاتفاقيات ليُختم التقرير بدور القطاع الخاص والصندوق السيادي."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "نسبة 10% و172 محطة وتاريخ 11 يونيو ومدة «أكثر من ستة أشهر» كلها صحيحة، والأهداف منسوبة بوصفها نيات لا نتائج. لكن «ووقّعها عن الجهاز مديره العام اللواء مجدي أنور» واقعة لا يذكرها أي مصدر، و«توجه إلى تمكين القطاع الخاص» يُسقط صاحب التوجه.",
+              "repair": "حذف جملة التوقيع والاكتفاء بأن الجهاز والمجموعة وقّعا الاتفاقيات، وكتابة «توجه الحكومة إلى تمكين القطاع الخاص»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يبيّن العنوان والعنوان الفرعي أن الصفقة في مصر، وأن «طاقة عربية» تشتري 10% من شركة لمحطات الوقود تضم 172 محطة، وأن الطرف الآخر جهاز مشروعات الخدمة الوطنية. ويُفهم من النص أن «كويك فيول» تابعة للجهاز وأن الحصة المشتراة أقلية.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يقدّم المصدران دوافع الصفقة ومواقف أطرافها، وقد أوردتها المسودة: توسيع قاعدة الملكية وجذب الاستثمارات على لسان مدير الجهاز، وتمكين القطاع الخاص على لسان الوزير، وخطط المشتري، واتفاقية المبادئ في 11 يونيو. ولا يذكر المصدران قيمة للصفقة ولا توقعات سابقة. ويستند «لماذا يهمّ» إلى حصة 10% واتفاقية المساهمين وهدف الاستفادة من الخبرة، ويستنتج بصيغة مشروطة أن دور المجموعة في الإدارة قد يفوق حجم الحصة أثراً، وهو استنتاج متناسب.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور خبر العنوان مباشرة بعد المقدمة عبر مكونات الاتفاقيات وطبيعة «كويك فيول» ودافع البائع والخلفية، ثم خطط المشتري ودور القطاع الخاص. ونُقل ذكر المستشار المالي إلى جوار مكونات الاتفاقيات، فصار الختام عن الصندوق السيادي. ويضيف مربع «لماذا يهمّ» معنى لا يكرره المتن.",
+              "repair": "يمكن الاستغناء عن «ولا تشتري محطات بعينها» والاكتفاء بـ«وتدخل المجموعة مساهمةً في الشركة التي تضم المحطات»، فالنفي يرد على قول لم يقله أحد."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "نسبة 10% و172 محطة وتاريخ 11 يونيو ومدة «أكثر من ستة أشهر» صحيحة. لكن «إنها لن تكتفي بشراء الحصة» قول لم يصدر عن أبو بكر في المصدرين، و«إعادة تنظيم المحطات ضمن الشركة، ثم تطوير أعمالها» تضيف ترتيباً زمنياً وتُسقط قيد «عدد من المحطات» الوارد في المصدر 2.",
+              "repair": "كتابة «إنها تعتزم مواصلة الاستثمار في «كويك فيول»» بدلاً من «لن تكتفي بشراء الحصة، بل تنوي»، وكتابة «إعادة تنظيم عدد من المحطات وهيكلتها من خلال الشركة، في إطار شراكة لتطوير أعمالها» بدلاً من الصياغة التي تستخدم «ثم»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 4,
+      "mendIssues": [
+        "«إنها لن تكتفي بشراء الحصة، بل تنوي مواصلة الاستثمار»: عبارة منسوبة إلى خالد أبو بكر لم يقلها في أي من المصدرين. ما نقله المصدر 2 أن الشركة «تحرص على الوفاء بمسؤولياتها في تطوير كويك فيول من خلال مواصلة الاستثمار وتوظيف خبراتها التنفيذية»، وفي المصدر 1 أن المجموعة «تعتزم توظيف خبراتها التنفيذية لمواصلة الاستثمار». الصواب: «وقال رئيس مجلس إدارة المجموعة خالد أبو بكر إنها تعتزم مواصلة الاستثمار في «كويك فيول» وتوظيف خبراتها التنفيذية لتوسيع أعمال الشركة وتعزيز نموها».",
+        "«ويستهدف الطرفان إعادة تنظيم المحطات ضمن الشركة، ثم تطوير أعمالها»: أداة «ثم» تضيف تسلسلاً زمنياً لا يذكره المصدر 2، الذي يورد إعادة التنظيم في إطار شراكة تستهدف التطوير والتوسع، كما أن الهدف فيه «عدد من المحطات» لا المحطات كلها. الصواب: «ويستهدف الطرفان إعادة تنظيم عدد من المحطات وهيكلتها من خلال الشركة، في إطار شراكة لتطوير أعمالها والتوسع فيها بمشاركة القطاع الخاص».",
+        "نسبة 10% و172 محطة وتاريخ 11 يونيو ومدة «أكثر من ستة أشهر» صحيحة. لكن «إنها لن تكتفي بشراء الحصة» قول لم يصدر عن أبو بكر في المصدرين، و«إعادة تنظيم المحطات ضمن الشركة، ثم تطوير أعمالها» تضيف ترتيباً زمنياً وتُسقط قيد «عدد من المحطات» الوارد في المصدر 2. — كتابة «إنها تعتزم مواصلة الاستثمار في «كويك فيول»» بدلاً من «لن تكتفي بشراء الحصة، بل تنوي»، وكتابة «إعادة تنظيم عدد من المحطات وهيكلتها من خلال الشركة، في إطار شراكة لتطوير أعمالها» بدلاً من الصياغة التي تستخدم «ثم».",
+        "يمكن الاستغناء عن «ولا تشتري محطات بعينها» والاكتفاء بـ«وتدخل المجموعة مساهمةً في الشركة التي تضم المحطات»، فالنفي يرد على قول لم يقله أحد."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 213,
+        "calls": 13,
+        "tiers": [
+          "handout got 4 0s: rights 4",
+          "plan 15s 1c",
+          "place got 13 new 9 fit 6 saw 6 25s 4c: file 2 used 2 subject 1 quality 1 judge 1",
+          "sources got 107 new 63 fit 10 saw 10 71s 3c: file 12 used 3 unread 3 front 2 subject 13 quality 2 abroad 7 judge 2",
+          "writer got 49 new 14 fit 5 saw 5 30s 1c: file 6 used 1 abroad 4 judge 1",
+          "subject got 159 new 62 fit 15 saw 12 38s 3c: unread 5 file 25 quality 3 subject 21 used 3 front 2 rights 1 abroad 4 judge 1",
+          "brand got 53 new 27 22s: unread 4 file 9 subject 38",
+          "people nothing 8s",
+          "compare nothing 0s",
+          "rested fit 1 saw 1 5s 1c: judge 1"
+        ]
+      },
       "outcome": "published",
-      "slug": "why-investors-buy-ocp-perpetual-bonds-237450",
-      "title": "لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد للسداد؟",
-      "score": 10,
-      "image": "none"
+      "whyBasis": [
+        {
+          "fact": "تحصل «طاقة عربية» على 10% من أسهم «كويك فيول» بموجب الاتفاقيات النهائية",
+          "source": 2
+        },
+        {
+          "fact": "تضم «كويك فيول» 172 محطة وقود",
+          "source": 1
+        },
+        {
+          "fact": "تشمل الاتفاقيات عقود شراء الأسهم واتفاقية مساهمين بين الجهاز و«طاقة عربية»",
+          "source": 1
+        },
+        {
+          "fact": "يستهدف توسيع دور القطاع الخاص الاستفادة من خبراته الفنية وكفاءته في التشغيل، بحسب وزير الاستثمار",
+          "source": 2
+        }
+      ],
+      "slug": "taqa-arabia-quick-fuel-stake-wataniya-stations-fd1e2b",
+      "title": "«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود",
+      "score": 8,
+      "image": "photo"
+    },
+    {
+      "headline": "اختراق «كوين بيس» عبر ثغرة في نظام الإيداعات وتقديرات بسحب 86 مليون دولار من أموالها",
+      "section": "technology",
+      "importance": 7,
+      "sources": [
+        "https://asharqbusiness.com/crypto/161857/%D9%83%D9%88%D9%8A%D9%86-%D8%A8%D9%8A%D8%B3-%D8%AA%D8%AA%D8%B9%D8%B1%D8%B6-%D9%84%D8%A7%D8%AE%D8%AA%D8%B1%D8%A7%D9%82-%D9%88%D8%B3%D8%B7-%D8%AA%D9%82%D8%AF%D9%8A%D8%B1%D8%A7%D8%AA-%D8%A8%D8%B3%D8%AD%D8%A8-86-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%AF%D9%88%D9%84%D8%A7%D8%B1/",
+        "https://www.aljarida.com/article/154655",
+        "https://www.bloomberght.com/coinbase-siber-saldirisinda-hasar-belli-oldu-3798994",
+        "https://www.dunya.com/finans/kripto-para/kripto-devinde-yazilim-acigi-nakit-varliklar-ele-gecirildi-haberi-852309"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان والعنوان الفرعي الشركة وبلدها ونشاطها، ويصفان رقم 86 مليون دولار بأنه تقدير، ويوضحان أن الثغرة أُصلحت وأن أموال العملاء لم تُمس.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر سبباً هو ثغرة الإيداعات، ورد فعل الشركة، وخلفية هجوم «بينانس»، والمسودة تحملها كلها. أما المصادر فلا تذكر توقعاً يقاس عليه الحدث. لكن المسودة تشير إلى «منشور تضمن تقديراً لقيمة الأموال المسحوبة» من دون رقمه، ويعمم صندوق «لماذا يهمّ» من حادثة واحدة بقوله «تكون أموال المنصة نفسها أول ما يتحمل الخسارة».",
+              "repair": "يُذكر تقدير نحو 80 مليون دولار من «USDC» (المصدر 1) بجوار رقم المحلل، وتُقصر مقدمة الصندوق على حالة «كوين بيس» مع إبقاء الاستنتاج مشروطاً."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يطوّر المتن رقم العنوان مباشرة بعد المقدمة بتفصيل العملتين والمحافظ ثم موقف الشركة، وهذا بناء سليم. لكن فقرة «ووقع الاختراق عبر النظام الذي تعالج به المنصة الإيداعات» تعيد المقدمة، والخاتمة «فلم تعلن الشركة هوية المنفذين، واكتفت بالقول إنها تلاحقهم» تكرر الملاحقة وتخبر بما لم يُعلن.",
+              "repair": "تُختصر فقرة الثغرة إلى ما تضيفه عن الخطأ البرمجي والأصول النقدية، وتُحذف الفقرة الأخيرة."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "تطابق المصادر أرقام 81.4 مليون و5 ملايين دولار و43 محفظة و6 مليارات دولار، ويوافق 25 ديسمبر يوم الجمعة. غير أن «فبقي تقرير المحلل مصدر الرقم المتداول» لا سند له مع وجود تقدير آخر، و«عن مسؤول تنفيذي في الشركة» توحي بمصدر غير لونغلوفر.",
+              "repair": "تُحذف العبارة الأولى، ويُنسب وصف الثغرة إلى لونغلوفر أو إلى الشركة مباشرة."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يعرّف العنوان والعنوان الفرعي الشركة ببلدها («الأمريكية») ونشاطها («منصة تداول العملات المشفرة»)، ويقدمان رقم 86 مليون دولار على أنه تقدير، ويوضحان أن الثغرة أُصلحت وأن أموال العملاء لم تُمس.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر السبب (ثغرة الإيداعات والخطأ البرمجي) ورد فعل الشركة وخلفية هجوم «بينانس»، والمسودة تحملها كلها، ولا تذكر المصادر توقعاً يقاس عليه الحدث. وأُضيف تقدير 80 مليون دولار كما طُلب. وصندوق «لماذا يهمّ» ينطلق من تحمل الشركة الخسارة، ويستنتج بشرط واضح أن الأثر قد يصل إلى المتعاملين في منصة أضعف، وهو استنتاج متناسب. غير أن سياق الهجمات منسوب إلى وسيلة إعلام: «بحسب صحيفة «الجريدة» الكويتية».",
+              "repair": "يُحذف اسم الصحيفة وتُدمج الجملة مع جملة الاهتمام بالهجمات بعد اختراق «بينانس» (المصدران 1 و3)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يطوّر المتن رقم العنوان مباشرة بعد المقدمة بتفصيل العملتين والمحافظ والتقديرين ثم موقف الشركة، وهذا بناء سليم. لكن عبارات عدة تعيد ما سبق: «وهو ما يتسق مع وصف لونغلوفر للمبلغ»، و«ما يعني أن الخسارة المعلنة تقع على أموال «كوين بيس» الخاصة»، و«ويقاس المسحوب من «كوين بيس»... بعشرات الملايين من الدولارات».",
+              "repair": "تُحذف العبارات الثلاث، ويُختم الخبر عند نفي كوريا الشمالية مسؤوليتها من دون «خلافاً لما أعلنه المكتب الأمريكي»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام 81.4 مليون و5 ملايين و80 مليون دولار و43 محفظة و6 مليارات دولار مطابقة للمصادر، و25 ديسمبر يوافق الجمعة، واقتباس لونغلوفر حرفي، والتقديرات منسوبة إلى أصحابها. لكن وصف «الخسارة المعلنة» يوحي بأن الشركة أعلنت حجم خسارتها، وهي امتنعت عن التعليق على القيمة (المصدر 1).",
+              "repair": "تُحذف عبارة «ما يعني أن الخسارة المعلنة...» وتنتهي الجملة عند «ولم يؤثر في عمليات الشركة»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 7,
+      "mendIssues": [
+        "«ووقع الاختراق في وقت تتزايد فيه الهجمات على منصات العملات المشفرة، بحسب صحيفة «الجريدة» الكويتية»: بقيت الملاحظة 1 من المراجعة السابقة بصيغة جديدة، فالصحيفة مذكورة مصدراً لسياق عام لم تنفرد به بمقابلة أو مصادر خاصة (المصدر 2). يُحذف اسمها وتُدمج الجملة في ما بعدها، مثل: «وجاء الاختراق بعد أشهر زاد فيها الاهتمام بالهجمات الإلكترونية في قطاع العملات المشفرة، عقب هجوم طال منصة «بينانس هولدينغز»» (المصدران 1 و3).",
+        "«استولوا على جزء صغير من أصولها النقدية، وهو ما يتسق مع وصف لونغلوفر للمبلغ»: تكرار لعبارة «مبلغ صغير» في الفقرة السابقة، مع تعليق من المحرر لا يضيف خبراً، ثم يعود المعنى مرة ثالثة في صندوق «لماذا يهمّ». تُحذف «وهو ما يتسق مع وصف لونغلوفر للمبلغ»، ويُكتفى بالخطأ البرمجي والأصول النقدية (المصدر 4).",
+        "«ما يعني أن الخسارة المعلنة تقع على أموال «كوين بيس» الخاصة وليس على أرصدة المتعاملين عبرها»: إعادة لما قالته المقدمة («أموال تملكها شركة «كوين بيس غلوبال»») ولأول الجملة نفسها، ووصف «المعلنة» غير دقيق لأن الشركة امتنعت عن التعليق على القيمة (المصدر 1). تُحذف العبارة وتنتهي الجملة عند «ولم يؤثر في عمليات الشركة».",
+        "«ويقاس المسحوب من «كوين بيس»، وفق التقديرات، بعشرات الملايين من الدولارات، مقابل مليارات في حالة «بينانس»» و«خلافاً لما أعلنه المكتب الأمريكي»: الأولى تعيد رقمي 86 مليوناً و6 مليارات بصيغة أعم وأقل دقة، والثانية حشو يفهمه القارئ من فعل النفي. تُحذفان، ويُختم الخبر بـ«ونفت كوريا الشمالية مسؤوليتها عن ذلك الهجوم».",
+        "تقدم المصادر السبب (ثغرة الإيداعات والخطأ البرمجي) ورد فعل الشركة وخلفية هجوم «بينانس»، والمسودة تحملها كلها، ولا تذكر المصادر توقعاً يقاس عليه الحدث. وأُضيف تقدير 80 مليون دولار كما طُلب. وصندوق «لماذا يهمّ» ينطلق من تحمل الشركة الخسارة، ويستنتج بشرط واضح أن الأثر قد يصل إلى المتعاملين في منصة أضعف، وهو استنتاج متناسب. غير أن سياق الهجمات منسوب إلى وسيلة إعلام: «بحسب صحيفة «الجريدة» الكويتية». — يُحذف اسم الصحيفة وتُدمج الجملة مع جملة الاهتمام بالهجمات بعد اختراق «بينانس» (المصدران 1 و3).",
+        "يطوّر المتن رقم العنوان مباشرة بعد المقدمة بتفصيل العملتين والمحافظ والتقديرين ثم موقف الشركة، وهذا بناء سليم. لكن عبارات عدة تعيد ما سبق: «وهو ما يتسق مع وصف لونغلوفر للمبلغ»، و«ما يعني أن الخسارة المعلنة تقع على أموال «كوين بيس» الخاصة»، و«ويقاس المسحوب من «كوين بيس»... بعشرات الملايين من الدولارات». — تُحذف العبارات الثلاث، ويُختم الخبر عند نفي كوريا الشمالية مسؤوليتها من دون «خلافاً لما أعلنه المكتب الأمريكي».",
+        "أرقام 81.4 مليون و5 ملايين و80 مليون دولار و43 محفظة و6 مليارات دولار مطابقة للمصادر، و25 ديسمبر يوافق الجمعة، واقتباس لونغلوفر حرفي، والتقديرات منسوبة إلى أصحابها. لكن وصف «الخسارة المعلنة» يوحي بأن الشركة أعلنت حجم خسارتها، وهي امتنعت عن التعليق على القيمة (المصدر 1). — تُحذف عبارة «ما يعني أن الخسارة المعلنة...» وتنتهي الجملة عند «ولم يؤثر في عمليات الشركة»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "text",
+        "s": 195,
+        "calls": 13,
+        "tiers": [
+          "handout got 18 0s: rights 18",
+          "plan 16s 1c",
+          "sources got 112 new 65 fit 1 saw 1 42s 2c: unread 5 file 38 subject 14 quality 1 abroad 22 judge 1",
+          "writer got 40 new 8 fit 7 saw 6 32s 1c: file 29 unread 1 judge 1",
+          "subject got 130 new 65 fit 15 saw 12 57s 2c: unread 9 subject 33 file 44 abroad 1 judge 2",
+          "brand got 42 new 25 10s: unread 8 subject 29 file 2",
+          "people nothing 1s: unread 4",
+          "last got 24 new 2 fit 1 saw 1 9s 2c: unread 6 file 17 subject 4 abroad 2 judge 1",
+          "neutral got 111 new 9 fit 18 saw 18 29s 5c: unread 8 subject 33 file 28 judge 2 quality 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "استغل المهاجمون ثغرة في نظام معالجة الإيداعات لدى «كوين بيس» واستولوا على أموال مملوكة للشركة",
+          "source": 1
+        },
+        {
+          "fact": "لم يمس الحادث أموال العملاء ولم يؤثر في عمليات الشركة",
+          "source": 1
+        },
+        {
+          "fact": "استولى المهاجمون على جزء صغير من الأصول النقدية للشركة",
+          "source": 4
+        }
+      ],
+      "slug": "coinbase-deposit-system-breach-86-million-ba73f2",
+      "title": "«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار",
+      "score": 8,
+      "image": "cover-art"
     }
   ],
   "llm": {
-    "calls": 9,
-    "failures": 0,
+    "calls": 52,
+    "failures": 2,
     "refused": 0,
-    "promptTokens": 133671,
-    "completionTokens": 36291,
-    "cacheReadTokens": 16757,
-    "costUsd": 1.2593,
+    "promptTokens": 889360,
+    "completionTokens": 115086,
+    "cacheReadTokens": 191490,
+    "costUsd": 5.316,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 9
+      "claude-cli/claude-opus-5-6": 52
     },
     "byRole": {
       "editor": {
-        "calls": 2,
-        "in": 15084,
-        "read": 0,
-        "out": 1359,
-        "usd": 0.0875
-      },
-      "planner": {
         "calls": 1,
-        "in": 6437,
+        "in": 131472,
         "read": 0,
-        "out": 6928,
-        "usd": 0.1707
-      },
-      "writer": {
-        "calls": 2,
-        "in": 29537,
-        "read": 3090,
-        "out": 13924,
-        "usd": 0.4268
+        "out": 2272,
+        "usd": 0.5713
       },
       "desk": {
-        "calls": 2,
-        "in": 26478,
-        "read": 13667,
-        "out": 8137,
-        "usd": 0.2979
+        "calls": 10,
+        "in": 83418,
+        "read": 82002,
+        "out": 30608,
+        "usd": 1.0286
+      },
+      "writer": {
+        "calls": 12,
+        "in": 145391,
+        "read": 109488,
+        "out": 41261,
+        "usd": 1.5468
       },
       "critic": {
-        "calls": 2,
-        "in": 39378,
+        "calls": 8,
+        "in": 123713,
         "read": 0,
-        "out": 5943,
-        "usd": 0.2764
+        "out": 18461,
+        "usd": 0.8641
+      },
+      "checker": {
+        "calls": 3,
+        "in": 19151,
+        "read": 0,
+        "out": 11737,
+        "usd": 0.3113
+      },
+      "vision": {
+        "calls": 18,
+        "in": 194725,
+        "read": 0,
+        "out": 10747,
+        "usd": 0.9939
       }
     }
   },
   "log": [
-    "[07:50:15] newsroom start mode=explainer limit=4 dry-run=false",
-    "[07:50:27] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=851 in=11608 read=0 out=1249 attempt=1 ms=11504",
-    "[07:50:27] explainer question: لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد لردّ أموالهم؟ (Present value of a perpetuity); opens on \"«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة\"",
-    "[07:51:22] llm ok role=planner provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2683 in=6437 read=0 out=6928 attempt=1 ms=54652",
-    "[07:51:22] explainer plan: يدفع المشتري ثمن دخل سنوي لا نهاية معلنة له، ولهذا الدخل ثمن محدود اليوم لأن الدرهم يقلّ وزنه في الثمن كلما بعُد موعده، فيستطيع حامل السند أن يبيع ما بقي من الد",
-    "[07:51:22]   plan step 1: غياب موعد الردّ لا يعني غياب المقابل، فالسند يحدد ما يستحقه حامله كل سنة ما دام في يده. → ما الذي يشتريه من يدفع 100 ألف درهم إن لم يكن موعداً لردّها؟",
-    "[07:51:22]   plan step 2: هذا الدخل لا نهاية معلنة له، ومع ذلك دفع المشتري فيه مبلغاً محدوداً هو 100 ألف درهم. → كيف يكون لدخل بلا نهاية ثمن محدود؟",
-    "[07:51:22]   plan step 3: ما دام للدخل الباقي ثمن في كل يوم، فإن حامل السند يملك شيئاً يستطيع أن يبيعه لغيره. → ومن أين يعود إليه ماله إذا احتاج إليه؟",
-    "[07:51:22]   plan leaves out: احتساب السندات كاملة ضمن الأموال الذاتية وفق المعايير الدولية وبنسبة 50% لدى وكالات التصنيف: يفسر لماذا تُصدرها المجموعة",
-    "[07:51:22]   plan leaves out: فقدان سندات 2016 ميزتها لدى وكالات التصنيف: سبب يخص المُصدر، ويكفي من خبرها أنها سُددت",
-    "[07:51:22]   plan leaves out: الإصدار الدولي في أبريل بقيمة 1.5 مليار دولار وتغطيته التي تجاوزت أربعة أضعاف: سوق أخرى ومشترون آخرون",
-    "[07:51:22]   plan leaves out: إصدار يونيو المحلي بقيمة 5 مليارات درهم ومجموع الإصدارين البالغ 10 مليارات",
-    "[07:51:22]   plan leaves out: تغطية الاكتتاب 1.14 مرة: تقيس حجم الطلب ولا تفسر سببه",
-    "[07:51:22]   plan leaves out: توزيع المكتتبين، ومنه 80.6% لهيئات التوظيف الجماعي: يقول من اشترى ولا يقول لماذا",
-    "[07:51:22]   plan leaves out: حصة الشريحتين «B» و«C» البالغة 41.4% وأولويتهما في التخصيص",
-    "[07:51:22]   plan leaves out: ملاءمة آجال السندات للأصول المنجمية والصناعية: حجة المُصدر",
-    "[07:51:22]   plan leaves out: التصنيف ضمن الدرجة الاستثمارية لدى «ستاندرد آند بورز» و«موديز»: يخفف خطر التعثر، لكنه لا يحل لغز غياب الموعد",
-    "[07:52:17] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=4585 in=14195 read=1545 out=7601 attempt=1 ms=55935",
-    "[07:52:20] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3476 read=0 out=110 attempt=1 ms=1714",
-    "[07:52:36] data chart: fetch failed (HTTP 503); none drawn",
-    "[07:53:03] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1314 in=20165 read=0 out=3894 attempt=1 ms=27191",
-    "[07:53:03] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[07:53:03] desk \"لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد للسداد؟\": rewrote lede, body",
-    "[07:53:03] checks explainer \"لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد للسداد؟\": 522 words, 1 issues, 3 warnings",
-    "[07:53:03]   · worked example dropped: ungrounded values 3.12. أعده في worked مصحَّحاً بأرقام القصص ووحداتها، أو احذف من المتن كل نتيجة أو نسبة أو مقدار يقوم عليه.",
-    "[07:53:03]   · diagram dropped: ungrounded values 3.12",
-    "[07:53:28] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2053 in=18960 read=0 out=3048 attempt=1 ms=25225",
-    "[07:53:28] critic explainer: revise score=9 issues=4",
-    "[07:53:28]   reader stays: يتقدم الشرح في خط واحد من الدخل السنوي إلى ثمنه اليوم ثم إلى طريقي استرداد المال، بأرقام الإصدار نفسه، فيخرج القارئ بجواب يستطيع أن يعيده لغيره.",
-    "[07:53:28]   · أرقام لا تظهر في المصادر: 3.12, 3120. احذف كل رقم غير مذكور في المصادر أو صحّحه. وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة ",
-    "[07:53:28]   · خطأ في الآلية وإحالة ملتبسة: «وتخفف المراجعة السنوية هذا الخطر في الشريحة «A»». الخطر المذكور قبلها مباشرة هو صعوبة البيع في سوق غير مدرجة («فقد يتأخر المشتري أ",
-    "[07:53:28]   · تعميم يناقض ما قبله: «فلا يخسر السند كثيراً من ثمنه إلا إذا طلب المستثمرون من المجموعة علاوة أكبر». يحصر الاستثناء خسارة الثمن في سبب واحد، مع أن الفقرة نفسها ذ",
-    "[07:53:28]   · خطأ طباعي يكسر الجملة: «من غر أن يلزمها ذلك بتكرار السداد»، والصواب «من غير أن يلزمها».",
-    "[07:54:16] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3507 in=15342 read=1545 out=6323 attempt=1 ms=47510",
-    "[07:54:45] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1408 in=6313 read=13667 out=4243 attempt=1 ms=29215",
-    "[07:54:45] desk model=claude-cli/claude-opus-5-6 applied=[title,body] rejected=[]",
-    "[07:54:45] desk \"لماذا يشتري المستثمرون سندات بلا موعد سداد من «المكتب الشريف للفوسفاط» المغربي؟\": rewrote title, body",
-    "[07:55:09] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2464 in=20418 read=0 out=2895 attempt=1 ms=23760",
-    "[07:55:09] critic (second pass) explainer: publish score=10",
-    "[07:55:09]   reader stays: يحمله خيط واحد من السؤال إلى الجواب: ماذا يشتري صاحب السند، ثم لماذا يكون لدخل بلا نهاية ثمن محدود، ثم كيف يستعيد ماله ببيع السند أو بسداد المجموعة، وكل قسم يكمل ما قبله.",
-    "[07:55:09] published explainer \"لماذا يشتري المستثمرون سندات «المكتب الشريف للفوسفاط» الدائمة وهي بلا موعد للسداد؟\" -> why-investors-buy-ocp-perpetual-bonds-237450"
+    "[09:29:44] newsroom start mode=news limit=2 dry-run=false",
+    "[09:29:44] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[09:29:48] feed alriyadh: fetch failed",
+    "[09:29:48] feed arabianbusiness: HTTP 405",
+    "[09:29:53] feed financialexpress: HTTP 403",
+    "[09:30:02] feed epravda: HTTP 403",
+    "[09:30:05] feed kontan: HTTP 403",
+    "[09:30:08] feed sabc-business: fetch failed",
+    "[09:30:08] feed indianexpress-business: HTTP 403",
+    "[09:30:13] feed report-az: HTTP 403",
+    "[09:30:18] feed tchadinfos: HTTP 521",
+    "[09:30:29] feed dabanga-ar: The operation was aborted due to timeout",
+    "[09:30:29] candidates: 9 price-service items left out (gold, dollar and share price tables)",
+    "[09:30:29] candidates: 899 fresh unseen items",
+    "[09:30:29] rotation: quiet روسيا وأوروبا الشرقية والبلقان (45d), آسيا الوسطى والقوقاز (41d), أفريقيا جنوب الصحراء (7d)",
+    "[09:30:48] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1310 in=131472 read=0 out=2272 attempt=1 ms=19429",
+    "[09:30:48] editor raw: 3 stories; first ids=[\"c1\",\"c87\"] section=companies",
+    "[09:30:48] editor (claude-cli/claude-opus-5-6) selected 3 stories",
+    "[09:30:48]   [7] companies (arab) — «طاقة عربية» توقّع الاتفاقيات النهائية لشراء 10% من «كويك فيول» المالكة لمحطات «وطنية» (c1,c87)",
+    "[09:30:48]   [7] technology (none) — اختراق «كوين بيس» عبر ثغرة في نظام الإيداعات وتقديرات بسحب 86 مليون دولار من أموالها (c421,c127,c178,c302,c404)",
+    "[09:30:48]   [5] economy (none) — روسيا تعلن ضرب سفينة شحن في البحر الأسود ومحطات كهرباء أوكرانية (c77,c93,c260) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[09:31:09] desk notes: 3 of 23 facts dropped (not in their source or copied from it)",
+    "[09:31:09] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=302 in=10161 read=0 out=2707 attempt=1 ms=19877",
+    "[09:31:09] desk notes: 20 facts (? 4, news 3, numbers 1, driver 2, background 2, reaction 6, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[09:31:35] llm fail role=writer provider=claude model=claude-opus-5-6 attempt=1: body word count out of range (300-1100): 298",
+    "[09:32:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1157 in=9709 read=18248 out=3432 attempt=2 ms=25875",
+    "[09:32:35] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1751 in=19103 read=0 out=4126 attempt=1 ms=30152",
+    "[09:32:35] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[09:32:35] desk \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": rewrote whyItMatters, body",
+    "[09:33:06] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2392 in=21005 read=0 out=4199 attempt=1 ms=30731",
+    "[09:33:06] critic \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": revise score=8 issues=6",
+    "[09:33:06]   · «ووقّعها عن الجهاز مديره العام اللواء مجدي أنور»: معلومة لا يوردها أي من المصدرين. المصدران 1 و2 يذكران أن الجهاز والمجموعة وقّعا الاتفاقيات، وينقلان عن أنور تص",
+    "[09:33:06]   · ينقص التقرير: الدافع المعلن من جانب الجهة البائعة. قال اللواء مجدي أنور، مدير عام جهاز مشروعات الخدمة الوطنية، إن استحواذ «طاقة عربية» على 10% يأتي في إطار استر",
+    "[09:33:06]   · «إن الاتفاقيات تعبّر عن توجه إلى تمكين القطاع الخاص»: صياغة ناقصة لا تبيّن صاحب التوجه، وهو الحكومة في المصدرين 1 و2. الصواب: «تعبّر عن توجه الحكومة إلى تمكين ا",
+    "[09:33:06]   · تورد المسودة اتفاقية المبادئ في 11 يونيو وخطة إعادة الهيكلة وتصريح الوزير وخطط المشتري، لكنها تُسقط السبب الذي أعلنه مدير الجهاز البائع، وهو توسيع قاعدة الملكية",
+    "[09:33:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=661 in=13449 read=18248 out=2982 attempt=1 ms=21321",
+    "[09:33:54] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1626 in=5332 read=13667 out=3771 attempt=1 ms=27150",
+    "[09:33:54] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[09:33:54] desk \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": rewrote whyItMatters, body",
+    "[09:34:25] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2366 in=22339 read=0 out=4202 attempt=1 ms=30245",
+    "[09:34:25] critic (second pass) \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": revise score=8 issues=4",
+    "[09:35:01] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2577 in=13092 read=18248 out=4960 attempt=1 ms=36337",
+    "[09:35:24] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1138 in=5517 read=13667 out=3299 attempt=1 ms=23581",
+    "[09:35:24] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[09:35:24] desk \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": rewrote body",
+    "[09:35:24] mended \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": the second pass's 4 finding(s) sent back once more",
+    "[09:36:08] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=858 in=7040 read=0 out=6509 attempt=1 ms=43076",
+    "[09:36:08] precheck \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\": clean",
+    "[09:38:28] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:38:28] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:38:28] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:38:29] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:38:29] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:39:40] published \"«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود\" -> taqa-arabia-quick-fuel-stake-wataniya-stations-fd1e2b",
+    "[09:39:42] control group: \"اختراق «كوين بيس» عبر ثغرة في نظام الإيداعات وتقديرات بسحب 86 مليون دولار من أموالها\" is written without the lessons",
+    "[09:39:59] desk notes: 2 of 18 facts dropped (not in their source or copied from it)",
+    "[09:39:59] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=499 in=6850 read=0 out=2265 attempt=1 ms=16662",
+    "[09:39:59] desk notes: 16 facts (? 2, news 4, driver 1, reaction 2, next 1, numbers 1, background 5), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[09:40:32] llm fail role=writer provider=claude model=claude-opus-5-6 attempt=1: body word count out of range (300-1100): 296",
+    "[09:41:06] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1768 in=7452 read=18248 out=4003 attempt=2 ms=30907",
+    "[09:41:36] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1788 in=19349 read=0 out=3930 attempt=1 ms=29948",
+    "[09:41:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=507 in=3282 read=13667 out=1632 attempt=1 ms=12242",
+    "[09:41:48] desk: body refused again (a fact left the story (الجريدة))",
+    "[09:41:48] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters] rejected=[body:length 0.75x]",
+    "[09:41:48] desk \"مهاجمون يسحبون نحو 86 مليون دولار من «كوين بيس» الأمريكية وفق تقديرات\": rewrote subtitle, whyItMatters; refused body (length 0.75x)",
+    "[09:42:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2959 in=20414 read=0 out=5227 attempt=1 ms=38379",
+    "[09:42:27] critic \"مهاجمون يسحبون نحو 86 مليون دولار من «كوين بيس» الأمريكية وفق تقديرات\": revise score=7 issues=9",
+    "[09:42:27]   · وسيلة إعلام عربية مذكورة مصدراً لواقعة عامة («ووقع الاختراق عبر النظام الذي تعالج به المنصة الإيداعات، بحس…»)؛ الصحف العربية لا ينقل بعضها عن بعض الوقائع العامة",
+    "[09:42:27]   · «فبقي تقرير المحلل مصدر الرقم المتداول»: استنتاج لا يقوله أي مصدر، ويناقضه المصدران 1 و2 اللذان يذكران تقديراً آخر متداولاً بنحو 80 مليون دولار في المنشور الذي ",
+    "[09:42:27]   · ينقص التقرير: الأرقام في سياقها. تقول المسودة «ردّ على منشور تضمن تقديراً لقيمة الأموال المسحوبة» وتحجب الرقم، وهو نحو 80 مليون دولار من عملة «USDC» (المصدر 1).",
+    "[09:42:27]   · «بحسب ما نقلته «الشرق بلومبرغ» عن مسؤول تنفيذي في الشركة»: المسؤول التنفيذي في المصدر 1 هو، بحسب سياق الخبر، جيف لونغلوفر المذكور في الفقرة السابقة، فتوحي الصيا",
+    "[09:43:17] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=4298 in=10073 read=18248 out=6632 attempt=1 ms=49956",
+    "[09:43:46] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1747 in=5424 read=13667 out=3943 attempt=1 ms=28993",
+    "[09:43:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=437 in=3096 read=13667 out=1634 attempt=1 ms=12543",
+    "[09:43:58] desk: body refused again (a hedge was dropped («ويقاس المسحوب من «كوين بيس»، وفق التقديرات، بعشرات الملايين »))",
+    "[09:43:58] desk model=claude-cli/claude-opus-5-6 applied=[title,whyItMatters] rejected=[body:length 0.70x]",
+    "[09:43:58] desk \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\": rewrote title, whyItMatters; refused body (length 0.70x)",
+    "[09:44:26] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1531 in=22713 read=0 out=3658 attempt=1 ms=27407",
+    "[09:44:26] critic (second pass) \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\": revise score=8 issues=7",
+    "[09:45:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=5338 in=10940 read=18248 out=7583 attempt=1 ms=57611",
+    "[09:45:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1297 in=5304 read=13667 out=3301 attempt=1 ms=24535",
+    "[09:45:48] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[09:45:48] desk \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\": rewrote body",
+    "[09:45:48] mended \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\": the second pass's 7 finding(s) sent back once more",
+    "[09:45:49] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=6090 read=0 out=37 attempt=1 ms=1237",
+    "[09:45:49] size check: 1 sentence(s) with a large total, none shown impossible",
+    "[09:46:22] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=661 in=6021 read=0 out=5191 attempt=1 ms=34023",
+    "[09:46:22] precheck \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\": clean",
+    "[09:48:59] image: no photograph of Coinbase's brand",
+    "[09:48:59] image: the story's people first: Brian Armstrong 2026 | Brian Armstrong | براين أرمسترونغ",
+    "[09:48:59] commons \"Brian Armstrong 2026\": not answered (cirrussearch-too-busy-error)",
+    "[09:48:59] commons \"Brian Armstrong\": not answered (cirrussearch-too-busy-error)",
+    "[09:48:59] commons \"Brian Armstrong\": not answered (cirrussearch-too-busy-error)",
+    "[09:48:59] commons \"براين أرمسترونغ\": not answered (cirrussearch-too-busy-error)",
+    "[09:48:59] image: no photograph of the story's people",
+    "[09:49:03] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=221 in=2615 read=0 out=259 attempt=1 ms=3192",
+    "[09:49:03] image: last resort: cryptocurrency trading screen United States | cryptocurrency trading screen | cryptocurrency trading screen industrial",
+    "[09:49:03] commons \"cryptocurrency trading screen United States\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:03] commons \"screen United States\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:03] commons \"cryptocurrency trading\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:03] commons \"cryptocurrency trading screen\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:04] commons \"cryptocurrency trading\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:04] commons \"cryptocurrency trading screen industrial\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:05] commons \"cryptocurrency trading\": 7 usable of 24",
+    "[09:49:05] image: dropped \"Angie Lau - photo.jpg\" — an event's photograph, people and banners",
+    "[09:49:05] image: dropped \"Angie Lau 2019 (cropped).jpg\" — an event's photograph, people and banners",
+    "[09:49:05] image: dropped \"Consensus 2026 - Tom Lee 10.jpg\" — names too little of cryptocurrency, trading",
+    "[09:49:05] image: dropped \"Consensus 2026 - Tom Lee 12.jpg\" — names too little of cryptocurrency, trading",
+    "[09:49:05] image: dropped \"Finst cryptoplatform reclame, Molenlaankwartier, Rotterdam (2023) 02.j\" — taken in Netherlands, which the story does not name",
+    "[09:49:05] image: dropped \"Finst cryptoplatform reclame, Molenlaankwartier, Rotterdam (2023) 01.j\" — taken in Netherlands, which the story does not name",
+    "[09:49:08] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=105 in=10208 read=0 out=309 attempt=1 ms=3640",
+    "[09:49:08] image: vision rejected all candidates (fallback pass) (The only candidate is a staged studio shot of physical Bitcoin and Ethereum novelty coins on a plain white background. Coins as the subject and posed stock on a seamless backdrop are both refused, and the studio exception covers only a commodity's own price story. The coins are also the wrong assets: the story concerns USDC and cbBTC taken from Coinbase's own funds, and Ethereum is never mentioned. Nothing in the frame shows Coinbase, a trading platform at work or a security breach, so it is better to run without a photograph.)",
+    "[09:49:08] image: last pass, a neutral illustration: cybersecurity operations center | security analysts computer screens | cryptocurrency traders screens | cybersecurity analysts | bitcoin coins",
+    "[09:49:08] commons \"cybersecurity operations center\": 24 usable of 24",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:08] image: dropped \"DHS Secretary Alejandro Mayorkas Visits EcuCERT National Cybersecurity\" — shows alejandro, alejandro, not the story's people",
+    "[09:49:09] pexels \"cybersecurity operations center\": 8 usable",
+    "[09:49:09] image: dropped \"A female engineer using a laptop while monitoring data servers in a mo\" — names too little of cybersecurity, operations, center",
+    "[09:49:09] image: dropped \"Numerous wires and cables mounted into server patch panel in modern da\" — an event's photograph, people and banners",
+    "[09:49:09] image: dropped \"Operator in a modern control room managing technological systems in El\" — names too little of cybersecurity, operations, center",
+    "[09:49:09] image: dropped \"Focused view of a modern data server rack with blinking lights in a bl\" — names too little of cybersecurity, operations, center",
+    "[09:49:09] commons \"security analysts computer screens\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:09] pexels \"bitcoin coins\": 8 usable",
+    "[09:49:09] commons \"security analysts\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:09] pexels \"cryptocurrency traders screens\": 8 usable",
+    "[09:49:09] pexels \"security analysts computer screens\": 8 usable",
+    "[09:49:09] image: dropped \"Two individuals analyze data in a dimly lit cybersecurity setting, hig\" — names too little of security, analysts, computer, screens",
+    "[09:49:09] image: \"Business professional analyzing financial data on multiple computer mo\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[09:49:09] image: dropped \"Woman analyzing financial data on dual screens at an office desk.\" — names too little of security, analysts, computer, screens",
+    "[09:49:09] image: dropped \"A businessman at his desk analyzing financial charts on multiple monit\" — names too little of security, analysts, computer, screens",
+    "[09:49:09] commons \"cryptocurrency traders screens\": 0 usable of 0",
+    "[09:49:09] pexels \"cybersecurity analysts\": 8 usable",
+    "[09:49:09] commons \"cryptocurrency traders\": not answered (cirrussearch-too-busy-error)",
+    "[09:49:09] image: dropped \"Hands typing on a laptop displaying financial trading charts, indicati\" — names too little of cryptocurrency, traders, screens",
+    "[09:49:09] image: dropped \"A professional examines financial graphs on a laptop, indicating marke\" — names too little of cryptocurrency, traders, screens",
+    "[09:49:09] image: dropped \"Vibrant red and green candlestick chart showcasing crypto market trend\" — names too little of cryptocurrency, traders, screens",
+    "[09:49:10] commons \"cybersecurity analysts\": 17 usable of 23",
+    "[09:49:10] image: dropped \"Keren Elazari at the SingularityU The Netherlands Summit 2016 (2902768\" — names too little of cybersecurity, analysts",
+    "[09:49:10] image: dropped \"Keren Elazari at the SingularityU The Netherlands Summit 2016 (2902768\" — names too little of cybersecurity, analysts",
+    "[09:49:10] image: dropped \"Re publica 2013 Tag 3 – Keren Elazari (8721295570).jpg\" — names too little of cybersecurity, analysts",
+    "[09:49:10] image: dropped \"Re publica 2013 Tag 3 – Keren Elazari (8720172233).jpg\" — names too little of cybersecurity, analysts",
+    "[09:49:10] image: dropped \"Keren Elazari at the SingularityU The Netherlands Summit 2016 (2902768\" — names too little of cybersecurity, analysts",
+    "[09:49:10] image: dropped \"Kerenelazari2016.jpg\" — an event's photograph, people and banners",
+    "[09:49:10] image: dropped \"U S Marines and Canadian Soldiers plan to defend against cyber attacks\" — soldiers or a patrol, and the story is not about the military",
+    "[09:49:10] image: dropped \"US, Tanzania hunt for cyber threats during JA26 cyber defense training\" — soldiers or a patrol, and the story is not about the military",
+    "[09:49:10] image: dropped \"US, Tanzania hunt for cyber threats during JA26 training (9566560).jpg\" — soldiers or a patrol, and the story is not about the military",
+    "[09:49:10] image: dropped \"US, Tanzania forces hunt for cyber threats during JA26 cyber defense t\" — soldiers or a patrol, and the story is not about the military",
+    "[09:49:10] image: dropped \"US, Tanzania hunt for cyber threats during JA26 cyber defense training\" — soldiers or a patrol, and the story is not about the military",
+    "[09:49:10] image: dropped \"Man intently working on computer programming with code displayed on du\" — names too little of cybersecurity, analysts",
+    "[09:49:10] commons \"bitcoin coins\": 2 usable of 24",
+    "[09:49:17] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=450 in=10947 read=0 out=680 attempt=1 ms=6639",
+    "[09:49:17] image: vision rejected all candidates (fallback pass) (No candidate passes. 1-5 are staged Bitcoin token shots with coins as the subject: glitter backgrounds in 1 and 3, a render-like look in 2, an amateur tabletop snapshot in 4, and a coin-on-laptop stock cliché in 5. They also show Bitcoin, while most of the stolen money was the USDC stablecoin. 6 is closest to the sector, but it is a photograph of a screen dominated by a price chart and trading panels, and it appears to show another platform's interface, which would mislead under a Coinbase headline. None shows a breach or the loss of the company's own funds.)",
+    "[09:49:23] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=235 in=10967 read=0 out=476 attempt=1 ms=5388",
+    "[09:49:23] image: vision rejected all candidates (fallback pass) (No candidate is usable. 1 and 2 are price charts pointed at by a hand; 1 also shows a rival's name (Binance) and suggests a price move, not a breach. 3 and 6 are staged hooded-hacker stock with strangers' faces clearly visible, and 3 also has a US flag. 4 is a posed, smiling portrait of a named employee at an unrelated chemical-weapons plant. 5 is closest in theme (code on a screen), but a stranger's face in close profile is the main subject, so readers could take him for the attacker or a Coinbase employee. Better to run without a photo or search again for a faceless server hall or security operations room.)",
+    "[09:49:32] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=634 in=10862 read=0 out=894 attempt=1 ms=9038",
+    "[09:49:35] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=175 in=1244 read=0 out=207 attempt=1 ms=2619",
+    "[09:49:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=103 in=8880 read=0 out=184 attempt=1 ms=2599",
+    "[09:49:37] image: second check (claude-cli/claude-opus-5-6) STOCK — refused \"Dark room setup with code displayed on PC monitors highlight\": A staged hacker cliché of a silhouetted figure at a glowing keyboard and code-filled monitor in a mostly black frame, sa",
+    "[09:49:37] published \"«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار\" -> coinbase-deposit-system-breach-86-million-ba73f2"
   ]
 }

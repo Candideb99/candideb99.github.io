@@ -1,97 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "gold-falls-below-4200-fed-hike-bets-c9d78a": {
-      "at": "2026-09-28T05:49:41.083Z",
-      "title": "الذهب يهبط دون 4200 دولار مع رهانات رفع الفائدة الأمريكية",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v19",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 28,
-            "checked": 28,
-            "supported": 12,
-            "weak": 1,
-            "noEvidence": 15,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "china-industrial-profits-slowest-growth-august-d8c45a": {
-      "at": "2026-09-28T05:55:43.135Z",
-      "title": "أرباح المصانع الصينية تنمو 4.2% في أغسطس بأبطأ وتيرة هذا العام",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v19",
-      "ok": true,
-      "repairs": 1,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 21,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 1,
-            "confirmed": 1,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [
-            {
-              "id": 22,
-              "field": "body",
-              "class": "hedge",
-              "verdict": "contradicted",
-              "status": "confirmed",
-              "sentence": "ويتوقع اقتصاديون أن تعتمد بكين أكثر على التحفيز لتثبيت ربحية الشركات، وأن تتسارع الاندماجات في القطاعات التي تعاني ضعف الطلب، بحسب «سي إن بي سي».",
-              "quote": "Economists expect Beijing to lean harder on stimulus to stabilize corporate profitability, as consolidation accelerates in sectors already facing sluggish demand, fierce competition and cutthroat price wars.",
-              "source": "CNBC",
-              "sourceN": 2,
-              "correction": "Only the heavier reliance on stimulus is the economists' expectation; the source reports consolidation as already accelerating, not as a forecast."
-            }
-          ],
-          "noted": [],
-          "repaired": {
-            "attempt": 1,
-            "sentencesChanged": 2
-          }
-        },
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "mideast-oil-exports-rebound-september-kpler-fa632f": {
       "at": "2026-09-28T14:17:59.838Z",
       "title": "صادرات نفط الشرق الأوسط تتعافى إلى 12.8 مليون برميل يومياً في سبتمبر",
@@ -22788,6 +22697,78 @@
           },
           "found": [],
           "noted": []
+        }
+      ]
+    },
+    "taqa-arabia-quick-fuel-stake-wataniya-stations-fd1e2b": {
+      "at": "2026-12-27T09:39:40.869Z",
+      "title": "«طاقة عربية» توقّع العقود النهائية لشراء 10% من «كويك فيول» لمحطات الوقود",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 13,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وربط اللواء مجدي أنور، المدير العام لجهاز مشروعات الخدمة الوطنية، دخول «طاقة عربية» مساهمةً في الشركة باستراتيجية الدولة لتوسيع قاعدة الملكية، وقال إن هذه الاستراتيجية تستهدف أيضاً جذب مزيد من الاستثمارات.",
+              "quote": "وقال اللواء مجدي أنور زئيس جهاز مشروعات الخدمة الوطنية إن استحواذ «طاقة عربية» على 10% من أسهم «كويك فيول» يأتي في إطار استراتيجية الدولة لتوسيع قاعدة الملكية وجذب المزيد من الاستثمارات.",
+              "source": "Alborsa News",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "coinbase-deposit-system-breach-86-million-ba73f2": {
+      "at": "2026-12-27T09:49:37.890Z",
+      "title": "«كوين بيس» الأمريكية تتعرض لاختراق تُقدَّر خسائره بنحو 86 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 22,
+            "checked": 22,
+            "supported": 20,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 1,
+            "impossible": 0
+          }
         }
       ]
     }
