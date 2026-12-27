@@ -1,0 +1,57 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-27T14:49:37.753Z",
+  "durationSec": 24,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "unknown-projectile-hits-tanker-off-saudi-jubail-a5e6a6",
+      "title": "مقذوف مجهول يصيب غرفة محركات ناقلة قبالة الجبيل السعودية",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 11,
+        "checked": 11,
+        "supported": 11,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 4687,
+    "completionTokens": 3326,
+    "cacheReadTokens": 0,
+    "costUsd": 0.0853,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 4687,
+        "read": 0,
+        "out": 3326,
+        "usd": 0.0853
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[14:49:38] second look: 1 to read now (1 published pieces not yet read; 368 read clean before publication and left out of the audit sample)",
+    "[14:50:01] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=662 in=4687 read=0 out=3326 attempt=1 ms=22114",
+    "[14:50:01] unknown-projectile-hits-tanker-off-saudi-jubail-a5e6a6: 11 of 11 sentences checked · 11 supported · 0 without a source · 0 confirmed error(s)"
+  ]
+}

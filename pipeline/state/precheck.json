@@ -1,62 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "nvidia-adds-150-billion-share-buyback-0e5de8": {
-      "at": "2026-09-28T14:29:25.305Z",
-      "title": "إنفيديا تضيف 150 مليار دولار إلى برنامج إعادة شراء أسهمها",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v20",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 20,
-            "checked": 20,
-            "supported": 19,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "nvidia-launches-ai-agent-safety-platform-e7caae": {
-      "at": "2026-09-28T14:35:15.466Z",
-      "title": "إنفيديا: منصتنا الجديدة تعزل وكلاء الذكاء الاصطناعي خلال أجزاء من الثانية",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v20",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 22,
-            "checked": 22,
-            "supported": 21,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "qatarenergy-extends-lng-force-majeure-november-4266a4": {
       "at": "2026-09-28T21:24:34.708Z",
       "title": "قطر للطاقة تمدد القوة القاهرة على شحنات الغاز المسال حتى نهاية نوفمبر",
@@ -22736,6 +22680,66 @@
           "noted": [],
           "totals": {
             "read": 9,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "egypt-private-sector-minimum-wage-8500-pounds-41cb96": {
+      "at": "2026-12-27T14:55:04.426Z",
+      "title": "مصر ترفع الحد الأدنى لأجور القطاع الخاص إلى 8500 جنيه من يناير",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 9,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "saudi-stocks-turnover-lowest-in-16-years-6cec58": {
+      "at": "2026-12-27T15:03:50.547Z",
+      "title": "قيمة تداولات الأسهم السعودية تهبط إلى أدنى مستوى في 16 عاماً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 32,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 2,
             "impossible": 0
           }
         }
