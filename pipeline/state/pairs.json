@@ -3899,6 +3899,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-27T17:46:41.539Z",
+      "slug": "bank-of-israel-governor-yaron-resigns-war-cost-72a62d",
+      "checker": "91146bc6a2.2",
+      "lessons": "v82",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 24,
+        "notFound": 3,
+        "checked": 28,
+        "words": 433,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 3,
+        "checked": 31,
+        "words": 436,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 3,
+        "checked": 31,
+        "words": 436,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }

@@ -1,96 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "us-10-year-treasury-yield-rises-02d373": {
-      "at": "2026-09-28T21:28:44.845Z",
-      "title": "عائد سندات الخزانة الأمريكية لأجل 10 سنوات يصعد إلى 5.234%",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v21",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 14,
-            "checked": 14,
-            "supported": 14,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "rua-mrcb-king-salman-gate-makkah-deal-de80e7": {
-      "at": "2026-09-28T21:32:35.593Z",
-      "title": "«رؤى الحرم المكي» و«إم آر سي بي» تدرسان مشروعاً بـ5.5 مليار دولار في مكة",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v21",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 17,
-            "checked": 17,
-            "supported": 14,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 3,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 1,
-              "field": "title",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "«رؤى الحرم المكي» و«إم آر سي بي» تدرسان مشروعاً بـ5.5 مليار دولار في مكة",
-              "quote": "تطوير مشروع بـ5.6 مليار دولار ضمن «بوابة الملك سلمان» بمكة المكرمة",
-              "source": "Asharq Al-Awsat",
-              "sourceN": 1,
-              "correction": ""
-            },
-            {
-              "id": 4,
-              "field": "lede",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "وتُقدَّر القيمة الاسترشادية للمشروع بنحو 21 مليار ريال (5.5 مليار دولار).",
-              "quote": "تطوير مشروع بـ5.6 مليار دولار ضمن «بوابة الملك سلمان» بمكة المكرمة",
-              "source": "Asharq Al-Awsat",
-              "sourceN": 1,
-              "correction": ""
-            },
-            {
-              "id": 6,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "القيمة الاسترشادية للتطوير بالدولار: نحو 5.5 مليار دولار",
-              "quote": "تطوير مشروع بـ5.6 مليار دولار ضمن «بوابة الملك سلمان» بمكة المكرمة",
-              "source": "Asharq Al-Awsat",
-              "sourceN": 1,
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
     "turkish-stocks-extend-losses-fund-liquidation-10b52d": {
       "at": "2026-09-28T21:41:37.323Z",
       "title": "الأسهم التركية تمدد خسائرها مع تصفية 131 صندوقاً استثمارياً",
@@ -22744,6 +22654,66 @@
           "noted": [],
           "totals": {
             "read": 9,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "houthi-attack-jeddah-power-transmission-station-f37e56": {
+      "at": "2026-12-27T17:39:20.803Z",
+      "title": "التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 24,
+            "checked": 24,
+            "supported": 22,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "bank-of-israel-governor-yaron-resigns-war-cost-72a62d": {
+      "at": "2026-12-27T17:46:41.509Z",
+      "title": "محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 30,
+            "checked": 30,
+            "supported": 26,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 10,
             "impossible": 0
           }
         }

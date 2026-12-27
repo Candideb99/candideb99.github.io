@@ -1,0 +1,451 @@
+{
+  "mode": "news",
+  "run": 52145509263,
+  "startedAt": "2026-12-27T17:32:05.380Z",
+  "durationSec": 1024,
+  "published": 2,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "هجوم حوثي يصيب محولاً في محطة لنقل الكهرباء بجدة",
+      "section": "energy",
+      "importance": 8,
+      "sources": [
+        "https://www.aljazeera.net/news/2026/12/27/%d8%a7%d9%84%d8%aa%d8%ad%d8%a7%d9%84%d9%81-%d9%8a%d8%b9%d9%84%d9%86-%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81-%d8%a7%d9%84%d8%ad%d9%88%d8%ab%d9%8a%d9%8a%d9%86-%d9%85%d8%ad%d9%88%d9%84%d8%a7",
+        "https://www.aljazeera.net/news/2026/12/27/%d8%a7%d9%84%d8%aa%d8%ad%d8%a7%d9%84%d9%81-%d9%8a%d8%aa%d9%88%d8%b9%d8%af-%d8%a7%d9%84%d8%ad%d9%88%d8%ab%d9%8a%d9%8a%d9%86-%d8%a8%d8%b9%d8%af-%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d8%a7%d9%81",
+        "https://www.skynewsarabia.com/middle-east/1913957-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%AA%D8%B9%D8%B1%D8%B6-%D9%85%D8%AD%D8%B7%D8%A9-%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1-%D8%AC%D8%AF%D8%A9-%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1-%D8%AD%D9%88%D8%AB%D9%8A",
+        "https://www.arabnews.com/saudi-arabia/houthis-target-power-facility-in-jeddah-coalition-says-3017944"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان والعنوان الشارح البلد والمدينة والمنشأة والطرفين، وتوضح المقدمة أن طبيعة الهجوم وحجم أضراره لم يُعلنا. غير أن العنوان يورد الهجوم بصيغة التقرير، ومصدره إعلان التحالف وحده، ولم يعلّق الحوثيون.",
+              "repair": "يُستحسن إسناد الخبر في العنوان: «السعودية تعلن تعرض محطة لنقل الكهرباء في جدة لهجوم حوثي»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر سياق التصعيد منذ سبتمبر الماضي وردود الفعل، والمسودة تحملهما. ولا تذكر المصادر دافعاً محدداً لهجوم جدة ولا توقعاً سابقاً يُقارن به. لكن المسودة تقول عن هجوم الرياض «ألحقت أضراراً مادية محدودة» وتُسقط وفاة امرأتين وإصابة 24 شخصاً (SOURCE 1 وSOURCE 2). أما صندوق «لماذا يهمّ» فمقدماته مسنودة، واستنتاجه عن كلفة حماية الشبكة وإصلاحها متناسب ومقيّد بشرط تكرار الهجمات.",
+              "repair": "إضافة حصيلة الدفاع المدني قبل الأضرار المادية: وفاة امرأتين، مصرية وسورية، وإصابة 24 شخصاً، هم 8 سعوديين و16 مقيماً."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي استهداف المحول، بعد المقدمة مباشرة عبر بيان المالكي ثم اعتراض المسيّرتين وغموض الصلة بينهما، وهذا واضح. الخلل تحت «الطاقة والمطارات ضمن الأهداف»، إذ تنتقل الفقرة الثانية إلى هجوم الرياض وتقدّم الإدانات على ما خلّفه. ويضيف صندوق «لماذا يهمّ» معنى اقتصادياً لا يكرر خاتمة المتن.",
+              "repair": "تغيير العنوان الفرعي إلى ما يشمل الفقرتين، مثل «هجمات متتالية على السعودية»، وترتيب فقرة الرياض: الهجوم، ثم الضحايا والأضرار، ثم الإدانات."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "عبارة «حتى بعد ظهر الأحد» تحدد وقتاً لا يذكره SOURCE 1، و«صاروخ اعتُرض باتجاه منطقة الرياض» تنقل الاتجاه من الإطلاق إلى الاعتراض. كذلك ترد «في سبتمبر» بلا تحديد، ثم يرد «سبتمبر 2014» بعدها بفقرتين، وقد يلتبس التاريخان.",
+              "repair": "«حتى وقت نشر الخبر»، و«بعد اعتراض صاروخ أطلقه الحوثيون باتجاه منطقة الرياض»، و«في سبتمبر الماضي» كما في SOURCE 3. ويُستحسن في المقدمة «ولا ما إذا كان قد أوقع ضحايا» بدل «ولا هل أوقع ضحايا»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان والعنوان الثانوي البلد والمدينة والطرفين، وينسبان الخبر إلى التحالف. وتبيّن المقدمة أن ما أُصيب محول في محطة لنقل الكهرباء، وأن طبيعة الهجوم وحجم الأضرار والضحايا لم تُعلن (SOURCE 1 وSOURCE 2). غير أن عبارة «يعلن استهداف الحوثيين» قد تُقرأ للوهلة الأولى كأن التحالف هو من استهدف الحوثيين، ثم يزول اللبس بكلمة «محطة».",
+              "repair": "صياغة أوضح للعنوان: «التحالف بقيادة السعودية: الحوثيون استهدفوا محطة لنقل الكهرباء في جدة»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "لا تذكر المصادر دافعاً محدداً لهجوم جدة ولا توقعاً سابقاً يُقارن به. وتحمل المسودة ما تقدمه من سياق: التصعيد منذ سبتمبر الماضي والتقدم نحو باب المندب (SOURCE 3)، وهجوم الرياض بحصيلته الكاملة (SOURCE 2)، وردود رابطة العالم الإسلامي (SOURCE 4) وعُمان وقطر والكويت والأردن ومجلس التعاون (SOURCE 1). ومقدمات صندوق «لماذا يهمّ» مسنودة، ويستنتج منها احتمال زيادة الإنفاق على حماية الشبكة وإصلاحها، بشرط تكرار الهجمات.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور عنصر العنوان، أي استهداف المحطة، بعد المقدمة مباشرة عبر بيان المالكي ثم المسيّرتين المعترضتين وغموض صلتهما بالهجوم ثم الإدانات. وتجمع فقرات «هجمات متتالية على السعودية» هجوم الرياض وحصيلته قبل إداناته. ويضيف الصندوق معنى اقتصادياً لا يكرر خاتمة المتن. أما العنوان الفرعي «تصعيد على ساحل البحر الأحمر» فأضيق من فقراته، إذ تتناول أيضاً معارك مأرب وبداية الحرب في 2014.",
+              "repair": "عنوان فرعي أشمل للفقرات الثلاث: «تصعيد منذ سبتمبر في حرب ممتدة»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام والتواريخ مطابقة للمصادر: وفاة امرأتين وإصابة 24 شخصاً، هم 8 سعوديين و16 مقيماً، ومسيّرتان معترضتان. ويميّز النص بين «سبتمبر الماضي» و«سبتمبر 2014»، واقتباس المالكي مطابق لنص SOURCE 1. وصُحح توقيت غياب تعليق الحوثيين إلى «حتى وقت نشر الخبر»، واتجاه الصاروخ إلى «أطلقه الحوثيون باتجاه منطقة الرياض». لكن عبارة «أوقع قتلى وجرحى» عامة، والحصيلة المعلنة وفاتان نجمتا عن شظايا الاعتراض.",
+              "repair": "صياغة أدق لمطلع الفقرة: «وجاء استهداف محطة جدة غداة إعلان الدفاع المدني السعودي، السبت، وفاة امرأتين، مصرية وسورية، وإصابة 24 شخصاً…»، مع حذف «أوقع قتلى وجرحى»."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "compare",
+        "s": 151,
+        "calls": 13,
+        "tiers": [
+          "handout got 3 0s: rights 3",
+          "plan 11s 1c",
+          "place got 5 new 4 fit 1 saw 1 5s 1c: used 2 quality 1 judge 1",
+          "sources got 83 new 57 20s 1c: unread 4 quality 2 subject 53 file 16 abroad 2",
+          "writer got 54 new 25 fit 6 saw 6 31s 2c: file 17 front 1 subject 6 used 1 abroad 3",
+          "subject got 154 new 77 fit 14 saw 12 52s 3c: unread 8 file 39 subject 17 used 2 front 2 quality 1 abroad 5",
+          "compare nothing 15s 2c",
+          "rested fit 2 saw 2 18s 3c: subject 1 judge 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "أعلن التحالف أن الحوثيين استهدفوا محولاً كهربائياً في محطة لنقل الكهرباء بجدة",
+          "source": 1
+        },
+        {
+          "fact": "تشمل أهداف الهجمات الحوثية على السعودية البنية التحتية للطاقة والمطارات ومواقع حيوية",
+          "source": 3
+        },
+        {
+          "fact": "تقدم الحوثيون نحو مضيق باب المندب، وهو ممر ملاحي حيوي لمنتجي النفط في المنطقة",
+          "source": 3
+        },
+        {
+          "fact": "لم يوضح التحالف طبيعة الهجوم على المحول ولا حجم الأضرار",
+          "source": 1
+        }
+      ],
+      "slug": "houthi-attack-jeddah-power-transmission-station-f37e56",
+      "title": "التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "محافظ بنك إسرائيل يتنحى مبكراً ويقدّر كلفة الحرب بنحو 151 مليار دولار",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://asharqbusiness.com/banks/161896/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A8%D9%86%D9%83-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%A3%D9%85%D9%8A%D8%B1-%D9%8A%D8%A7%D8%B1%D9%88%D9%86-%D9%8A%D8%B9%D9%84%D9%86-%D8%AA%D9%86%D8%AD%D9%8A%D9%87-%D8%A8%D8%AD%D9%84%D9%88%D9%84-%D9%85%D8%A7%D8%B1%D8%B3/",
+        "https://www.aljazeera.net/ebusiness/2026/12/27/%d9%85%d8%ad%d8%a7%d9%81%d8%b8-%d8%a8%d9%86%d9%83-%d8%a5%d8%b3%d8%b1%d8%a7%d8%a6%d9%8a%d9%84-%d9%8a%d8%b9%d9%84%d9%86-%d8%a7%d8%b3%d8%aa%d9%82%d8%a7%d9%84%d8%aa%d9%87-%d9%88%d9%8a%d8%ad%d8%b0%d8%b1",
+        "https://www.brecorder.com/news/40455509/israel-central-bank-chief-to-step-down-warns-of-economic-challenges",
+        "https://www.aa.com.tr/ar/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D8%A8%D9%86%D9%83-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D9%8A%D9%82%D8%B1%D8%B1-%D8%A7%D9%84%D8%AA%D9%86%D8%AD%D9%8A-%D9%88%D9%8A%D9%82%D8%AF%D8%B1-%D9%83%D9%84%D9%81%D8%A9-%D8%A7%D9%84%D8%AD%D8%B1%D8%A8-%D8%A8%D9%86%D8%AD%D9%88-151-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D9%88%D9%84%D8%A7%D8%B1/4172550"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والمنصب وكلفة الحرب، ويربط العنوان الثاني الاسم بالمنصب («المحافظ أمير يارون») ويوضح أنه مستعد للبقاء حتى نهاية مارس إذا تأخر تعيين خلفه، فلا يُفهم أن المنصب شغر فوراً.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تنقل المسودة غياب سبب محدد للاستقالة ورد آيزنكوت وخلفية بقاء يارون بعد 2023. لكنها تكتفي بعبارة «احتواء تداعيات هذه الزيادة» وتُسقط التداعيات التي يوردها المصدر 2: دين يتجاوز 90% من الناتج وعجز نحو 6%. كما تُسقط تهديد سموتريتش بخفض الضرائب. أما «لماذا يهمّ» فمقدماته مسنودة (إنفاق 185 مليار شيكل، احتمال رفع الضريبة، ضغوط خفض الفائدة)، واستنتاجه عن اختبار استقلالية المحافظ الجديد متناسب ومشروط بـ«إذا» و«قد».",
+              "repair": "تُضاف جملة قبل ضريبة القيمة المضافة: «وحذّر من أن هذه الخطط قد ترفع الدين العام إلى أكثر من 90% من الناتج المحلي الإجمالي وعجز الموازنة إلى نحو 6%»، ويُضاف تهديد سموتريتش في فقرة الضغوط منسوباً إلى «كالكاليست»."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يعود المتن إلى عنصري العنوان: الاستقالة في الفقرتين الأوليين، ثم كلفة الحرب في قسم الإنفاق العسكري. لكن فقرة «وقال المحافظ إنه ينهي ولايته والتضخم دون منتصف النطاق المستهدف. وكان البنك قد أطلق... برنامجاً لبيع ما يصل إلى 30 مليار دولار» تجمع واقعتين منفصلتين وتقطع سياق الضغوط على الفائدة.",
+              "repair": "تُدمج جملة التضخم مع مسار خفض الفائدة، ويُنقل برنامج دعم الشيكل إلى فقرة الخلفية عن الحرب وبقاء يارون في منصبه."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«بزيادة نحو 20% على العام الجاري، أي أكثر من ضعف مستواه قبل الحرب على غزة» تساوي بين مقارنتين مختلفتي الأساس. و«ضغوط من الحكومة والبرلمان» لا تبيّن أي حكومة، مع أن الحكومة الحالية تولت السلطة في 10 ديسمبر فقط. بقية المبالغ والنسب والتواريخ مطابقة للمصادر.",
+              "repair": "«بزيادة نحو 20% على العام الجاري، وبما يتجاوز ضعف مستواه قبل الحرب على غزة»، مع توضيح أن الضغوط السياسية التي أوردتها «كالكاليست» الإسرائيلية كانت خلال حكومة بنيامين نتنياهو."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والمنصب والحدث والتحذير، ويقرن العنوان الفرعي اسم أمير يارون بصفته، ويوضح أنه مستعد للبقاء حتى نهاية مارس إذا تأخر تعيين خلفه، فلا يُفهم أن المنصب شغر فوراً.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "لا تورد المصادر سبباً محدداً للاستقالة، والمسودة تنقل ذلك. وتحمل رد آيزنكوت، وخلفية بقاء يارون بعد حرب أكتوبر 2023، وتهديد سموتريتش في عهد حكومة نتنياهو، والتحذير من دين يتجاوز 90% من الناتج وعجز نحو 6%. ومقدمات «لماذا يهمّ» مسنودة، واستنتاجه عن الضغط على استقلالية المحافظ الجديد مشروط بـ«إذا» و«قد» ومتناسب مع الوقائع.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتناول المتن الاستقالة في الفقرتين الأوليين، ثم كلفة الحرب والدين في قسم متصل، ثم الضغوط على الفائدة. وانتقل برنامج دعم الشيكل إلى فقرة الخلفية، وانضمت جملة التضخم إلى مسار خفض الفائدة، فزال الانقطاع السابق. ويضيف صندوق «لماذا يهمّ» صلة بين عبء الدين والضغط لخفض الفائدة لا يكررها المتن.",
+              "repair": ""
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "«بزيادة نحو 20% على العام الجاري، أي أكثر من ضعف مستواه قبل الحرب على غزة» تساوي بين مقارنتين مختلفتي الأساس، خلافاً للمصدر 2. أما بقية المبالغ والنسب والتواريخ والشروط فمطابقة للمصادر.",
+              "repair": "«بزيادة نحو 20% على العام الجاري، وبما يتجاوز ضعف مستواه قبل الحرب على غزة»."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 2,
+      "mendIssues": [
+        "«بزيادة نحو 20% على العام الجاري، أي أكثر من ضعف مستواه قبل الحرب على غزة»: بقي هذا الخلل من المراجعة السابقة. تجعل «أي» الزيادة بنسبة 20% مرادفةً لتجاوز الضعف، وهما في المصدر 2 مقارنتان مستقلتان بأساسين مختلفين («بزيادة تقارب 20% عن العام الجاري، وأكثر من ضعف مستوياته قبل الحرب على غزة»). الإصلاح: «بزيادة نحو 20% على العام الجاري، وبما يتجاوز ضعف مستواه قبل الحرب على غزة».",
+        "«بزيادة نحو 20% على العام الجاري، أي أكثر من ضعف مستواه قبل الحرب على غزة» تساوي بين مقارنتين مختلفتي الأساس، خلافاً للمصدر 2. أما بقية المبالغ والنسب والتواريخ والشروط فمطابقة للمصادر. — «بزيادة نحو 20% على العام الجاري، وبما يتجاوز ضعف مستواه قبل الحرب على غزة»."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 135,
+        "calls": 11,
+        "tiers": [
+          "handout got 19 0s: rights 19",
+          "plan 8s 1c",
+          "people got 60 new 12 fit 6 saw 6 53s 6c: file 5 subject 8",
+          "sources nothing 8s 1c",
+          "writer got 48 new 8 fit 2 saw 2 24s 1c: unread 1 rights 16 file 23 quality 6 judge 1",
+          "subject got 192 new 64 fit 9 saw 6 43s 2c: unread 6 file 48 subject 39 quality 15 used 1 rights 12 front 3 abroad 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "تخطط الحكومة لرفع الإنفاق العسكري في 2027 إلى 185 مليار شيكل، بزيادة نحو 20% على العام الجاري",
+          "source": 2
+        },
+        {
+          "fact": "حذّر يارون من أن خطط زيادة الإنفاق العسكري قد ترفع الدين العام إلى أكثر من 90% من الناتج المحلي الإجمالي وعجز الموازنة إلى نحو 6%",
+          "source": 2
+        },
+        {
+          "fact": "يرى يارون أن احتواء تداعيات زيادة الإنفاق العسكري قد يستلزم رفع ضريبة القيمة المضافة إلى 25% من 18%",
+          "source": 2
+        },
+        {
+          "fact": "أوصى البنك المركزي بتعديلات في الموازنة تعيد نسبة الدين إلى الناتج المحلي الإجمالي إلى مسار الانخفاض",
+          "source": 3
+        }
+      ],
+      "slug": "bank-of-israel-governor-yaron-resigns-war-cost-72a62d",
+      "title": "محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار",
+      "score": 9,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 48,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 824825,
+    "completionTokens": 115925,
+    "cacheReadTokens": 145908,
+    "costUsd": 5.1988,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 48
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 147239,
+        "read": 0,
+        "out": 2083,
+        "usd": 0.6306
+      },
+      "desk": {
+        "calls": 8,
+        "in": 71301,
+        "read": 54668,
+        "out": 31451,
+        "usd": 0.968
+      },
+      "writer": {
+        "calls": 9,
+        "in": 118636,
+        "read": 91240,
+        "out": 29024,
+        "usd": 1.1659
+      },
+      "critic": {
+        "calls": 12,
+        "in": 160883,
+        "read": 0,
+        "out": 18713,
+        "usd": 1.0178
+      },
+      "checker": {
+        "calls": 5,
+        "in": 38367,
+        "read": 0,
+        "out": 24706,
+        "usd": 0.6475
+      },
+      "vision": {
+        "calls": 13,
+        "in": 142491,
+        "read": 0,
+        "out": 9948,
+        "usd": 0.769
+      }
+    }
+  },
+  "log": [
+    "[17:32:05] newsroom start mode=news limit=2 dry-run=false",
+    "[17:32:05] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[17:32:08] feed alriyadh: fetch failed",
+    "[17:32:08] feed gulftimes: HTTP 403",
+    "[17:32:18] feed saharamedias: HTTP 415",
+    "[17:32:22] feed financialafrik: fetch failed",
+    "[17:32:23] feed sabc-business: fetch failed",
+    "[17:32:29] feed sudantribune-ar: HTTP 415",
+    "[17:32:30] feed lefaso: HTTP 415",
+    "[17:32:30] feed tchadinfos: HTTP 521",
+    "[17:32:44] feed dabanga-ar: The operation was aborted due to timeout",
+    "[17:32:44] candidates: 4 price-service items left out (gold, dollar and share price tables)",
+    "[17:32:44] candidates: 1045 fresh unseen items",
+    "[17:32:44] rotation: quiet روسيا وأوروبا الشرقية والبلقان (46d), آسيا الوسطى والقوقاز (42d), أفريقيا جنوب الصحراء (8d)",
+    "[17:33:02] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1203 in=147239 read=0 out=2083 attempt=1 ms=17670",
+    "[17:33:02] editor raw: 3 stories; first ids=[\"c217\",\"c346\",\"c228\",\"c393\",\"c263\"] section=energy",
+    "[17:33:02] editor (claude-cli/claude-opus-5-6) selected 3 stories",
+    "[17:33:02]   [8] energy (arab) — هجوم حوثي يصيب محولاً في محطة لنقل الكهرباء بجدة (c217,c346,c228,c393,c263)",
+    "[17:33:02]   [7] economy (none) — محافظ بنك إسرائيل يتنحى مبكراً ويقدّر كلفة الحرب بنحو 151 مليار دولار (c150,c212,c278,c102,c286)",
+    "[17:33:02]   [6] energy (global) — ناقلات الغاز المسال الروسي تسابق الحظر الأوروبي قبل الأول من يناير (c104,c355,c634,c518) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[17:33:27] desk notes: 6 of 25 facts dropped (not in their source or copied from it)",
+    "[17:33:27] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=735 in=10491 read=0 out=3518 attempt=1 ms=24299",
+    "[17:33:27] desk notes: 19 facts (background 8, ? 1, news 6, reaction 2, next 1, remark 1), 3 quotes (claude-cli/claude-opus-5-6)",
+    "[17:33:59] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1857 in=28234 read=0 out=4078 attempt=1 ms=31562",
+    "[17:34:29] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1636 in=19596 read=0 out=3923 attempt=1 ms=29592",
+    "[17:34:29] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
+    "[17:34:29] desk \"هجوم حوثي يستهدف محولاً في محطة لنقل الكهرباء بجدة السعودية\": rewrote subtitle, lede, whyItMatters, body",
+    "[17:35:04] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2107 in=21264 read=0 out=4663 attempt=1 ms=35423",
+    "[17:35:04] critic \"هجوم حوثي يستهدف محولاً في محطة لنقل الكهرباء بجدة السعودية\": revise score=6 issues=10",
+    "[17:35:04]   · ينقص التقرير: الخلفية المباشرة. تقول المسودة إن شظايا صاروخ الرياض «ألحقت أضراراً مادية محدودة بمواقع مدنية»، وتُسقط الحصيلة البشرية التي أعلنها الدفاع المدني ا",
+    "[17:35:04]   · توقيت لا يرد في المصادر: «فلم يكونوا قد علّقوا على إعلان التحالف حتى بعد ظهر الأحد». يقول SOURCE 1 إن تعليقاً لم يصدر من الحوثيين «حتى ساعة نشر الخبر»، من دون ت",
+    "[17:35:04]   · صياغة تخلّ بالمعنى: «شظايا صاروخ اعتُرض باتجاه منطقة الرياض». الصاروخ أُطلق باتجاه الرياض ثم اعتُرض (SOURCE 1 وSOURCE 2)، والجملة تجعل الاتجاه للاعتراض ولا تذكر",
+    "[17:35:04]   · صندوق «الأرقام» لا يخص حدث العنوان: «المسيّرات المعترضة نحو غربي السعودية… 2» رقم من واقعة سابقة في اليوم نفسه، ولم يبيّن التحالف هل ترتبط بهجوم المحطة (SOURCE ",
+    "[17:35:31] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1440 in=14646 read=18248 out=3719 attempt=1 ms=26475",
+    "[17:35:53] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=945 in=5393 read=13667 out=3130 attempt=1 ms=22420",
+    "[17:35:53] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[]",
+    "[17:35:53] desk \"التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة\": rewrote lede, whyItMatters, body",
+    "[17:36:16] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1477 in=23666 read=0 out=3009 attempt=1 ms=22867",
+    "[17:36:16] critic (second pass) \"التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة\": publish score=9 issues=3",
+    "[17:36:49] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=682 in=7451 read=0 out=5087 attempt=1 ms=33164",
+    "[17:36:49] precheck \"التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة\": clean",
+    "[17:37:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:37:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:37:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:37:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:39:20] published \"التحالف بقيادة السعودية يعلن استهداف الحوثيين محطة لنقل الكهرباء في جدة\" -> houthi-attack-jeddah-power-transmission-station-f37e56",
+    "[17:39:50] desk notes: 3 of 31 facts dropped (not in their source or copied from it)",
+    "[17:39:50] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=912 in=10301 read=0 out=4066 attempt=1 ms=28803",
+    "[17:39:50] desk notes: 28 facts (? 3, news 5, next 3, numbers 5, background 7, reaction 3, remark 2), 3 quotes (claude-cli/claude-opus-5-6)",
+    "[17:40:31] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2617 in=11460 read=18248 out=5466 attempt=1 ms=40568",
+    "[17:41:06] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2271 in=5841 read=13667 out=4789 attempt=1 ms=34600",
+    "[17:41:06] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[subtitle:a hedge was dropped («المحافظ أمير يارون مستعد للبقاء حتى نهاية مارس إذا تأخر تعيي»)]",
+    "[17:41:06] desk \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": rewrote lede, whyItMatters, body; refused subtitle (a hedge was dropped («المحافظ أمير يارون مستعد للبقاء حتى نهاية مارس إذا تأخر تعيي»))",
+    "[17:41:38] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1754 in=21812 read=0 out=4250 attempt=1 ms=32354",
+    "[17:41:38] critic \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": revise score=7 issues=8",
+    "[17:41:38]   · «بزيادة نحو 20% على العام الجاري، أي أكثر من ضعف مستواه قبل الحرب على غزة»: تجعل «أي» الزيادة بنسبة 20% مرادفةً لتجاوز الضعف، وهما مقارنتان مستقلتان بأساسين مخت",
+    "[17:41:38]   · ينقص التقرير: الأرقام في سياقها. حذّر يارون من أن خطط زيادة الإنفاق العسكري قد ترفع الدين العام إلى أكثر من 90% من الناتج المحلي الإجمالي وعجز الموازنة إلى نحو ",
+    "[17:41:38]   · ينقص التقرير: خلفية الضغوط على البنك. يذكر المصدر 2 أن الضغوط السياسية الكبيرة جاءت خلال حكومة بنيامين نتنياهو، خصوصاً من وزير المالية السابق بتسلئيل سموتريتش ا",
+    "[17:41:38]   · «وقال المحافظ إنه ينهي ولايته والتضخم دون منتصف النطاق المستهدف. وكان البنك قد أطلق عند اندلاع الحرب... برنامجاً لبيع ما يصل إلى 30 مليار دولار»: فقرة تجمع واقع",
+    "[17:42:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=739 in=15473 read=18248 out=3928 attempt=1 ms=25615",
+    "[17:42:37] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1740 in=6004 read=13667 out=4517 attempt=1 ms=32931",
+    "[17:42:37] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[]",
+    "[17:42:37] desk \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": rewrote lede, whyItMatters, body",
+    "[17:42:54] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=996 in=24137 read=0 out=2208 attempt=1 ms=17341",
+    "[17:42:54] critic (second pass) \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": revise score=9 issues=2",
+    "[17:43:17] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=360 in=14301 read=18248 out=3532 attempt=1 ms=22814",
+    "[17:43:42] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1051 in=6073 read=13667 out=3589 attempt=1 ms=24777",
+    "[17:43:42] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[17:43:42] desk \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": rewrote whyItMatters, body",
+    "[17:43:42] mended \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": the second pass's 2 finding(s) sent back once more",
+    "[17:43:47] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=280 in=8190 read=0 out=571 attempt=1 ms=5483",
+    "[17:43:47] size check: 10 sentence(s) with a large total, none shown impossible",
+    "[17:44:26] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=882 in=7750 read=0 out=6780 attempt=1 ms=44113",
+    "[17:44:26] precheck \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": clean",
+    "[17:45:58] pexels \"Israeli shekels\": 8 usable",
+    "[17:45:58] pexels \"Amir Yaron Bank of Israel\": 8 usable",
+    "[17:45:58] pexels \"counting Israeli shekels\": 8 usable",
+    "[17:45:58] pexels \"shekel banknotes\": 8 usable",
+    "[17:45:58] pexels \"Bank of Israel\": 8 usable",
+    "[17:45:58] commons \"Amir Yaron\": 22 usable of 24",
+    "[17:45:58] image: dropped \"Visit of treasury Secretary Steven Mnuchin October 2019 (48976559511).\" — shows steven, not the story's people",
+    "[17:45:58] image: dropped \"Visit of treasury Secretary Steven Mnuchin October 2019 (48976006223).\" — shows steven, not the story's people",
+    "[17:45:58] image: dropped \"Visit of treasury Secretary Steven Mnuchin October 2019 (48976558731).\" — shows steven, not the story's people",
+    "[17:45:58] image: dropped \"Visit of treasury Secretary Steven Mnuchin Oct. 2019 (48976007233).jpg\" — shows steven, not the story's people",
+    "[17:45:58] image: dropped \"Visit of treasury Secretary Steven Mnuchin Oct. 2019 (48976743207).jpg\" — shows steven, not the story's people",
+    "[17:45:58] image: dropped \"U.S. Ambassador Jack Lew's Rosh HaShana Reception. September 23, 2024 \" — shows jack, jack, not the story's people",
+    "[17:45:59] pexels \"Amir Yaron\": 8 usable",
+    "[17:45:59] image: dropped \"Stylish businessman smiling outdoors in a suit, expressing confidence \" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Portrait of a smiling young man against a dark background, exuding con\" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Businessman in a suit smiling confidently outdoors in sunny weather.\" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Friendly portrait of a smiling man in a black shirt against a dark bac\" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Portrait of a smiling man in casual attire with a neutral background.\" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Close-up of a smiling man with facial hair and gold chain in studio se\" — names too little of amir, yaron",
+    "[17:45:59] image: dropped \"Business professional with a confident smile in a studio portrait sett\" — names too little of amir, yaron",
+    "[17:46:00] commons \"Amir Yaron Bank of Israel\": 22 usable of 24",
+    "[17:46:00] image: dropped \"Isaac Herzog at the launch ceremony of a tribute to the medical teams \" — an event's photograph, people and banners",
+    "[17:46:00] image: dropped \"Isaac Herzog at the launch ceremony of a tribute to the medical teams \" — an event's photograph, people and banners",
+    "[17:46:00] image: dropped \"Tall skyscrapers under blue skies in Tel Aviv, showcasing modern urban\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Beautiful panoramic view of Bethlehem cityscape under a vibrant blue s\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Urban skyline with contemporary skyscrapers under a clear, blue sky.\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Stunning low angle view of Azrieli Center skyscrapers against a clear \" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Man sitting near a shop entrance in Jerusalem's old city, showcasing h\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"View of Jerusalem streets with historic buildings and palm trees under\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Aerial shot showing intricate roads and buildings in Modi'in, Israel a\" — names too little of amir, yaron, bank",
+    "[17:46:00] image: dropped \"Interior view of the Israel Knesset during a session, showcasing the u\" — names too little of amir, yaron, bank",
+    "[17:46:01] commons \"counting Israeli shekels\": 0 usable of 0",
+    "[17:46:12] commons \"shekels Israeli\": 13 usable of 24",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274148).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274168).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274178).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274118).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63271225).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274158).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274163).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274203).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274188).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63271001).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63274153).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"100 Shekels to the dollar on black market (FL63271155).jpg\" — dated 1983, an archival picture",
+    "[17:46:12] image: dropped \"Colorful assortment of international paper currencies from various cou\" — names too little of counting, shekels",
+    "[17:46:12] image: set aside \"Close-up of person counting cash with a calculator and paperwork on a \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:46:12] image: dropped \"A woman counts US dollar bills at a desk, symbolizing finance manageme\" — names too little of counting, shekels",
+    "[17:46:14] commons \"Israeli shekels\": 13 usable of 24",
+    "[17:46:14] image: dropped \"Colorful assortment of international paper currencies from various cou\" — names too little of shekels",
+    "[17:46:14] image: dropped \"Colorful fruits at a lively street market in Tel Aviv, Israel.\" — names too little of shekels",
+    "[17:46:14] image: dropped \"From above of small flags of Israel on toothpicks placed on white surf\" — names too little of shekels",
+    "[17:46:14] image: dropped \"Detail of the Israeli national flag highlighting the Star of David, em\" — names too little of shekels",
+    "[17:46:14] image: dropped \"Back view of unrecognizable orthodox Jewish men in traditional religio\" — names too little of shekels",
+    "[17:46:14] image: dropped \"The Israeli national flag waving against a clear blue sky with clouds.\" — names too little of shekels",
+    "[17:46:14] image: dropped \"Interior view of the Israel Knesset during a session, showcasing the u\" — names too little of shekels",
+    "[17:46:14] image: dropped \"A close-up of the Israeli flag waving on a flagpole against a clear bl\" — names too little of shekels",
+    "[17:46:20] commons \"Bank of Israel\": 14 usable of 24",
+    "[17:46:20] image: dropped \"Israeli West Bank Barrier.jpg\" — dated 2004, an archival picture",
+    "[17:46:20] image: dropped \"Bank of Israel.jpg\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[17:46:20] image: dropped \"President Reuven Rivlin, receiving the annual report of the Bank of Is\" — shows reuven, reuven, not the story's people",
+    "[17:46:20] image: dropped \"Isaac Herzog at the launch ceremony of a tribute to the medical teams \" — an event's photograph, people and banners",
+    "[17:46:20] image: dropped \"Isaac Herzog at the launch ceremony of a tribute to the medical teams \" — an event's photograph, people and banners",
+    "[17:46:20] image: dropped \"David Rockefeller was a guest of honour of the Bank of Israel (FL45811\" — dated 1981, an archival picture",
+    "[17:46:20] image: dropped \"David Rockefeller was a guest of honour of the Bank of Israel (FL45811\" — dated 1981, an archival picture",
+    "[17:46:20] image: dropped \"President Reuven Rivlin, receiving the annual report of the Bank of Is\" — shows reuven, reuven, not the story's people",
+    "[17:46:20] image: dropped \"Stunning view of Al-Aqsa Mosque facade during sunset in Jerusalem, emp\" — names too little of bank",
+    "[17:46:20] image: dropped \"Captivating aerial view of the Dome of the Rock with Jerusalem's skyli\" — names too little of bank",
+    "[17:46:20] image: dropped \"Modern building exterior in Brasília, Brazil, featuring reflective gla\" — names too little of bank",
+    "[17:46:20] image: dropped \"Beautiful panoramic view of Bethlehem cityscape under a vibrant blue s\" — names too little of bank",
+    "[17:46:20] image: dropped \"Drone shot capturing unique geometric rooftop patterns in Tel Aviv, Is\" — names too little of bank",
+    "[17:46:20] image: dropped \"Detailed facade view of Bank Al-Maghrib showcasing Arabic architecture\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[17:46:20] image: dropped \"A sleek modern glass banking building in an urban city setting, showca\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
+    "[17:46:20] image: dropped \"Interior view of the Israel Knesset during a session, showcasing the u\" — names too little of bank",
+    "[17:46:22] commons \"shekel banknotes\": 0 usable of 24",
+    "[17:46:22] image: dropped \"Colorful assortment of international paper currencies from various cou\" — names too little of shekel, banknotes",
+    "[17:46:22] image: dropped \"Beautiful capture of Gur-e-Amir Mausoleum's intricate architecture in \" — taken in Uzbekistan, which the story does not name",
+    "[17:46:31] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=858 in=13065 read=0 out=1149 attempt=1 ms=9245",
+    "[17:46:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=984 in=9275 read=0 out=1084 attempt=1 ms=9647",
+    "[17:46:41] image: second check (claude-cli/claude-opus-5-6) RIGHT \"Isaac Herzog in Beit HaNassi, March 2022 (GPOZAC 8749).jpg\": The frame clearly shows Amir Yaron, the story's own subject, presenting the Bank of Israel's annual report, and the capt",
+    "[17:46:41] published \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\" -> bank-of-israel-governor-yaron-resigns-war-cost-72a62d",
+    "[17:47:20] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=676 in=7479 read=0 out=6000 attempt=1 ms=38937",
+    "[17:47:48] desk notes: the context fact is not grounded in its source or copies it; left out",
+    "[17:47:48] desk notes: 6 of 31 facts dropped (not in their source or copied from it)",
+    "[17:47:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=839 in=7602 read=0 out=3919 attempt=1 ms=28279",
+    "[17:48:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2299 in=8467 read=18248 out=5138 attempt=1 ms=38777",
+    "[17:49:09] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=929 in=7497 read=0 out=6268 attempt=1 ms=41483",
+    "[17:49:09] evidence pair \"محافظ بنك إسرائيل يستقيل محذراً من كلفة حرب تقارب 151 مليار دولار\": 0 proved error(s) live (v82), 0 with the kept lessons (v0); the private drafts are not published"
+  ]
+}
