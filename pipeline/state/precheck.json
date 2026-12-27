@@ -1,97 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "mideast-oil-exports-rebound-september-kpler-fa632f": {
-      "at": "2026-09-28T14:17:59.838Z",
-      "title": "صادرات نفط الشرق الأوسط تتعافى إلى 12.8 مليون برميل يومياً في سبتمبر",
-      "writer": "claude-cli",
-      "lessons": "v20",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 25,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "trump-weighs-us-diesel-export-ban-7feb98": {
-      "at": "2026-09-28T14:25:26.496Z",
-      "title": "ترامب يدرس بجدية حظر صادرات الديزل مقرّاً بأنه قد يرفع البنزين",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v20",
-      "ok": true,
-      "repairs": 1,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 21,
-            "weak": 0,
-            "noEvidence": 4,
-            "notFound": 0,
-            "confirmed": 1,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [
-            {
-              "id": 11,
-              "field": "whyItMatters",
-              "class": "attribution",
-              "verdict": "contradicted",
-              "status": "confirmed",
-              "sentence": "وفّرت الولايات المتحدة مؤخراً نحو نصف واردات أوروبا من الديزل، ولهذا يتوقع محللون، بينهم غولدمان ساكس، أن يرفع أي قيد أمريكي على صادراته الأسعار في القارة، وقد يدفعها إلى مستوى غير مسبوق.",
-              "quote": "Goldman estimates the price effect at $3 per barrel of diesel, equal to about 2% of current prices.",
-              "source": "OilPrice.com",
-              "sourceN": 3,
-              "correction": "The 'unprecedented level' warning comes from Argus Media's Benedict George; Goldman Sachs estimates only a modest European effect of about $3 per barrel, or roughly 2% of current prices."
-            }
-          ],
-          "noted": [],
-          "repaired": {
-            "attempt": 1,
-            "sentencesChanged": 1
-          }
-        },
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 22,
-            "weak": 0,
-            "noEvidence": 4,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "nvidia-adds-150-billion-share-buyback-0e5de8": {
       "at": "2026-09-28T14:29:25.305Z",
       "title": "إنفيديا تضيف 150 مليار دولار إلى برنامج إعادة شراء أسهمها",
@@ -22767,6 +22676,66 @@
           "noted": [],
           "totals": {
             "read": 1,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "unknown-projectile-hits-tanker-off-saudi-jubail-a5e6a6": {
+      "at": "2026-12-27T12:17:10.690Z",
+      "title": "مقذوف مجهول يصيب غرفة محركات ناقلة قبالة الجبيل السعودية",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 11,
+            "checked": 11,
+            "supported": 11,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "iran-budget-bill-without-crude-exports-741877": {
+      "at": "2026-12-27T12:24:29.841Z",
+      "title": "بزشكيان: موازنة إيران المقترحة بنحو 180 مليار دولار لا تفترض تصدير الخام",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 38,
+            "checked": 38,
+            "supported": 29,
+            "weak": 7,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 9,
             "impossible": 0
           }
         }

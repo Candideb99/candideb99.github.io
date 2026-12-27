@@ -10018,11 +10018,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "يتيح السقف الأعلى للبنوك زيادة أرصدة هذه القروض بوتيرة أسرع في كل فترة من ثمانية أسابيع."
-      ],
-      "weak": [],
       "outcome": "clean"
     },
     "dewa-record-nine-month-revenue-2026-e5f003": {
@@ -14420,6 +14415,44 @@
         {
           "sentence": "وألغت شركة «طيران الشرق الأوسط» اللبنانية 36 رحلة، في موسم سفر مزدحم وصل فيه إلى لبنان أكثر من 226 ألف مسافر منذ بداية ديسمبر.",
           "quote": "Mohammad Chatila, the airport's director general, said 226,164 passengers had arrived in Lebanon since the beginning of December, including 13,266 on Christmas Eve."
+        }
+      ],
+      "outcome": "clean"
+    },
+    "coinbase-deposit-system-breach-86-million-ba73f2": {
+      "at": "2026-12-27T12:09:03.638Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-27T09:49:37.878Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 22,
+        "checked": 22,
+        "supported": 20,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا ظهرت ثغرة مماثلة في نظام الإيداعات لدى منصة أقل قدرة على امتصاص الخسارة، فقد يصل أثرها إلى أرصدة المتعاملين."
+      ],
+      "weak": [
+        {
+          "sentence": "وقُدّرت الأموال المسحوبة بنحو 86 مليون دولار من عملتين رقميتين، معظمها بعملة مستقرة.",
+          "quote": "ذكر موقع \"ذا بلوك\" (The Block) أنه تحقق من تقرير لمحلل أفاد بأن 43 محفظة سحبت 81.4 مليون دولار من عملة \"USDC\"، إلى جانب ما قيمته 5 ملايين دولار من عملة \"سي بي بتكوين\" (cbBTC) التابعة لـ\"كوين بيس\"، خلال الحادث."
         }
       ],
       "outcome": "clean"
