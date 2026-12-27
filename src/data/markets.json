@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:41:40.537Z",
+  "updatedAt": "2026-12-27T06:38:07.585Z",
   "source": "Yahoo Finance، والبنك المركزي الألماني ووزارة المالية اليابانية لعائد سنداتهما",
   "quotes": [
     {
@@ -1225,12 +1225,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 9002.7,
-      "prev": 9029.61,
-      "time": "2026-12-24T10:15:00.000Z",
+      "price": 9006.72,
+      "prev": 9002.7,
+      "time": "2026-12-27T06:22:53.000Z",
       "currency": "KWF",
-      "change": -26.91,
-      "pct": -0.298,
+      "change": 4.02,
+      "pct": 0.0447,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -1589,6 +1589,10 @@
         {
           "d": "2026-12-24",
           "c": 9002.7
+        },
+        {
+          "d": "2026-12-27",
+          "c": 9006.72
         }
       ]
     },
@@ -4672,7 +4676,7 @@
       "changeMode": "pct",
       "price": 1.2796,
       "prev": 1.279983639717102,
-      "time": "2026-12-26T22:15:42.000Z",
+      "time": "2026-12-27T02:34:41.000Z",
       "currency": "USD",
       "change": -0.000384,
       "pct": -0.03,
@@ -6651,12 +6655,12 @@
       "unit": null,
       "decimals": 4,
       "changeMode": "pct",
-      "price": 6.6713,
+      "price": 6.6808,
       "prev": 6.669300079345703,
-      "time": "2026-12-26T21:32:44.000Z",
+      "time": "2026-12-27T03:30:35.000Z",
       "currency": "CNY",
-      "change": 0.002,
-      "pct": 0.03,
+      "change": 0.0115,
+      "pct": 0.1724,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -7034,7 +7038,7 @@
         },
         {
           "d": "2026-12-25",
-          "c": 6.6713
+          "c": 6.6808
         }
       ]
     },
@@ -7050,7 +7054,7 @@
       "changeMode": "pct",
       "price": 92.93,
       "prev": 92.8270034790039,
-      "time": "2026-12-26T03:30:05.000Z",
+      "time": "2026-12-27T03:30:05.000Z",
       "currency": "INR",
       "change": 0.102997,
       "pct": 0.111,
@@ -7827,10 +7831,10 @@
       "decimals": 2,
       "changeMode": "pct",
       "price": 87.94,
-      "prev": 88.44999694824219,
+      "prev": 88.45,
       "time": "2026-12-24T18:43:37.000Z",
       "currency": "USD",
-      "change": -0.509997,
+      "change": -0.51,
       "pct": -0.5766,
       "source": "yahoo",
       "stale": false,
@@ -8600,7 +8604,7 @@
       "decimals": 3,
       "changeMode": "pct",
       "price": 3.126,
-      "prev": 3.180999994277954,
+      "prev": 3.181,
       "time": "2026-12-24T18:44:59.000Z",
       "currency": "USD",
       "change": -0.055,
@@ -9373,10 +9377,10 @@
       "decimals": 2,
       "changeMode": "pct",
       "price": 42.753,
-      "prev": 41.80699920654297,
+      "prev": 41.807,
       "time": "2026-12-24T18:44:59.000Z",
       "currency": "USD",
-      "change": 0.946001,
+      "change": 0.946,
       "pct": 2.2628,
       "source": "yahoo",
       "stale": false,
@@ -9760,7 +9764,7 @@
       "decimals": 3,
       "changeMode": "pct",
       "price": 5.5135,
-      "prev": 5.471499919891357,
+      "prev": 5.4715,
       "time": "2026-12-24T18:44:55.000Z",
       "currency": "USD",
       "change": 0.042,
@@ -14285,12 +14289,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 49333.9,
+      "price": 49295.1,
       "prev": 49297.465,
-      "time": "2026-12-27T00:41:34.000Z",
+      "time": "2026-12-27T06:38:01.000Z",
       "currency": "USD",
-      "change": 36.435,
-      "pct": 0.0739,
+      "change": -2.365,
+      "pct": -0.0048,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -14820,7 +14824,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 49333.9
+          "c": 49295.1
         }
       ]
     },
@@ -14834,12 +14838,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 1579.29,
+      "price": 1580.13,
       "prev": 1578.0779,
-      "time": "2026-12-27T00:41:36.000Z",
+      "time": "2026-12-27T06:38:00.000Z",
       "currency": "USD",
-      "change": 1.2121,
-      "pct": 0.0768,
+      "change": 2.0521,
+      "pct": 0.13,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -15353,7 +15357,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 1579.29
+          "c": 1580.13
         }
       ]
     }
