@@ -570,124 +570,134 @@
       "read": 10,
       "confirmedPerStory": 0,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-27",
+      "published": 13,
+      "news": 12,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 6,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-26T14:17:52.836Z",
+  "updatedAt": "2026-12-27T14:41:28.700Z",
   "week": {
-    "published": 82,
+    "published": 81,
     "news": 63,
-    "revisedShare": 0.98,
+    "revisedShare": 0.95,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.32,
-    "corrections": 5,
+    "styleWarningsPerStory": 0.29,
+    "corrections": 4,
     "usefulness": {
       "withLessons": {
-        "stories": 43,
-        "words": 416,
-        "keyFacts": 3.5
-      },
-      "control": {
-        "stories": 19,
-        "words": 420,
+        "stories": 46,
+        "words": 418,
         "keyFacts": 3.6
-      }
-    },
-    "precheck": {
-      "checked": 75,
-      "clean": 68,
-      "repaired": 7,
-      "held": 0,
-      "errorsFound": 8,
-      "unsourcedCut": 0,
-      "heldTitles": []
-    },
-    "outcomes": {
-      "repairedBeforePublication": 8,
-      "correctionsVerifiedClean": 2,
-      "correctionsNotVerifiedYet": 0,
-      "heldBeforePublication": 0,
-      "correctionsStuck": 0
-    },
-    "secondLook": {
-      "read": 37,
-      "clean": 30,
-      "corrected": 2,
-      "stands": 0,
-      "refused": 0,
-      "listed": 5,
-      "unverifiable": 0,
-      "confirmedPerStory": 0.05,
-      "withLessons": {
-        "read": 23,
-        "confirmedPerStory": 0
-      },
-      "claudeWithout": {
-        "read": 14,
-        "confirmedPerStory": 0.14
-      }
-    },
-    "runs": {
-      "count": 24,
-      "written": 42,
-      "refused": 1,
-      "callsPerStory": 23.4,
-      "tokensPerStory": 436151,
-      "costPerStory": 2.36,
-      "note": "from the run reports kept (the newest 24)"
-    },
-    "recurring": []
-  },
-  "weekBefore": {
-    "published": 36,
-    "news": 30,
-    "revisedShare": 0.97,
-    "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.5,
-    "corrections": 1,
-    "usefulness": {
-      "withLessons": {
-        "stories": 26,
-        "words": 459,
-        "keyFacts": 3.3
       },
       "control": {
-        "stories": 1,
-        "words": 587,
-        "keyFacts": 3
+        "stories": 16,
+        "words": 413,
+        "keyFacts": 3.5
       }
     },
     "precheck": {
-      "checked": 33,
-      "clean": 31,
+      "checked": 74,
+      "clean": 72,
       "repaired": 2,
       "held": 0,
-      "errorsFound": 4,
+      "errorsFound": 2,
       "unsourcedCut": 1,
       "heldTitles": []
     },
     "outcomes": {
-      "repairedBeforePublication": 4,
+      "repairedBeforePublication": 2,
       "correctionsVerifiedClean": 1,
       "correctionsNotVerifiedYet": 0,
       "heldBeforePublication": 0,
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 14,
-      "clean": 10,
+      "read": 32,
+      "clean": 28,
       "corrected": 1,
       "stands": 0,
       "refused": 0,
       "listed": 3,
       "unverifiable": 0,
-      "confirmedPerStory": 0.07,
+      "confirmedPerStory": 0.03,
       "withLessons": {
-        "read": 11,
-        "confirmedPerStory": 0.09
+        "read": 19,
+        "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 3,
-        "confirmedPerStory": 0
+        "read": 13,
+        "confirmedPerStory": 0.08
+      }
+    },
+    "runs": {
+      "count": 24,
+      "written": 39,
+      "refused": 2,
+      "callsPerStory": 23.8,
+      "tokensPerStory": 440789,
+      "costPerStory": 2.38,
+      "note": "from the run reports kept (the newest 24)"
+    },
+    "recurring": []
+  },
+  "weekBefore": {
+    "published": 50,
+    "news": 42,
+    "revisedShare": 0.98,
+    "styleFaultsPerStory": 0,
+    "styleWarningsPerStory": 0.5,
+    "corrections": 2,
+    "usefulness": {
+      "withLessons": {
+        "stories": 33,
+        "words": 435,
+        "keyFacts": 3
+      },
+      "control": {
+        "stories": 6,
+        "words": 441,
+        "keyFacts": 3.2
+      }
+    },
+    "precheck": {
+      "checked": 46,
+      "clean": 39,
+      "repaired": 7,
+      "held": 0,
+      "errorsFound": 10,
+      "unsourcedCut": 1,
+      "heldTitles": []
+    },
+    "outcomes": {
+      "repairedBeforePublication": 10,
+      "correctionsVerifiedClean": 2,
+      "correctionsNotVerifiedYet": 0,
+      "heldBeforePublication": 0,
+      "correctionsStuck": 0
+    },
+    "secondLook": {
+      "read": 25,
+      "clean": 18,
+      "corrected": 2,
+      "stands": 0,
+      "refused": 0,
+      "listed": 5,
+      "unverifiable": 0,
+      "confirmedPerStory": 0.08,
+      "withLessons": {
+        "read": 18,
+        "confirmedPerStory": 0.06
+      },
+      "claudeWithout": {
+        "read": 7,
+        "confirmedPerStory": 0.14
       }
     },
     "runs": {
@@ -702,9 +712,9 @@
     "recurring": []
   },
   "lessons": {
-    "version": 81,
+    "version": 82,
     "active": 10,
-    "learnedFrom": 287,
+    "learnedFrom": 288,
     "kept": null,
     "lastTest": {
       "at": "2026-11-23T11:20:24.033Z",
@@ -757,7 +767,7 @@
     }
   },
   "evidence": {
-    "pairs": 85,
+    "pairs": 86,
     "vsKept": {
       "n": 0,
       "better": 0,
