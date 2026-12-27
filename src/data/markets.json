@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:49:41.094Z",
+  "updatedAt": "2026-12-27T10:44:31.294Z",
   "source": "Yahoo Finance، والبنك المركزي الألماني ووزارة المالية اليابانية لعائد سنداتهما",
   "quotes": [
     {
@@ -12,12 +12,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 9790.05,
+      "price": 9780.14,
       "prev": 9829.78,
-      "time": "2026-12-27T09:34:36.000Z",
+      "time": "2026-12-27T10:29:25.000Z",
       "currency": "SAR",
-      "change": -39.73,
-      "pct": -0.4042,
+      "change": -49.64,
+      "pct": -0.505,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -179,7 +179,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 9790.05
+          "c": 9780.14
         }
       ]
     },
@@ -193,12 +193,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 50960.1,
+      "price": 50985.8,
       "prev": 50760.8,
-      "time": "2026-12-27T09:34:24.000Z",
+      "time": "2026-12-27T10:29:19.000Z",
       "currency": "EGP",
-      "change": 199.3,
-      "pct": 0.3926,
+      "change": 225,
+      "pct": 0.4433,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -468,7 +468,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 50960.1
+          "c": 50985.8
         }
       ]
     },
@@ -852,12 +852,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 10477.86,
+      "price": 10479.13,
       "prev": 10492.84,
-      "time": "2026-12-27T09:34:32.000Z",
+      "time": "2026-12-27T10:15:00.000Z",
       "currency": "QAR",
-      "change": -14.98,
-      "pct": -0.1428,
+      "change": -13.71,
+      "pct": -0.1307,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -1223,7 +1223,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 10477.86
+          "c": 10479.13
         }
       ]
     },
@@ -1237,12 +1237,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 8995.85,
+      "price": 8988.51,
       "prev": 9002.7,
-      "time": "2026-12-27T09:34:34.000Z",
+      "time": "2026-12-27T10:15:00.000Z",
       "currency": "KWF",
-      "change": -6.85,
-      "pct": -0.0761,
+      "change": -14.19,
+      "pct": -0.1576,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -1604,7 +1604,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 8995.85
+          "c": 8988.51
         }
       ]
     },
@@ -7843,11 +7843,11 @@
       "decimals": 2,
       "changeMode": "pct",
       "price": 87.94,
-      "prev": 88.45,
+      "prev": 90.6500015258789,
       "time": "2026-12-24T18:43:37.000Z",
       "currency": "USD",
-      "change": -0.51,
-      "pct": -0.5766,
+      "change": -2.710002,
+      "pct": -2.9895,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -14301,12 +14301,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 49725.4,
+      "price": 49752.1,
       "prev": 49297.64453125,
-      "time": "2026-12-27T09:49:37.000Z",
+      "time": "2026-12-27T10:44:25.000Z",
       "currency": "USD",
-      "change": 427.755469,
-      "pct": 0.8677,
+      "change": 454.455469,
+      "pct": 0.9219,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -14836,7 +14836,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 49725.4
+          "c": 49752.1
         }
       ]
     },
@@ -14850,12 +14850,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 1594.65,
+      "price": 1591.18,
       "prev": 1578.08056640625,
-      "time": "2026-12-27T09:49:27.000Z",
+      "time": "2026-12-27T10:44:23.000Z",
       "currency": "USD",
-      "change": 16.569434,
-      "pct": 1.05,
+      "change": 13.099434,
+      "pct": 0.8301,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -15369,7 +15369,7 @@
         },
         {
           "d": "2026-12-27",
-          "c": 1594.65
+          "c": 1591.18
         }
       ]
     }
