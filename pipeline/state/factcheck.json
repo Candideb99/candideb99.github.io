@@ -9898,34 +9898,8 @@
       },
       "confirmed": [
         {
-          "id": 16,
-          "field": "body",
-          "sentence": "قال خالد بن كلبان، رئيس مجلس إدارة الشركة، إن طلبات الاكتتاب بلغت نحو أربعة أضعاف الأسهم المعروضة.",
-          "claim": "Chairman Khalid bin Kalban said subscription orders reached about four times the shares offered.",
-          "verdict": "contradicted",
-          "status": "confirmed",
-          "source": 2,
-          "sourceName": "Gulf News",
-          "sourceDate": "2026-11-11",
-          "quote": "DIP's offering attracted orders worth approximately four times the shares available.",
-          "correction": "The roughly fourfold demand is Gulf News's own reporting; bin Kalban is not quoted as saying it.",
-          "class": "attribution"
-        }
-      ],
-      "listed": [],
-      "notFound": [],
-      "weak": [
-        {
-          "sentence": "سعّرت «دبي للاستثمار» حصتها البالغة 20% دون الحد الأعلى للنطاق رغم طلب بلغ نحو أربعة أضعاف المعروض، فتخلّت عن جزء من العائد ذهب إلى المكتتبين مع صعود السهم نحو 6% في يومه الأول.",
-          "quote": "Despite demand exceeding the shares available, DIP Holding priced its offering at Dh1.12 per share, near the midpoint of the marketed range rather than at the upper end."
-        },
-        {
-          "sentence": "صعد السهم في التعاملات المبكرة إلى 1.19 درهم، من سعر طرح بلغ 1.12 درهم، وعند الساعة 11:18 صباحاً كان يتداول عند 1.185 درهم، مرتفعاً 5.8%.",
-          "quote": "The company’s stock was trading 5.8 per cent higher at at Dh1.185 at 11.18am."
-        },
-        {
-          "sentence": "ومع ذلك جاء سعر 1.12 درهم دون الحد الأعلى للنطاق، ليمنح الشركة قيمة سوقية ضمنية تبلغ 9.7 مليار درهم (2.64 مليار دولار).",
-          "quote": "At the final offer price, DIP Holding’s implied market capitalization reached AED9.7 billion ($2.64 billion)."
+          "class": "attribution",
+          "field": "body"
         }
       ],
       "outcome": "corrected",
@@ -9962,20 +9936,6 @@
         "unchecked": 0
       },
       "confirmed": [],
-      "listed": [],
-      "notFound": [
-        "وإذا أُعيد فتح هرمز، فقد تستعيد هذه الموانئ جزءاً من أحجامها المفقودة، لكن الإيرادات التي جاءت من الالتفاف على المضيق قد تنحسر معه."
-      ],
-      "weak": [
-        {
-          "sentence": "صعد صافي الربح العائد لمالكي الشركة في الأشهر الثلاثة المنتهية في سبتمبر 73% إلى 767 مليون درهم (209 ملايين دولار)، بربحية للسهم بلغت 0.16 درهم، بحسب بيان أرسلته المجموعة الأربعاء إلى سوق أبوظبي للأوراق المالية.",
-          "quote": "Net profit attributable to the owners of the company for three-month period to the end of September rose to Dh767 million ($209 million), the Abu Dhabi-based global ports and free zones operator said on Wednesday in a statement to the Abu Dhabi Securities Exchange, where its shares trade."
-        },
-        {
-          "sentence": "ارتفعت إيرادات قطاع الموانئ 12% على أساس سنوي إلى 798 مليون درهم، أي 10% من الإجمالي، وبلغت أرباحه قبل الفوائد والضرائب والإهلاك والاستهلاك 388 مليون درهم.",
-          "quote": "Ports cluster third-quarter revenue, which accounted for 10 per cent of the total, rose 12 per cent year-on-year to Dh798 million."
-        }
-      ],
       "outcome": "clean"
     },
     "egypt-red-sea-land-debt-reduction-sukuk-4defe6": {
@@ -14359,6 +14319,42 @@
           "quote": "ومن بين هؤلاء بنك \"بيل هنت\" الاستثماري البريطاني، الذي لا يتوقع ارتفاع أسعار الذهب إلى أكثر من 4 آلاف دولار للأوقية في الربع الرابع من العام المقبل."
         }
       ],
+      "outcome": "clean"
+    },
+    "ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5": {
+      "at": "2026-12-27T00:09:35.060Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-26T16:55:13.349Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "fromCopy": 2,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 38,
+        "checked": 38,
+        "supported": 34,
+        "weak": 0,
+        "noEvidence": 2,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "الإصدار يحل محل سندات هجينة صدرت في 2016 وسددتها المجموعة في ديسمبر، ويرفع ما جمعته من السوق المحلية خلال 2026 إلى 10 مليارات درهم",
+        "والسندات الدائمة أوراق دين لا تحمل تاريخ استحقاق نهائياً، أما الثانوية فيأتي سداد حامليها بعد الدائنين الأعلى مرتبة.",
+        "وتُسمى سندات هجينة لأنها تجمع سمات من الدين وأخرى من رأس المال.",
+        "الشريحة: A · المبلغ المخصص: 2.932 مليار درهم · الحصة من الإصدار: 58.6% · الفائدة في الفترة الأولى: 3.12% · مراجعة الفائدة: كل سنة"
+      ],
+      "weak": [],
       "outcome": "clean"
     }
   }

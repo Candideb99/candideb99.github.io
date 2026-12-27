@@ -1,0 +1,59 @@
+{
+  "mode": "recheck",
+  "startedAt": "2026-12-27T00:09:34.250Z",
+  "durationSec": 57,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5",
+      "title": "«المكتب الشريف للفوسفاط» المغربي يجمع 5 مليارات درهم من سندات دائمة",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 38,
+        "checked": 38,
+        "supported": 34,
+        "weak": 0,
+        "noEvidence": 2,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 9920,
+    "completionTokens": 8612,
+    "cacheReadTokens": 0,
+    "costUsd": 0.2119,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 9920,
+        "read": 0,
+        "out": 8612,
+        "usd": 0.2119
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[00:09:35] second look: 1 to read now (1 published pieces not yet read; 363 read clean before publication and left out of the audit sample)",
+    "[00:09:35] ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5:   source https://www.hespress.com/%d9%85%d8%a4%d8%b3%d8%b3%d8%a7%d8%aa%d9%8a%d9%88%d9%86-: http-403; read from the copy saved at publication (fetched 2026-12-26T16:47:43.317Z)",
+    "[00:09:36] ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5:   source https://www.financialafrik.com/2026/12/25/maroc-ocp-emission-obligataire-hybride: subscribers-only; read from the copy saved at publication (fetched then)",
+    "[00:10:31] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=845 in=9920 read=0 out=8612 attempt=1 ms=54367",
+    "[00:10:31] ocp-raises-5-billion-dirhams-perpetual-bonds-ccfab5: 38 of 38 sentences checked · 34 supported · 4 without a source · 0 confirmed error(s)"
+  ]
+}
