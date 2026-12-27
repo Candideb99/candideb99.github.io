@@ -333,14 +333,17 @@ const plain = chart.series.length === 1 && chart.type !== "line" && (horizontal 
   .chart__guide { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; visibility: hidden; pointer-events: none; }
   .chart__guide.is-on { visibility: visible; }
   .chart__hit { cursor: crosshair; }
-  /* The note: the category, then each series' value, on paper with an ink rule, where the pointer is. */
-  .chart__tip { position: absolute; z-index: 2; top: 0; left: 0; max-width: min(16rem, 80%); padding: 0.45rem 0.65rem; background: var(--paper); border: 1px solid var(--ink); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); pointer-events: none; }
+  /* The note: the category, then each series' value, on paper with an ink rule, where the pointer is. It is as wide as
+     its words, to the chart's own width; past that a series' name wraps and its value stays whole. Held to 16rem over
+     lines that could not wrap, its words ran out through the border (the owner, 2026-12-27). */
+  .chart__tip { position: absolute; z-index: 2; top: 0; left: 0; width: max-content; max-width: min(22rem, 100%); padding: 0.45rem 0.65rem; background: var(--paper); border: 1px solid var(--ink); font-size: var(--fs-sm); line-height: 1.5; color: var(--ink); pointer-events: none; }
   .chart__tip[hidden] { display: none; }
   .chart__tip :global(.chart__tip-cat) { display: block; font-weight: 700; }
-  .chart__tip :global(.chart__tip-row) { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .chart__tip :global(.chart__tip-row) { display: grid; grid-template-columns: auto minmax(min-content, 1fr) auto; column-gap: 0.4rem; }
   .chart__tip :global(.chart__tip-row.is-dim) { opacity: 0.45; }
-  .chart__tip :global(.chart__tip-row i) { flex: none; width: 0.6rem; height: 0.6rem; }
-  .chart__tip :global(.chart__tip-row b) { margin-inline-start: auto; padding-inline-start: 0.75rem; font-variant-numeric: tabular-nums; }
+  /* The colour stands beside the name's first line, however many it has. */
+  .chart__tip :global(.chart__tip-row i) { width: 0.6rem; height: 0.6rem; margin-top: calc((1.5em - 0.6rem) / 2); }
+  .chart__tip :global(.chart__tip-row b) { grid-column: 3; padding-inline-start: 0.75rem; font-variant-numeric: tabular-nums; text-align: end; }
   @media (prefers-reduced-motion: reduce) { .chart__mark, .chart__series, .hbars__slot, .chart__key { transition: none; } }
 
   /* Horizontal bars: the name whole above its bar, the bar from its start (or from zero when values fall below it),
