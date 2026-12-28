@@ -1,0 +1,49 @@
+{
+  "at": "2026-12-28T08:54:10.068Z",
+  "checker": "91146bc6a2",
+  "live": 82,
+  "liveHash": "5a28bcd77c",
+  "kept": 0,
+  "decision": "keep",
+  "reason": "unproven so far: better in 0 pairs, worse in 0, tied in 7 (evidence ×1.0 of 20; harm ×1.0 of 10)",
+  "vsKept": {
+    "n": 7,
+    "better": 0,
+    "worse": 0,
+    "tied": 7,
+    "down": 3,
+    "up": 1,
+    "e": 1,
+    "harm": 1,
+    "saysLess": 1.2999999999999934
+  },
+  "own": {
+    "n": 7,
+    "better": 0,
+    "worse": 0,
+    "tied": 7,
+    "down": 3,
+    "up": 1,
+    "e": 1,
+    "harm": 1,
+    "saysLess": 1.2999999999999934
+  },
+  "vsNone": {
+    "n": 7,
+    "better": 0,
+    "worse": 0,
+    "tied": 7,
+    "down": 3,
+    "up": 1,
+    "e": 1,
+    "harm": 1,
+    "saysLess": 1.2999999999999934
+  },
+  "canary": {
+    "seeded": 3,
+    "found": 3,
+    "falseFlags": 0,
+    "alarm": false
+  },
+  "calls": 1
+}

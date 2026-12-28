@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:41:19.045Z",
+  "updatedAt": "2026-12-28T08:54:13.647Z",
   "source": "Yahoo Finance، والبنك المركزي الألماني ووزارة المالية اليابانية لعائد سنداتهما",
   "quotes": [
     {
@@ -12,12 +12,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 9741.15,
+      "price": 9743.98,
       "prev": 9765,
-      "time": "2026-12-28T08:26:15.000Z",
+      "time": "2026-12-28T08:39:09.000Z",
       "currency": "SAR",
-      "change": -23.85,
-      "pct": -0.2442,
+      "change": -21.02,
+      "pct": -0.2153,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -183,7 +183,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 9741.15
+          "c": 9743.98
         }
       ]
     },
@@ -197,12 +197,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 50591.6,
+      "price": 50649,
       "prev": 50716.6,
-      "time": "2026-12-28T08:26:10.000Z",
+      "time": "2026-12-28T08:39:09.000Z",
       "currency": "EGP",
-      "change": -125,
-      "pct": -0.2465,
+      "change": -67.6,
+      "pct": -0.1333,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -476,7 +476,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 50591.6
+          "c": 50649
         }
       ]
     },
@@ -490,12 +490,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 6898.77,
+      "price": 6903.66,
       "prev": 6841.36,
-      "time": "2026-12-28T08:26:11.000Z",
+      "time": "2026-12-28T08:39:06.000Z",
       "currency": "AED",
-      "change": 57.41,
-      "pct": 0.8392,
+      "change": 62.3,
+      "pct": 0.9106,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -793,7 +793,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 6898.77
+          "c": 6903.66
         }
       ]
     },
@@ -807,12 +807,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 10137.3,
+      "price": 10143.23,
       "prev": 10113.1,
-      "time": "2026-12-28T08:26:15.000Z",
+      "time": "2026-12-28T08:38:30.000Z",
       "currency": "AED",
-      "change": 24.2,
-      "pct": 0.2393,
+      "change": 30.13,
+      "pct": 0.2979,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -854,7 +854,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 10137.3
+          "c": 10143.23
         }
       ]
     },
@@ -868,12 +868,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 10524.09,
+      "price": 10523.86,
       "prev": 10479.13,
-      "time": "2026-12-28T08:26:14.000Z",
+      "time": "2026-12-28T08:38:59.000Z",
       "currency": "QAR",
-      "change": 44.96,
-      "pct": 0.429,
+      "change": 44.73,
+      "pct": 0.4268,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -1243,7 +1243,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 10524.09
+          "c": 10523.86
         }
       ]
     },
@@ -1257,12 +1257,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 8983.91,
+      "price": 8978.57,
       "prev": 8988.51,
-      "time": "2026-12-28T08:26:09.000Z",
+      "time": "2026-12-28T08:38:39.000Z",
       "currency": "KWF",
-      "change": -4.6,
-      "pct": -0.0512,
+      "change": -9.94,
+      "pct": -0.1106,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -1628,7 +1628,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 8983.91
+          "c": 8978.57
         }
       ]
     },
@@ -2785,12 +2785,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 6256.3,
+      "price": 6258.66,
       "prev": 6257.19,
-      "time": "2026-12-28T08:26:15.000Z",
+      "time": "2026-12-28T08:39:00.000Z",
       "currency": "EUR",
-      "change": -0.89,
-      "pct": -0.0142,
+      "change": 1.47,
+      "pct": 0.0235,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -3168,7 +3168,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 6256.3
+          "c": 6258.66
         }
       ]
     },
@@ -4325,12 +4325,12 @@
       "unit": null,
       "decimals": 4,
       "changeMode": "pct",
-      "price": 1.0685,
+      "price": 1.0677,
       "prev": 1.0704345703125,
-      "time": "2026-12-28T08:40:44.000Z",
+      "time": "2026-12-28T08:53:44.000Z",
       "currency": "USD",
-      "change": -0.001935,
-      "pct": -0.1807,
+      "change": -0.002735,
+      "pct": -0.2555,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -4712,7 +4712,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 1.0685
+          "c": 1.0677
         }
       ]
     },
@@ -4726,12 +4726,12 @@
       "unit": null,
       "decimals": 4,
       "changeMode": "pct",
-      "price": 1.2765,
+      "price": 1.2759,
       "prev": 1.2796396017074585,
-      "time": "2026-12-28T08:40:44.000Z",
+      "time": "2026-12-28T08:53:44.000Z",
       "currency": "USD",
-      "change": -0.00314,
-      "pct": -0.2454,
+      "change": -0.00374,
+      "pct": -0.2922,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -5113,7 +5113,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 1.2765
+          "c": 1.2759
         }
       ]
     },
@@ -5127,12 +5127,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 162.83,
+      "price": 162.846,
       "prev": 161.8000030517578,
-      "time": "2026-12-28T08:41:16.000Z",
+      "time": "2026-12-28T08:54:10.000Z",
       "currency": "JPY",
-      "change": 1.029997,
-      "pct": 0.6366,
+      "change": 1.045997,
+      "pct": 0.6465,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -5514,7 +5514,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 162.83
+          "c": 162.846
         }
       ]
     },
@@ -5528,12 +5528,12 @@
       "unit": null,
       "decimals": 4,
       "changeMode": "pct",
-      "price": 0.8651,
+      "price": 0.8657,
       "prev": 0.8611000180244446,
-      "time": "2026-12-28T08:41:15.000Z",
+      "time": "2026-12-28T08:54:10.000Z",
       "currency": "CHF",
-      "change": 0.004,
-      "pct": 0.4645,
+      "change": 0.0046,
+      "pct": 0.5342,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -5915,7 +5915,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 0.8651
+          "c": 0.8657
         }
       ]
     },
@@ -5929,12 +5929,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 53.92,
+      "price": 53.89,
       "prev": 53.83000183105469,
-      "time": "2026-12-28T08:41:11.000Z",
+      "time": "2026-12-28T08:54:10.000Z",
       "currency": "EGP",
-      "change": 0.089998,
-      "pct": 0.1672,
+      "change": 0.059998,
+      "pct": 0.1115,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -6312,7 +6312,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 53.92
+          "c": 53.89
         }
       ]
     },
@@ -6326,12 +6326,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 51.6443,
+      "price": 51.6494,
       "prev": 51.609798431396484,
-      "time": "2026-12-28T08:41:16.000Z",
+      "time": "2026-12-28T08:54:09.000Z",
       "currency": "TRY",
-      "change": 0.034502,
-      "pct": 0.0669,
+      "change": 0.039602,
+      "pct": 0.0767,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -6713,7 +6713,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 51.6443
+          "c": 51.6494
         }
       ]
     },
@@ -6727,12 +6727,12 @@
       "unit": null,
       "decimals": 4,
       "changeMode": "pct",
-      "price": 6.6829,
+      "price": 6.682,
       "prev": 6.671299934387207,
-      "time": "2026-12-28T08:41:03.000Z",
+      "time": "2026-12-28T08:53:48.000Z",
       "currency": "CNY",
-      "change": 0.0116,
-      "pct": 0.1739,
+      "change": 0.0107,
+      "pct": 0.1604,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -7114,7 +7114,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 6.6829
+          "c": 6.682
         }
       ]
     },
@@ -7128,12 +7128,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 93.4525,
+      "price": 93.4375,
       "prev": 92.93000030517578,
-      "time": "2026-12-28T08:41:12.000Z",
+      "time": "2026-12-28T08:54:08.000Z",
       "currency": "INR",
-      "change": 0.5225,
-      "pct": 0.5623,
+      "change": 0.5075,
+      "pct": 0.5461,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -7511,7 +7511,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 93.4525
+          "c": 93.4375
         }
       ]
     },
@@ -7525,12 +7525,12 @@
       "unit": null,
       "decimals": 2,
       "changeMode": "pct",
-      "price": 106.411,
+      "price": 106.4,
       "prev": 106.064,
-      "time": "2026-12-28T08:31:16.000Z",
+      "time": "2026-12-28T08:44:10.000Z",
       "currency": "USD",
-      "change": 0.347,
-      "pct": 0.3272,
+      "change": 0.336,
+      "pct": 0.3168,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -7900,7 +7900,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 106.411
+          "c": 106.4
         }
       ]
     },
@@ -7914,12 +7914,12 @@
       "unit": "دولار/برميل",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 88.22,
+      "price": 88.38,
       "prev": 88.22000122070312,
-      "time": "2026-12-28T08:31:13.000Z",
+      "time": "2026-12-28T08:44:04.000Z",
       "currency": "USD",
-      "change": -0.000001,
-      "pct": 0,
+      "change": 0.159999,
+      "pct": 0.1814,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -8290,7 +8290,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 88.22,
+          "c": 88.38,
           "b": 88.22
         }
       ]
@@ -8305,12 +8305,12 @@
       "unit": "دولار/برميل",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 80.95,
+      "price": 81.07,
       "prev": 80.93000030517578,
-      "time": "2026-12-28T08:31:14.000Z",
+      "time": "2026-12-28T08:44:07.000Z",
       "currency": "USD",
-      "change": 0.02,
-      "pct": 0.0247,
+      "change": 0.14,
+      "pct": 0.173,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -8681,7 +8681,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 80.95
+          "c": 81.07
         }
       ]
     },
@@ -8695,12 +8695,12 @@
       "unit": "دولار/مليون وحدة حرارية",
       "decimals": 3,
       "changeMode": "pct",
-      "price": 2.903,
+      "price": 2.914,
       "prev": 3.125,
-      "time": "2026-12-28T08:30:57.000Z",
+      "time": "2026-12-28T08:44:08.000Z",
       "currency": "USD",
-      "change": -0.222,
-      "pct": -7.104,
+      "change": -0.211,
+      "pct": -6.752,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -9071,7 +9071,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 2.903,
+          "c": 2.914,
           "b": 3.125
         }
       ]
@@ -9086,12 +9086,12 @@
       "unit": "دولار/أونصة",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 3611.6,
+      "price": 3616.8,
       "prev": 3646.699951171875,
-      "time": "2026-12-28T08:31:16.000Z",
+      "time": "2026-12-28T08:44:09.000Z",
       "currency": "USD",
-      "change": -35.099951,
-      "pct": -0.9625,
+      "change": -29.899951,
+      "pct": -0.8199,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -9462,7 +9462,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 3611.6
+          "c": 3616.8
         }
       ]
     },
@@ -9476,12 +9476,12 @@
       "unit": "دولار/أونصة",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 41.895,
+      "price": 42.025,
       "prev": 42.75299835205078,
-      "time": "2026-12-28T08:31:10.000Z",
+      "time": "2026-12-28T08:44:07.000Z",
       "currency": "USD",
-      "change": -0.857998,
-      "pct": -2.0069,
+      "change": -0.727998,
+      "pct": -1.7028,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -9852,7 +9852,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 41.895,
+          "c": 42.025,
           "b": 42.753
         }
       ]
@@ -9867,12 +9867,12 @@
       "unit": "دولار/رطل",
       "decimals": 3,
       "changeMode": "pct",
-      "price": 5.475,
+      "price": 5.484,
       "prev": 5.513500213623047,
-      "time": "2026-12-28T08:31:05.000Z",
+      "time": "2026-12-28T08:44:06.000Z",
       "currency": "USD",
-      "change": -0.0385,
-      "pct": -0.6983,
+      "change": -0.0295,
+      "pct": -0.5351,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -10243,7 +10243,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 5.475,
+          "c": 5.484,
           "b": 5.5135
         }
       ]
@@ -10258,12 +10258,12 @@
       "unit": "سنت/بوشل",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 542.25,
+      "price": 543.5,
       "prev": 550.25,
-      "time": "2026-12-28T08:30:58.000Z",
+      "time": "2026-12-28T08:44:11.000Z",
       "currency": "USX",
-      "change": -8,
-      "pct": -1.4539,
+      "change": -6.75,
+      "pct": -1.2267,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -10634,7 +10634,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 542.25
+          "c": 543.5
         }
       ]
     },
@@ -10655,7 +10655,7 @@
       "change": -2.685997,
       "pct": -4.0387,
       "source": "yahoo",
-      "stale": false,
+      "stale": true,
       "history": [
         {
           "d": "2026-08-24",
@@ -11393,12 +11393,12 @@
       "unit": "سنت/بوشل",
       "decimals": 2,
       "changeMode": "pct",
-      "price": 440,
+      "price": 441,
       "prev": 445.75,
-      "time": "2026-12-28T08:31:03.000Z",
+      "time": "2026-12-28T08:44:11.000Z",
       "currency": "USX",
-      "change": -5.75,
-      "pct": -1.29,
+      "change": -4.75,
+      "pct": -1.0656,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -11753,7 +11753,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 440
+          "c": 441
         }
       ]
     },
@@ -14409,12 +14409,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 48029.4,
+      "price": 48175.63,
       "prev": 49236.98828125,
-      "time": "2026-12-28T08:41:12.000Z",
+      "time": "2026-12-28T08:54:10.000Z",
       "currency": "USD",
-      "change": -1207.588281,
-      "pct": -2.4526,
+      "change": -1061.358281,
+      "pct": -2.1556,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -14948,7 +14948,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 48029.4
+          "c": 48175.63
         }
       ]
     },
@@ -14962,12 +14962,12 @@
       "unit": "دولار",
       "decimals": 0,
       "changeMode": "pct",
-      "price": 1531.24,
+      "price": 1531.74,
       "prev": 1577.5526123046875,
-      "time": "2026-12-28T08:41:12.000Z",
+      "time": "2026-12-28T08:54:06.000Z",
       "currency": "USD",
-      "change": -46.312612,
-      "pct": -2.9357,
+      "change": -45.812612,
+      "pct": -2.904,
       "source": "yahoo",
       "stale": false,
       "history": [
@@ -15485,7 +15485,7 @@
         },
         {
           "d": "2026-12-28",
-          "c": 1531.24
+          "c": 1531.74
         }
       ]
     }
