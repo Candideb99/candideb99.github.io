@@ -1,69 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "egypt-offers-mining-incentives-equity-partnerships-42b042": {
-      "at": "2026-09-29T18:27:23.704Z",
-      "title": "مصر تعرض حوافز وشراكات مباشرة لتسريع إنتاج مشروعات التعدين",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v24",
-      "ok": true,
-      "repairs": 1,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 23,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 1,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [
-            {
-              "id": 14,
-              "field": "body",
-              "class": "cause",
-              "verdict": "contradicted",
-              "status": "confirmed",
-              "sentence": "وأضاف أن الأولوية الآن هي تحويل مخرجات المنتدى إلى مشروعات فعلية، تنفيذاً لتوجيهات الرئيس.",
-              "quote": "وأكد أن الأولوية الحالية للحكومة تتمثل في تحويل مخرجات المنتدى إلى مشروعات حقيقية على أرض الواقع، مشيرًا إلى أنه تنفيذًا لتوجيهات فخامة السيد الرئيس، تسعى الحكومة إلى اختصار الفترات الزمنية اللازمة لتنفيذ المشروعات، والعمل مع الشركاء وأصحاب المصلحة للوصول إلى مرحلة الإنتاج في أقصر وقت ممكن.",
-              "source": "Alborsa News",
-              "sourceN": 3,
-              "correction": "The source ties the presidential directives to the government's effort to shorten project execution timelines, not to the priority of turning forum outcomes into projects."
-            }
-          ],
-          "noted": [],
-          "repaired": {
-            "attempt": 1,
-            "sentencesChanged": 2
-          }
-        },
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "us-offers-40-million-barrels-spr-595d78": {
       "at": "2026-09-29T22:35:09.604Z",
       "title": "واشنطن تعرض 40 مليون برميل من احتياطيها النفطي لكبح أسعار الوقود",
@@ -22685,6 +22622,38 @@
           },
           "found": [],
           "noted": []
+        }
+      ]
+    },
+    "us-remittance-ban-somalia-gdp-loss-442ceb": {
+      "at": "2026-12-28T14:59:21.878Z",
+      "title": "حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 27,
+            "weak": 5,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 3,
+            "impossible": 0
+          }
         }
       ]
     }
