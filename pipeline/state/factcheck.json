@@ -14431,6 +14431,40 @@
       ],
       "weak": [],
       "outcome": "clean"
+    },
+    "asian-refiners-seek-protections-2027-oil-contracts-69dd3a": {
+      "at": "2026-12-28T12:30:09.258Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2026-12-28T10:10:48.865Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 20,
+        "checked": 20,
+        "supported": 18,
+        "weak": 0,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "كل بند يعفي المصفاة من الغرامة عند تعثر النقل يحمّل المنتج جزءاً من خطر هرمز، لأن الكميات المتعاقد عليها قد تبقى لديه بلا مشترٍ ملزم بتسلمها.",
+        "أما التحميل خارج المضيق فيحفظ التزام المشتري بالكميات، لكنه قد يضع على البائع كلفة إخراج الخام من الخليج ومخاطره."
+      ],
+      "weak": [],
+      "outcome": "clean"
     }
   }
 }

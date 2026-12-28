@@ -1,97 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "saudi-east-west-pipeline-flows-resume-411ecd": {
-      "at": "2026-09-29T18:17:14.945Z",
-      "title": "السعودية تعيد التدفقات عبر خط شرق-غرب إلى 3.5 مليون برميل يومياً",
-      "writer": "claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 1,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 20,
-            "weak": 1,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 1,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [
-            {
-              "id": 15,
-              "field": "body",
-              "class": "other",
-              "verdict": "contradicted",
-              "status": "confirmed",
-              "sentence": "وأضافت أن 40 ناقلة تنتظر قرب موانئ النفط المطلة على البحر الأحمر.",
-              "quote": "The company reported 40 tankers in the vicinity of Red Sea oil ports.",
-              "source": "AGBI (Arabian Gulf Business Insight)",
-              "sourceN": 2,
-              "correction": "TankerTrackers reported only that 40 tankers were in the vicinity of the Red Sea oil ports; it did not say they were waiting."
-            }
-          ],
-          "noted": [],
-          "repaired": {
-            "attempt": 1,
-            "sentencesChanged": 1
-          }
-        },
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 21,
-            "weak": 1,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "us-consumer-confidence-lowest-since-2014-c8f654": {
-      "at": "2026-09-29T18:20:47.839Z",
-      "title": "ثقة المستهلكين الأمريكيين تهبط إلى 81.9 نقطة، الأدنى منذ 2014",
-      "writer": "claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 16,
-            "weak": 0,
-            "noEvidence": 7,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "egypt-offers-mining-incentives-equity-partnerships-42b042": {
       "at": "2026-09-29T18:27:23.704Z",
       "title": "مصر تعرض حوافز وشراكات مباشرة لتسريع إنتاج مشروعات التعدين",
@@ -22720,6 +22629,62 @@
               }
             ]
           }
+        }
+      ]
+    },
+    "egypt-parliament-customs-law-mandatory-pre-clearance-bcebbf": {
+      "at": "2026-12-28T12:39:25.789Z",
+      "title": "مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 1,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "egypt-manufacturing-extractive-output-falls-october-2026-f2b951": {
+      "at": "2026-12-28T12:48:45.360Z",
+      "title": "إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 28,
+            "checked": 28,
+            "supported": 25,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }
