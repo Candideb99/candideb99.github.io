@@ -286,5 +286,20 @@ async function check(name, got, want) {
   await check("with no story, no address forwards to a tag's page", Object.values(tagRedirects([])).filter((x) => x.startsWith("/tags/")), []);
 }
 
+// ---------------------------------------------------------------- a page's blocks, read as the page shows them
+{
+  const { readArticleHtml } = await import("../pipeline/lib/extract.mjs");
+  const { quoteFound } = await import("../pipeline/lib/factcheck.mjs");
+  const filler = "أبدت أرامكو السعودية استعداداً أكبر لتقديم مرونة في شروط التسليم، بما يتضمن صيغاً معتمدة للتحميل خارج مضيق هرمز، وفق مصادر مشاركة في المفاوضات التي تجري قبل نهاية العام.";
+  const read = (inner) => readArticleHtml(`<html lang="ar"><head><title>عقود النفط</title></head><body><article><h1>عقود النفط</h1>${inner}<p>${filler}</p><p>${filler}</p><p>${filler}</p></article></body></html>`, "https://example.com/a").text;
+  const quote = "لا تزال واشنطن وطهران بعيدتين عن اتفاق بشأن إنهاء الحرب، فيما تواصل الولايات المتحدة فرض الحصار";
+  // Two true sentences were cut from the Asian refiners' story: the subhead ran into the paragraph, «وطهرانلا تزال».
+  await check("a sentence under a subhead that touches it is found", quoteFound(quote, read(`<h2>تواصل التوترات بين واشنطن وطهران</h2><p>${quote}.</p>`)), true);
+  const table = read("<table><tr><th>البند</th><th>2026</th><th>2027</th></tr><tr><td>النمو</td><td>0.6</td><td>1.3</td></tr></table>");
+  await check("a table's figures stay apart", [/2026\s+2027/.test(table), /0\.6\s+1\.3/.test(table), /20262027|0\.61\.3/.test(table)], [true, true, false]);
+  await check("a word that a link or a bold letter divides stays one word", /واشنطن بعيدة/.test(read(`<p><b>وا</b>شن<a href="/x">طن</a> بعيدة عن الاتفاق. ${filler}</p>`)), true);
+  await check("a line break parts two words", /الأولى\nالثانية/.test(read(`<p>الجملة الأولى<br>الثانية. ${filler}</p>`)), true);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");
 process.exit(failed ? 1 : 0);

@@ -321,6 +321,40 @@ export function ownArticleOnly(document) {
   return removed;
 }
 
+const BLOCKS = new Set("address article aside blockquote br caption dd details div dl dt fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre section summary table tbody tfoot thead tr ul".split(" "));
+const CELLS = new Set(["td", "th"]);
+
+/**
+ * An element's text as the page shows it: where two blocks touch with nothing between them, a line break, and between two
+ * cells a space. `textContent` joins them, and the words with them (2026-12-28: Al Eqtisadiah's subhead and paragraph came
+ * as «واشنطن وطهرانلا تزال واشنطن…», so the check could not find a sentence it had quoted rightly, and two true sentences
+ * were cut from a story; 27 of 70 outlets read that day had joined words, a Bundesbank table its years as one number).
+ * Text that already has a space there is left as it was.
+ */
+export function blockText(root) {
+  let out = "";
+  let gap = "";
+  const walk = (node) => {
+    for (const child of node.childNodes ?? []) {
+      if (child.nodeType === 3) {
+        const text = String(child.nodeValue ?? child.textContent ?? "");
+        if (!text) continue;
+        if (gap && out && !/\s$/.test(out) && !/^\s/.test(text)) out += gap;
+        gap = "";
+        out += text;
+      } else if (child.nodeType === 1) {
+        const name = String(child.localName ?? child.nodeName ?? "").toLowerCase();
+        const edge = BLOCKS.has(name) ? "\n" : CELLS.has(name) ? " " : "";
+        if (edge && gap !== "\n") gap = edge;
+        walk(child);
+        if (edge && gap !== "\n") gap = edge;
+      }
+    }
+  };
+  walk(root);
+  return out;
+}
+
 /** Pure extraction, shared with offline evidence tests. No inferred publication date. */
 export function readArticleHtml(html, url, { maxChars = 9000, log = () => {} } = {}) {
     // Parsed once and stripped of any appended stories before the text, the photographs or the fallback read it.
@@ -348,11 +382,16 @@ export function readArticleHtml(html, url, { maxChars = 9000, log = () => {} } =
     let text = "";
     let title = "";
     try {
-      const article = new Readability(document ?? parseHTML(html).document, { charThreshold: 300 }).parse();
+      let shown = "";
+      const serializer = (el) => {
+        shown = blockText(el);
+        return el.innerHTML;
+      };
+      const article = new Readability(document ?? parseHTML(html).document, { charThreshold: 300, serializer }).parse();
       const published = article?.publishedTime || metaContent(html, "article:published_time") || metaContent(html, "datePublished");
       if (published && Number.isFinite(Date.parse(published))) result.publishedAt = new Date(published).toISOString();
       if (article?.textContent) {
-        text = article.textContent.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+        text = (shown || article.textContent).replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
         title = article.title ?? "";
         const body = parseHTML(`<html><body>${article.content}</body></html>`).document;
         for (const node of body.querySelectorAll("nav, aside, footer, header, script, style, [class*='related'], [class*='share']")) node.remove();
