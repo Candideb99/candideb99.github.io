@@ -1,62 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "us-offers-40-million-barrels-spr-595d78": {
-      "at": "2026-09-29T22:35:09.604Z",
-      "title": "واشنطن تعرض 40 مليون برميل من احتياطيها النفطي لكبح أسعار الوقود",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v25",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 22,
-            "weak": 1,
-            "noEvidence": 1,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "raytheon-amraam-multiyear-contract-pentagon-e2fa85": {
-      "at": "2026-09-29T22:38:34.825Z",
-      "title": "البنتاغون يمنح رايثيون عقداً يصل إلى 20.7 مليار دولار لصواريخ «أمرام»",
-      "writer": "claude-cli",
-      "lessons": "v25",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 23,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "iraq-stock-exchange-joins-adx-tabadul-7fd321": {
       "at": "2026-09-29T22:43:30.503Z",
       "title": "العراق يبدأ التداول عبر منصة «تبادُل» ثامنَ سوق مشارك",
@@ -22652,6 +22596,70 @@
           "noted": [],
           "totals": {
             "read": 3,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "uae-central-bank-cuts-2027-growth-forecast-95031e": {
+      "at": "2026-12-28T17:24:35.119Z",
+      "title": "المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 33,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 1,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "israel-reviews-gas-export-policy-data-centres-59819c": {
+      "at": "2026-12-28T17:33:11.073Z",
+      "title": "إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 26,
+            "checked": 26,
+            "supported": 23,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 3,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 5,
             "impossible": 0
           }
         }

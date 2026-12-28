@@ -1,88 +1,48 @@
 {
-  "mode": "analysis",
-  "run": 52319599446,
-  "startedAt": "2026-12-28T14:52:59.893Z",
-  "durationSec": 583,
-  "published": 1,
+  "mode": "news",
+  "run": 52345676951,
+  "startedAt": "2026-12-28T17:17:30.031Z",
+  "durationSec": 941,
+  "published": 2,
   "refreshed": 0,
   "report": [
     {
-      "headline": "حجم ما قد يفقده الاقتصاد الصومالي من حظر التحويلات الأمريكية",
-      "section": "analysis",
-      "outcome": "published",
-      "coldReader": [
-        {
-          "understood": "بعضه",
-          "retell": "ترامب قال إنه سيمنع إرسال المال من أمريكا إلى الصومال، ولو طُبّق المنع على نطاق واسع فقد يضيع ما بين سدس وخُمس ما يرسله المغتربون، أي ما يقارب 4 إلى 5% من ناتج البلد. الضربة ستقع على أسر قليلة تعيش من هذا المال، وحجمها يتوقف على نص الأمر الذي لم يصدر بعد وعلى استعداد البنوك لمواصلة التحويل.",
-          "stop": "ويُفهم من هذه الأرقام",
-          "lost": [
-            {
-              "quote": "وحتى لو اتسع الحظر، يبقى نحو أربعة أخماس ما يرسله الأفراد خارج الخسارة المقدّرة، غير أن الخُمس المهدد ثقيل على بلد تعادل هذه التحويلات قرابة ربع ناتجه المحلي.",
-              "why": "أرباع وأخماس متلاحقة قبل أن أعرف أي مبلغ، فاحتجت إلى إعادتها لأفهم أن المقصود أن أربعة أخماس المال لن تتأثر"
-            },
-            {
-              "quote": "ويُفهم من هذه الأرقام أن التقدير يفترض أن المقيمين في أمريكا زادوا ما يرسلونه بنسبة قريبة من زيادة غيرهم.",
-              "why": "لم أفهم من أول مرة من افترض ماذا، ولا كيف خرج هذا الافتراض من الأرقام التي قبلها"
-            },
-            {
-              "quote": "أما لو بقي المبلغ الأمريكي على حاله منذ 2013، فما كان ليعادل سوى 1.6% من الناتج، وفق حسابات الموقع غير الرسمية.",
-              "why": "نسبة جديدة تختلف كثيراً عن 3.8% و4.8%، فلم أعد أعرف أي رقم أصدّق"
-            },
-            {
-              "quote": "فاستثناء دعم الأسر يقلّصها، أما الصياغة الواسعة فتضيف إليها الجزء الأمريكي من تحويلات الشركات والمنظمات غير الحكومية، وقد بلغت هذه التحويلات من جميع الدول في 2025 نحو 2.45 مليار دولار للشركات و936 مليون دولار للمنظمات.",
-              "why": "ظننت أن التقدير الأول هو أصلاً تقدير الحظر الواسع، ثم ظهرت هنا مبالغ أخرى تضاف إليه، ولا يُذكر كم منها يأتي من أمريكا"
-            }
-          ],
-          "unknown": [
-            "جوعاً عند مستوى الأزمة أو أسوأ"
-          ],
-          "foreign": [
-            {
-              "quote": "يواجهون جوعاً عند مستوى الأزمة أو أسوأ",
-              "say": "يعانون جوعاً بلغ حد الأزمة أو تجاوزه"
-            },
-            {
-              "quote": "يبقى نحو أربعة أخماس ما يرسله الأفراد خارج الخسارة المقدّرة",
-              "say": "لن يمسّ الحظر نحو أربعة أخماس ما يرسله الأفراد"
-            },
-            {
-              "quote": "الرقم القديم يسند الحد الأدنى للتقدير",
-              "say": "رقم 2013 قريب من أدنى التقديرات"
-            }
-          ]
-        },
-        {
-          "understood": "كله",
-          "retell": "ترامب قال إنه سيمنع إرسال المال من أمريكا إلى الصومال، ولو طُبّق المنع على نطاق واسع فقد يضيع على البلد ما يصل إلى خُمس ما يرسله المغتربون، أي نحو 500 إلى 630 مليون دولار في السنة. الضرر يقع أولاً على الأسر التي تعيش على هذا المال، لكن الأمر لم يُوقَّع بعد، وقد تقل الخسارة إذا استُثني دعم الأسر أو وصل المال من بلدان أخرى.",
-          "stop": "ولأن الرقم الحديث غائب، تتباعد النتائج",
-          "lost": [
-            {
-              "quote": "أما الحد الأعلى فيُستنتج منه أن المال المرسل من أمريكا زاد منذ ذلك العام أسرع مما زاد المال المرسل من غيرها.",
-              "why": "لم يذكر كيف وصل إلى هذا الاستنتاج، فرجعت إلى نسبتي 16.5% و20% لأربط بينهما بنفسي"
-            },
-            {
-              "quote": "والمبالغ المسجلة لهذه الجهات في 2025 تأتي من جميع الدول، ولذلك لا يصح جمعها على التقدير.",
-              "why": "يتحدث عن مبالغ لم يذكرها في المقال، فلم أعرف ما الذي يحذرني من جمعه"
-            }
-          ],
-          "unknown": [],
-          "foreign": [
-            {
-              "quote": "فالتحويلات الأمريكية تعادل 1.6% من الناتج إذا بقيت عند مبلغ 2013، مقابل 4.8% عند الحد الأعلى للتقدير",
-              "say": "فلو ظل الصوماليون في أمريكا يرسلون ما كانوا يرسلونه في 2013 لما زادت تحويلاتهم على 1.6% من الناتج، أما بأعلى تقدير فتبلغ 4.8%"
-            },
-            {
-              "quote": "حتى بلغ جوعهم حد الأزمة أو تجاوزه",
-              "say": "وبلغ الجوع عندهم درجة الأزمة أو ما هو أشد منها"
-            }
-          ]
-        }
+      "headline": "المركزي الإماراتي يخفض توقعات نمو 2027 إلى 9.4% ويرفع تقديرات القطاع غير النفطي",
+      "section": "economy",
+      "importance": 8,
+      "sources": [
+        "https://asharqbusiness.com/economics/162041/%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%8A%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A-%D9%84%D8%AE%D9%81%D8%B6-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%85%D9%88-%D9%81%D9%8A-2027/",
+        "https://www.thenationalnews.com/business/economy/2026/12/28/uae-central-bank-cuts-2027-growth-forecast-to-94-but-lifts-non-oil-outlook/",
+        "https://www.snabusiness.com/article/1914244-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D9%86%D9%85%D9%88-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-9-4-2027",
+        "https://economymiddleeast.com/news/uae-central-bank-forecasts-9-4-percent-gdp-growth-in-2027-as-hydrocarbon-economy-set-to-expand-19-percent-non-oil-gdp-6-2-percent/"
       ],
-      "mendedAfterReview": 3,
-      "mendIssues": [
-        "البناء: 7 عبارات ترجيح («قد»، «ربما»، «يُرجَّح») في 595 كلمة، فالحجة قائمة على الظن لا على الأرقام؛ احذف كل جملة لا تقول إلا ما قد يحدث، وضع مكان الباقي رقماً أو واقعة من القصص تُظهره. لا تحوّل ترجيحاً إلى جزم، وإن قصر التحليل فهو أفضل.",
-        "جمل أوقفته: «أما الحد الأعلى فيُستنتج منه أن المال المرسل من أمريكا زاد منذ ذلك العام أسرع مما زاد المال المرسل من غيرها.» (لم يذكر كيف وصل إلى هذا الاستنتاج، فرجعت إلى نسبتي 16.5% و20% لأربط بينهما بنفسي)؛ «والمبالغ المسجلة لهذه الجهات في 2025 تأتي من جميع الدول، ولذلك لا يصح جمعها على التقدير.» (يتحدث عن مبالغ لم يذكرها في المقال، فلم أعرف ما الذي يحذرني من جمعه). أعد كتابة كل موضع منها كما تقوله لصديق، بما يزيل السبب، أو احذفه إن لم يحتجه الجواب.",
-        "عبارات لا يقولها عربي هكذا: «فالتحويلات الأمريكية تعادل 1.6% من الناتج إذا بقيت عند مبلغ 2013، مقابل 4.8% عند الحد الأعلى للتقدير» (كأن تقول: فلو ظل الصوماليون في أمريكا يرسلون ما كانوا يرسلونه في 2013 لما زادت تحويلاتهم على 1.6% من الناتج، أما بأعلى تقدير فتبلغ 4.8%)؛ «حتى بلغ جوعهم حد الأزمة أو تجاوزه» (كأن تقول: وبلغ الجوع عندهم درجة الأزمة أو ما هو أشد منها). اكتبها ومثيلاتها بلسان عربي؛ ما بين القوسين يدل على النبرة، والواقعة والرقم والتحفظ كما في المادة."
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والجهة والرقم الجديد وسبب الخفض، ويبيّن العنوان الفرعي أن تقدير نمو الناتج غير النفطي رُفع إلى 6.2%. وتوضح المقدمة أن 9.4% تعني تسارعاً من 1.3% في 2026، فلا يلتبس خفض التوقع بانكماش الاقتصاد.",
+              "repair": "تحسين اختياري: «بعد تقليص تقديرات النفط» عبارة مضغوطة، والأوضح «المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات نمو القطاع النفطي»."
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر سبب الخفض، وهو مراجعة نمو القطاع النفطي من 26.8% إلى 19%، والمقارنة بتوقعات صندوق النقد (7.3% في 2027 و0.2% في 2026)، والمسودة تحمل الاثنين. ولا تورد المصادر رد فعل من الأسواق أو من جهة مسماة. ويستند صندوق «لماذا يهمّ» إلى مقدمات مثبتة: خفض النمو الكلي رغم تحسن غير النفطي، وخط الأنابيب الجديد، وتحول الميزانية إلى عجز. ويستنتج منها عبئاً محتملاً على الإنفاق العام، مشروطاً بتأخر توسيع منافذ التصدير، وهو استنتاج متناسب ومقيّد.",
+              "repair": "إضافة اختيارية بعد فقرة التضخم: يواصل المصرف تشديد سياسته النقدية تماشياً مع الاحتياطي الفيدرالي في ظل ارتباط الدرهم بالدولار (المصدر 1). ويمكن أيضاً ذكر نمو الناتج الهيدروكربوني المتوقع في 2026 البالغ 2.6% بجانب نسبة 19% (المصدران 2 و3)."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "جديد العنوان هو خفض التوقعات بسبب النفط، ويتناوله المتن بعد المقدمة مباشرة في فقرتي الناتج الهيدروكربوني وإنتاج الخام، ثم ينتقل إلى غير النفطي فصندوق النقد فأثر الحرب فالإنفاق. وتُختتم القصة بخط الأنابيب المرتقب مطلع 2027، وهو خطوة مقبلة تتصل بتعافي النفط. ويضيف صندوق «لماذا يهمّ» صلة بين منافذ التصدير والمالية العامة لا يكررها المتن.",
+              "repair": "تحسين اختياري: «ويقارن المصرف تعافي 2027 بعام تأثر بتداعيات الحرب» صياغة غير دقيقة تماماً، والأقرب إلى المصدر 1 «ويأتي التعافي الذي يترقبه المصرف في 2027 بعد عام تأثر بتداعيات الحرب مع إيران واضطراب الملاحة في مضيق هرمز»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "الأرقام مطابقة للمصادر في فتراتها ووحداتها: 3.8 مليون برميل يومياً متوسط الربع الثالث بارتفاع فصلي 44%، وأربعة ملايين في أكتوبر بزيادة سنوية 19.3%، ونمو فعلي 0.4% في النصف الأول. والتوقعات مصوغة بوصفها توقعات منسوبة إلى المصرف أو الصندوق. وتجنبت المسودة اختلاف المصدرين 1 و2 في شهر التوقع السابق (سبتمبر أو أكتوبر) بعبارة «تقريره السابق»، واعتمدت أحدث تقديرات الصندوق. وقيم الرسم البياني الأربع صحيحة في قطاعاتها وتقاريرها.",
+              "repair": "تحسين اختياري: حذف «نحو» من «نحو 1.3%» في المقدمة وصندوق الأرقام، لأن المصادر تورد النسبة 1.3% من دون تقريب."
+            }
+          }
+        }
       ],
       "precheck": {
         "ok": true,
@@ -91,208 +51,369 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "place",
-        "s": 201,
-        "calls": 13,
+        "end": "writer",
+        "s": 188,
+        "calls": 14,
         "tiers": [
-          "plan 11s 1c",
-          "official nothing 0s",
-          "place got 182 new 72 fit 24 saw 18 39s 4c: file 29 unread 1 subject 9 quality 1 front 1 abroad 4 judge 1",
-          "writer got 32 new 18 fit 4 saw 4 33s 1c: used 6 subject 2 file 9 judge 1",
-          "subject got 228 new 106 fit 18 saw 12 54s 2c: file 28 subject 44 unread 2 used 15 front 2 abroad 4",
-          "people got 60 new 26 fit 17 saw 15 35s 3c: file 27 subject 2 used 4 quality 4 judge 3",
-          "compare got 72 new 34 fit 10 saw 6 29s 2c: unread 4 file 23 quality 2 subject 12 used 3 front 1 abroad 6"
+          "handout got 16 0s: rights 16",
+          "plan 16s 1c",
+          "place got 54 new 42 fit 7 saw 7 43s 7c: unread 1 used 5 subject 7 file 6 front 1 abroad 4 quality 2",
+          "sources nothing 12s 1c",
+          "writer got 9 new 5 fit 3 saw 3 49s 2c: file 3 unread 3 used 1 subject 1",
+          "subject got 143 new 74 fit 10 saw 10 37s 2c: unread 4 file 20 subject 24 used 20 rights 5 front 1 quality 2 abroad 6",
+          "people nothing 27s: unread 2",
+          "compare nothing 4s 1c"
         ]
       },
-      "slug": "us-remittance-ban-somalia-gdp-loss-442ceb",
-      "title": "حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال",
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "خفض توقعات نمو 2027 إلى 9.4% من 10.4% رغم رفع تقدير نمو الناتج غير النفطي إلى 6.2% من 4.9%",
+          "source": 2
+        },
+        {
+          "fact": "خفض تقديرات النمو جاء مدفوعاً بمراجعة توقعات القطاع النفطي",
+          "source": 1
+        },
+        {
+          "fact": "تستعد «أدنوك» لتشغيل خط أنابيب جديد مطلع 2027 لتعزيز التصدير بعيداً عن مضيق هرمز",
+          "source": 1
+        },
+        {
+          "fact": "تحولت الميزانية الحكومية المجمعة من فائض إلى عجز في النصف الأول من 2026 مع زيادة الإنفاق وانخفاض الإيرادات",
+          "source": 1
+        }
+      ],
+      "slug": "uae-central-bank-cuts-2027-growth-forecast-95031e",
+      "title": "المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط",
       "score": 10,
+      "image": "photo"
+    },
+    {
+      "headline": "إسرائيل تراجع سياسة تصدير الغاز والأنظار على صفقتها مع مصر",
+      "section": "energy",
+      "importance": 8,
+      "sources": [
+        "https://aawsat.com/node/5357769",
+        "https://asharqbusiness.com/power/162016/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%AC%D8%A7%D8%AA%D9%87%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D9%88%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D8%A7%D8%B1-%D8%AA%D8%AA%D8%AC%D9%87-%D9%84%D8%B5%D9%81%D9%82%D8%A9-%D9%85%D8%B5%D8%B1/",
+        "https://www.independentarabia.com/node/666203/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84-%D9%88%D8%A7%D9%84%D8%BA%D8%A7%D8%B2/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D9%87%D9%84-%D8%B5%D9%81%D9%82%D8%A9-%D9%85%D8%B5%D8%B1-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%D8%9F"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي والمقدمة تحدد البلد والجهة: سياسة التصدير قيد المراجعة خلال 45 يوماً، بينما صفقة مصر ليست في خطر بحسب الوزارة، ولم تُشر الوزيرة إلى نيتها إعادة النظر في التصاريح الممنوحة. لا يُقدَّم احتمال التقييد على أنه قرار.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "السبب حاضر (طلب مراكز البيانات وتقرير بنك إسرائيل)، وموقف الوزارة من صفقة مصر حاضر في العنوان الفرعي. لكن النص يغفل توصية اللجنة بإبقاء 440 مليار متر مكعب للسوق المحلية وتفضيلها التنقيب، ويذكر «الكمية المتفق عليها» من دون رقم. أما «لماذا يهمّ» فاستنتاجه متناسب ومشروط بارتفاع تقديرات الطلب المحلي وباستمرار تراجع إنتاج مصر.",
+              "repair": "إضافة توصية سبتمبر وبديلها من SOURCE 1 وSOURCE 2، وكمية الصفقة (131 مليار متر مكعب) وقيمتها. ويمكن أيضاً دعم فقرة مراكز البيانات بإعلان «إنفيديا» الشهر الماضي عن توسع ضخم في البنية التحتية للذكاء الاصطناعي في إسرائيل (SOURCE 1)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة في الفقرتين الأولى والثانية. لكن وقائع اللجنة موزعة بين الفقرة الثالثة والفقرتين الأخيرتين، ويختم النص بجملة «وكانت التوصيات الحكومية قد دعت إلى مواصلة البحث عن أسواق تصدير إضافية» منفصلة عن بقية التوصيات.",
+              "repair": "نقل رفض اللجنة مقترح وزارة المالية إلى قسم «توصيات تنتظر الحكومة»، وجمعه مع توصية 440 مليار متر مكعب والسعي إلى أسواق إضافية، ثم الختام بأن التوصيات لم تُرفع بعد إلى الحكومة وأن إعادة التقييم تسبق اعتمادها."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام 45 يوماً و70% و515 و440 مليار متر مكعب مطابقة للمصادر، وصيغ الاحتمال محفوظة. لكن «أعلن في نهاية 2025 إبرام الصفقة» يخلط الموافقة بالتوقيع الذي جرى في أغسطس 2025، و«التوصيات الحكومية» توحي بأن الحكومة تبنّت ما لم تقرّه بعد.",
+              "repair": "كتابة «أعلن موافقة إسرائيل على الصفقة» مع ذكر توقيعها في أغسطس 2025 (SOURCE 3)، واستبدال «توصيات اللجنة» بعبارة «التوصيات الحكومية»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن إسرائيل تراجع سياسة تصدير الغاز، وأن صفقة مصر ليست في خطر والمراجعة تقتصر على الاتفاقيات المستقبلية. وتضيف المقدمة أن الوزيرة لم تشر إلى إعادة النظر في التصاريح الممنوحة، فلا يفهم القارئ أن الصادرات قُيّدت فعلاً.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "السبب حاضر في طلب مراكز البيانات وتقرير بنك إسرائيل، وموقف الوزارة حاضر في العنوان الفرعي، وخلفية اللجنة وتوصية 440 مليار متر مكعب وصفقة مصر بكميتها وقيمتها مذكورة. ولا تورد المصادر توقعاً سابقاً للقرار يقاس عليه. ويستنتج «لماذا يهمّ» أن التصاريح الجديدة قد تكون أول ما يُقيَّد، بشرط ارتفاع تقديرات الطلب المحلي، ويربط أثر ذلك على مصر باستمرار تراجع إنتاجها، وهو استنتاج متناسب مع مقدماته.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة، وجُمعت وقائع اللجنة في قسم واحد ينتهي بمصير التوصيات. لكن جملة «فهي ما ربطت به الحاجة إلى تقييم محدّث» ملتوية وتعطل القراءة في قسم التصاريح.",
+              "repair": "«وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "الأرقام والتواريخ مطابقة للمصادر، وصُحح التمييز بين توقيع الاتفاق في أغسطس 2025 والموافقة عليه في نهاية العام، وصيغ الاحتمال محفوظة. لكن «تقديرات حكومية تفيد» تنسب إلى الحكومة ما ينسبه SOURCE 3 إلى لجنة حكومية، ويضم صندوق الأرقام رقمين من الخلفية والتوقعات.",
+              "repair": "كتابة «وبحسب تقديرات لجنة حكومية» بدلاً من «لكن تقديرات حكومية تفيد»، وحذف رقمي 70% و515 مليار متر مكعب من صندوق الأرقام مع إبقائهما في المتن."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 5,
+      "mendIssues": [
+        "«لكن تقديرات حكومية تفيد بأن الاقتصاد سيحتاج إلى 515 مليار متر مكعب إضافية»: نسبة موسّعة. SOURCE 3 ينسب الرقم إلى «تقديرات لجنة حكومية إسرائيلية»، لا إلى الحكومة، وهي لم تقرّ بعد أي توصيات (SOURCE 2). كما أن «لكن» بعد توصيات اللجنة توحي بأن الحكومة تعارضها، ولا يقول ذلك أي مصدر. الإصلاح: «وبحسب تقديرات لجنة حكومية، سيحتاج الاقتصاد الإسرائيلي إلى 515 مليار متر مكعب إضافية بحلول 2048، مقابل إمدادات متوقعة قدرها 440 ملياراً».",
+        "«أما الطلبات الجديدة لتصاريح التصدير، المعروضة على الوزيرة حالياً أو المتوقعة لاحقاً، فهي ما ربطت به الحاجة إلى تقييم محدّث»: تركيب ملتوٍ يؤخر الفاعل والفعل. الإصلاح: «وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً» (SOURCE 1).",
+        "صندوق «الأرقام» يضم ما ليس من أرقام الحدث نفسه: «حصة الغاز في توليد كهرباء إسرائيل حالياً: 70%» خلفية، و«تقديرات الاحتياجات الإضافية من الغاز بحلول 2048: 515 مليار متر مكعب» توقع سابق للمراجعة (SOURCE 3). يُحذفان من الصندوق ويبقيان في المتن.",
+        "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة، وجُمعت وقائع اللجنة في قسم واحد ينتهي بمصير التوصيات. لكن جملة «فهي ما ربطت به الحاجة إلى تقييم محدّث» ملتوية وتعطل القراءة في قسم التصاريح. — «وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً».",
+        "الأرقام والتواريخ مطابقة للمصادر، وصُحح التمييز بين توقيع الاتفاق في أغسطس 2025 والموافقة عليه في نهاية العام، وصيغ الاحتمال محفوظة. لكن «تقديرات حكومية تفيد» تنسب إلى الحكومة ما ينسبه SOURCE 3 إلى لجنة حكومية، ويضم صندوق الأرقام رقمين من الخلفية والتوقعات. — كتابة «وبحسب تقديرات لجنة حكومية» بدلاً من «لكن تقديرات حكومية تفيد»، وحذف رقمي 70% و515 مليار متر مكعب من صندوق الأرقام مع إبقائهما في المتن."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 164,
+        "calls": 13,
+        "tiers": [
+          "handout got 14 0s: rights 14",
+          "plan 10s 1c",
+          "place got 99 new 33 fit 8 saw 7 28s 5c: unread 3 file 13 subject 11 used 2 quality 7 abroad 6",
+          "sources got 69 new 17 27s 1c: unread 6 subject 9 used 3 file 10 quality 1 abroad 14",
+          "writer got 60 new 23 fit 3 saw 3 34s 2c: unread 1 file 32 subject 7 used 4 abroad 5",
+          "subject got 179 new 63 fit 15 saw 12 58s 3c: unread 6 file 65 subject 20 quality 2 used 7 rights 1 abroad 4",
+          "compare nothing 7s 1c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يولّد الغاز الطبيعي 70% من كهرباء إسرائيل حالياً، مع ترجيحات بارتفاع الكمية نتيجة التوقف عن استخدام الفحم.",
+          "source": 3
+        },
+        {
+          "fact": "قالت وزارة الطاقة الإسرائيلية إن صفقة مصر ليست في خطر وإن المسألة تقتصر على اتفاقيات التصدير المستقبلية.",
+          "source": 1
+        },
+        {
+          "fact": "قد تفضي المراجعة إلى قيود أشد على الصادرات مستقبلاً، من دون إشارة من الوزيرة إلى نيتها إعادة النظر في التصاريح الممنوحة.",
+          "source": 2
+        },
+        {
+          "fact": "بدأ إنتاج مصر من الغاز بالتراجع في 2022 وزاد اعتمادها على إسرائيل لسد النقص.",
+          "source": 3
+        }
+      ],
+      "slug": "israel-reviews-gas-export-policy-data-centres-59819c",
+      "title": "إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء",
+      "score": 8,
       "image": "photo"
     }
   ],
   "llm": {
-    "calls": 27,
+    "calls": 46,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 353426,
-    "completionTokens": 62444,
-    "cacheReadTokens": 44895,
-    "costUsd": 2.5641,
+    "promptTokens": 819715,
+    "completionTokens": 90036,
+    "cacheReadTokens": 109015,
+    "costUsd": 4.8703,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 27
+      "claude-cli/claude-opus-5-6": 46
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 15441,
+        "in": 163627,
         "read": 0,
-        "out": 1717,
-        "usd": 0.0961
-      },
-      "writer": {
-        "calls": 4,
-        "in": 43617,
-        "read": 3894,
-        "out": 20537,
-        "usd": 0.6186
+        "out": 2061,
+        "usd": 0.6957
       },
       "desk": {
-        "calls": 4,
-        "in": 39363,
-        "read": 41001,
-        "out": 16424,
-        "usd": 0.5335
+        "calls": 7,
+        "in": 84129,
+        "read": 72519,
+        "out": 27982,
+        "usd": 1.0291
+      },
+      "writer": {
+        "calls": 7,
+        "in": 113288,
+        "read": 36496,
+        "out": 20794,
+        "usd": 0.9628
       },
       "critic": {
-        "calls": 5,
-        "in": 58888,
+        "calls": 13,
+        "in": 162510,
         "read": 0,
-        "out": 10106,
-        "usd": 0.4377
+        "out": 15374,
+        "usd": 0.9576
       },
       "checker": {
-        "calls": 2,
-        "in": 15946,
+        "calls": 4,
+        "in": 35599,
         "read": 0,
-        "out": 7436,
-        "usd": 0.2125
+        "out": 14412,
+        "usd": 0.4306
       },
       "vision": {
-        "calls": 11,
-        "in": 135276,
+        "calls": 14,
+        "in": 151547,
         "read": 0,
-        "out": 6224,
-        "usd": 0.6657
+        "out": 9413,
+        "usd": 0.7945
       }
     }
   },
   "log": [
-    "[14:52:59] newsroom start mode=analysis limit=4 dry-run=false",
-    "[14:53:16] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=919 in=15441 read=0 out=1717 attempt=1 ms=15708",
-    "[14:53:16] analysis adds: قسمة الخسارة المقدّرة على أرقام 2025 تبيّن أنها تعادل نحو 16% إلى 20% من تحويلات الأفراد، أي ما يقارب 3.8% إلى 4.8% من الناتج المحلي الصومالي.",
-    "[14:53:16] analysis theme: حجم ما قد يفقده الاقتصاد الصومالي من حظر التحويلات الأمريكية (How much Somalia's economy could lose from a ban on US remittances); question: كم يقتطع حظر التحويلات من الولايات المتحدة من دخل الصومال قياساً إلى ناتجه المحلي وإلى مجمل ما يصله من تحويلات الأفراد؟",
-    "[14:53:16] analysis measure: تدفق التحويلات السنوي المفقود بالدولار وكنسبة من الناتج المحلي، وتتحمله الأسر الصومالية المتلقية; figures: تحويلات الأفراد إلى الصومال من جميع الدول في 2025: 3.13 مليار دولار؛ تحويلات الأفراد من الناتج المحلي الصومالي في 2025: نحو 24%؛ الخسارة السنوية المقدّرة إذا طُبّق الحظر على نطاق واسع: نحو 500 إلى 630 مليون دولار; joined by: ",
-    "[14:53:16]   related: ترامب يوجّه بحظر تحويلات الأموال من الولايات المتحدة إلى الصومال",
-    "[14:54:08] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3528 in=10111 read=0 out=6663 attempt=1 ms=52031",
-    "[14:54:41] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1528 in=20336 read=0 out=4738 attempt=1 ms=31971",
-    "[14:54:42] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,body] rejected=[]",
-    "[14:54:42] desk \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": rewrote subtitle, lede, body",
-    "[14:54:42] checks analysis \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": 592 words, 1 issues, 0 warnings",
-    "[14:54:51] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3628 read=0 out=1185 attempt=1 ms=9405",
-    "[14:54:51] cold reader: understood بعضه; 4 sentence(s) read twice, 1 unexplained word(s) (جوعاً عند مستوى الأزمة أو أسوأ), 3 phrase(s) no Arab says",
-    "[14:54:51]   retells: ترامب قال إنه سيمنع إرسال المال من أمريكا إلى الصومال، ولو طُبّق المنع على نطاق واسع فقد يضيع ما بين سدس وخُمس ما يرسله المغتربون، أي ما يقارب 4 إلى 5% من ناتج البلد. الضربة ستقع على أسر قليلة تعيش من هذا المال، وحجمها يتوقف على نص الأمر الذي لم يصدر بعد وعلى ",
-    "[14:55:16] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2536 in=18741 read=0 out=4411 attempt=1 ms=34819",
-    "[14:55:16] critic analysis: revise score=7 issues=6",
-    "[14:55:16]   reader stays: يخرج القارئ من الفقرتين الأوليين بنتيجة لم يذكرها الخبر، وهي أن الجزء المهدد نحو سدس إلى خُمس تحويلات الأفراد، ثم يتابع أثرها من الناتج إلى الأسر المتلقية فقنوات التحويل في خط واحد مفهوم.",
-    "[14:55:16]   · أرقام لا تظهر في المصادر: 3.8. احذف كل رقم غير مذكور في المصادر أو صحّحه. ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئ",
-    "[14:55:16]   · احتمال صار حقيقة وكلفة نُسبت إلى غير موضعها: «غير أن الطريق الأطول يقتطع من المبلغ قبل وصوله، ويعرّض المرسل في الولايات المتحدة للملاحقة». المصدر 1 يصف القنوات ",
-    "[14:55:16]   · افتراض منسوب إلى التقدير لا يذكره المصدر ولا يصح على مداه كله: «ويُفهم من هذه الأرقام أن التقدير يفترض أن المقيمين في أمريكا زادوا ما يرسلونه بنسبة قريبة من زيا",
-    "[14:55:16]   · تخمين بلا سند: «قد تعني لأسرة يعيلها قريب في أمريكا ضياع معظم دخلها». لا يورد المصدر 1 أي رقم عن حصة التحويلات من دخل الأسرة، وصيغة «قد» لا تعوّض غياب الأساس. ا",
-    "[14:56:08] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3769 in=11092 read=1947 out=7078 attempt=1 ms=51220",
-    "[14:56:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1569 in=6847 read=13667 out=4653 attempt=1 ms=31816",
-    "[14:56:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=535 in=5677 read=13667 out=2677 attempt=1 ms=18021",
-    "[14:56:58] desk: body accepted on the second try",
-    "[14:56:58] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
-    "[14:56:58] desk \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": rewrote lede, body",
-    "[14:57:04] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=3716 read=0 out=770 attempt=1 ms=6541",
-    "[14:57:04] cold reader: understood كله; 2 sentence(s) read twice, 0 unexplained word(s), 2 phrase(s) no Arab says",
-    "[14:57:04]   retells: ترامب قال إنه سيمنع إرسال المال من أمريكا إلى الصومال، ولو طُبّق المنع على نطاق واسع فقد يضيع على البلد ما يصل إلى خُمس ما يرسله المغتربون، أي نحو 500 إلى 630 مليون دولار في السنة. الضرر يقع أولاً على الأسر التي تعيش على هذا المال، لكن الأمر لم يُوقَّع بعد، وق",
-    "[14:57:25] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2681 in=22070 read=0 out=3415 attempt=1 ms=27285",
-    "[14:57:25] critic (second pass) analysis: publish score=10",
-    "[14:57:25]   reader stays: يعرف القارئ من العنوان والمقدمة ما لم يقله الخبر، وهو أن الحظر يهدد ما يصل إلى خُمس تحويلات الأفراد، أي نحو 4.8% من الناتج، ثم ينتقل بترتيب واضح من حجم الخسارة إلى مدى الثقة في الرقم فمن يتحملها فما ق",
-    "[14:58:06] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2344 in=11440 read=1947 out=5442 attempt=1 ms=40856",
-    "[14:58:37] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1294 in=6503 read=13667 out=4356 attempt=1 ms=30873",
-    "[14:58:37] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters,body] rejected=[]",
-    "[14:58:37] desk \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": rewrote lede, whyItMatters, body",
-    "[14:58:37] mended analysis \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": the second pass's 3 finding(s) sent back once more",
-    "[14:58:43] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=542 in=7848 read=0 out=635 attempt=1 ms=6603",
-    "[14:58:43] size check: 3 sentence(s) with a large total, none shown impossible",
-    "[14:59:21] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=982 in=8098 read=0 out=6801 attempt=1 ms=44525",
-    "[14:59:21] precheck analysis \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\": clean",
-    "[14:59:33] official: the White House lists 0 gallery(ies) from 2026-12-24 to 2026-12-29",
-    "[15:01:15] image: dropped \"A military officer uses a radio in Hargeisa, Somalia, demonstrating pe\" — names too little of money, changer",
-    "[15:01:15] image: dropped \"10470844736_0430c4a86f_o\" — names too little of money, changer",
-    "[15:01:15] image: dropped \"A Somali woman uses paper to shield her eyes from the sun, reflecting \" — names too little of money, changer",
-    "[15:01:15] image: dropped \"Group of young boys interacting in an outdoor Somali community.\" — names too little of money, changer",
-    "[15:01:15] image: dropped \"Detailed view of hands counting Nigerian naira outdoors, signifying ec\" — names too little of money, changer",
-    "[15:01:15] image: dropped \"A group of Somali children gathered outdoors, deep in learning with wo\" — names too little of money, changer",
-    "[15:01:23] commons \"Mogadishu market\": 21 usable of 24",
-    "[15:01:23] image: dropped \"07-09-2011 Mogadishu - Mayor and President open new market area in Mog\" — shows sheikh, ahmed, not the story's people",
-    "[15:01:23] image: dropped \"07-09-2011 Mogadishu - Mayor and President open new market area in Mog\" — shows sheikh, ahmed, mohammed, not the story's people",
-    "[15:01:23] image: dropped \"07-09-2011 Mogadishu - Mayor and President open new market area in Mog\" — shows sheikh, ahmed, mohammed, not the story's people",
-    "[15:01:23] image: dropped \"07-09-2011 Mogadishu - Mayor and President open new market area in Mog\" — shows sheikh, ahmed, not the story's people",
-    "[15:01:23] image: dropped \"07-09-2011 Mogadishu - Mayor and President open new market area in Mog\" — shows sheikh, ahmed, not the story's people",
-    "[15:01:23] image: dropped \"A street vendor in Mogadishu sells watermelons while speaking on the p\" — names too little of market",
-    "[15:01:23] image: dropped \"A luxurious modern villa with vibrant gardens under a sunny sky in Afr\" — names too little of market",
-    "[15:01:23] image: dropped \"A heavily loaded truck with dried vegetation drives through Mogadishu,\" — names too little of market",
-    "[15:01:23] image: dropped \"Women in traditional attire buying nuts from a vendor at a street mark\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:01:23] image: dropped \"Two women in traditional attire engage in a vibrant African market sce\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:01:23] image: dropped \"Kiinamalexpress.jpg\" — taken in Canada, which the story does not name",
-    "[15:01:23] image: dropped \"A businessman changes money at a currency exchange counter indoors.\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:01:30] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=153 in=12237 read=0 out=401 attempt=1 ms=6261",
-    "[15:01:30] image: \"Money exchanger displays Somali shilling\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[15:01:39] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=585 in=12176 read=0 out=885 attempt=1 ms=8819",
-    "[15:01:39] image: \"Money changers\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[15:01:39] image: the story's people first: Donald Trump 2026 | Donald Trump | دونالد ترامب",
-    "[15:01:39] commons \"Donald Trump 2026\": 8 usable of 20",
-    "[15:01:40] image: dropped \"Donald Trump and Flávio Bolsonaro.jpg\" — shows flavio, not the story's people",
-    "[15:01:40] image: dropped \"Donald Trump with Republican House Leadership (March 9, 2026) 03.jpg\" — another frame of a series a published story runs",
-    "[15:01:40] image: dropped \"Donald Trump with Republican House Leadership (March 9, 2026) 01.jpg\" — another frame of a series a published story runs",
-    "[15:01:48] commons \"Donald Trump\": 9 usable of 20",
-    "[15:01:48] image: set aside \"Donald Trump RNC July 2016.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[15:01:48] image: dropped \"Donald Trump with Fred Trump.jpg\" — dated 1986, an archival picture",
-    "[15:01:48] image: dropped \"Donald Trump Pope Francis Melania Trump in 2017.jpg\" — shows francis, not the story's people",
-    "[15:01:50] commons \"دونالد ترامب\": 16 usable of 20",
-    "[15:01:50] image: set aside \"Donald Trump by Gage Skidmore 12.jpg\" — a 2016 photograph of a person, older than 2018",
-    "[15:01:50] image: set aside \"Donald Trump swearing in ceremony.jpg\" — a 2017 photograph of a person, older than 2018",
-    "[15:01:50] image: set aside \"Donald Trump Facebook Twitter post 19679418 1015941963863072\" — a 2017 photograph of a person, older than 2018",
-    "[15:01:50] image: people shortlist: 2026 Nicki Minaj with Donald Trump January 2026.jpg | 2026 Donald Trump and Mike Johnson (March 9, 2026).jpg | 2026 Donald Trump with Lindsey Graham in 2026.jpg | 2026 Donald Trump (Buffalo).jpg",
-    "[15:01:56] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=177 in=12458 read=0 out=506 attempt=1 ms=5431",
-    "[15:01:56] image: vision rejected all candidates (No candidate fits. 1, 2 and 3 show the real Trump, but each gives equal prominence to a named person outside the story (Nicki Minaj, Mike Johnson, Lindsey Graham) at an unrelated occasion. 1 is also a jokey celebrity pose, 2 is a backstage corridor walk, and 3, though at the Oval Office desk with a pen, is dominated by a laughing, waving Graham and a red cap, which is wrong in tone for families losing income. 4 is a buffalo nicknamed Donald Trump, 5 is Donald Trump Jr., and 6 shows impersonators. None shows remittances, Somali households or Trump acting on the ban. Better searches: a Somali money-transfer office or hawala counter, dollars or shillings being counted in Mogadishu, shoppers at a Mogadishu food market, or Trump alone signing an executive order in 2026.)",
-    "[15:02:09] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=12974 read=0 out=239 attempt=1 ms=3161",
-    "[15:02:09] image: vision rejected all candidates (No candidate fits. 2, 5 and 6 are captioned as Donald Trump Jr., who is not a person in this story. 4 is a 2019 impeachment hearing about other people. 3 is a booking mug shot with a sheriff's seal stamped on it, unflattering and unrelated. 1 is captioned as President Trump, but at St. John's Church in June 2020, a dated and controversial occasion with a church sign filling the frame, unrelated to remittances or an executive order. None says that Somali families may lose money sent by relatives in America. Better to look for a money transfer office or everyday market in Somalia, or Trump signing an executive order.)",
-    "[15:02:09] image: nothing of them since 2018 fits; their newest older photographs, run as file photos: 2016 Donald Trump by Gage Skidmore 12.jpg | 2017 Donald Trump swearing in ceremony.jpg | 2017 Donald Trump Facebook Twitter post 19679",
-    "[15:02:14] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=101 in=10513 read=0 out=353 attempt=1 ms=4294",
-    "[15:02:14] image: vision rejected all candidates (None of the three fits a story about Somali families losing remittances from the US. Photo 1 is a 2016 campaign speech with a dated 'TRUMP PENCE' sign as its most legible element, and the smiling pose jars with the headline. Photo 2 is the 2017 swearing-in, an unrelated ceremony crowded with family members and other politicians the story does not name. Photo 3 is a social media graphic with a tweet, text and the old Twitter logo overlaid. All three are old and show Trump at unrelated events, not signing an order or acting on remittances. Better to look for a money transfer office or remittance scene in Somalia, or a recent photo of Trump signing an executive order.)",
-    "[15:02:14] image: an illustration of the story's own subject, to set beside the photograph held: women buying food market | money transfer | money changer",
-    "[15:02:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[15:02:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[15:02:14] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[15:02:14] pexels \"money transfer\": 8 usable",
-    "[15:02:14] pexels \"women buying food market\": 8 usable",
-    "[15:02:14] pexels \"money changer\": 8 usable",
-    "[15:02:17] commons \"women buying food market\": 9 usable of 24",
-    "[15:02:17] image: dropped \"Fish market Seychelles 1.jpg\" — dated 1970, an archival picture",
-    "[15:02:17] image: dropped \"Paris, Spring 1945- Everyday Life in Liberated Paris, France, 1945 D24\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Asian Family Customers Shopping in The Super Market.jpg\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"A better quality of life for Belmati and her family (8424377338).jpg\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Bazaar van Bantam, 1596, RP-P-OB-80.246.jpg\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"One summer in Hawaii (electronic resource) (1891) (14764430452).jpg\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"A story of the war and family war service record, 1914-1919 (1919) (14\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Wonders of the tropics; or, Explorations and adventures of Henry M. St\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Mexico and her people of to-day; an account of the customs, characteri\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Cheerful Asian female buyers with baskets and fresh Chinese cabbage in\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"A bustling outdoor market scene showcasing fresh vegetables with peopl\" — names too little of women, buying, food, market",
-    "[15:02:17] image: dropped \"Bustling African market with merchants selling produce under colorful \" — names too little of women, buying, food, market",
-    "[15:02:18] commons \"money transfer\": 16 usable of 24",
-    "[15:02:18] image: dropped \"Money transfer award.jpg\" — an event's photograph, people and banners",
-    "[15:02:18] image: dropped \"LINNAEUS.jpg\" — a scan of a note's or a coin's face, not a photograph",
-    "[15:02:18] image: dropped \"2013 10 23 Economy Barclays Remittance Money Transfer 017 (10470782785\" — another frame of a series a published story runs",
-    "[15:02:18] image: dropped \"2013 10 23 Economy Barclays Remittance Money Transfer 007 (10471055483\" — another frame of a series a published story runs",
-    "[15:02:26] commons \"money changer\": not answered (cirrussearch-too-busy-error)",
-    "[15:02:26] image: \"A businessman changes money at a currency exchange counter indoors.\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
-    "[15:02:26] image: set aside \"Man at a currency exchange office window, showing currency rates insid\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[15:02:26] image: dropped \"Two adults conversing at an outdoor money exchange booth with vivid si\" — a building's front, a branch or a skyline, which says whose or where, not what happened",
-    "[15:02:26] image: dropped \"Currency exchange booth in Đà Nẵng, Vietnam, displaying exchange rates\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:26] image: dropped \"Woman at currency exchange booth in Pattaya, Thailand, with currency r\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:26] image: dropped \"Two women interacting over fresh produce in an outdoor market setting.\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:26] image: dropped \"Stylish women shopping for fresh fruits at a vibrant market, showcasin\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:26] image: dropped \"Stylish women in a supermarket examining fresh fruit, showcasing moder\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:26] image: dropped \"A businessman changes money at a currency exchange counter indoors.\" — a stranger's face: nothing places it in the story's country, and a reader takes a face for the story's own people",
-    "[15:02:30] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=100 in=11259 read=0 out=299 attempt=1 ms=3789",
-    "[15:02:30] image: vision rejected all candidates (fallback pass) (No candidate qualifies. 1 is a computer-made graphic with overlaid text. 2 is a Vietnamese exchange booth with local signs and a visible face. 3 and 5 are Dutch shop fronts and signs for Ria, a brand the story does not name. 4 shows strangers' faces at a market that is visibly not Somali. 6 is closest in subject, but it shows clear strangers' faces and dominant MTN Mobile Money signs, which place it outside Somalia and advertise a brand the story does not name.)",
-    "[15:02:43] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=970 in=12482 read=0 out=1239 attempt=1 ms=12286",
-    "[15:02:43] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Baidoa Market 1.jpg\"",
-    "[15:02:43] published analysis \"حظر ترامب يهدد ما يصل إلى خُمس الأموال التي يرسلها المغتربون إلى الصومال\" -> us-remittance-ban-somalia-gdp-loss-442ceb"
+    "[17:17:30] newsroom start mode=news limit=3 dry-run=false",
+    "[17:17:30] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[17:17:33] feed alriyadh: fetch failed",
+    "[17:17:33] feed arabianbusiness: HTTP 405",
+    "[17:17:38] feed financialexpress: HTTP 403",
+    "[17:17:45] feed epravda: HTTP 403",
+    "[17:17:47] feed capital-gr: HTTP 403",
+    "[17:17:48] feed kontan: HTTP 403",
+    "[17:17:51] feed sabc-business: fetch failed",
+    "[17:17:52] feed indianexpress-business: HTTP 403",
+    "[17:17:55] feed report-az: HTTP 403",
+    "[17:18:00] candidates: 4 price-service items left out (gold, dollar and share price tables)",
+    "[17:18:00] candidates: 1334 fresh unseen items",
+    "[17:18:00] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (9d)",
+    "[17:18:18] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=919 in=163627 read=0 out=2061 attempt=1 ms=17771",
+    "[17:18:18] editor raw: 4 stories; first ids=[\"c331\",\"c587\",\"c519\"] section=energy",
+    "[17:18:18] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[17:18:18]   [8] economy (arab) — المركزي الإماراتي يخفض توقعات نمو 2027 إلى 9.4% ويرفع تقديرات القطاع غير النفطي (c238,c162,c212,c469)",
+    "[17:18:18]   [8] energy (direct) — إسرائيل تراجع سياسة تصدير الغاز والأنظار على صفقتها مع مصر (c331,c587,c519)",
+    "[17:18:18]   [6] technology (none) — «إم تي إن نيجيريا» تستحوذ على ترددات «مافاب» للجيل الخامس بـ754 مليار نايرا (c760,c214,c875,c757) (rotation for أفريقيا جنوب الصحراء: not run)",
+    "[17:18:18]   [6] energy (none) — روسيا تقر بنقص محدود في البنزين وتعوّضه بزيادة الواردات (c768,c874) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[17:18:43] desk notes: 1 of 30 facts dropped (not in their source or copied from it)",
+    "[17:18:43] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=539 in=11013 read=0 out=3452 attempt=1 ms=23746",
+    "[17:18:43] desk notes: 29 facts (? 1, news 3, driver 4, background 9, numbers 7, next 2, reaction 3), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[17:19:19] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1982 in=30097 read=0 out=4985 attempt=1 ms=36501",
+    "[17:19:54] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1923 in=19645 read=0 out=4666 attempt=1 ms=34094",
+    "[17:20:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=564 in=4188 read=31518 out=2170 attempt=1 ms=17268",
+    "[17:20:12] desk: body accepted on the second try",
+    "[17:20:12] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,whyItMatters,body] rejected=[]",
+    "[17:20:12] desk \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": rewrote title, subtitle, lede, whyItMatters, body",
+    "[17:20:42] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2043 in=22773 read=0 out=3722 attempt=1 ms=30165",
+    "[17:20:42] critic \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": publish score=10 issues=4",
+    "[17:20:42]   · تحسين اختياري: «بعد تقليص تقديرات النفط» عبارة مضغوطة، والأوضح «المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات نمو القطاع النفطي».",
+    "[17:20:42]   · إضافة اختيارية بعد فقرة التضخم: يواصل المصرف تشديد سياسته النقدية تماشياً مع الاحتياطي الفيدرالي في ظل ارتباط الدرهم بالدولار (المصدر 1). ويمكن أيضاً ذكر نمو ال",
+    "[17:20:42]   · تحسين اختياري: «ويقارن المصرف تعافي 2027 بعام تأثر بتداعيات الحرب» صياغة غير دقيقة تماماً، والأقرب إلى المصدر 1 «ويأتي التعافي الذي يترقبه المصرف في 2027 بعد عا",
+    "[17:20:42]   · تحسين اختياري: حذف «نحو» من «نحو 1.3%» في المقدمة وصندوق الأرقام، لأن المصادر تورد النسبة 1.3% من دون تقريب.",
+    "[17:20:43] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=8096 read=0 out=37 attempt=1 ms=1508",
+    "[17:20:43] size check: 1 sentence(s) with a large total, none shown impossible",
+    "[17:21:27] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1139 in=8478 read=0 out=6801 attempt=1 ms=44644",
+    "[17:21:27] precheck \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": clean",
+    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[17:24:35] published \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\" -> uae-central-bank-cuts-2027-growth-forecast-95031e",
+    "[17:25:03] desk notes: 7 of 29 facts dropped (not in their source or copied from it)",
+    "[17:25:03] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=716 in=11939 read=0 out=3930 attempt=1 ms=27643",
+    "[17:25:03] desk notes: 22 facts (? 2, news 4, driver 6, numbers 2, background 4, reaction 1, remark 1, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[17:25:39] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2452 in=28324 read=0 out=5135 attempt=1 ms=36550",
+    "[17:26:13] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1841 in=19333 read=0 out=4646 attempt=1 ms=34031",
+    "[17:26:13] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
+    "[17:26:13] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote subtitle, whyItMatters, body",
+    "[17:26:44] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1459 in=23313 read=0 out=3937 attempt=1 ms=30547",
+    "[17:26:44] critic \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": revise score=6 issues=8",
+    "[17:26:44]   · «أعلن في نهاية 2025 إبرام الصفقة مع شركة «شيفرون»»: تغيير في الحدث المعلن. بحسب SOURCE 3، أعلن نتنياهو في نهاية 2025 موافقة إسرائيل على الاتفاق، أما توقيعه فكان",
+    "[17:26:44]   · «وكانت التوصيات الحكومية قد دعت إلى مواصلة البحث عن أسواق تصدير إضافية»: نسبة مضللة، فالتوصيات للجنة ولم تقرّها الحكومة بعد (SOURCE 1 وSOURCE 2)، والفقرة السابق",
+    "[17:26:44]   · ينقص التقرير: الأرقام في سياقها. لا يذكر النص حجم صفقة مصر ولا قيمتها، ويكتفي بعبارة «تصدير الكمية المتفق عليها» من دون أن يحدد الكمية في أي موضع. المصادر تعطي ",
+    "[17:26:44]   · ينقص التقرير: الخلفية. لا يقول النص إن اللجنة أوصت في سبتمبر بإبقاء الكمية المخصصة للاستهلاك المحلي عند 440 مليار متر مكعب، وفضّلت تشجيع التنقيب وتطوير حقول بحر",
+    "[17:27:12] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1073 in=14511 read=18248 out=4081 attempt=1 ms=28279",
+    "[17:28:14] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1689 in=12159 read=27334 out=4416 attempt=1 ms=61548",
+    "[17:28:14] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[17:28:14] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote subtitle, body",
+    "[17:28:43] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1914 in=25698 read=0 out=3744 attempt=1 ms=29415",
+    "[17:28:43] critic (second pass) \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": revise score=8 issues=5",
+    "[17:29:05] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=387 in=13578 read=18248 out=3304 attempt=1 ms=22038",
+    "[17:29:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1835 in=5852 read=13667 out=4702 attempt=1 ms=34534",
+    "[17:29:40] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[17:29:40] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote body",
+    "[17:29:40] mended \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": the second pass's 5 finding(s) sent back once more",
+    "[17:29:46] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=401 in=9652 read=0 out=550 attempt=1 ms=5661",
+    "[17:29:46] size check: 5 sentence(s) with a large total, none shown impossible",
+    "[17:30:27] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1459 in=9373 read=0 out=7024 attempt=1 ms=46843",
+    "[17:30:27] precheck \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": clean",
+    "[17:31:32] image: dropped \"Majestic offshore oil platform in Norway's North Sea, under blue skies\" — taken in Norway, which the story does not name",
+    "[17:31:32] image: 10 likeness(es) set aside for the country's own photographs",
+    "[17:31:32] image: tier 3, the writer's own subjects: offshore gas platform Israel | data center servers | natural gas pipeline",
+    "[17:31:35] commons \"offshore gas platform Israel 2026\": 0 usable of 0",
+    "[17:31:43] commons \"offshore gas platform Israel\": not answered (cirrussearch-too-busy-error)",
+    "[17:31:43] commons \"platform Israel\": 5 usable of 12",
+    "[17:31:43] image: dropped \"Corte de EE.UU. rechaza apelación de NSO Group en litigio contra Whats\" — names too little of platform",
+    "[17:31:43] image: dropped \"México ya no podría importar tecnologías de vigilancia de empresas isr\" — names too little of platform",
+    "[17:31:43] image: dropped \"Policía de Israel utilizó Pegasus para vigilar ilegalmente a políticos\" — names too little of platform",
+    "[17:31:49] commons \"data center servers 2026\": 5 usable of 12",
+    "[17:31:50] commons \"data center servers\": 8 usable of 12",
+    "[17:31:50] image: dropped \"RCC-K Hosts Humphreys High School Students for Inaugural Cyber Operati\" — soldiers or a patrol, and the story is not about the military",
+    "[17:31:50] image: dropped \"RCC-K Hosts Humphreys High School Students for Inaugural Cyber Operati\" — soldiers or a patrol, and the story is not about the military",
+    "[17:31:50] image: dropped \"North Central Telephone Cooperative Rural Broadband keeps TN and KY Hi\" — names too little of data, center, servers",
+    "[17:31:50] image: set aside \"BalticServers data center.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 13.jpg\" — another frame of a series a published story runs",
+    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 15.jpg\" — another frame of a series a published story runs",
+    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 22.jpg\" — another frame of a series a published story runs",
+    "[17:31:51] commons \"natural gas pipeline 2026\": 8 usable of 12",
+    "[17:31:52] commons \"natural gas pipeline\": 2 usable of 12",
+    "[17:31:52] image: dropped \"Le torrette con i bocchettoni per il raffreddamento ad aria dei server\" — taken in Italy, which the story does not name",
+    "[17:31:52] image: dropped \"Part for gas distribution replacement in Newton Massachusetts June 202\" — taken in United States, which the story does not name",
+    "[17:31:52] image: dropped \"Supplies and equipment for gas distribution replacement in Newton Mass\" — taken in United States, which the story does not name",
+    "[17:31:52] image: dropped \"Columbia Gas Transmission electrical box on the Columbia Rail Trail, N\" — taken in United States, which the story does not name",
+    "[17:31:52] image: dropped \"North Central Telephone Cooperative Rural Broadband keeps TN and KY Hi\" — taken in United States, which the story does not name",
+    "[17:32:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=822 in=10579 read=0 out=1096 attempt=1 ms=10088",
+    "[17:32:02] image: \"Platform supply ship 'Energean Star' (IMO 9677935) on its wa\" names the story's topic without saying its point (Platform supply vessel under way off Haifa, in daylight and in the story's own country. Its name links it to Energean, a gas producer operating offshore Israel,); checked now and kept in reserve while the desk looks further",
+    "[17:32:06] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=204 in=8971 read=0 out=294 attempt=1 ms=4120",
+    "[17:32:06] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Platform supply ship 'Energean Star' (IMO 9677935) on its wa\": A small, distant red supply ship on empty sea shows no gas platform, pipeline or export facility, so only a specialist w",
+    "[17:32:06] image: tier 4, the story's point and its subject: offshore gas platform Israel | gas power plant Israel | data center server hall | gas platform Israel | power station Israel | gas platform (home: Israel, Israeli, Haifa, Ashkelon, Ashdod, Hadera)",
+    "[17:32:06] pexels \"data center server hall\": 8 usable",
+    "[17:32:06] pexels \"power station Israel\": 8 usable",
+    "[17:32:07] pexels \"gas platform Israel\": 8 usable",
+    "[17:32:07] pexels \"offshore gas platform Israel\": 8 usable",
+    "[17:32:07] pexels \"gas power plant Israel\": 8 usable",
+    "[17:32:07] pexels \"gas platform\": 8 usable",
+    "[17:32:12] commons \"offshore gas platform Israel\": 0 usable of 0",
+    "[17:32:20] commons \"platform Israel\": 10 usable of 24",
+    "[17:32:20] image: dropped \"Corte de EE.UU. rechaza apelación de NSO Group en litigio contra Whats\" — names too little of platform",
+    "[17:32:20] image: dropped \"México ya no podría importar tecnologías de vigilancia de empresas isr\" — names too little of platform",
+    "[17:32:20] image: dropped \"Policía de Israel utilizó Pegasus para vigilar ilegalmente a políticos\" — names too little of platform",
+    "[17:32:20] image: dropped \"USS Israel (DD-98)- Platform Decks; Hold; Cross Sections - NARA - 7811\" — dated 1919, an archival picture",
+    "[17:32:29] commons \"gas power plant Israel\": 5 usable of 23",
+    "[17:32:29] image: dropped \"Mini-Moke (6075905799).jpg\" — names too little of gas, power, plant",
+    "[17:32:29] image: dropped \"Aerial view of an illuminated factory with chimneys at sunset, showcas\" — names too little of gas, power, plant",
+    "[17:32:29] image: dropped \"Gloomy industrial scene with metal pipes and valves under dark clouds.\" — names too little of gas, power, plant",
+    "[17:32:29] image: dropped \"A detailed view of industrial pipelines in a Saudi Arabian factory set\" — names too little of gas, power, plant",
+    "[17:32:36] commons \"data center server hall\": 8 usable of 19",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 12.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 07.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 03.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 05.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 10.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 02.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 04.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: dropped \"UPComputerCenterjf3807 06.JPG\" — names too little of data, center, server, hall",
+    "[17:32:36] image: set aside \"Steel framework cabinets housing servers networking devices and cables\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:32:36] image: set aside \"Close-up of a modern server unit in a blue-lit data center environment\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:32:36] image: dropped \"Detailed image of illuminated server racks showcasing modern technolog\" — names too little of data, center, server, hall",
+    "[17:32:38] commons \"gas platform Israel\": 3 usable of 17",
+    "[17:32:40] commons \"power station Israel\": 21 usable of 24",
+    "[17:32:40] image: dropped \"Vast array of solar panels at Ashalim Solar Plant in Israel's Negev De\" — names too little of power, station",
+    "[17:32:40] image: dropped \"Breathtaking aerial shot of Caesarea's ancient ruins along the Mediter\" — names too little of power, station",
+    "[17:32:40] image: dropped \"Cooling towers with industrial structures in Singhara, Sindh, Pakistan\" — names too little of power, station",
+    "[17:32:43] commons \"gas platform\": 18 usable of 24",
+    "[17:32:43] image: set aside \"Holstein at Dusk.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[17:32:43] image: dropped \"S . KAVALA . K Platform (16637014675).jpg\" — dated 1982, an archival picture",
+    "[17:32:43] image: dropped \"A view of an offshore oil rig in the open sea with cranes and a flare \" — names too little of gas, platform",
+    "[17:32:43] image: dropped \"00 3783 Oil and gas platform in Norway.jpg\" — taken in Norway, which the story does not name",
+    "[17:32:43] image: dropped \"Germany-04488 - Sinti and Roma Memorial (30039903590).jpg\" — taken in Germany, which the story does not name",
+    "[17:32:43] image: dropped \"Oil platform P-51 (Brazil).jpg\" — taken in Brazil, which the story does not name",
+    "[17:32:43] image: dropped \"Majestic offshore oil platform in Norway's North Sea, under blue skies\" — taken in Norway, which the story does not name",
+    "[17:32:49] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=276 in=12056 read=0 out=517 attempt=1 ms=5689",
+    "[17:32:49] image: \"Aerial view of the Hadera power plant with smoke stacks by t\" names the story's topic without saying its point (A working Israeli power station, shown plainly in daylight in a professional frame, fits the story's point about keeping more gas at home for electricity. It do); checked now and kept in reserve while the desk looks further",
+    "[17:32:58] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=822 in=8925 read=0 out=917 attempt=1 ms=8843",
+    "[17:32:58] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Aerial view of the Hadera power plant with smoke stacks by t\": A clear, recognisable frame of a working Israeli power station shows the domestic electricity generation competing with ",
+    "[17:33:04] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=316 in=11768 read=0 out=561 attempt=1 ms=5868",
+    "[17:33:04] image: \"Dalya Power Station.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[17:33:11] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=436 in=10254 read=0 out=684 attempt=1 ms=6702",
+    "[17:33:11] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Aerial view of the Hadera power plant with smoke stacks by t\"",
+    "[17:33:11] published \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\" -> israel-reviews-gas-export-policy-data-centres-59819c"
   ]
 }
