@@ -1,0 +1,456 @@
+{
+  "mode": "news",
+  "run": 52269766972,
+  "startedAt": "2026-12-28T09:51:13.302Z",
+  "durationSec": 1176,
+  "published": 2,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "الدولار يصعد والعقود الآجلة للأسهم الأمريكية تهبط بعد ضربة أمريكية على كوبا",
+      "section": "markets",
+      "importance": 8,
+      "sources": [
+        "https://www.bloomberg.com/news/articles/2026-12-28/dollar-extends-gain-as-us-strike-on-cuba-triggers-haven-demand",
+        "https://asharqbusiness.com/financial-markets/161965/%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D9%8A%D9%88%D9%85-28-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/",
+        "https://www.snabusiness.com/article/1914144-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%8A%D8%B5%D8%B9%D8%AF-%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%AA%D9%87%D8%A8%D8%B7-%D8%B6%D8%B1%D8%A8%D8%A9-%D9%83%D9%88%D8%A8%D8%A7",
+        "https://www.snabusiness.com/article/1914095-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%8A%D9%82%D8%B5%D9%81-%D9%83%D9%88%D8%A8%D8%A7-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D9%85%D9%86%D9%87%D9%83-%D9%85%D8%B1%D9%85%D9%89-%D8%A7%D9%84%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان والمقدمة ما تغيّر: صعود الدولار وهبوط عقود الأسهم الأمريكية بعد ضربة واشنطن لكوبا. ويوضح المتن ما بقي مستقراً، أي برنت والأسهم الأوروبية. البلدان والأطراف واضحة لقارئ البطاقة، والضربة منسوبة إلى إعلان ترامب.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر سببين للتحركات: الضربة وتشريع الرقائق. يشرح المقال الأول ويختصر الثاني في «المخاوف المتعلقة بصادرات الرقائق إلى آسيا». أما عنصر التوقع فحاضر عبر ناميوكا، ورد الفعل حاضر عبر كودمور، وكلاهما معرّف بصفته ومؤسسته. ومقدمات صندوق «لماذا يهمّ» مسندة إلى SOURCE 1 وSOURCE 3، واستنتاجه عن كلفة الخام على الدول النامية مشروط باستمرار صعود الدولار وبقاء النفط فوق 90 دولاراً.",
+              "repair": "إضافة إعلان ترامب أنه سيسمح بأن يصبح تشريع تشديد قيود تصدير الرقائق إلى الصين قانوناً من دون توقيعه، مع تراجع «إنفيديا» 3% والسوق الكورية الجنوبية 2% (SOURCE 2 وSOURCE 3)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي صعود الدولار، مباشرة بعد المقدمة عبر الملاذ الآمن والين ثم مفاجأة المتعاملين. لكن قسم «سيولة العطلات ترفع خطر التقلبات» يتحدث عن الخطر من دون ذكر ما قد يشعله، والعنوان الفرعي «الذهب يتراجع رغم التصعيد» لا يغطي فقرتيه. ويضيف صندوق «لماذا يهمّ» استنتاجاً لا يكرر خاتمة المتن.",
+              "repair": "إدراج تحذير ترامب من هجمات أخرى إذا ردت كوبا ورأي تويديل في قسم التقلبات، وتغيير العنوان الفرعي إلى «الخسائر تمتد إلى الذهب والأسواق الناشئة»."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "أرقام الدولار والعقود وبيتكوين مأخوذة كلها من SOURCE 3، وعائد السندات من SOURCE 2، وهي منقولة بدقة. الخلل في «أن الاقتصاد انكمش نحو 12% في 2026»، إذ يصوغ بالماضي تقديراً يصفه SOURCE 4 بأنه اتجاه نحو الانكماش.",
+              "repair": "«وتقدّر الحكومة الكوبية أن الاقتصاد يتجه إلى الانكماش بنحو 12% في 2026»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان ما تغيّر: صعود الدولار وهبوط عقود الأسهم الأمريكية بعد ضربة واشنطن لكوبا، فيعرف قارئ البطاقة البلدين والحدث. ويضيف العنوان الثاني خطر تضخم التحركات بسبب ضعف السيولة، منسوباً إلى محرر في بلومبرغ يرد اسمه وصفته في المتن. ويبيّن المتن ما بقي شبه ثابت: برنت فوق 90 دولاراً والأسهم الأوروبية.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "يحمل المقال التفسيرات الثلاثة التي توفرها المصادر. فالسبب هو الضربة، ومعها تشريع الرقائق الذي سيسمح ترامب بأن يصبح قانوناً من دون توقيعه (SOURCE 2 وSOURCE 3). وعنصر التوقع حاضر في قول ناميوكا إن المتعاملين لم يتوقعوا أن تبلغ واشنطن هذا الحد، من دون رقم في المصادر. ورد الفعل حاضر عبر كودمور وتويديل، وكل خبير معرّف بصفته ومؤسسته. ومقدمات صندوق «لماذا يهمّ» مسندة إلى SOURCE 1 وSOURCE 3، واستنتاجه عن كلفة الخام على الدول النامية المستوردة مشروط بطول صعود الدولار وبقاء النفط فوق 90 دولاراً.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور صعود الدولار مباشرة بعد المقدمة عبر الإقبال على الملاذ الآمن والين، ثم مفاجأة المتعاملين، ثم ضغط قيود الرقائق على الأسهم. وصار العنوان الفرعي «الخسائر تمتد إلى الذهب والأسواق الناشئة» مناسباً لفقرتيه، وبات قسم التقلبات يذكر ما قد يشعلها: تهديد ترامب وتحذير تويديل. ولا يكرر صندوق «لماذا يهمّ» خاتمة المتن.",
+              "repair": "تحسين اختياري: تكرر جملة «وهدد ترامب بشن مزيد من الهجمات إذا ردت كوبا على الضربة، وتوعدها بضربة أشد بكثير» المعنى مرتين، والأوجز: «وهدد ترامب بهجوم «أقوى وأشد بكثير» إذا ردت كوبا على الضربة»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "أرقام الدولار 0.2% وعقود «ستاندرد آند بورز 500» 0.5% و«ناسداك 100» 1.1% وبيتكوين 3.2% مطابقة لـSOURCE 3 ومأخوذة منه وحده بلا خلط مع أرقام SOURCE 2. وتراجع عائد السندات نقطة أساس واحدة مطابق لـSOURCE 2. وصُحح تقدير انكماش كوبا إلى «يتجه إلى الانكماش بنحو 12% في 2026» منسوباً إلى الحكومة الكوبية، وفق SOURCE 4.",
+              "repair": "تحسين اختياري: لا ترتب المصادر العملات بحسب خسائرها، فالأدق بدلاً من «وكان الين من أبرز الخاسرين؛ فقد هبط إلى أضعف مستوى له منذ يوليو» أن يقال: «وهبط الين إلى أضعف مستوى له منذ يوليو»."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "subject",
+        "s": 153,
+        "calls": 11,
+        "tiers": [
+          "handout got 14 0s: rights 13",
+          "plan 7s 1c",
+          "sources got 128 new 68 fit 14 saw 12 53s 3c: file 30 quality 8 subject 31 front 3 used 5 unread 2 abroad 3 judge 2",
+          "writer got 56 new 24 fit 5 saw 5 25s 2c: unread 1 file 20 quality 16 subject 2 used 1",
+          "subject got 178 new 73 fit 16 saw 12 57s 3c: unread 3 file 41 quality 21 subject 29 used 10 front 4 abroad 3",
+          "compare nothing 5s 1c",
+          "rested fit 2 saw 2 6s 1c: judge 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "ظلت العقود الآجلة لخام برنت مستقرة فوق 90 دولاراً للبرميل",
+          "source": 3
+        },
+        {
+          "fact": "فقدت أسهم الأسواق الناشئة أكثر من 1% ونزل مؤشر لعملات الدول النامية",
+          "source": 3
+        },
+        {
+          "fact": "أشعلت الغارة الأمريكية إقبالاً على أصول الملاذ الآمن ووسّع الدولار مكاسبه أمام العملات الرئيسية",
+          "source": 1
+        }
+      ],
+      "slug": "dollar-rises-us-futures-fall-cuba-strike-74f94c",
+      "title": "الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027",
+      "section": "energy",
+      "importance": 7,
+      "sources": [
+        "https://asharqbusiness.com/power/161973/%D9%85%D8%B5%D8%A7%D9%81%D9%8A-%D8%A2%D8%B3%D9%8A%D8%A7-%D8%AA%D8%AA%D9%81%D8%A7%D9%88%D8%B6-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%B5%D9%81%D9%82%D8%A7%D8%AA-%D8%A5%D9%85%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%85%D8%B9-%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%A8-2027/",
+        "https://www.bloomberg.com/news/articles/2026-12-28/asia-refiners-oil-supply-deals-2027-wti-brent-crude",
+        "https://www.aleqt.com/%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9/%D9%85%D8%B5%D8%A7%D9%81%D9%8A-%D8%A2%D8%B3%D9%8A%D8%A7-%D8%AA%D8%AA%D9%81%D8%A7%D9%88%D8%B6-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%B5%D9%81%D9%82%D8%A7%D8%AA-%D8%A5%D9%85%D8%AF%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%85%D8%B9-%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%A8-2027-3000192"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن مصافي آسيوية تطلب ضمانات أفضل في عقود 2027 مع منتجي الشرق الأوسط، وأن الخلاف يدور حول الإلغاء وتعديل النقل من دون غرامات. وتبين المقدمة أن المحادثات ما زالت جارية، فلا يظهر الطلب كأنه اتفاق مبرم.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر سبب التغيير (الحرب وصعوبة النقل والغرامات) وموقف أطراف مسماة (مرونة أرامكو والعراق)، والمسودة تنقلهما، ولا يورد أي مصدر توقعاً رقمياً. لكنها تغفل مهلة نهاية ديسمبر لتحميل شحنات يناير (SOURCE 1) والحصار الأمريكي والهجمات الإيرانية على الملاحة (SOURCE 3). أما خانة «لماذا يهمّ» فمقدماتها مسندة، واستنتاجها عن انتقال جزء من خطر هرمز إلى المنتج متناسب ومقيد بـ«قد».",
+              "repair": "إضافة المهلة وأثرها في شحنات يناير بعد المقدمة، وذكر الحصار والهجمات في الفقرة الأخيرة سبباً لتعقيد الإمدادات وشروط العقود."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي الضمانات المطلوبة، بعد المقدمة مباشرة، وهذا سليم. لكن طلب المرونة منفصل عن سببه في فقرة الغرامات ومربوط بمدة العقد بعبارة «ولهذا يطلب المشترون»، ونقطة الخلاف الواحدة موزعة على جملتين، والخاتمة «ما يُبقي مشهد الإمدادات معقداً» عامة. وتضيف خانة «لماذا يهمّ» معنى يخص توزيع المخاطر ولا تكرر المتن.",
+              "repair": "نقل طلب المرونة إلى فقرة الغرامات والنزاعات، ودمج جملتي الإلغاء وتعديل النقل، وإنهاء النص بوقائع الحصار والهجمات بدل التلخيص المجرد."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "التواريخ والمدد مطابقة للمصادر: أكتوبر ونهاية فبراير و12 شهراً، وقيد «عادةً» محفوظ. الخلل في «ولهذا يطلب المشترون شروطاً أكثر مرونة»، إذ تجعل الالتزام السنوي بالكميات سبباً لا يورده أي مصدر.",
+              "repair": "حذف «ولهذا» وإسناد الطلب إلى سببه الوارد في SOURCE 3: «ويطلب المشترون شروطاً أكثر مرونة في الأوضاع الاستثنائية، بعدما تسببت بنود قديمة في نزاعات وغرامات هذا العام»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن مصافي آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027، وتبين المقدمة أن المحادثات لم تُحسم بعد، فلا يُقدَّم الطلب على أنه اتفاق.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر سبب التغيير (الحرب وصعوبة النقل والغرامات) ومواقف أطراف مسماة (أرامكو والعراق)، ولا تورد توقعاً رقمياً، والمسودة تنقل ذلك كله. وأضيفت مهلة نهاية ديسمبر وأثرها في شحنات يناير، والحصار الأمريكي والهجمات الإيرانية. وتستند خانة «لماذا يهمّ» إلى مقدمات مسندة عن التزام الكميات ومسؤولية النقل، وتستنتج منها انتقال جزء من خطر هرمز إلى المنتج، مع تقييد الكلفة بـ«قد».",
+              "repair": ""
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتطور عنصر العنوان، أي الضمانات المطلوبة، بعد المقدمة مباشرة. لكن فقرة «ونقلت صحيفة «الاقتصادية» السعودية عن مصادر مشاركة في المفاوضات أن بنوداً قديمة تسببت في هذه النزاعات والغرامات» تعيد ما قبلها، وجملة «وتضيف هذه الطريقة مرحلة نقل ثانية» حشو، و«عبر المضيق» في أول المتن إحالة إلى اسم لم تذكره المقدمة.",
+              "repair": "دمج فقرتي الغرامات وطلب المرونة في فقرة واحدة، وحذف جملة «مرحلة نقل ثانية»، وكتابة «مضيق هرمز» عند أول ذكر في المتن."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "التواريخ والمدد مطابقة للمصادر: أكتوبر ونهاية ديسمبر ويناير ونهاية فبراير و12 شهراً، وقيد «عادةً» محفوظ. الخلل في خاتمة المتن: «لكن التحميل من داخل الخليج يُبقي على المشتري، وفق الصيغة المعتادة في العقود السارية، عبء إيصال ناقلته إلى منطقة الخطر»، وهو استنتاج يُعرض كواقعة ولا يورده أي مصدر.",
+              "repair": "حذف المقارنة بين التحميل داخل الخليج وخارجه، والاكتفاء بما في SOURCE 3: قبول أوسع لعقود خليج عمان بفضل انخفاض المخاطر."
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 6,
+      "mendIssues": [
+        "استنتاج في المتن لا يورده أي مصدر ويُعرض كخبر: «فالمشتري الذي يتسلم شحنته هناك لا يحتاج إلى إرسال ناقلته عبر المضيق. لكن التحميل من داخل الخليج يُبقي على المشتري، وفق الصيغة المعتادة في العقود السارية، عبء إيصال ناقلته إلى منطقة الخطر». يكتفي SOURCE 3 بأن عقود خليج عمان لاقت قبولاً أوسع «بسبب انخفاض المخاطر»، ولا يقارن SOURCE 1 بين التحميل داخل الخليج وخارجه. الإصلاح: حذف الشرح والجملة التالية، والاكتفاء بـ«ولقيت عقود الخام المحمّل من خليج عمان قبولاً أوسع بفضل انخفاض مخاطرها»، مع ضمها إلى فقرة أرامكو والعراق.",
+        "جملة حشو من استنتاج المحرر: «وتضيف هذه الطريقة مرحلة نقل ثانية إلى رحلة الخام قبل وصوله إلى المشترين». لا ترد في SOURCE 3، وتعيد ما قالته الجملة السابقة عن تفريغ الخام في ناقلات أخرى تكمل نقله إلى آسيا. الإصلاح: حذفها.",
+        "تكرار لمعنى واحد في فقرتين متتاليتين: «وانتهى الأمر إلى غرامات أو نزاعات حول الإخلال بالالتزامات التعاقدية» ثم «ونقلت صحيفة «الاقتصادية» السعودية عن مصادر مشاركة في المفاوضات أن بنوداً قديمة تسببت في هذه النزاعات والغرامات». تبدو الثانية تأكيداً مستقلاً، مع أن SOURCE 3 يحمل عنوان تقرير بلومبرغ نفسه في SOURCE 1 ويورد الواقعة ذاتها. الإصلاح: دمج الفقرتين وحذف جملة «الاقتصادية»، ثم وصل الطلب بسببه: «ولهذا يطلب المشترون شروطاً أكثر مرونة في الأوضاع الاستثنائية».",
+        "إحالة غير واضحة في أول جملة من المتن: «إذا تعثرت الإمدادات عبر المضيق». لم تذكر المقدمة أي مضيق، ولا يظهر اسم هرمز في المتن إلا في فقرة أرامكو قرب النهاية. الإصلاح: «إذا تعثرت الإمدادات عبر مضيق هرمز» عند أول ذكر، ثم «المضيق» بعد ذلك.",
+        "يتطور عنصر العنوان، أي الضمانات المطلوبة، بعد المقدمة مباشرة. لكن فقرة «ونقلت صحيفة «الاقتصادية» السعودية عن مصادر مشاركة في المفاوضات أن بنوداً قديمة تسببت في هذه النزاعات والغرامات» تعيد ما قبلها، وجملة «وتضيف هذه الطريقة مرحلة نقل ثانية» حشو، و«عبر المضيق» في أول المتن إحالة إلى اسم لم تذكره المقدمة. — دمج فقرتي الغرامات وطلب المرونة في فقرة واحدة، وحذف جملة «مرحلة نقل ثانية»، وكتابة «مضيق هرمز» عند أول ذكر في المتن.",
+        "التواريخ والمدد مطابقة للمصادر: أكتوبر ونهاية ديسمبر ويناير ونهاية فبراير و12 شهراً، وقيد «عادةً» محفوظ. الخلل في خاتمة المتن: «لكن التحميل من داخل الخليج يُبقي على المشتري، وفق الصيغة المعتادة في العقود السارية، عبء إيصال ناقلته إلى منطقة الخطر»، وهو استنتاج يُعرض كواقعة ولا يورده أي مصدر. — حذف المقارنة بين التحميل داخل الخليج وخارجه، والاكتفاء بما في SOURCE 3: قبول أوسع لعقود خليج عمان بفضل انخفاض المخاطر."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0,
+        "unsourcedCut": 2
+      },
+      "photoSearch": {
+        "end": "rested",
+        "s": 218,
+        "calls": 18,
+        "tiers": [
+          "handout got 1 0s: rights 1",
+          "plan 9s 1c",
+          "place got 102 new 53 fit 7 saw 7 13s 2c: unread 2 file 27 quality 1 used 5 subject 36 front 2 abroad 2 judge 2",
+          "sources got 96 new 45 fit 14 saw 12 52s 4c: unread 5 file 33 quality 9 subject 11 used 6 rights 1 abroad 3 judge 1",
+          "writer got 36 new 11 fit 4 saw 4 33s 1c: unread 1 used 2 file 12 quality 1 subject 5",
+          "subject got 183 new 81 fit 10 saw 10 63s 2c: unread 8 file 37 used 21 subject 33 quality 4 rights 2 abroad 5",
+          "compare nothing 28s 4c",
+          "rested fit 4 saw 4 20s 4c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "يتولى المشترون عادةً، بموجب العقود السارية، نقل الخام على ناقلاتهم، وأدت هذه البنود إلى غرامات أو نزاعات تعاقدية",
+          "source": 1
+        },
+        {
+          "fact": "تتفاوض المصافي على الظروف التي تسمح بإلغاء الشحنات أو تعديل ترتيباتها اللوجستية من دون غرامات",
+          "source": 1
+        },
+        {
+          "fact": "تحدد عقود التوريد السنوية كميات الخام التي يلتزم المشتري بتسلمها على مدى 12 شهراً",
+          "source": 1
+        },
+        {
+          "fact": "أظهرت أرامكو السعودية استعداداً أكبر للمرونة يشمل صيغاً معتمدة لتحميل الخام خارج مضيق هرمز، وزاد العراق حصة نفطه القابلة للتسليم خارج منطقة الخطر",
+          "source": 3
+        }
+      ],
+      "slug": "asian-refiners-seek-protections-2027-oil-contracts-69dd3a",
+      "title": "مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027",
+      "score": 8,
+      "image": "photo"
+    }
+  ],
+  "llm": {
+    "calls": 54,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 953127,
+    "completionTokens": 125792,
+    "cacheReadTokens": 127660,
+    "costUsd": 6.016,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 54
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 167138,
+        "read": 0,
+        "out": 2271,
+        "usd": 0.714
+      },
+      "desk": {
+        "calls": 9,
+        "in": 101254,
+        "read": 54668,
+        "out": 30769,
+        "usd": 1.0904
+      },
+      "writer": {
+        "calls": 10,
+        "in": 140365,
+        "read": 72992,
+        "out": 34071,
+        "usd": 1.3712
+      },
+      "critic": {
+        "calls": 11,
+        "in": 165591,
+        "read": 0,
+        "out": 20078,
+        "usd": 1.064
+      },
+      "checker": {
+        "calls": 5,
+        "in": 57224,
+        "read": 0,
+        "out": 26872,
+        "usd": 0.7663
+      },
+      "vision": {
+        "calls": 18,
+        "in": 193895,
+        "read": 0,
+        "out": 11731,
+        "usd": 1.0101
+      }
+    }
+  },
+  "log": [
+    "[09:51:13] newsroom start mode=news limit=4 dry-run=false",
+    "[09:51:13] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[09:51:16] feed arabianbusiness: HTTP 405",
+    "[09:51:16] feed alriyadh: fetch failed",
+    "[09:51:20] feed financialexpress: HTTP 403",
+    "[09:51:27] feed epravda: HTTP 403",
+    "[09:51:29] feed capital-gr: HTTP 403",
+    "[09:51:30] feed kontan: HTTP 403",
+    "[09:51:33] feed sabc-business: fetch failed",
+    "[09:51:34] feed indianexpress-business: HTTP 403",
+    "[09:51:37] feed report-az: HTTP 403",
+    "[09:51:42] candidates: 8 price-service items left out (gold, dollar and share price tables)",
+    "[09:51:42] candidates: 1203 fresh unseen items",
+    "[09:51:43] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (8d)",
+    "[09:52:01] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1097 in=167138 read=0 out=2271 attempt=1 ms=18357",
+    "[09:52:01] editor raw: 4 stories; first ids=[\"c640\",\"c300\",\"c759\",\"c52\",\"c294\"] section=markets",
+    "[09:52:01] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[09:52:01]   [8] markets (global) — الدولار يصعد والعقود الآجلة للأسهم الأمريكية تهبط بعد ضربة أمريكية على كوبا (c640,c300,c759,c52,c294)",
+    "[09:52:01]   [7] energy (direct) — مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027 (c185,c565,c112)",
+    "[09:52:01]   [6] technology (none) — «إم تي إن» تدفع 540 مليون دولار لطيف إضافي للجيل الخامس في نيجيريا (c305,c17) (rotation for أفريقيا جنوب الصحراء: not run)",
+    "[09:52:01]   [5] economy (none) — روسيا تتوقع نمو اقتصادها بين 0.8% و1% في 2026 وتضخماً يصل إلى 8% (c312,c451) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[09:52:26] desk notes: 1 identification(s) not grounded in their source or copied; left out",
+    "[09:52:26] desk notes: 5 of 30 facts dropped (not in their source or copied from it)",
+    "[09:52:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=421 in=17837 read=0 out=3425 attempt=1 ms=24187",
+    "[09:52:26] desk notes: 25 facts (? 3, news 3, driver 3, numbers 6, reaction 4, background 4, next 2), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[09:53:11] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3043 in=28646 read=0 out=5914 attempt=1 ms=44362",
+    "[09:53:11] desk: spelling table fixed body",
+    "[09:53:47] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1843 in=19842 read=0 out=4773 attempt=1 ms=35478",
+    "[09:53:47] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,whyItMatters,body] rejected=[]",
+    "[09:53:47] desk \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": rewrote title, subtitle, lede, whyItMatters, body",
+    "[09:54:21] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2057 in=29397 read=0 out=4474 attempt=1 ms=34369",
+    "[09:54:21] critic \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": revise score=8 issues=8",
+    "[09:54:21]   · ينقص التقرير: الدافع الثاني للتراجع. يكتفي المتن بعبارة «المخاوف المتعلقة بصادرات الرقائق إلى آسيا» من دون أن يذكر مصدرها. فقد أعلن ترامب أنه سيسمح بأن يصبح تشر",
+    "[09:54:21]   · ينقص التقرير: ما التالي. لا يذكر المقال تحذير ترامب من هجمات أخرى إذا ردت كوبا (SOURCE 2 وSOURCE 3)، وبعبارته هجوم «أقوى وأشد بكثير» (SOURCE 4). ويغيب كذلك قول ",
+    "[09:54:21]   · «وتقدّر الحكومة الكوبية أن الاقتصاد انكمش نحو 12% في 2026»: صيغة الماضي تجعل التقدير نتيجة مكتملة، بينما يقول SOURCE 4 إن الاقتصاد «يتجه نحو تسجيل انكماش بنحو 1",
+    "[09:54:21]   · «لم تكن العامل الوحيد الذي أضعف معنويات السوق، فقد أسهمت فيه أيضاً المخاوف…»: الضمير في «فيه» بلا مرجع واضح، إذ لم يرد قبله اسم «الإضعاف» بل فعله. الصياغة المقت",
+    "[09:54:52] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1266 in=23194 read=18248 out=4616 attempt=1 ms=30940",
+    "[09:55:26] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1474 in=6521 read=13667 out=4719 attempt=1 ms=33163",
+    "[09:55:26] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[09:55:26] desk \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": rewrote body",
+    "[09:55:51] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1696 in=31806 read=0 out=3153 attempt=1 ms=25293",
+    "[09:55:51] critic (second pass) \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": publish score=9 issues=2",
+    "[09:56:41] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1047 in=15747 read=0 out=7617 attempt=1 ms=49830",
+    "[09:56:41] precheck \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": clean",
+    "[09:58:07] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[09:59:14] published \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\" -> dollar-rises-us-futures-fall-cuba-strike-74f94c",
+    "[10:00:00] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1254 in=15296 read=0 out=7107 attempt=1 ms=45939",
+    "[10:00:25] desk notes: 4 of 29 facts dropped (not in their source or copied from it)",
+    "[10:00:25] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=408 in=15138 read=0 out=3565 attempt=1 ms=24677",
+    "[10:01:01] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1839 in=26221 read=0 out=4787 attempt=1 ms=36658",
+    "[10:01:47] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1068 in=15277 read=0 out=7164 attempt=1 ms=46224",
+    "[10:01:47] evidence pair \"الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا\": 0 proved error(s) live (v82), 0 with the kept lessons (v0); the private drafts are not published",
+    "[10:01:48] evidence asharqbusiness: thin",
+    "[10:02:05] desk notes: 2 of 22 facts dropped (not in their source or copied from it)",
+    "[10:02:05] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=241 in=9200 read=0 out=2331 attempt=1 ms=16891",
+    "[10:02:05] desk notes: 20 facts (? 1, news 4, driver 5, background 5, numbers 1, reaction 3, next 1), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[10:02:36] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1723 in=9654 read=18248 out=3981 attempt=1 ms=30684",
+    "[10:02:58] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1046 in=18868 read=0 out=3120 attempt=1 ms=22399",
+    "[10:03:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=245 in=3100 read=13667 out=1347 attempt=1 ms=9827",
+    "[10:03:08] desk: body accepted on the second try",
+    "[10:03:08] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[]",
+    "[10:03:08] desk \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": rewrote whyItMatters, body",
+    "[10:03:45] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2677 in=20056 read=0 out=5114 attempt=1 ms=36664",
+    "[10:03:45] critic \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": revise score=7 issues=9",
+    "[10:03:45]   · رابط سببي لا يورده أي مصدر: «ولهذا يطلب المشترون شروطاً أكثر مرونة في الأوضاع الاستثنائية». تجعل المسودة الالتزام بالكميات على مدى 12 شهراً سبب طلب المرونة، بين",
+    "[10:03:45]   · ينقص التقرير: ما التالي. يذكر SOURCE 1 أنه يتعين التوصل إلى اتفاقات قبل نهاية ديسمبر لضمان تحميل أولى الشحنات المتعاقد عليها في يناير. تكتفي المسودة بعبارتي «في",
+    "[10:03:45]   · ينقص التقرير: الخلفية التي تفسر استمرار الخطر. يذكر SOURCE 3 أن الولايات المتحدة تواصل فرض الحصار وأن إيران ترد بهجمات متكررة على الملاحة في المنطقة، وأن ذلك زا",
+    "[10:03:45]   · خاتمة مجردة: «ما يُبقي مشهد الإمدادات معقداً، ومعه شروط التعاقد بين المشترين والبائعين قبل أيام من بداية 2027». تلخص بأسماء عامة ولا تضيف معلومة. الإصلاح: «وتوا",
+    "[10:04:30] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3800 in=13212 read=18248 out=6216 attempt=1 ms=45246",
+    "[10:05:03] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1903 in=5549 read=13667 out=4246 attempt=1 ms=32380",
+    "[10:05:03] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[10:05:03] desk \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": rewrote subtitle, body",
+    "[10:05:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1010 in=22298 read=0 out=3143 attempt=1 ms=23970",
+    "[10:05:27] critic (second pass) \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": revise score=8 issues=6",
+    "[10:06:13] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3826 in=12960 read=18248 out=6152 attempt=1 ms=46476",
+    "[10:06:36] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1023 in=5199 read=13667 out=3243 attempt=1 ms=23175",
+    "[10:06:36] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
+    "[10:06:36] desk \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": rewrote subtitle, body",
+    "[10:06:36] mended \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": the second pass's 6 finding(s) sent back once more",
+    "[10:07:07] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=654 in=6037 read=0 out=4624 attempt=1 ms=30334",
+    "[10:07:10] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=4867 read=0 out=360 attempt=1 ms=3309",
+    "[10:07:10] precheck: 2 sentence(s) no source bears on cut",
+    "[10:07:10]   ✂ [sourced] وتجري المفاوضات فيما لا تزال واشنطن وطهران بعيدتين عن اتفاق ينهي الحرب.",
+    "[10:07:10]   ✂ [sourced] فالولايات المتحدة تواصل فرض الحصار، وإيران ترد بهجمات متكررة على حركة الملاحة في المنطقة، وهو ما زاد تعقيد الإمدادات وشروط العقود بين المشترين والبائعين.",
+    "[10:07:10] precheck \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\": 2 sentence(s) no source bears on cut",
+    "[10:09:21] commons \"tankers anchored\": 21 usable of 24",
+    "[10:09:21] image: dropped \"Submarine, Tanker anchors, Largs, North Ayrshire.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:21] image: dropped \"Shell tanker anchored in the River Mersey, 1959 - geograph.org.uk - 64\" — dated 1959, an archival picture",
+    "[10:09:21] image: set aside \"LNG Tanker Northwest Sanderling at anchor in Cockburn Sound, October 2\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:21] image: set aside \"A fleet of cargo ships anchored offshore against a serene ocean backdr\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:21] image: dropped \"Serene sunset view of a ship in Veracruz harbor with a vibrant sky and\" — names too little of tankers, anchored",
+    "[10:09:21] image: dropped \"Two container ships sailing in the open sea, under a clear blue sky, c\" — names too little of tankers, anchored",
+    "[10:09:21] image: \"Aerial shot of a tanker ship anchored in the vibrant blue Ligurian Sea\" is another frame of a shoot a story ran 14 days or more ago; it comes after the unused ones",
+    "[10:09:21] image: set aside \"Aerial shot of an oil tanker on the ocean at sunset in Galveston, Texa\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:23] commons \"crude tanker Strait of Hormuz\": 0 usable of 0",
+    "[10:09:31] commons \"crude tanker Strait Hormuz\": not answered (cirrussearch-too-busy-error)",
+    "[10:09:31] commons \"tanker Strait Hormuz\": 18 usable of 19",
+    "[10:09:31] image: dropped \"A port view of the guided missile frigate USS TAYLOR (FFG-50) as it pa\" — dated 1992, an archival picture",
+    "[10:09:31] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"Flickr - DVIDSHUB - USS Porter damaged in collision with oil tanker (I\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"AFCENT tankers team up with NAVCENT fighters to execute mission over U\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"AFCENT tankers team up with NAVCENT fighters to execute mission over U\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"AFCENT tankers team up with NAVCENT fighters to execute mission over U\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"Iranian naval forces board MT Wila, August 12, 2020.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"120812-N-XO436-116 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"120812-N-XO436-314 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"120812-N-XO436-093 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"120812-N-XO436-152 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: dropped \"120812-N-XO436-025 USS Porter after collision.jpg\" — a warship or weapon, and the story is not about the military",
+    "[10:09:31] image: set aside \"Aerial shot of an oil tanker sailing in the ocean near Vado Ligure, It\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:31] image: dropped \"A large cargo ship navigating the open blue sea under a clear sky, sho\" — names too little of crude, tanker",
+    "[10:09:31] image: dropped \"Aerial view of a cargo ship navigating through the Bosphorus Strait in\" — names too little of crude, tanker",
+    "[10:09:31] image: dropped \"A stunning aerial shot of a cargo ship navigating the Bosphorus Strait\" — names too little of crude, tanker",
+    "[10:09:31] image: dropped \"Aerial shot of a red cargo ship navigating the Bosphorus Strait near I\" — names too little of crude, tanker",
+    "[10:09:31] image: dropped \"Top-down view of cargo ship and tugboats in turquoise waters near Butt\" — names too little of crude, tanker",
+    "[10:09:37] commons \"oil tanker\": 19 usable of 24",
+    "[10:09:37] image: set aside \"An oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:37] image: set aside \"Oil Tanker in North Sea 3928.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:37] image: set aside \"A tourist boaat sials fast a oil tanker, Cochin Oil Terminal.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:37] image: dropped \"Britannica Ship, Oil-Tank Steamer.jpg\" — dated 1911, an archival picture",
+    "[10:09:37] image: dropped \"WHITE TRADER Crude Oil Tanker, Bosphorus Strait, Istanbul, Turkiye (An\" — another frame of a series a published story runs",
+    "[10:09:37] image: dropped \"SS Tiger (1917) in 1918.jpg\" — dated 1918, an archival picture",
+    "[10:09:37] image: set aside \"A large oil tanker sailing on the ocean with a sunset view.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:37] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of oil, tanker",
+    "[10:09:37] image: set aside \"Drone shot of large tanker ship with helipads in ocean waters.\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:37] image: set aside \"An oil tanker sailing on the open sea, ideal for maritime and logistic\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:41] commons \"crude oil tanker sea\": 8 usable of 20",
+    "[10:09:41] image: dropped \"Coast Guard Cutter Mohawk returns home from 60-day patrol after escort\" — soldiers or a patrol, and the story is not about the military",
+    "[10:09:41] image: dropped \"Coast Guard Cutter Mohawk returns home from 60-day patrol after escort\" — soldiers or a patrol, and the story is not about the military",
+    "[10:09:41] image: dropped \"Coast Guard Cutter Mohawk returns home from 60-day patrol after escort\" — soldiers or a patrol, and the story is not about the military",
+    "[10:09:41] image: dropped \"Coast Guard Cutter Mohawk returns home from 60-day patrol after escort\" — soldiers or a patrol, and the story is not about the military",
+    "[10:09:41] image: dropped \"Swans in water between Forth bridges (Keven Law).jpg\" — names too little of crude, oil, tanker, sea",
+    "[10:09:41] image: dropped \"DSC 0288 BERGE HELENE (28938960327).jpg\" — names too little of crude, oil, tanker, sea",
+    "[10:09:41] image: set aside \"Large oil tanker on the ocean near the coast, sailing under a vibrant \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[10:09:41] image: dropped \"Bright orange LNG carrier ship cruising through calm sea waters on a c\" — names too little of crude, oil, tanker, sea",
+    "[10:09:42] commons \"oil refinery Japan\": 23 usable of 24",
+    "[10:09:42] image: dropped \"Black and white image of an industrial facility by a mountain range an\" — names too little of oil, refinery",
+    "[10:09:42] image: dropped \"Industrial buildings by the sea under a dramatic cloudy sky.\" — names too little of oil, refinery",
+    "[10:09:42] image: dropped \"Aerial shot of a bustling industrial area in Marseille, France, showca\" — names too little of oil, refinery",
+    "[10:09:42] image: dropped \"A red lighthouse by the sea stands against a backdrop of distant facto\" — names too little of oil, refinery",
+    "[10:09:42] image: dropped \"Yasa Vega at Imperial Oil Dartmouth Terminal.jpg\" — taken in Canada, which the story does not name",
+    "[10:09:42] image: dropped \"09653 SWE Gothenburg tanker 'Tern Island' at anchor V-P.jpg\" — taken in Sweden, which the story does not name",
+    "[10:09:42] image: dropped \"Anchored Tankers (3843185087).jpg\" — taken in United Kingdom, which the story does not name",
+    "[10:09:42] image: dropped \"Aerial shot of a tanker ship anchored in the vibrant blue Ligurian Sea\" — taken in Italy, which the story does not name",
+    "[10:09:42] image: dropped \"Oil refinery facility with tanker wagons in Trzebinia, Lesser Poland V\" — taken in Poland, which the story does not name",
+    "[10:09:53] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=840 in=11762 read=0 out=1111 attempt=1 ms=10420",
+    "[10:09:53] image: \"A massive cargo ship named Hunter Freya anchored at a bustli\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[10:10:01] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=271 in=11166 read=0 out=629 attempt=1 ms=7331",
+    "[10:10:01] image: \"Oil refinery - panoramio (4).jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
+    "[10:10:15] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=1324 in=10779 read=0 out=1591 attempt=1 ms=13911",
+    "[10:10:15] image: of 4 photographs of the story's topic, \"Advantage Smooth, Crude Oil Tanker, IMO 9999620, Calandkanaa\" is chosen over the one held",
+    "[10:10:21] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=587 in=8893 read=0 out=677 attempt=1 ms=6085",
+    "[10:10:21] image: second check (claude-cli/claude-opus-5-6) RECAPTION \"Advantage Smooth, Crude Oil Tanker, IMO 9999620, Calandkanaa\": A crude tanker alongside storage tanks clearly pictures this multi-country oil supply story and nothing in the frame ide",
+    "[10:10:24] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=318 in=1229 read=0 out=350 attempt=1 ms=3525",
+    "[10:10:29] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=348 in=8885 read=0 out=441 attempt=1 ms=4392",
+    "[10:10:29] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Advantage Smooth, Crude Oil Tanker, IMO 9999620, Calandkanaa\": A crude oil tanker lying alongside storage tanks reads at a glance as the story's own trade, crude supply and shipping; ",
+    "[10:10:29] image: \"Advantage Smooth, Crude Oil Tanker, IMO 9999620, Calandkanaa\" stands in: its record places it in none of the story's countries; captioned «صورة تعبيرية»",
+    "[10:10:29] image: before any illustration from elsewhere; 4 photograph(s) taken in the story's own country that other stories ran 30 days or more ago may run again: An oil tanker, Cochin Oil Terminal.jpg | A tourist boaat sials fast a oil tanker, Cochin Oi | USCGC Aquidneck in Strait of Hormuz 201202-N-IE405 | Aerial shot of oil tankers and storage facility in",
+    "[10:10:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=401 in=10785 read=0 out=663 attempt=1 ms=6375",
+    "[10:10:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=471 in=8705 read=0 out=559 attempt=1 ms=5424",
+    "[10:10:41] image: second check (claude-cli/claude-opus-5-6) RECAPTION \"An oil tanker, Cochin Oil Terminal.jpg\": A clear, whole crude tanker at an Asian oil terminal suits a regional story on Asian refiners' supply contracts, but the",
+    "[10:10:43] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=244 in=1200 read=0 out=270 attempt=1 ms=2815",
+    "[10:10:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=343 in=8687 read=0 out=440 attempt=1 ms=4922",
+    "[10:10:48] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"An oil tanker, Cochin Oil Terminal.jpg\": A whole crude tanker at an oil terminal reads at a glance and is the story's own object, its Indian location falls withi",
+    "[10:10:48] image: a photograph another story ran 30 days or more ago runs again: \"An oil tanker, Cochin Oil Terminal.jpg\"",
+    "[10:10:48] published \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\" -> asian-refiners-seek-protections-2027-oil-contracts-69dd3a"
+  ]
+}
