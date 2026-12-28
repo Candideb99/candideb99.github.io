@@ -1,62 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "aldar-talay-yas-riva-reserve-sales-7b0c3a": {
-      "at": "2026-09-29T10:24:52.029Z",
-      "title": "«الدار» تبيع بأكثر من 5 مليارات درهم في مشروعين سكنيين بأبوظبي",
-      "writer": "claude-cli",
-      "lessons": "v23",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 17,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 1,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "china-lng-imports-second-monthly-drop-263c6b": {
-      "at": "2026-09-29T10:28:24.343Z",
-      "title": "واردات الصين من الغاز المسال تتجه إلى التراجع للشهر الثاني بفعل ارتفاع الأسعار",
-      "writer": "claude-cli",
-      "lessons": "v23",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 19,
-            "checked": 19,
-            "supported": 19,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "saudi-east-west-pipeline-flows-resume-411ecd": {
       "at": "2026-09-29T18:17:14.945Z",
       "title": "السعودية تعيد التدفقات عبر خط شرق-غرب إلى 3.5 مليون برميل يومياً",
@@ -22660,6 +22604,121 @@
           "totals": {
             "read": 8,
             "impossible": 0
+          }
+        }
+      ]
+    },
+    "dollar-rises-us-futures-fall-cuba-strike-74f94c": {
+      "at": "2026-12-28T09:59:14.230Z",
+      "title": "الدولار يصعد وعقود الأسهم الأمريكية الآجلة تهبط بعد ضربة واشنطن لكوبا",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 37,
+            "checked": 37,
+            "supported": 30,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 4,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 4,
+              "field": "lede",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وارتفع مؤشر بلومبرغ للدولار الفوري 0.2%، ونزلت عقود مؤشر «ستاندرد آند بورز 500» بنسبة 0.5% وعقود «ناسداك 100» بنسبة 1.1%.",
+              "quote": "العقود الآجلة لمؤشر \"إس آند بي 500\" تراجعت بنسبة 0.6%، فيما انخفضت عقود مؤشر \"ناسداك 100\" بنسبة 1.4%، إذ ألقت المخاوف بشأن صادرات الرقائق إلى آسيا بظلالها أيضاً على معنويات السوق.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": ""
+            },
+            {
+              "id": 5,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "صعود مؤشر بلومبرغ للدولار الفوري الاثنين: 0.2%",
+              "quote": "وقفز مؤشر \"بلومبرغ\" للدولار الفوري 0.3%، وتراجع عائد سندات الخزانة الأميركية لأجل 10 سنوات بنقطة أساس واحدة، فيما استقر الذهب منخفضاً بأكثر من 1%.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": ""
+            },
+            {
+              "id": 6,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "تراجع عقود «ستاندرد آند بورز 500» الاثنين: 0.5%",
+              "quote": "العقود الآجلة لمؤشر \"إس آند بي 500\" تراجعت بنسبة 0.6%، فيما انخفضت عقود مؤشر \"ناسداك 100\" بنسبة 1.4%، إذ ألقت المخاوف بشأن صادرات الرقائق إلى آسيا بظلالها أيضاً على معنويات السوق.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": ""
+            },
+            {
+              "id": 7,
+              "field": "keyFacts",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "تراجع عقود «ناسداك 100» الاثنين: 1.1%",
+              "quote": "العقود الآجلة لمؤشر \"إس آند بي 500\" تراجعت بنسبة 0.6%، فيما انخفضت عقود مؤشر \"ناسداك 100\" بنسبة 1.4%، إذ ألقت المخاوف بشأن صادرات الرقائق إلى آسيا بظلالها أيضاً على معنويات السوق.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ]
+        }
+      ]
+    },
+    "asian-refiners-seek-protections-2027-oil-contracts-69dd3a": {
+      "at": "2026-12-28T10:10:48.873Z",
+      "title": "مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 22,
+            "checked": 22,
+            "supported": 18,
+            "weak": 0,
+            "noEvidence": 2,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 2,
+            "kept": [],
+            "removed": [
+              {
+                "sentence": "وتجري المفاوضات فيما لا تزال واشنطن وطهران بعيدتين عن اتفاق ينهي الحرب.",
+                "said": "sourced"
+              },
+              {
+                "sentence": "فالولايات المتحدة تواصل فرض الحصار، وإيران ترد بهجمات متكررة على حركة الملاحة في المنطقة، وهو ما زاد تعقيد الإمدادات وشروط العقود بين المشترين والبائعين.",
+                "said": "sourced"
+              }
+            ]
           }
         }
       ]
