@@ -580,35 +580,45 @@
       "read": 6,
       "confirmedPerStory": 0,
       "photosPending": 0
+    },
+    {
+      "date": "2026-12-28",
+      "published": 15,
+      "news": 13,
+      "styleFaultsPerStory": 0,
+      "corrections": 0,
+      "read": 4,
+      "confirmedPerStory": 0,
+      "photosPending": 0
     }
   ],
-  "updatedAt": "2026-12-27T14:41:28.700Z",
+  "updatedAt": "2026-12-28T17:57:27.625Z",
   "week": {
-    "published": 81,
-    "news": 63,
-    "revisedShare": 0.95,
+    "published": 101,
+    "news": 80,
+    "revisedShare": 0.94,
     "styleFaultsPerStory": 0,
-    "styleWarningsPerStory": 0.29,
+    "styleWarningsPerStory": 0.28,
     "corrections": 4,
     "usefulness": {
       "withLessons": {
-        "stories": 46,
-        "words": 418,
-        "keyFacts": 3.6
+        "stories": 60,
+        "words": 422,
+        "keyFacts": 3.7
       },
       "control": {
-        "stories": 16,
-        "words": 413,
-        "keyFacts": 3.5
+        "stories": 19,
+        "words": 435,
+        "keyFacts": 3.7
       }
     },
     "precheck": {
-      "checked": 74,
-      "clean": 72,
+      "checked": 93,
+      "clean": 91,
       "repaired": 2,
       "held": 0,
       "errorsFound": 2,
-      "unsourcedCut": 1,
+      "unsourcedCut": 3,
       "heldTitles": []
     },
     "outcomes": {
@@ -619,8 +629,8 @@
       "correctionsStuck": 0
     },
     "secondLook": {
-      "read": 32,
-      "clean": 28,
+      "read": 37,
+      "clean": 33,
       "corrected": 1,
       "stands": 0,
       "refused": 0,
@@ -628,21 +638,21 @@
       "unverifiable": 0,
       "confirmedPerStory": 0.03,
       "withLessons": {
-        "read": 19,
+        "read": 23,
         "confirmedPerStory": 0
       },
       "claudeWithout": {
-        "read": 13,
-        "confirmedPerStory": 0.08
+        "read": 14,
+        "confirmedPerStory": 0.07
       }
     },
     "runs": {
       "count": 24,
-      "written": 39,
+      "written": 40,
       "refused": 2,
-      "callsPerStory": 23.8,
-      "tokensPerStory": 440789,
-      "costPerStory": 2.38,
+      "callsPerStory": 23.9,
+      "tokensPerStory": 441003,
+      "costPerStory": 2.43,
       "note": "from the run reports kept (the newest 24)"
     },
     "recurring": []
@@ -717,49 +727,49 @@
     "learnedFrom": 288,
     "kept": null,
     "lastTest": {
-      "at": "2026-11-23T11:20:24.033Z",
-      "checker": "63ea2c3866",
-      "live": 73,
-      "liveHash": "e327459e7a",
+      "at": "2026-12-28T08:54:10.068Z",
+      "checker": "91146bc6a2",
+      "live": 82,
+      "liveHash": "5a28bcd77c",
       "kept": 0,
       "decision": "keep",
-      "reason": "unproven so far: better in 0 pairs, worse in 0, tied in 1 (evidence ×1.0 of 20; harm ×1.0 of 10)",
+      "reason": "unproven so far: better in 0 pairs, worse in 0, tied in 7 (evidence ×1.0 of 20; harm ×1.0 of 10)",
       "vsKept": {
-        "n": 1,
+        "n": 7,
         "better": 0,
         "worse": 0,
-        "tied": 1,
-        "down": 0,
-        "up": 0,
+        "tied": 7,
+        "down": 3,
+        "up": 1,
         "e": 1,
         "harm": 1,
-        "saysLess": 1
+        "saysLess": 1.2999999999999934
       },
       "own": {
-        "n": 1,
+        "n": 7,
         "better": 0,
         "worse": 0,
-        "tied": 1,
-        "down": 0,
-        "up": 0,
+        "tied": 7,
+        "down": 3,
+        "up": 1,
         "e": 1,
         "harm": 1,
-        "saysLess": 1
+        "saysLess": 1.2999999999999934
       },
       "vsNone": {
-        "n": 1,
+        "n": 7,
         "better": 0,
         "worse": 0,
-        "tied": 1,
-        "down": 0,
-        "up": 0,
+        "tied": 7,
+        "down": 3,
+        "up": 1,
         "e": 1,
         "harm": 1,
-        "saysLess": 1
+        "saysLess": 1.2999999999999934
       },
       "canary": {
         "seeded": 3,
-        "found": 2,
+        "found": 3,
         "falseFlags": 0,
         "alarm": false
       },
@@ -767,7 +777,7 @@
     }
   },
   "evidence": {
-    "pairs": 86,
+    "pairs": 89,
     "vsKept": {
       "n": 0,
       "better": 0,
@@ -797,9 +807,9 @@
       "alarm": false
     },
     "lastDecision": {
-      "at": "2026-11-23T11:20:24.033Z",
+      "at": "2026-12-28T08:54:10.068Z",
       "decision": "keep",
-      "reason": "unproven so far: better in 0 pairs, worse in 0, tied in 1 (evidence ×1.0 of 20; harm ×1.0 of 10)"
+      "reason": "unproven so far: better in 0 pairs, worse in 0, tied in 7 (evidence ×1.0 of 20; harm ×1.0 of 10)"
     }
   }
 }
