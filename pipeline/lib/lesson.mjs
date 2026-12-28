@@ -394,7 +394,7 @@ const IN_POINTS = String.raw`(\d+(?:\.\d+)?)\s+(?:نقطة|نقاط)\s+(أساس
 const JOINED = String.raw`\s*%\)?\s*،?\s*(?:و|زائد\s+|مع\s+|(?:و?[يت]?ضاف|مضاف(?:اً|ًا|ة|ةً)?)\s+إلي(?:ه|ها)\s+)`;
 const MOVED = /(?<!\p{L})[وفبل]{0,2}(?:ال)?[يت]?(?:ارتف|رتفع|تراجع|انخف|نخفض|زاد|زياد|زيد|هبط|هبوط|صعد|صعود|اتس|تسع|تقلص|قلص|خفض|رفع|ضاق|أقل|أعلى|أدنى)/u;
 const BUILT = [
-  [new RegExp(`(?<!\\p{L})[وبف]?${REFERENCE}${STANDS_AT}(\\d+(?:\\.\\d+)?)${JOINED}(?!ال)${PREMIUM}\\s+${IN_POINTS}`, "gu"), 1, 2, 3],
+  [new RegExp(`(?<!\\p{L})[وبف]?${REFERENCE}${STANDS_AT}(\\d+(?:\\.\\d+)?)${JOINED}(?!ال|(?:علاوة|هامش)\\s+ال)${PREMIUM}\\s+${IN_POINTS}`, "gu"), 1, 2, 3],
   [new RegExp(`(?<!\\p{L})[وب]?${PREMIUM}\\s+${IN_POINTS}\\s+(?:فوق|على)\\s+${REFERENCE}${STANDS_AT}(\\d+(?:\\.\\d+)?)\\s*%`, "gu"), 3, 1, 2],
 ];
 export function builtRates(sourceTexts) {
