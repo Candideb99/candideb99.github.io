@@ -264,7 +264,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
         : ungroundedNumbers(`${prose}\n${factsText}`, sourceTexts);
     // Any figure the sources do not carry forces a revision; the reviser removes or corrects it.
     if (missing.length) {
-      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.${explainer && exampleIn(draft.body).amounts.length ? " وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة المثال نفسها." : ""}${analysis ? " ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة." : ""}`);
+      issues.push(`أرقام لا تظهر في المصادر: ${missing.join(", ")}. احذف كل رقم غير مذكور في المصادر أو صحّحه.${explainer && exampleIn(draft.body).amounts.length ? " وإن كان الرقم من مبالغ المثال المفترض أو حاصلها فقل في جملته «في مثالنا» بعملة المثال نفسها." : ""}${analysis ? " ويبقى الفرق بين رقمين من القصص، أو نسبته المئوية، أو نسبة أحدهما إلى الآخر، أو نسبة مئوية من مبلغ في القصص أو من نسبة فيها، أو كمية محسوبة من ثمنها وسعر وحدتها، أو المستوى السابق محسوباً من المستوى الحالي ونسبة تغيّره، إذا ذكرت الفقرة نفسها الرقمين معه؛ أما ما حُسب على مبلغ مفترض فاحذفه واكتفِ بالنسبة." : ""}`);
     }
     // An explainer keeps to its researcher's plan (write.mjs planExplainer, 2026-11-08): a figure in its text that no
     // step of the plan carries comes from a fact the plan left out, as gold's fall in value did in two test pieces
@@ -591,7 +591,7 @@ const THINGS = new Map([
   ["وظيفة", "وظائف"], ["عامل", "عمال"], ["موظف", "موظفين"], ["مسافر", "مسافرين"], ["راكب", "ركاب"], ["سائح", "سياح"], ["زائر", "زوار"], ["شخص", "أشخاص"], ["نسمة"], ["أسرة", "أسر"], ["مشترك", "مشتركين"],
   ["طائرة", "طائرات"], ["سفينة", "سفن"], ["ناقلة", "ناقلات"], ["سيارة", "سيارات"], ["مركبة", "مركبات"], ["حاوية", "حاويات"], ["سهم", "أسهم"], ["شركة", "شركات"], ["عقد", "عقود"], ["مشروع", "مشاريع"], ["فرع", "فروع"], ["منزل", "منازل"],
 ].flatMap((forms) => forms.flatMap((form) => [[form, forms[0]], [`ال${form}`, forms[0]]])));
-const QUANTITY_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:(?:[وفبل]{1,2}|[وفبل]?ال)ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s+(${Object.keys(COUNTED).join("|")})(?:اً|ًا|ا)?(?![\\p{L}\\p{M}]))?(?:\\s+([\\p{L}\\p{M}]+))?`, "gu");
+const QUANTITY_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:(?:[وفبل]{1,2}|[وفبل]?ال)ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s+(${Object.keys(COUNTED).join("|")})(?:اً|ًا|ا)?(?![\\p{L}\\p{M}]))?(?:\\s+([\\p{L}\\p{M}]+)(?![\\p{L}\\p{M}\\d]))?`, "gu");
 const IS_MONEY = new RegExp(`^${MONEY_WORD}`, "u");
 const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|(?:أضعاف|أمثال)(?:ه|ها)?|ضعفاً|ضعف)(?![\p{L}\p{M}])/gu;
 
@@ -600,12 +600,27 @@ const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|(?:أضعا�
  * says, and for a level («هبط إلى 3%»). A fall of half a percent and a rise of two stand 2.5 points apart, not 1.5.
  */
 const WENT = /(?<![\p{L}\p{M}])[وفبلس]{0,2}(?:ال)?(?:((?:ا|[يت])نكم|[يت]?تقلّ?ص|[يت]?تراجع|[يت]?هبط|هبوط|(?:ا|[يت])نخف|[يت]?نزل|نزول|[يت]?خسر|خسار|خسائر|عجز|سالب)|نما|نمو(?!ذ)|[يت]نمو(?!ي)|(?:ا|[يت])رتف|[يت]?صعد|صعود|زاد|زياد|[يت]زيد|[يت]زداد|[يت]?قفز|[يت]?ربح|أرباح|مكسب|فائض)[\p{L}\p{M}]*/gu;
+/** What a move is told of, that is a word of moving itself: «تراجعت الأرباح», «ارتفع العجز», «تقلص فائض الميزان». */
+const MOVED_THING = /^(?:ال)?(?:أرباح|ربح|خسائر|خسارة|عجز|فائض|مكاسب|مكسب)/u;
+/**
+ * The word that says which way a clause goes: its last word of moving, unless that is the thing moved, told right after its
+ * verb. Read as the last word alone, «تراجعت الأرباح 12.5% إلى 700 مليون» was a rise: 800 before it was refused, and 622 taken
+ * (2026-12-28; the wording stands in 44 published pieces). With other words between («رغم صعود البنوك خسارة 2%»، «بعد ارتفاع
+ * الإنفاق عجزاً») the two are two things. «رفع» and «خفض» are read nowhere here: «ارتفعت الأسهم بعد خفض الفائدة 2%» was a fall.
+ */
+function wordOfMoving(clause) {
+  const words = [...clause.matchAll(WENT)];
+  const last = words.at(-1);
+  const mover = MOVED_THING.test(last?.[0] ?? "") ? words.at(-2) : null;
+  if (!mover || MOVED_THING.test(mover[0])) return last;
+  return /^\s+(?:(?:صافي|إجمالي|هامش|معدل|حجم|قيمة|متوسط|بذلك|أيضاً|كذلك|بدوره|بدورها)\s+)*$/u.test(clause.slice(mover.index + mover[0].length, last.index)) ? mover : last;
+}
 function direction(text, at) {
   const before = text.slice(Math.max(0, at - 60), at);
   if (/(?:^|[^\d%\p{L}])[-−]$/u.test(before)) return -2;
   if (/(?:^|\s)\+$/.test(before)) return 1;
   const clause = before.split(/[،؛.:؟!()«»]/).at(-1);
-  const word = [...clause.matchAll(WENT)].at(-1);
+  const word = wordOfMoving(clause);
   if (!word || /(?<![\p{L}\p{M}])(?:إلى|من|عند|عن|فوق|دون|تحت|بين|حتى|مستوى|بعد|مقابل|و|[وف]?(?:ل[يت])?بلغت?|[وف]?ل?[يت]بلغ|[وف]?ل[يت]صل|وصلت?)(?![\p{L}\p{M}])/u.test(clause.slice(word.index + word[0].length))) return 0;
   return word[1] ? -1 : 1;
 }
@@ -652,7 +667,7 @@ const AFTER_MOVE = /^([^\d.؛]{0,60}?)[\s،(](?:أي\s+)?(?:(?:ب|(?:بعد|عق
 /** The way of the last word of moving in the clause that ends here, whatever stands after it; 0 when none does. */
 const lastMove = (before) => {
   const clause = before.slice(-100).replace(/[«»]/g, "").split(/[،؛:؟!()]|\.\s|\d/).at(-1);
-  const word = [...clause.matchAll(WENT)].at(-1);
+  const word = wordOfMoving(clause);
   return word ? (word[1] ? -1 : 1) : 0;
 };
 /**
@@ -882,7 +897,8 @@ export function derivedFigures(draft, sourceTexts) {
     // 2 million, the writer's own brief says so, and the first version refused every one; and never of a move, which one digit
     // meets by chance.
     const plain = plainFigures(paragraph);
-    const sentence = (g) => (plain.slice(0, g.at).match(/[.؟!](?=\s)/g) ?? []).length;
+    const ends = [...plain.matchAll(/[.؟!](?=\s)/g)].map((m) => m.index);
+    const sentence = (g) => ends.filter((at) => at < g.at).length;
     const digitsOf = (f) => f.raw.replace(/\D/g, "").replace(/^0+/, "").length;
     const partOf = (f) => ["amount", "points", "point"].includes(f.family) && [...stands].some((rate) => rate.family === "rate" && rate.value < 100 && [...stands].some((whole) => {
       if (whole === rate || whole === f || (f.family === "amount" ? whole.family !== "amount" || !whole.kind || whole.kind !== f.kind : whole.family !== "rate")) return false;
@@ -890,6 +906,39 @@ export function derivedFigures(draft, sourceTexts) {
       return (digitsOf(f) > 1 ? near(f, part) : Math.abs(part - f.value) <= 5e-4 * f.value && [...stands].some((r) => same(r, rate) && takenFrom(plain, r))) && [whole, rate].some((g) => sentence(g) === sentence(f)) &&
         ![...stands].some((r) => same(r, rate) && [...stands].some((w) => same(w, whole) && w !== r && (moves.some((m) => m.level === w && m.rate === r) || cameTo(plain, r, w))));
     }));
+    // Two more sums the analyses of December were asked for, gave rightly and lost (2026-12-28), in the form they were told in and
+    // no other: a review found a wrong figure for each looser one. What losing a part costs: remittances are 24% of output, so
+    // «فقدان 16% منها» is 3.8% of it; the part is told as lost, and the result names the same whole. And an amount of money in
+    // barrels: 17 billion dollars are, «عند 90.9 دولاراً للبرميل», 187 million, in one sentence. Never the other way: a quantity
+    // times a price gave a day's revenue for a year's, a cost for a profit and one company's price to another's shares. Nor an
+    // offering times its coverage, which two reviews had ruled out before.
+    const wholeOf = (f) => plain.slice(f.end).match(/^\s*[%٪]?\s*من\s+((?:هذا|هذه|ذلك|تلك)\s+)?((?:ال)?\p{L}{3,}(?:\s+(?:غير\s+)?ال\p{L}+)*)/u);
+    const costOfLoss = (f) => f.family === "rate" && digitsOf(f) > 1 && lostParts.some((part) => {
+      const its = part !== f && sentence(part) === sentence(f) && part.end < f.at ? wholeOf(f) : null;
+      return its && [...stands].some((whole) => {
+        const of = whole !== part && whole.family === "rate" && whole.value < 100 && whole.at < part.at && sentence(whole) === sentence(f) ? wholeOf(whole) : null;
+        return of && near(f, (whole.value * part.value) / 100) && (its[2] === of[2] || (its[1] ? of[2].startsWith(its[2]) : !/\sغير\s/u.test(of[2]) && of[2].startsWith(`${its[2]} `)));
+      });
+    });
+    const lostParts = [...measures].filter((p) => p.family === "rate" && p.value < 100 && /(?<![\p{L}\p{M}])[وفبل]?(?:فقدان|خسارة|فقد|ضياع|توقف|انقطاع|غياب|حجب)\s+(?:نحو\s+|حوالي\s+)?$/u.test(plain.slice(0, p.at)) && /^\s*[%٪]?\s*من(?:ها|ه|هم)(?![\p{L}\p{M}])/u.test(plain.slice(p.end)));
+    const prices = measures.filter((p) => p.family === "amount" && p.kind && !THINGS.has(p.kind) && /(?<![\p{L}\p{M}])[وف]?(?:عند|بسعر)\s+(?:نحو\s+|حوالي\s+)?$/u.test(plain.slice(0, p.at))).flatMap((price) => {
+      const thing = THINGS.get(plain.slice(price.end).match(/^\s*(?:أمريكي(?:اً|ًا)?\s+)?(?:لل|لكل\s+)(\p{L}{2,})/u)?.[1] ?? "");
+      return thing ? [{ price, thing }] : [];
+    });
+    const boughtAt = (f) => f.family === "amount" && digitsOf(f) > 1 && prices.some(({ price, thing }) => f.kind === thing && stands.has(price) && sentence(price) === sentence(f) &&
+      [...stands].some((sum) => sum !== price && sum.family === "amount" && sum.kind === price.kind && sentence(sum) === sentence(f) && !prices.some((p) => p.price === sum) && near(f, sum.value / price.value)));
+    // And the level a move began at, told after its percentage, what it is set against and who counted it, and nothing else:
+    // «34.4% عن سبتمبر، من نحو 41.3 مليار ريال إلى 55.5 مليار» (the analysis of 25 December lost it, and the sentences on it).
+    const beganAt = (f) => f.family === "amount" && [...stands].some((rate) => {
+      if (rate.family !== "rate" || rate.end > f.at || !/^\s*(?:عن\s+(?!من\s)[^\d.؛،]{2,25}|على\s+أساس\s+\p{L}+|مقارنة\s+ب[^\d.؛،]{2,25})?\s*(?:،\s*(?:بحسب|وفق|حسب)\s[^\d.؛،]{2,60})?(?:،|(?<=\s))\s*من\s+(?:نحو\s+|حوالي\s+|قرابة\s+)?$/u.test(plain.slice(rate.end, f.at))) return false;
+      const to = plain.slice(f.end).match(/^\s+(?:يومياً\s+)?إلى\s+(?:نحو\s+|حوالي\s+|قرابة\s+)?/u);
+      const level = to && [...stands].find((l) => l !== f && l.family === "amount" && l.at === f.end + to[0].length && alike(l, f));
+      // «، ورفعت الفائض 34.4%»: a clause that opens on someone's raising or cutting one thing.
+      const made = plain.slice(0, rate.at).match(/(?:^|[،؛.:]\s*)[وف]?(?:(خفّ?ض|قلّ?ص)|رفع)ت?\s+(?:ال)?\p{L}+\s+(?:بنسبة\s+|بنحو\s+|نحو\s+)*$/u);
+      const way = made ? (made[1] ? -1 : 1) : Math.sign(rate.way) || lastMove(plain.slice(0, rate.at));
+      if (!level || !way || (way < 0 && rate.value >= 100)) return false;
+      return Math.abs(level.value / (1 + (way * rate.value) / 100) - f.value) <= (digitsOf(f) > 1 ? f.near : 5e-4 * f.value) + 1e-9 * f.value;
+    });
     // What a price move leaves of an amount once prices have risen: gold down 35% beside inflation of 3.8% has lost its buyer
     // 37% of what it bought (1 − 0.65 ÷ 1.038). The analysis of 26 December was asked for that figure by its critic, gave it
     // rightly, and was thrown away whole for it. The two are never added: 38.8% is refused. The first version took any move and
@@ -925,7 +974,7 @@ export function derivedFigures(draft, sourceTexts) {
         return Math.sign(left) === way && near(f, Math.abs(left) * 100);
       });
     };
-    const comesTo = (f) => before(f) || shareOf(f) || partOf(f) || inRealTerms(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
+    const comesTo = (f) => before(f) || beganAt(f) || shareOf(f) || partOf(f) || costOfLoss(f) || boughtAt(f) || inRealTerms(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
       if (b === f || a.family !== b.family || !alike(a, b)) return false;
       const apart = a.family === "rate" && (a.way * b.way < 0 || (a.way + b.way === -2 && a.way !== b.way));
       if (apart ? a === b : a.value <= b.value) return false;

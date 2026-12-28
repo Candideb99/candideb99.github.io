@@ -500,11 +500,31 @@ const ARABIC_SCALE_STEM = { 1e3: "ألف", 1e6: "مليون", 1e9: "مليار",
 /** «في الأشهر التسعة الأولى من 2026 إلى 188.66 مليون ريال»: the words before «من» that make its figure a year. */
 const PERIOD_BEFORE = /(?:الأول|الأولى|الثاني|الثانية|الثالث|الرابع|الأخير|الأخيرة|أشهر|الأشهر|الربع|النصف|الفترة|بداية|نهاية|مطلع|أواخر|أوائل|منتصف|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+$/;
 const RANGE = /((?:من|بين)\s+(?:نحو\s+)?)(\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)(\d[\d,]*(?:\.\d+)?)\s*(%|(?:(?:ألف|آلاف|مليون|ملايين|مليار|مليارات)\s+)?(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\u0600-\u06ff]*(?:\s+(?:أساس|مئوية))?)(?![\u0600-\u06ff]))/g;
-export const rangeUnits = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, (whole, lead, first, second, unit, at, text) => {
+/**
+ * The same range without its «من»: «نحو 500 إلى 630 مليون دولار», «عند 80 إلى 90%», «النطاق: 70 إلى 78 دولاراً»; and one of a
+ * scale alone, «ما بين 3.6 و3.7 مليار قدم» (2026-12-28). Its first figure stayed 500 of nothing, so an analysis could work
+ * nothing out from it, and the copy desk's guard took «ما بين 500 و630 مليون دولار» for another fact. Its two ends rise and are
+ * of one size, and the first is no year («في 2027 إلى 9.4%») and no part of a name («بنزين 80 إلى 95 جنيهاً»); the word before
+ * is otherwise free, or a fix that drops «نحو» would change the figure. One that falls («من 1.4 إلى 1.25 تريليون») falls by
+ * less than two thirds: «من 300 إلى 50 ألف مشترك» began at three hundred.
+ */
+const NAMED_BY_FIGURE = "بنزين|سوبر|ديزل|سولار|أوكتان|عيار|رقم|المادة|مجموعة|ناسداك|بي|داكس|كاك|نيكاي|توبكس|إيجيكس|إكس|رؤية|طراز|بوينغ|إيرباص|يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر";
+const RANGE_SCALE_WORD = "(?:ألف|آلاف|مليون|ملايين|مليار|مليارات|تريليون|تريليونات)";
+const RANGE_MONEY = "(?:نقطة|نقاط|دولار|ريال|جنيه|درهم|دينار|يورو|ليرة|سنت|ين|يوان|روبية)[\\u0620-\\u06ff]*(?:\\s+(?:أساس|مئوية))?";
+const RANGE_BARE = new RegExp(String.raw`(?<![\d.,\p{Lu}\p{Ll}-])(?<!(?:من|بين)\s{1,3}(?:نحو\s{1,3})?)(?<!(?<![\p{L}])[وبلف]?(?:ال)?(?:${NAMED_BY_FIGURE})\s{1,3})(\d[\d,]*(?:\.\d+)?)\s+(?=إلى\s+(?:نحو\s+)?(\d[\d,]*(?:\.\d+)?)\s*(%|(?:${RANGE_SCALE_WORD}\s+)?${RANGE_MONEY}|${RANGE_SCALE_WORD})(?![\u0620-\u06ff]))`, "gu");
+const RANGE_SCALE = new RegExp(String.raw`((?:من|بين)\s+(?:نحو\s+)?)(\d[\d,]*(?:\.\d+)?)\s+(?=(?:إلى\s+(?:نحو\s+)?|و)(\d[\d,]*(?:\.\d+)?)\s*(${RANGE_SCALE_WORD}(?:\s+${RANGE_MONEY})?)(?![\u0620-\u06ff]))`, "gu");
+const oneSize = (first, second, rises) => {
+  const [from, to] = [first, second].map((n) => Number(n.replace(/,/g, "")));
+  return !/^(?:19|20)\d\d$/.test(first) && from > 0 && to <= 10 * from && (rises ? from < to : from <= 3 * to);
+};
+const rangeOfMoney = (text) => normalizeDigits(String(text ?? "")).replace(/٫/g, ".").replace(/٬/g, ",").replace(RANGE, (whole, lead, first, second, unit, at, text) => {
   const to = Number(second.replace(/,/g, ""));
   const year = /^(?:19|20)\d\d$/.test(first) && (/^(?:%|نقط|نقاط)/.test(unit) || PERIOD_BEFORE.test(text.slice(Math.max(0, at - 30), at)) || (first >= "2010" && first <= "2035" && /^(?:ألف|آلاف|مليون|ملايين|مليار)/.test(unit) && to < 1000));
-  return year ? whole : `${lead}${first} ${unit} `;
+  return year ? whole : `${lead}${first} ${unit.replace(/[،؛؟]+$/, "")} `;
 });
+export const rangeUnits = (text) => rangeOfMoney(text)
+  .replace(RANGE_SCALE, (whole, lead, first, second, unit) => (oneSize(first, second, false) ? `${lead}${first} ${unit} ` : whole))
+  .replace(RANGE_BARE, (whole, first, second, unit) => (oneSize(first, second, true) ? `${first} ${unit} ` : whole));
 
 export const ARABIC_SCALES = { "ألف": 1e3, "ألفا": 1e3, "ألفاً": 1e3, "آلاف": 1e3, "مليون": 1e6, "مليونا": 1e6, "مليوناً": 1e6, "ملايين": 1e6, "مليار": 1e9, "مليارا": 1e9, "ملياراً": 1e9, "مليارات": 1e9, "تريليون": 1e12, "تريليونات": 1e12 };
 const SCALED_COUNT = /(?<![\d.,])(\d[\d,]*(?:\.\d+)?)\s+(ألفاً|ألفا|ألف|آلاف|مليوناً|مليونا|مليون|ملايين|مليارات|ملياراً|مليارا|مليار|تريليونات|تريليون)(?![\u0600-\u06ff])(?:\s+(?:من\s+)?([\u0600-\u06ff]+))?/g;
@@ -547,7 +567,11 @@ const MONEY_SIGN = { "$": "دولار", "€": "يورو", "£": "جنيه" };
  * whether it is where the move ends («إلى 5%»); `side` whether it is told as a loss (−1) or a gain (1); `of` what they say moves, since a loss that rises and a profit that falls are no contradiction.
  */
 export function writtenFigures(text) {
-  const t = rangeUnits(String(text ?? "").replace(/[\u200E\u200F\u2066-\u2069\u064C-\u0652\u0640]/g, "")).replace(/(\d\s+)الف(?![\p{L}\p{M}])/gu, "$1ألف");
+  const clean = String(text ?? "").replace(/[\u200E\u200F\u2066-\u2069\u064C-\u0652\u0640]/g, "");
+  const t = rangeUnits(clean).replace(/(\d\s+)الف(?![\p{L}\p{M}])/gu, "$1ألف");
+  // The lower ends of ranges that take their unit from the upper: «خسر 14 إلى 17%» tells both of one loss.
+  const [bare, lent] = [rangeOfMoney(clean), t].map((x) => [...x.matchAll(/(?<![\d.,])\d[\d,]*(?:\.\d+)?/g)].map((m) => /^\s+(?:إلى\s+|و)(?:نحو\s+)?\d/.test(x.slice(m.index + m[0].length))));
+  const opens = (i) => bare[i] && !lent[i];
   const figures = [...t.matchAll(/(?<![\d.,])\d[\d,]*(?:\.\d+)?/g)].map((m) => {
     const before = t.slice(0, m.index);
     let rest = t.slice(m.index + m[0].length);
@@ -574,7 +598,7 @@ export function writtenFigures(text) {
     if (next && !f.kind && f.scale === 1 && (next.kind || next.scale !== 1) && /^\s?[-–—]\s?$/.test(t.slice(f.end, next.at)) && !/^(?:19|20)\d\d$/.test(f.token)) Object.assign(f, { kind: next.kind, scale: next.scale, whose: next.whose });
   }
   return figures.map((f, i) => {
-    const last = figures.slice(0, i).findLast((g) => g.kind || g.scale !== 1);
+    const last = figures.slice(0, i).findLast((g, j) => (g.kind || g.scale !== 1) && !(j === i - 1 && opens(j)));
     const beside = wayBeside(t.slice(last?.end ?? 0, f.at), t.slice(f.end));
     const level = /(?<![\p{L}])(?:إلى|عند|فوق|دون|تحت|مستوى)\s+(?:[\p{L}]+\s+)?[$€£]?$/u.test(t.slice(0, f.at));
     return { ...f, ...beside, level, side: sideBeside(t.slice(last?.end ?? 0, f.at), t.slice(f.end)), ...(f.minus ? { way: -1 } : {}) };
