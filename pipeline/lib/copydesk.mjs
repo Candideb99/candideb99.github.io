@@ -287,6 +287,13 @@ const hedgeKinds = (text) => {
   const pluperfect = (m) => m[1] === "قد" && plain.startsWith(" ت", at(m)) && !plain.startsWith(" تت", at(m)) && PLUPERFECT.test(plain.slice(0, m.index));
   return new Set([...plain.matchAll(HEDGES)].filter((m) => !pluperfect(m)).map((m) => hedgeKind(m[1])));
 };
+// «تُقدَّر قيمته بـ3.2 مليار» come back as «قيمته التقديرية 3.2 مليار» or «3.2 مليار تقديراً» is the estimate it was: the guard
+// knew the verb alone and refused all three ways of saying it (Retal's project, a test of 2026-12-28). The adjective has to be
+// new to the story: one that stood beside another figure covers no estimate turned into a fact.
+const ESTIMATE_VERB = /^(?:يقدر|تقدر|يقدرون|تقديرات)$/;
+const ESTIMATED = /(?<![\p{L}\p{M}])[وفبلك]?(?:ال)?(?:تقديري(?:ة|ا)?|تقديرا(?! ل)|مقدر(?:ة|ا)?(?= (?:ب|نحو|عند)))(?![\p{L}\p{M}])/gu;
+const estimated = (text) => (String(text ?? "").replace(/\p{M}/gu, "").match(ESTIMATED) ?? []).length;
+const onlyEstimates = (sentence) => [...String(sentence).replace(/\p{M}/gu, "").matchAll(HEDGES)].filter((m) => hedgeKind(m[1]) === "uncertain").every((m) => ESTIMATE_VERB.test(m[1]));
 const sentencesOf = (text) => String(text ?? "").split(/(?<=[.؟!])\s+|\n+/).map((s) => s.trim()).filter((s) => s.split(/\s+/).length >= 3);
 
 /**
@@ -301,6 +308,7 @@ function assertedClaim(before, after) {
   const target = String(after ?? "")
     .split(/\n\s*\n/)
     .flatMap((para, p) => sentencesOf(para).map((s) => ({ s, p, words: new Set(contentWords(s)) })));
+  const newlyEstimated = estimated(after) > estimated(before);
   for (const sentence of sentencesOf(before)) {
     const kinds = hedgeKinds(sentence);
     if (!kinds.size) continue;
@@ -319,6 +327,7 @@ function assertedClaim(before, after) {
     if (/؟\s*$/.test(target[best].s)) continue;
     const next = target[best + 1]?.p === target[best].p ? target[best + 1].s : "";
     const kept = hedgeKinds(`${target[best].s} ${next}`);
+    if (newlyEstimated && onlyEstimates(sentence) && estimated(target[best].s) > estimated(sentence)) kept.add("uncertain");
     if ([...kinds].some((k) => !kept.has(k))) return sentence;
   }
   return null;
@@ -644,6 +653,9 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
   return { accepted, rejected };
 }
 
+/** What the desk had written, for the log beside why it was refused: a wrong refusal could only be guessed at (2026-12-28). */
+export const refusedLines = (rejected) => rejected.filter((r) => r.proposal).map((r) => `desk refused ${r.field}: «${r.proposal.slice(0, 260)}»`);
+
 function validateDeskAnswer(fields) {
   return (d) => {
     if (!d || typeof d !== "object") throw new Error("desk answer is not an object");
@@ -792,5 +804,6 @@ ${kindNote}`,
   for (const f of mechanical) if (!applied.includes(f)) applied.push(f);
   const changes = Array.isArray(data.changes) ? data.changes.filter((c) => typeof c === "string").slice(0, 10) : [];
   log(`desk model=${model} applied=[${applied.join(",")}] rejected=[${rejected.map((r) => `${r.field}:${r.reason}`).join(",")}]`);
+  for (const line of refusedLines(rejected)) log(line);
   return { draft: out, changed: applied.length > 0, applied, rejected, changes, model };
 }

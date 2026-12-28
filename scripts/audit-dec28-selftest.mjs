@@ -6,7 +6,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
+import { judgeRewrite, refusedLines } from "../pipeline/lib/copydesk.mjs";
 import { coldFindings, coldRead, lostReader, mendWith, printedText } from "../pipeline/lib/coldread.mjs";
 import { builtRates, diagramFaults, groundWorked, normalizeWorked, scaledDown } from "../pipeline/lib/lesson.mjs";
 import { unplacedActors } from "../pipeline/lib/regions.mjs";
@@ -174,6 +174,18 @@ async function check(name, got, want) {
   const run = readFileSync(path.join(ROOT, "pipeline/run.mjs"), "utf8");
   // run.mjs has no test that runs a long piece whole: these lines are read where they stand.
   await check("his places go to the revision and to the mend, he can ask for one, and each round is told its own problems under the kind's own checks", [/\|\| lostReader\(cold\)\)/, /\.\.\.coldFindings\(cold\)\]/, /mendWith\(forMend, coldAgain\)/, /reviseArticle\(\{ draft: from, sources: checkSources, issues: asked,/, /checksHolding\(heldTitle, d, checkSources, \{ \.\.\.flags, recentTitles \}\)/].map((re) => re.test(run)), [true, true, true, true, true]);
+}
+
+// ---------------------------------------------------------------- an estimate said another way is an estimate
+{
+  const story = (subtitle, body = "وقّعت الشركة الاتفاقية الأحد مع شركة تابعة للصندوق.") => ({ title: "«رتال» توقّع اتفاقية تطوير في الرياض", subtitle, lede: "وقّعت «رتال» اتفاقية تطوير مشروع سكني في الرياض.", body, whyItMatters: "" });
+  const was = "الشركة ستملك 17% من وحدات الصندوق الذي يطوّر المشروع في الرياض، وتُقدَّر قيمته الإجمالية بـ3.2 مليار ريال";
+  const takes = (before, after, body) => judgeRewrite(story(before, body), { subtitle: after }, ["subtitle"]).accepted.subtitle != null;
+  const say = (end) => `الشركة ستملك 17% من وحدات الصندوق الذي يطوّر المشروع في الرياض، ${end}`;
+  await check("«تُقدَّر» may become «التقديرية»، «تقديراً» or «بقيمة تقديرية»", ["وقيمته الإجمالية التقديرية 3.2 مليار ريال", "وقيمته الإجمالية 3.2 مليار ريال تقديراً", "بقيمة إجمالية تقديرية تبلغ 3.2 مليار ريال"].map((end) => takes(was, say(end))), [true, true, true]);
+  await check("left out, it is still a claim made certain, and another figure's «تقديرية» does not cover it", [takes(was, say("وقيمته الإجمالية 3.2 مليار ريال")), takes(was, say("وقيمته الإجمالية 3.2 مليار ريال"), "وقّعت الشركة الاتفاقية الأحد بقيمة تقديرية تبلغ مليوني ريال.")], [false, false]);
+  await check("nor does it cover a forecast", [takes(say("وقد ترتفع قيمته الإجمالية إلى 3.2 مليار ريال"), say("وارتفعت قيمته الإجمالية التقديرية إلى 3.2 مليار ريال")), takes(say("وتتوقع أن تُقدَّر قيمته بـ3.2 مليار ريال"), say("وقيمته التقديرية 3.2 مليار ريال"))], [false, false]);
+  await check("what was refused is in the log, to be judged", refusedLines(judgeRewrite(story(was), { subtitle: say("وقيمته الإجمالية 3.2 مليار ريال") }, ["subtitle"]).rejected).map((l) => l.startsWith("desk refused subtitle: «الشركة ستملك 17%")), [true]);
 }
 
 // ---------------------------------------------------------------- an analysis of one story, or of two that meet
