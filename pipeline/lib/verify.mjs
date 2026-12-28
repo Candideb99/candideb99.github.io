@@ -6,7 +6,7 @@ import { labelLine, unlabelledOutlets } from "./outlets.mjs";
 import { quoteFound } from "./factcheck.mjs";
 import { fixNames } from "./copydesk.mjs";
 import { countriesNamed } from "./regions.mjs";
-import { HYPOTHESIS, assumedResults, diagramFaults, groundVary, groundWorked, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
+import { HYPOTHESIS, assumedResults, builtRates, diagramFaults, groundVary, groundWorked, lessonNumbers, lessonResults, lessonText, sameBasis, textArithmetic } from "./lesson.mjs";
 
 /** The checks' warning for a sum worked in an explainer's text with no worked example (2026-11-24; run.mjs routes it). */
 export const TEXT_SUM = "حساب في المتن:";
@@ -71,6 +71,8 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
   const prose = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters].join("\n");
   const factsText = draft.keyFacts.map((f) => `${f.label} ${f.value}`).join("\n");
   const sourceTexts = sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`);
+  // A rate the stories tell in two parts stands whole in a piece that works on it (lib/lesson.mjs builtRates()).
+  if (explainer || analysis) sourceTexts.push(builtRates(sourceTexts));
 
   const ratio = arabicRatio(prose);
   if (ratio < 0.88) issues.push(`نسبة النص العربي منخفضة (${(ratio * 100).toFixed(0)}%): ترجم كل الجمل والاقتباسات الأجنبية إلى العربية.`);
@@ -272,7 +274,7 @@ export function programmaticChecks(draft, sources, { recentTitles = [], newsTitl
       const plan = draft.lessonPlan;
       // An idea piece's plan (write.mjs planIdea) names its centre `idea` where an explainer's names it `insight`.
       // …and, since it is an essay (2026-12-24), its way in, its case and its one objection beside the path.
-      const planText = [plan.insight, plan.idea, JSON.stringify([plan.path, plan.way_in, plan.case, plan.objection].filter(Boolean)), plan.calculation, plan.ending].filter(Boolean).join("\n");
+      const planText = [plan.plain, plan.insight, plan.idea, JSON.stringify([plan.path, plan.way_in, plan.case, plan.objection].filter(Boolean)), plan.calculation, plan.ending].filter(Boolean).join("\n");
       const planned = [planText, computedFigures(draft), assumedResults(draft.worked).join(" ")];
       const offPlan = [...new Set([...ungroundedNumbers(draft.lede ?? "", planned), ...lessonMissing(draft.body, () => planned)])];
       if (offPlan.length) warnings.push(`خارج الخطة: الأرقام ${offPlan.join("، ")} لا تحملها أي خطوة من خطة الشرح (lessonPlan)؛ احذف الجمل التي تحملها، فما تركته الخطة يبقى خارج المقال.`);
@@ -591,7 +593,7 @@ const THINGS = new Map([
 ].flatMap((forms) => forms.flatMap((form) => [[form, forms[0]], [`ال${form}`, forms[0]]])));
 const QUANTITY_TOLD = new RegExp(`(?<![\\p{L}\\p{M}\\d.,])(?:(?:[وفبل]{1,2}|[وفبل]?ال)ـ?)?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s+(${Object.keys(COUNTED).join("|")})(?:اً|ًا|ا)?(?![\\p{L}\\p{M}]))?(?:\\s+([\\p{L}\\p{M}]+))?`, "gu");
 const IS_MONEY = new RegExp(`^${MONEY_WORD}`, "u");
-const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|أضعاف|ضعفاً|ضعف)(?![\p{L}\p{M}])/gu;
+const TIMES_TOLD = /(?<![\d.,])(\d+(?:\.\d+)?)\s+(?:مرة|مرات|(?:أضعاف|أمثال)(?:ه|ها)?|ضعفاً|ضعف)(?![\p{L}\p{M}])/gu;
 
 /**
  * Which way a figure goes: −1 or 1 by its own sign or the word of moving it stands to («انكمش الاقتصاد 0.5%»), 0 where neither
@@ -609,11 +611,21 @@ function direction(text, at) {
 }
 
 /** The figures a paragraph prints, each with its family (an amount of money or of a thing, a rate, points, a multiple), its kind, its direction, its last digit's worth and where it stands. */
+/**
+ * An amount said as about («نحو 4280 دولاراً») and ending in zeros is told to its last figure that is not one: 4,277.6 is about
+ * 4,280, and half a percent off at most, the drift a source's own figure is allowed.
+ */
+const ROUGHLY = /(?<![\p{L}\p{M}])[وفبل]?(?:نحو|حوالي|قرابة|زهاء|ما\s+يقارب|يقارب|تقارب)\s+(?:مستوى\s+)?$/u;
+const worth = (raw, scale, before) => {
+  const last = 0.5 * scale * 10 ** -(raw.split(".")[1] ?? "").length;
+  const zeros = raw.includes(".") ? 0 : raw.replace(/,/g, "").match(/0*$/)[0].length;
+  return zeros && ROUGHLY.test(before) ? Math.max(last, Math.min(last * 10 ** zeros, 5e-3 * Number(raw.replace(/,/g, "")) * scale)) : last;
+};
 const plainFigures = (paragraph) => normalizeDigits(rangeUnits(paragraph)).replace(/٫/g, ".").replace(/٬/g, ",");
 function figuresTold(paragraph) {
   const text = plainFigures(paragraph);
   const digits = (raw) => Number(raw.replace(/,/g, ""));
-  const figure = (m, raw, scale, family, kind, way = 0) => ({ raw, value: digits(raw) * scale, family, kind, way, near: 0.5 * scale * 10 ** -(raw.split(".")[1] ?? "").length, at: m.index, end: m.index + m[0].length });
+  const figure = (m, raw, scale, family, kind, way = 0) => ({ raw, value: digits(raw) * scale, family, kind, way, near: worth(raw, scale, text.slice(Math.max(0, m.index - 30), m.index)), at: m.index, end: m.index + m[0].length });
   const money = [...text.matchAll(SUM_TOLD)].flatMap((m) => {
     const kind = MONEY[m[4] ?? m[5]];
     return kind ? [figure(m, m[1], COUNTED[m[2]] ?? 1, "amount", kind)] : [];
@@ -760,6 +772,61 @@ function cameTo(text, rate, whole) {
   return (compared && AGAINST.test(text.slice(rate.end))) || ABOVE.test(own);
 }
 
+/** What a clause says it is counting when it takes prices off a price: «قوته الشرائية»، «بالقيمة الحقيقية»، «بعد احتساب التضخم». */
+const IN_REAL_TERMS = /(?<![\p{L}\p{M}])[وفبل]{0,2}(?:ال)?قو(?:ة|ت\p{L}{1,3})\s+(?:ال)?شرائية|(?<![\p{L}\p{M}])[وفبل]?(?:ال)?قيم(?:ة|ت\p{L}{1,3})\s+(?:ال)?حقيقية|(?<![\p{L}\p{M}])[وفبل]?(?:ال)?(?:خسار(?:ة|ت\p{L}{1,3})|مكسب|مكاسب|تراجع|انخفاض|ارتفاع|زيادة)\p{L}{0,3}\s+(?:ال)?حقيقي(?:ة|اً|ًا)?(?![\p{L}\p{M}])|(?:بعد|مع|دون|قبل)\s+(?:احتساب|حساب|خصم|طرح)\s+(?:أثر\s+)?(?:ال)?(?:تضخم|غلاء)/u;
+/** The words a rate of inflation stands to, in its own clause; the headline rate, never core inflation, a month's, a target or a forecast. */
+const PRICES_ROSE = /(?<![\p{L}\p{M}])[وفبل]{0,2}(?:ال(?:تضخم|غلاء)|(?:تضخم|غلاء)(?!\s+ال))(?![\p{L}\p{M}])|(?<![\p{L}\p{M}])[وفبل]?(?:ال)?أسعار\s+المستهلك/u;
+const NOT_THE_RATE = /أساسي|شهري|[يت]ستهدف|مستهدف|هدف|[يت]?توقع/u;
+/** A move told over less time than the year inflation is counted in. */
+const OVER_LESS_THAN_A_YEAR = /(?<![\p{L}\p{M}])[وفبل]{0,2}(?:ال)?(?:أسبوع|يوم|جلسة|شهر|ربع|فصل)/u;
+/** Whether buying power was lost or gained, by the last word that says so: -1, 1, or 0 when none does. */
+const wentReal = (text) => {
+  const last = [...text.matchAll(/(?<![\p{L}\p{M}])[وفبل]{0,2}(?:ال)?[يت]?(?:(خسر|خسار|فقد|تآكل|تراجع|نخفض|انخف|هبط|هبوط|نقص|تقلص|أقل)|(كسب|مكسب|مكاسب|ربح|زاد|زياد|زيد|رتفع|ارتف|تحسن|أعلى|نمو|نما))/gu)].at(-1);
+  return last ? (last[1] ? -1 : 1) : 0;
+};
+const clauseAround = (text, f) => [text.slice(0, f.at).split(/[،؛:؟!()\n]|\.\s/).at(-1), text.slice(f.end).split(/[،؛:؟!()\n]|\.(?:\s|$)|\d/)[0]];
+/**
+ * The checks on a lesson whose headline is held (run.mjs), on the draft itself. They take out of a draft what its sources do
+ * not carry (a figure, a chart, a worked example); run on a copy with the headline put back, they took it out of the copy, and
+ * a mend's ungrounded figure would have been printed under a finding saying it was dropped (found on 2026-12-28, no published
+ * piece carries one).
+ */
+export function checksHolding(title, draft, sources, options) {
+  // The headline goes back as it came: the check before publication may have put it right, and holds a piece whose repair does
+  // not last (the first version wrote the held one over it, and a proved error in an essay's headline would have cost the piece).
+  const own = draft.title;
+  if (title) draft.title = title;
+  try {
+    return programmaticChecks(draft, sources, options);
+  } finally {
+    draft.title = own;
+  }
+}
+
+/** What a finding is about: its words before the colon, since its figures change from one draft to the next. */
+const aboutWhat = (issue) => String(issue).split(":")[0].replace(/\s*\(\d+\)/, "").trim();
+/**
+ * A long piece's correction, and one more when its answer still fails the checks (2026-12-28). `turn(draft, issues, settled,
+ * round)` is one round: the reviser, the desk, the checks and the cuts they allow. The gold analysis of 26 December, 8 from its
+ * critic, was thrown away whole after the first round for two figures in its headline and a subhead, where no sentence can be
+ * cut; nobody had told the reviser. The second round is told what is left, starts from the corrected draft and costs its call
+ * only where the piece would be lost. A failed call leaves the first answer; a spent allowance stops the run, as everywhere.
+ */
+export async function correctedInTurns(draft, issues, turn, log = () => {}) {
+  const first = await turn(draft, issues, [], 1);
+  if (first.checks.ok) return first;
+  log(`one more correction before the piece is lost: ${first.checks.issues.map((i) => i.slice(0, 100)).join(" | ")}`);
+  try {
+    // What is still open is not said to be settled.
+    const left = new Set(first.checks.issues.map(aboutWhat));
+    return { ...(await turn(first.draft, first.checks.issues, issues.filter((i) => !left.has(aboutWhat(i))), 2)), again: first.checks.issues };
+  } catch (error) {
+    if (error.meta?.quota || error.meta?.status === 401) throw error;
+    log(`the second correction failed (${String(error.message).split("\n")[0].slice(0, 120)})`);
+    return first;
+  }
+}
+
 /**
  * The figures an analysis works out itself, as text: the distance between two of the stories' figures of one kind (two rates,
  * two sums in one currency, two amounts of oil), that distance as a percentage of either, or one as a share or a multiple of
@@ -782,6 +849,15 @@ function cameTo(text, rate, whole) {
  */
 export function derivedFigures(draft, sourceTexts) {
   const out = [];
+  // The rates of inflation the piece prints, wherever it does: what a buyer lost in real terms is told far from them.
+  const inflation = `${draft.lede ?? ""}\n${draft.body ?? ""}\n${draft.whyItMatters ?? ""}`.split(/\n+/).flatMap((p) => {
+    const text = plainFigures(p);
+    return figuresTold(p).filter((f) => {
+      const [said] = clauseAround(text, f);
+      const from = /من\s*$/u.test(bared(said)) && /^\s*%?\s*إلى\s/u.test(text.slice(f.end));
+      return f.family === "rate" && f.value < 100 && f.way > -2 && PRICES_ROSE.test(said) && !NOT_THE_RATE.test(`${said} # ${clauseAround(text, f)[1]}`) && !from && !ungroundedNumbers(`${f.raw}%`, sourceTexts, { ignoreYears: false, everyFigure: true }).length;
+    }).map((f) => ({ ...f, paragraph: p, countries: [...countriesNamed(text.slice(0, f.end).split(/[.؟!](?=\s)/).at(-1))] }));
+  });
   const same = (a, b) => a.family === b.family && a.kind === b.kind && Math.abs(a.value - b.value) <= 1e-9 * a.value;
   const alike = (a, b) => a.kind === b.kind || !a.kind || !b.kind;
   for (const paragraph of `${draft.lede ?? ""}\n${draft.body ?? ""}\n${draft.whyItMatters ?? ""}`.split(/\n+/)) {
@@ -814,7 +890,42 @@ export function derivedFigures(draft, sourceTexts) {
       return (digitsOf(f) > 1 ? near(f, part) : Math.abs(part - f.value) <= 5e-4 * f.value && [...stands].some((r) => same(r, rate) && takenFrom(plain, r))) && [whole, rate].some((g) => sentence(g) === sentence(f)) &&
         ![...stands].some((r) => same(r, rate) && [...stands].some((w) => same(w, whole) && w !== r && (moves.some((m) => m.level === w && m.rate === r) || cameTo(plain, r, w))));
     }));
-    const comesTo = (f) => before(f) || shareOf(f) || partOf(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
+    // What a price move leaves of an amount once prices have risen: gold down 35% beside inflation of 3.8% has lost its buyer
+    // 37% of what it bought (1 − 0.65 ÷ 1.038). The analysis of 26 December was asked for that figure by its critic, gave it
+    // rightly, and was thrown away whole for it. The two are never added: 38.8% is refused. The first version took any move and
+    // any inflation of the paragraph and dropped the sign (a review the same day: wages up 25% as inflation fell from 38% to 12%
+    // had «خسر العامل 9.4%»). Now the figure's own clause says it counts so and which way it went; one thing alone has moved before
+    // it in the paragraph, over no week or month, never a level reached; and the inflation is the one its sentence, its paragraph
+    // or the whole piece prints alone, of no other country than the thing's. In any doubt the sum is refused, which costs a round.
+    const wayOf = (r) => {
+      const said = clauseAround(plain, r).join(" ");
+      const [less, more] = [/(?<![\p{L}\p{M}])[وف]?(?:[يت]قل|أقل|أدنى|دون|تحت)(?![\p{L}\p{M}])/u.test(said), /(?<![\p{L}\p{M}])[وف]?(?:[يت]زيد|أعلى|فوق)(?![\p{L}\p{M}])/u.test(said)];
+      return Math.sign(r.way) || lastMove(plain.slice(0, r.at)) || (less === more ? lastMove(`${clauseAround(plain, r)[1]} `) : less ? -1 : 1);
+    };
+    const sentencesOfText = plain.split(/[.؟!](?=\s)/);
+    const pricesHere = inflation.filter((i) => i.paragraph === paragraph);
+    const pricesFor = (f) => {
+      const alone = (list) => (list.length && list.every((i) => i.value === list[0].value) ? list[0] : null);
+      const beside = pricesHere.filter((i) => sentence(i) === sentence(f));
+      return alone(beside.length ? beside : pricesHere.length ? pricesHere : inflation);
+    };
+    const inRealTerms = (f) => {
+      if (f.family !== "rate") return false;
+      const [said, after] = clauseAround(plain, f);
+      const way = wentReal(said) || wentReal(plain.slice(0, f.at).split(/[.؟!](?=\s)/).at(-1));
+      const prices = way && IN_REAL_TERMS.test(`${said} # ${after}`) ? pricesFor(f) : null;
+      if (!prices) return false;
+      const moved = [...stands].filter((r) => r.family === "rate" && r.at < f.at && !same(r, f) && !PRICES_ROSE.test(clauseAround(plain, r)[0]) && !/(?:إلى|عند|من)\s*$/u.test(bared(plain.slice(0, r.at))) && wayOf(r) !== 0 && !(wayOf(r) < 0 && r.value >= 100)).sort((a, b) => b.at - a.at);
+      // «تراجع الذهب 35% من ذروته و15% منذ بداية العام»: one mover, two measures of it, either of them its own.
+      if (moved.some((r, i) => i > 0 && [...plain.slice(r.end, moved[i - 1].at).matchAll(MOVES)].length)) return false;
+      return moved.some((r) => {
+        const its = [...countriesNamed(sentencesOfText[sentence(r)] ?? "")];
+        if (OVER_LESS_THAN_A_YEAR.test(clauseAround(plain, r).join(" ")) || (its.length && prices.countries.length && !prices.countries.some((c) => its.includes(c)))) return false;
+        const left = (1 + (wayOf(r) * r.value) / 100) / (1 + prices.value / 100) - 1;
+        return Math.sign(left) === way && near(f, Math.abs(left) * 100);
+      });
+    };
+    const comesTo = (f) => before(f) || shareOf(f) || partOf(f) || inRealTerms(f) || [...stands].some((a) => a !== f && [...stands].some((b) => {
       if (b === f || a.family !== b.family || !alike(a, b)) return false;
       const apart = a.family === "rate" && (a.way * b.way < 0 || (a.way + b.way === -2 && a.way !== b.way));
       if (apart ? a === b : a.value <= b.value) return false;
@@ -884,7 +995,8 @@ export function cutToSources(draft, sources, as) {
 /** «وبالحساب نفسه…»: a sum worked as the one before it was, in whichever paragraph that stood. */
 const SAME_SUM = /(?<![\p{L}\p{M}])[وف]?(?:ب|وفق |حسب )(?:هذا )?(?:ال)?(?:حساب|معادلة)\s+(?:نفسه|نفسها|ذاته|ذاتها|السابق|السابقة|هذا|هذه)(?![\p{L}\p{M}])/u;
 function cutOnce(draft, sources, { news = true, explainer = false, analysis = false } = {}) {
-  const sourceTexts = [...sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`), ...(explainer ? [computedFigures(draft)] : [])];
+  const told = sources.map((s) => `${s.title}\n${s.text || ""}\n${s.summary || ""}`);
+  const sourceTexts = [...told, ...(explainer || analysis ? [builtRates(told)] : []), ...(explainer ? [computedFigures(draft)] : [])];
   const derived = analysis ? derivedFigures(draft, sourceTexts) : [];
   const example = explainer ? exampleIn(draft.body) : null;
   const prose = [draft.title, draft.subtitle, draft.lede, draft.body, draft.whyItMatters].join("\n\n");

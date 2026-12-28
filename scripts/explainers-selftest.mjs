@@ -429,7 +429,7 @@ check("a value's unit is counted as Arabic counts it", [
   check("an analysis is chosen with what it adds", /"adds" is empty/.test(select), true);
   check("and with what its answer is counted in and three figures, which its writer is given", [/"measure" is empty/.test(select), /found < ANALYSIS_FIGURES/.test(select), /WHAT THE ANSWER IS COUNTED IN: \$\{topic\.measure\}/.test(write), /Frame every forecast as a scenario/.test(write)], [true, true, true, false]);
   check("its figures come from two of its stories, or it is chosen again", /figureStories\(d\.figures, related\) < 2\) throw/.test(select), true);
-  check("its question goes with it to both critics, the revision and the mend", [(run.match(/critique\(\{ draft, sources: checkSources, \.\.\.flags, brief,/g) ?? []).length, (run.match(/reviseArticle\(\{ draft, sources: checkSources[^\n]*notes, brief/g) ?? []).length, /\n {6}brief: topic,/.test(run)], [2, 2, true]);
+  check("its question goes with it to both critics, the revision and the mend", [(run.match(/critique\(\{ draft, sources: checkSources, \.\.\.flags, brief,/g) ?? []).length, (run.match(/reviseArticle\(\{ draft(?:: from)?, sources: checkSources[^\n]*notes, brief/g) ?? []).length, /\n {6}brief: topic,/.test(run)], [2, 2, true]);
 }
 
 // ------------------------------------------------------------------ an analysis's question through its corrections

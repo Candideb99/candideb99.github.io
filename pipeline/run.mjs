@@ -31,7 +31,8 @@ import { readPace } from "./lib/pace.mjs";
 import { SPORT_LIMITS, givesWay, newsSectionsOf, quietPlaces, rotationSwap, sportCap, writeOrder, selectAnalysisTopic, selectExplainerTopic, selectFeatureTopic, selectIdea, selectPaper, selectStories, keepWaiting, releaseWaiting, stillWaiting, waitMark, waitedAs, waitingStories } from "./lib/select.mjs";
 import { ANALYSIS_WORDS, FEATURE_WORDS, PAPER_WORDS, WEEKLY_WORDS, deskNotes, essayHeadline, explainingFacts, newsFloor, paperNotes, reviseArticle, substantiveFacts, writeAnalysis, writeArticle, writeExplainer, writeFeature, writeIdea, writePaperReading, writeWeekly } from "./lib/write.mjs";
 import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT_WORDS } from "./lib/editorial.mjs";
-import { critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, offPlan, programmaticChecks, straightOut, WORKED_LOST } from "./lib/verify.mjs";
+import { checksHolding, correctedInTurns, critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, offPlan, programmaticChecks, straightOut, WORKED_LOST } from "./lib/verify.mjs";
+import { coldFindings, coldRead, lostReader, mendWith } from "./lib/coldread.mjs";
 import { asksForWorked, assumedResults, lessonResults, unshownResults } from "./lib/lesson.mjs";
 import { READOUT, readoutRoute, structural } from "./lib/style.mjs";
 import { copyEdit } from "./lib/copydesk.mjs";
@@ -1155,6 +1156,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // A reading's headline is held against the last four days' news too, never only against its own kind's.
   const newsTitles = (existing ?? []).filter((a) => a.kind === "news" && hoursSince(a.publishedAt) < (kind === "weekly" ? 24 * 7 : 96)).map((a) => a.title);
   const flags = { [kind]: true, [lesson]: true, newsTitles };
+  const recheck = (d) => checksHolding(heldTitle, d, checkSources, { ...flags, recentTitles });
   // `--preview`: every version of the piece, with the findings each hand was sent, is kept beside what the run would
   // publish (2026-12-23). A test had shown only the last text, and its log the first fifty letters of a sentence cut: that the
   // last cut had taken an explainer's answer to its own headline could be read nowhere.
@@ -1169,18 +1171,20 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   await keepVersion("writer", firstDraft);
   await keepVersion("desk", draft);
   const cutAs = { news: false, explainer: lesson === "explainer", analysis: lesson === "analysis" };
-  let checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
+  let checks = recheck(draft);
   log(`checks ${kind} "${draft.title}": ${checks.metrics.words} words, ${checks.issues.length} issues, ${checks.warnings.length} warnings`);
   // A lesson part dropped for its figures is said by name: two explainers of 9 and 10 November ran without their worked
   // example, and the log's count of warnings could not say whether one had been written (2026-11-10).
   for (const warning of checks.warnings.filter((w) => / dropped: /.test(w))) log(`  · ${String(warning).slice(0, 160)}`);
-  const review = await critique({ draft, sources: checkSources, ...flags, brief, log });
+  // Beside the critic, who holds the sources and knows the field, someone who has neither (lib/coldread.mjs, 2026-12-28).
+  const readCold = async () => (lesson === "explainer" || lesson === "analysis" ? coldRead(draft, { log }) : null);
+  const [review, cold] = await Promise.all([critique({ draft, sources: checkSources, ...flags, brief, log }), readCold()]);
   log(`critic ${kind}: ${review.verdict} score=${review.score} issues=${review.issues.length}`);
   // What the critic answered as its reader (verify.mjs, 2026-12-24): whether he stays, or where he stops.
   const readerSaid = (r) => r && log(`  reader ${r.holds ? "stays" : `stops at «${String(r.stops_at).slice(0, 80)}»`}: ${String(r.why ?? "").slice(0, 200)}`);
   readerSaid(review.reader);
   for (const issue of [...checks.issues, ...review.issues].slice(0, 4)) log(`  · ${String(issue).slice(0, 160)}`);
-  const entry = { headline, section, outcome: "" };
+  const entry = { headline, section, outcome: "", ...(cold ? { coldReader: [cold] } : {}) };
   // A first pass under 5 is not worth a revision, except for the week's review, whose length and
   // many sources draw a 4 with a "revise" list from the free critic; it gets its round like any piece.
   // The long pieces (the week's review, «في العمق») draw a low first score from a few fixable slips; they get their revision.
@@ -1202,26 +1206,31 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   // Prose chopped into statements (`PROSE`, 2026-12-24) goes too: an essay's, and since the 25th an explainer's or an analysis's.
   const sentBack = (c) => offPlan(c.warnings, kind);
   // The same gate as a news story: out untouched only on "publish" at 6 or more with clean checks.
-  if (!straightOut(review, checks, kind)) {
-    const issues = [...checks.issues, ...sentBack(checks), ...review.issues];
+  if (!straightOut(review, checks, kind) || lostReader(cold)) {
+    const issues = [...checks.issues, ...sentBack(checks), ...review.issues, ...coldFindings(cold)];
     if (!issues.length) issues.push(`المحرر أعطى المسودة ${review.score}/10 (${review.verdict})${review.summary ? `: ${review.summary}` : ""}؛ راجع الدقة والعزو والعربية.`);
     const reviewed = draft;
-    const revision = await reviseArticle({ draft, sources: checkSources, issues, log, wordLimits, kind: lesson, notes, brief });
-    await keepVersion("revision", revision.draft, issues);
     // The desk reads the revised body, as a news story's (2026-10-24): it had read a hub piece's body only in the first
     // draft, so the text that went out was the reviser's and the mender's, never desked, in 40 of the 45 hub pieces then
     // published (the AI-agents reading: «مقيّمون بشريون»، «سقف أعلى»، «تجد الورقة» written after the desk had passed).
-    draft = keepTitle((await copyDeskPass(keepTitle(revision.draft), { kind: deskKind, roundup, sources: checkSources ?? [] })).draft);
-    writerModel = `${writerModel} → ${revision.model}`;
+    const settled = await correctedInTurns(draft, issues, async (from, asked, before, round) => {
+      const revision = await reviseArticle({ draft: from, sources: checkSources, issues: asked, log, wordLimits, kind: lesson, notes, brief, settled: before });
+      writerModel = `${writerModel} → ${revision.model}`;
+      const stage = round > 1 ? "second revision" : "revision";
+      await keepVersion(stage, revision.draft, asked);
+      let d = keepTitle((await copyDeskPass(keepTitle(revision.draft), { kind: deskKind, roundup, sources: checkSources ?? [] })).draft);
+      let c = recheck(d);
+      await keepVersion(`${stage} desked`, d, c.issues);
+      // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
+      ({ draft: d, checks: c } = lastCut(d, c, { sources: checkSources ?? [], as: cutAs, recheck }));
+      ({ draft: d, checks: c } = await lastDeskPass(d, c, { sources: checkSources ?? [], kind: deskKind, roundup, recheck }));
+      // Three sentences at most of a long piece, two of a news story; its word floor is checked again either way.
+      ({ draft: d, checks: c } = sentenceCut(d, c, { max: 3, recheck }));
+      return { draft: keepTitle(d), checks: c };
+    }, log);
+    ({ draft, checks } = settled);
     revised = true;
-    checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
-    await keepVersion("revision desked", draft, checks.issues);
-    // A long piece loses the sentence, not itself, for a figure no source has, as a news story has since 22 October.
-    ({ draft, checks } = lastCut(draft, checks, { sources: checkSources ?? [], as: cutAs, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
-    ({ draft, checks } = await lastDeskPass(draft, checks, { sources: checkSources ?? [], kind: deskKind, roundup, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
-    // Three sentences at most of a long piece, two of a news story; its word floor is checked again either way.
-    ({ draft, checks } = sentenceCut(draft, checks, { max: 3, recheck: (d) => programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles }) }));
-    draft = keepTitle(draft);
+    if (settled.again) entry.correctedAgain = settled.again;
     if (!checks.ok) {
       entry.outcome = `rejected after revision: ${checks.issues.join(" | ")}`;
       report.push(entry);
@@ -1229,7 +1238,9 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
       return { report, published: 0 };
     }
     for (const warning of checks.warnings.filter((w) => w.startsWith(WORKED_LOST))) log(`  · after the revision: ${warning.slice(0, 160)}`);
-    finalReview = await critique({ draft, sources: checkSources, ...flags, brief, previousIssues: issues, log });
+    let coldAgain = null;
+    [finalReview, coldAgain] = await Promise.all([critique({ draft, sources: checkSources, ...flags, brief, previousIssues: issues, log }), readCold()]);
+    if (coldAgain) entry.coldReader = [...(entry.coldReader ?? []), coldAgain];
     log(`critic (second pass) ${kind}: ${finalReview.verdict} score=${finalReview.score}`);
     readerSaid(finalReview.reader);
     await keepVersion("after the cuts", draft, checks.issues);
@@ -1241,7 +1252,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     // Passed, yet still "revise": the findings are mended before publication, as a news story's are. Until 2026-10-23
     // a hub piece went out as reviewed, and 10 of 12 analyses, 3 of 4 paper readings and the week's review carried the
     // faults their own last review named («يبقى خطأ واحد يحوّل توقع البنك المركزي…»، «فتحتاج إلى مراجعة قبل النشر»).
-    const mendIssues = [...(finalReview.verdict === "revise" ? finalReview.issues : []), ...sentBack(checks)];
+    const forMend = [...(finalReview.verdict === "revise" ? finalReview.issues : []), ...sentBack(checks)];
+    const mendIssues = mendWith(forMend, coldAgain);
     if (mendIssues.length) {
       try {
         const mend = await reviseArticle({ draft, sources: checkSources, issues: mendIssues, log, wordLimits, kind: lesson, notes, brief, settled: issues });
@@ -1250,8 +1262,8 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
         // A mend is the last hand on the text and no critic reads it after: one that works a sum into the text where the
         // reviewed draft had none is refused, and the reviewed draft goes on (the European gas explainer of 2026-11-23:
         // its mend pasted the critic's suggested «0.1 … 8.6% … 0.86%» as a bare result; `mendAddsTextSum()`).
-        const recheck = (d) => {
-          const c = programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles });
+        const recheckMend = (d) => {
+          const c = recheck(d);
           // A figure the worked example now computes is the calculation asked for, not one brought back: the Iran lesson's
           // mend, asked for the sum, was refused for the 72% the revision had cut for want of it (2026-12-18).
           const worked = [...lessonResults(d.worked, d.diagram), ...assumedResults(d.worked)].join(" ");
@@ -1261,14 +1273,14 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
           return added.length ? { ...c, ok: false, issues: [...c.issues, ...added] } : c;
         };
         let mended = keepTitle((await copyDeskPass(keepTitle(mend.draft), { kind: deskKind, roundup, sources: checkSources ?? [] })).draft);
-        let mendedChecks = recheck(mended);
+        let mendedChecks = recheckMend(mended);
         await keepVersion("mend desked", mended, [...mendIssues, ...mendedChecks.issues.map((i) => `refused: ${i}`)]);
         // As a news story's mend (2026-10-28): one more desk pass before a mend is thrown away for the desk's fault.
-        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = lastCut(mended, mendedChecks, { sources: checkSources ?? [], as: cutAs, recheck }));
-        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, roundup, recheck }));
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = lastCut(mended, mendedChecks, { sources: checkSources ?? [], as: cutAs, recheck: recheckMend }));
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = await lastDeskPass(mended, mendedChecks, { sources: checkSources ?? [], kind: deskKind, roundup, recheck: recheckMend }));
         // And the sentence cut a news story's mend has had since 22 November: the yen lesson's mend, which had put right its
         // critic's findings, was thrown away for one sentence over the length limit, and the draft carrying them went out.
-        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = sentenceCut(mended, mendedChecks, { recheck, max: 3 }));
+        if (!mendedChecks.ok) ({ draft: mended, checks: mendedChecks } = sentenceCut(mended, mendedChecks, { recheck: recheckMend, max: 3 }));
         mended = keepTitle(mended);
         if (mendedChecks.ok) {
           draft = mended;
@@ -1288,14 +1300,14 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     // none. No reader comes after the mend, so code takes those sentences out; where the piece cannot lose them they stay,
     // and the log and the file's warnings say so.
     if (lesson === "explainer" && !draft.worked && (draft.workedRefused || asksForWorked([...issues, ...mendIssues]))) {
-      const recheck = (d) => {
-        const c = programmaticChecks(keepTitle(d), checkSources, { ...flags, recentTitles });
+      const recheckShown = (d) => {
+        const c = recheck(d);
         const unshown = unshownResults(d).map((s) => `نتيجة بلا حساب: «${s.slice(0, 160)}»`);
         return unshown.length ? { ...c, ok: false, issues: [...c.issues, ...unshown], unshown } : c;
       };
-      const now = recheck(draft);
+      const now = recheckShown(draft);
       if (now.unshown) {
-        const cut = cutFaultySentences(draft, now, recheck, { max: 3 });
+        const cut = cutFaultySentences(draft, now, recheckShown, { max: 3 });
         if (cut) {
           draft = keepTitle(cut.draft);
           checks = cut.checks;
@@ -1314,7 +1326,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
   let preChecks = [];
   let preEarlier = [];
   if (kind !== "explainer") {
-    const pre = await precheck({ draft, sources: checkSources, log, validate: (d) => programmaticChecks(d, checkSources, { ...flags, recentTitles }), size: { existing, board: await marketBoard() } });
+    const pre = await precheck({ draft, sources: checkSources, log, validate: recheck, size: { existing, board: await marketBoard() } });
     preChecks = pre.checks ?? [];
     preEarlier = pre.earlier ?? [];
     entry.precheck = { ok: pre.ok, repairs: pre.repairs, rounds: pre.rounds.length, found: pre.rounds.reduce((n, r) => n + r.found.length, 0) };
@@ -1328,7 +1340,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     }
     if (pre.repairs) {
       draft = pre.draft;
-      checks = programmaticChecks(draft, checkSources, { ...flags, recentTitles });
+      checks = recheck(draft);
       log(`precheck ${kind} "${draft.title}": ${entry.precheck.found} proved error(s) repaired`);
     } else log(`precheck ${kind} "${draft.title}": clean`);
     precheckTag = pre.repairs ? "repaired" : "clean";

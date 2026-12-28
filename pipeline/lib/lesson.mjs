@@ -360,6 +360,52 @@ export function pointsTold(value, unit, sourceTexts) {
   return movePrinted(Math.abs(value) * size, sourceTexts);
 }
 
+/** The word that says whose a currency is. */
+const MONEY_OF_A_COUNTRY = /^(?:سعودي|قطري|عماني|عُماني|يمني|إيراني|أمريكي|أميركي|كندي|أسترالي|نيوزيلندي|تايواني|سنغافوري|مصري|سوداني|سوري|لبناني|تركي|كويتي|بحريني|أردني|عراقي|ليبي|تونسي|جزائري|مغربي|إماراتي|إسترليني|سويسري)$/;
+/**
+ * Whether a part given in billions is what the stories count in millions: 0.78 of a billion dirhams on «782.7 مليون درهم»
+ * (the Watec lesson of 26 December lost its figure for it). A source's figure is looked for whole or divided down to one or
+ * more, never to a fraction. The same thing counted, and no other country's money of the same name («ريال سعودي» and «ريال
+ * قطري»), half a percent off at most.
+ */
+export function scaledDown(value, unit, sourceTexts) {
+  const { factor, base } = scaleOf(unit);
+  const name = { 1e6: "(?:ألف|آلاف)", 1e9: "(?:مليون|ملايين)", 1e12: "(?:مليار|مليارات)" }[factor];
+  const [size, [thing, whose = ""]] = [Math.abs(value) * 1000, base.split(/\s/)];
+  if (!name || !thing || !(size > 0 && size < 1000)) return false;
+  const off = Math.min(0.5 * 10 ** (3 - decimalsOf(value)), 5e-3 * size) + 1e-9;
+  const told = new RegExp(`(?<![\\d.,])(\\d+(?:\\.\\d+)?)\\s+${name}\\s+(\\p{L}+)(?:\\s+(\\p{L}+))?`, "gu");
+  const another = (said = "") => said !== whose && MONEY_OF_A_COUNTRY.test(said) && (whose ? MONEY_OF_A_COUNTRY.test(whose) : thing === "دولار" && !/^أم(?:ي|)ر(?:ي|)كي$/.test(said));
+  return sourceTexts.some((s) => [...normalizeDigits(String(s ?? "")).replace(/٫/g, ".").matchAll(told)].some((m) => m[2] === thing && !another(m[3]) && Math.abs(Number(m[1]) - size) <= off));
+}
+
+/**
+ * The rates the stories tell in two parts, a reference and the premium put on it, as text a figure can be held to: «سعر مرجعي
+ * قدره 2.42% وعلاوة مخاطر من 70 نقطة أساس» is a coupon of 3.12%. The lesson of 27 December on OCP's perpetual bonds worked its
+ * reader's yearly income from it (3.12% of 100,000 dirhams, 3,120); no story prints the 3.12, so the example, the figure and
+ * both amounts were refused, and it ran on an invented 4%. The first rate has to be named as a reference: a yield told with its
+ * spread already holds it («بعائد 4.9% وعلاوة 90 نقطة أساس فوق سندات الخزانة» is 4.9%, and the first version made it 5.8), and
+ * no premium that moved adds to anything, nor a country's «علاوة المخاطر» to its central bank's rate (reviews the same day). The words between are a list, never a gap.
+ */
+const REFERENCE = String.raw`(?:ال)?(?:سعر|معدل)\s+(?:(?:ال)?مرجعي|(?:ال)?أساس|«?(?:سوفر|سايبور|إيبور|يوريبور|ليبور|سونيا|مونيا)»?)`;
+const STANDS_AT = String.raw`\s+(?:(?:و(?:هو|هي)|(?:ال)?بالغ(?:ة)?|عند|قدر(?:ه|ها)|مقدار(?:ه|ها)|[يت]بلغ|نحو)\s+){0,2}\(?`;
+const PREMIUM = String.raw`(?:ال)?(?:علاوة|هامش)(?:\s+(?:ال)?(?:مخاطر|ائتمان(?:ي|ية)?|إقراض|إضافي(?:ة)?|ثابت(?:ة)?)){0,2}(?:\s+(?:قدر(?:ه|ها)|مقدار(?:ه|ها)|من|[يت]بلغ|بواقع|نحو|عند)){0,2}`;
+const IN_POINTS = String.raw`(\d+(?:\.\d+)?)\s+(?:نقطة|نقاط)\s+(أساس|مئوية)`;
+const JOINED = String.raw`\s*%\)?\s*،?\s*(?:و|زائد\s+|مع\s+|(?:و?[يت]?ضاف|مضاف(?:اً|ًا|ة|ةً)?)\s+إلي(?:ه|ها)\s+)`;
+const MOVED = /(?<!\p{L})[وفبل]{0,2}(?:ال)?[يت]?(?:ارتف|رتفع|تراجع|انخف|نخفض|زاد|زياد|زيد|هبط|هبوط|صعد|صعود|اتس|تسع|تقلص|قلص|خفض|رفع|ضاق|أقل|أعلى|أدنى)/u;
+const BUILT = [
+  [new RegExp(`(?<!\\p{L})[وبف]?${REFERENCE}${STANDS_AT}(\\d+(?:\\.\\d+)?)${JOINED}(?!ال)${PREMIUM}\\s+${IN_POINTS}`, "gu"), 1, 2, 3],
+  [new RegExp(`(?<!\\p{L})[وب]?${PREMIUM}\\s+${IN_POINTS}\\s+(?:فوق|على)\\s+${REFERENCE}${STANDS_AT}(\\d+(?:\\.\\d+)?)\\s*%`, "gu"), 3, 1, 2],
+];
+export function builtRates(sourceTexts) {
+  const rates = sourceTexts.flatMap((source) => {
+    const told = normalizeDigits(String(source ?? "")).replace(/٫/g, ".");
+    const standing = (m) => !MOVED.test(told.slice(0, m.index).split(/[،؛:.؟!\n]/).at(-1));
+    return BUILT.flatMap(([shape, rate, points, name]) => [...told.matchAll(shape)].filter(standing).map((m) => Number(m[rate]) + Number(m[points]) / (m[name] === "أساس" ? 100 : 1)));
+  });
+  return [...new Set(rates.map((v) => Number(v.toFixed(4))))].map((v) => `${v}%`).join(" ");
+}
+
 /** What each side gives to the whole's change in a weighted_part sum: the rest's points, and the part's. */
 export function contributions(worked) {
   if (worked?.op !== "weighted_part") return [];
@@ -393,7 +439,8 @@ export function groundVary(worked, sourceTexts) {
  * checks then dropped the corrected example for a figure in no story. A figure the stories give that multiplies a
  * percentage with no unit of its own cannot be computed safely (half a point, or half of it?), so its unit is asked for.
  */
-export function groundWorked(given, sourceTexts, results = null) {
+export function groundWorked(given, stories, results = null) {
+  const sourceTexts = [...stories, builtRates(stories)];
   let worked = groundVary(given, sourceTexts);
   if (!worked || worked.hypothetical) return { worked: worked ?? null };
   const computed = results ?? lessonResults(worked).join(" ");
@@ -404,7 +451,7 @@ export function groundWorked(given, sourceTexts, results = null) {
     const again = normalizeWorked({ ...worked, terms: worked.terms.map((t) => (asPercent(t) ? { ...t, value: hundred(t.value), unit: "%" } : t)) });
     if (again?.result.value === worked.result.value && again.result.unit === worked.result.unit) worked = again;
   }
-  const told = worked.terms.filter((t) => !t.assumed && unknown(t.value) && !pointsTold(t.value, t.unit, sourceTexts)).map((t) => t.value);
+  const told = worked.terms.filter((t) => !t.assumed && unknown(t.value) && !pointsTold(t.value, t.unit, sourceTexts) && !scaledDown(t.value, t.unit, sourceTexts)).map((t) => t.value);
   const bad = [...new Set([...told, ...ungroundedNumbers(lessonText(worked), [...sourceTexts, computed, assumedResults(worked).join(" ")])])];
   // «1.2 × 3» for a rise of 30% where the study speaks of each 10%: the 3 is the two stories' figures divided, and has its own form.
   const times = worked.op === "product" && worked.terms.find((t) => !t.unit && t.value > 1 && told.includes(t.value));
@@ -631,7 +678,7 @@ export function lessonNumbers(part) {
  * trader buys at one of them; a 39 beside a story's rate of 39% stays the example's.
  */
 export function diagramFaults(diagram, worked, sourceTexts, supposed = null) {
-  const unknown = (v) => ungroundedNumbers(String(v), sourceTexts, { ignoreYears: false, everyFigure: true }).length > 0;
+  const unknown = (v) => ungroundedNumbers(String(v), sourceTexts, { ignoreYears: false, everyFigure: true }).length > 0 && !scaledDown(v, diagram?.unit, sourceTexts);
   if (diagram) delete diagram.supposed;
   if (supposed && (diagram?.type === "gap" || diagram?.type === "parts")) {
     const { factor } = scaleOf(diagram.unit);

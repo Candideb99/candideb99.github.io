@@ -1,0 +1,226 @@
+/**
+ * The work of 28 December 2026 (the owner: "should you fix the number check that rejected the gold analysis … any more bugs?",
+ * and on the lesson about OCP's perpetual bonds: "i mostly understood nothing from this article"). Each case is the one that
+ * was found, with the cases around it that must keep their answer. No network and no paid call: the model is a stand-in.
+ */
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { coldFindings, coldRead, lostReader, mendWith, printedText } from "../pipeline/lib/coldread.mjs";
+import { builtRates, diagramFaults, groundWorked, normalizeWorked, scaledDown } from "../pipeline/lib/lesson.mjs";
+import { unplacedActors } from "../pipeline/lib/regions.mjs";
+import { selectAnalysisTopic } from "../pipeline/lib/select.mjs";
+import { styleIssues } from "../pipeline/lib/style.mjs";
+import { checksHolding, correctedInTurns, cutToSources, derivedFigures, programmaticChecks } from "../pipeline/lib/verify.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+let failed = 0;
+async function check(name, got, want) {
+  let value;
+  try {
+    value = typeof got === "function" ? await got() : got;
+  } catch (error) {
+    value = `threw: ${error.message}`;
+  }
+  const ok = JSON.stringify(value) === JSON.stringify(want);
+  if (!ok) failed += 1;
+  console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok ? "" : `\n     got  ${JSON.stringify(value)}\n     want ${JSON.stringify(want)}`}`);
+}
+
+// ---------------------------------------------------------------- sound sums the number check refused
+{
+  // The gold analysis of 26 December was thrown away whole for 37 and 4280, Watec's lost 5.7 and 6.4.
+  const gold = "تراجع الذهب 15% منذ بداية العام و35% من ذروته 5594.82 دولاراً إلى 3636 دولاراً، والتضخم 3.8%";
+  const ipo = "5 مليارات درهم 782.7 مليون درهم 1.14 مرة";
+  const reads = (body, raw, src) => derivedFigures({ lede: "", body }, [src]).some((f) => f.raw === raw);
+  // Each of these passed in the first version, or on a copy of it damaged by one line (a review of 28 December).
+  const all = "35% 15% 12% 25% 10% 5% 38% 2% 12.3% 24% 18% 21% 3.8% 0.5%";
+  const wrongLoss = {
+    "a fall told as a rise": ["زاد الحد الأدنى للأجور 15%، غير أن التضخم بلغ 24%، فارتفعت قوته الشرائية 7.3%.", "7.3"],
+    "a level reached": ["تراجعت الفائدة إلى 18%، ومع تضخم عند 12% يخسر المودع 26.8% من قوته الشرائية.", "26.8"],
+    "last year's prices": ["ارتفعت الأجور 25% وتراجع التضخم من 38% إلى 12%، فخسر العامل 9.4% من قوته الشرائية.", "9.4"],
+    "another thing's fall": ["هبطت أسهم التعدين 35%، وتراجع الذهب 12%. وبعد احتساب تضخم 3.8% خسر مشتري الذهب 37.4% من قوته الشرائية.", "37.4"],
+    "two countries' prices": ["بلغ التضخم في مصر 12.3%، وبلغ التضخم في السعودية 2%.\n\nارتفعت الأجور في السعودية 5% خلال عام، فتراجعت قوتها الشرائية 6.5%.", "6.5"],
+    "another country's prices": ["بلغ التضخم في مصر 12.3%.\n\nارتفعت الأجور في السعودية 5% خلال عام، فتراجعت قوتها الشرائية 6.5%.", "6.5"],
+    "the nearest move, another thing's": ["ارتفعت الأجور 5%، وارتفعت أرباح الشركات 25%. ومع تضخم 10% زادت القوة الشرائية للعامل 13.6%.", "13.6"],
+    "two countries in one paragraph": ["يبلغ التضخم في مصر 12.3%. وارتفعت الأجور في السعودية 5%، فتراجعت قوتها الشرائية 6.5%.", "6.5"],
+    "a week's move beside a year's prices": ["تراجع الذهب 5% هذا الأسبوع، ومع تضخم 3.8% خسر مشتريه 8.5% من قوته الشرائية.", "8.5"],
+    "a debt that swells": ["ارتفعت الأجور 10%، وتضخم الدين العام 25%، فخسر الموظف 12% من قوته الشرائية.", "12"],
+    "a month's prices": ["تراجع الذهب 35%، وبلغ التضخم الشهري 0.5%، فخسر مشتريه 35.3% من قوته الشرائية.", "35.3"],
+    "a share, which goes no way": ["تبلغ حصة الذهب 35% من المحفظة، والتضخم 3.8%، والقوة الشرائية أقل 37%.", "37"],
+    "another figure of the sentence": ["تراجع الذهب 35% وبلغ التضخم 3.8%، فتآكلت قوته الشرائية، وانخفضت مشتريات الهند منه 37%.", "37"],
+  };
+  await check("no loss is worked out of another thing's move, another rate of prices, or the wrong way", Object.entries(wrongLoss).filter(([, [body, raw]]) => reads(body, raw, body === wrongLoss["a debt that swells"][0] ? "10% 25%" : all.replace(new RegExp(`(?<![\\d.])${raw}%`), ""))).map(([name]) => name), []);
+  await check("nor of prices the stories do not give", reads("تراجع الذهب 35% من ذروة يناير. وبعد احتساب تضخم 9.4% خسر مشتري الذروة نحو 40.6% من قوته الشرائية.", "40.6", gold), false);
+  await check("the rate inflation fell from is not the year's", [reads("ارتفعت الأجور 25% وتراجع التضخم من 38% إلى 12%، فزادت قوتها الشرائية 11.6%.", "11.6", "25% 38% 12%")], [true]);
+  await check("one thing's two falls are either of them its own", [reads("تراجع الذهب 35% من ذروة يناير و15% منذ بداية العام. وبعد احتساب تضخم 3.8% خسر مشتري الذروة نحو 37% من قوته الشرائية.", "37", gold)], [true]);
+  await check("a loss after inflation is worked out: the fall and the year's prices together, never one added to the other", [
+    reads("تراجع الذهب 35% من ذروة يناير. وبعد احتساب تضخم 3.8% خسر مشتري الذروة نحو 37% من قوته الشرائية.", "37", gold),
+    reads("بلغ التضخم 3.8% في نوفمبر.\n\nأما من اشترى عند الذروة فخسر 35% من ثمنه، أي نحو 37% من قوته الشرائية.", "37", gold),
+    reads("ارتفعت الأجور 30% في عام بلغ فيه التضخم 21%، فزادت قوتها الشرائية 7.4%.", "7.4", "30% 21%"),
+    reads("تراجع الذهب 35% من ذروة يناير. وبعد احتساب تضخم 3.8% خسر مشتري الذروة نحو 38.8% من قوته الشرائية.", "38.8", gold),
+    reads("تراجع الذهب 35% من ذروة يناير، وبلغ التضخم 3.8%، وانخفضت مشتريات الهند 37%.", "37", gold),
+    reads("تراجع الذهب 35% من ذروته، ومع تضخم 3.8% خسر المشتري 30% من قوته الشرائية.", "30", gold),
+  ], [true, true, true, false, false, false]);
+  const paid = (told) => `دفع المشتري مطلع العام ${told} للأوقية، قبل أن يتراجع السعر 15% إلى 3636 دولاراً.`;
+  await check("a price said as «نحو» is rounded as a writer rounds it, and a figure said exactly, or too far off, is not", [
+    reads(paid("نحو 4280 دولاراً"), "4280", gold), reads(paid("4280 دولاراً"), "4280", gold), reads(paid("نحو 4300 دولار"), "4300", gold), reads(paid("نحو 4200 دولار"), "4200", gold),
+  ], [true, false, false, false]);
+  // The offering times its coverage was licensed for a day: two reviews found eleven other multiples in its place (the retail
+  // slice's, the other company's, a market value's) for the one real case behind it, so it is refused again.
+  await check("orders are printed as a story gives them, never worked out", reads("طرح المكتب سندات بقيمة 5 مليارات درهم غُطيت 1.14 مرة، أي أن الطلبات بلغت نحو 5.7 مليارات درهم.", "5.7", ipo), false);
+  await check("«أمثال» is a multiple as «أضعاف» is", [
+    reads("جمع المكتب 5 مليارات درهم، أي نحو 6.4 أمثال ما جمعته «واتيك» البالغ 782.7 مليون درهم.", "6.4", ipo),
+    reads("جمع المكتب 5 مليارات درهم، وجمعت «واتيك» 782.7 مليون درهم، أي 6.4 أمثالها.", "6.4", ipo),
+    reads("جمع المكتب 5 مليارات درهم، وجمعت «واتيك» 782.7 مليون درهم، أي 7.4 أمثالها.", "7.4", ipo),
+  ], [true, true, false]);
+}
+
+// ---------------------------------------------------------------- a rate built of a base and a premium
+{
+  // The lesson's own first draft worked the reader's year on 3.12%, and the check sent him to an invented 4%.
+  const told = "ويتكون سعرها في السنة الأولى من سعر مرجعي قدره 2.42% وعلاوة مخاطر من 70 نقطة أساس.";
+  await check("a base and its premium make the rate; a premium that moved and a bank's margin make none", [
+    told,
+    "بهامش قدره 150 نقطة أساس فوق سعر سوفر البالغ 4.1%.",
+    "بلغ العائد 4.2% وتراجعت علاوة المخاطر 20 نقطة أساس.",
+    "بلغ العائد 4.2% وعلاوة المخاطر أقل بنحو 20 نقطة أساس من العام الماضي.",
+    "وصعد صافي إيرادات الفوائد 11% إلى 16.98 مليار درهم مع اتساع هامش صافي الفائدة 5 نقاط أساس إلى 1.93%.",
+    // A yield told with its spread holds it already; the first version added them (a review of 28 December).
+    "سعّرت السعودية سندات لأجل 10 سنوات بعائد 4.9% وعلاوة 90 نقطة أساس فوق سندات الخزانة الأمريكية.",
+    "بهامش قدره 85 نقطة أساس فوق سندات الخزانة الأمريكية ليصل العائد إلى 5.2%.",
+    "طُرحت الصكوك بهامش من 80 نقطة أساس فوق متوسط عقود المبادلة وبكوبون سنوي 4.375%.",
+    "تراجعت علاوة المخاطر 20 نقطة أساس على سندات مصر البالغ عائدها 8%.",
+    "تراجعت علاوة المخاطر 20 نقطة أساس فوق السعر المرجعي البالغ 2.42%.",
+    "يبلغ سعر الفائدة المرجعي 20% وعلاوة المخاطر 350 نقطة أساس.",
+    "سعر مرجعي قدره 2.42% وعلاوة مخاطر من 0.70 نقطة مئوية.",
+  ].map((s) => builtRates([s]) || "-"), ["3.12%", "5.6%", "-", "-", "-", "-", "-", "-", "-", "-", "-", "3.12%"]);
+  const lesson = (rate) => ({ title: "لماذا يشتري المستثمرون سندات بلا موعد للسداد؟", subtitle: "الفائدة هي ما يشترونه.", lede: "جمع المكتب 5 مليارات درهم.", body: `يدفع المكتب لصاحب السند ${rate}% كل سنة ما لم يسدده.`, keyFacts: [], tags: [], regions: [] });
+  const refused = (rate) => programmaticChecks(lesson(rate), [{ text: `جمع المكتب 5 مليارات درهم. ${told}` }], { explainer: true }).issues.some((i) => i.includes(rate));
+  await check("so a lesson may say it, and no other rate", [refused("3.12"), refused("4.12")], [false, true]);
+  const news = programmaticChecks(lesson("3.12"), [{ text: `جمع المكتب 5 مليارات درهم. ${told}` }], {}).issues.some((i) => i.includes("3.12"));
+  const cut = cutToSources({ ...lesson("3.12"), body: "يدفع المكتب 3.12% كل سنة.\n\nويدفع غيره 4.12% كل سنة." }, [{ text: `جمع المكتب 5 مليارات درهم. ${told}` }], { news: false, explainer: true });
+  const worked = normalizeWorked({ title: "ما يقبضه صاحب السند", formula: "الفائدة × الثمن", op: "percent_of", terms: [{ label: "الفائدة", value: 3.12, unit: "%" }, { label: "ثمن السند", value: 100000, unit: "درهم" }], result: { label: "دخل السنة", unit: "درهم" } });
+  await check("a news story prints only what its sources print; the last cut and the worked example know the built rate", [news, /3\.12/.test(cut?.draft?.body ?? ""), /4\.12/.test(cut?.draft?.body ?? ""), groundWorked(worked, [told, "بقيمة 100 ألف درهم"]).reason ?? "grounded"], [true, true, false, "grounded"]);
+  const drawnWorked = normalizeWorked({ title: "حصة «واتيك»", formula: "الأولى × 100 ÷ الثانية", op: "share", terms: [{ label: "ما جمعته «واتيك»", value: 0.78, unit: "مليار درهم" }, { label: "ما جمعه المكتب", value: 5, unit: "مليار درهم" }], result: { label: "الحصة", unit: "%" } });
+  await check("a worked example may count in billions what the story counts in millions", groundWorked(drawnWorked, ["جمعت «واتيك» 782.7 مليون درهم وجمع المكتب 5 مليارات درهم"]).reason ?? "grounded", "grounded");
+  const planned = (plain) => programmaticChecks({ ...lesson("3.12"), lessonPlan: { insight: "الفائدة ثمن الانتظار.", plain, path: [{ question: "كم يقبض؟", facts: ["جمع المكتب 5 مليارات درهم"] }] } }, [{ text: `جمع المكتب 5 مليارات درهم. ${told}` }], { explainer: true }).warnings.some((w) => w.startsWith("خارج الخطة"));
+  await check("a figure of the plan's plain answer is in the plan", [planned("يقبض 3.12% كل سنة."), planned("يقبض فائدة كل سنة.")], [false, true]);
+  const flows = (unit, value) => diagramFaults({ type: "flows", unit, inflows: [{ label: "حصيلة الطرح", value }], outflows: [] }, null, ["جمع الطرح 782.7 مليون درهم"]).length > 0;
+  await check("a figure drawn in billions is the story's in millions, within a rounding and in its own money", [flows("مليار درهم", 0.78), flows("مليار درهم", 0.783), flows("مليار درهم", 0.7), flows("مليار دولار", 0.78), flows("%", 0.78)], [false, false, true, true, true]);
+  const drawn = (unit, story) => scaledDown(0.78, unit, [story]);
+  await check("two countries' money of one name is not one money", [drawn("مليار ريال سعودي", "782.7 مليون ريال قطري"), drawn("مليار دولار", "782.7 مليون دولار كندي"), drawn("مليار ريال", "782.7 مليون ريال سعودي"), drawn("مليار دولار", "782.7 مليون دولار أمريكي"), drawn("مليار ريال سعودي", "782.7 مليون ريال في عام")], [false, false, true, true, true]);
+}
+
+// ---------------------------------------------------------------- a long piece's last chance
+{
+  const turns = (oks) => {
+    const seen = [];
+    let n = 0;
+    return { seen, turn: async (draft, issues, before) => { seen.push([draft.n, issues, before]); const ok = oks[n++]; if (ok instanceof Error) throw ok; return { draft: { n }, checks: { ok, issues: ok ? [] : [`left ${n}`] } }; } };
+  };
+  const run = async (oks) => { const t = turns(oks); const r = await correctedInTurns({ n: 0 }, ["asked"], t.turn); return [r.draft.n, r.checks.ok, r.again ?? null, t.seen]; };
+  await check("a correction that passes is the only one", () => run([true]), [1, true, null, [[0, ["asked"], []]]]);
+  await check("one that fails is corrected once more, told what is left, from the corrected draft", () => run([false, true]), [2, true, ["left 1"], [[0, ["asked"], []], [1, ["left 1"], ["asked"]]]]);
+  await check("what is still open is not said to be settled", async () => {
+    const seen = [];
+    await correctedInTurns({}, ["أرقام لا تظهر في المصادر: 37", "جمل طويلة جداً (3): قسّمها", "العنوان سؤال: اجعله خبراً"], async (d, issues, settled, round) => { seen.push([issues.length, settled, round]); return { draft: {}, checks: { ok: round > 1, issues: ["أرقام لا تظهر في المصادر: 4280", "جمل طويلة جداً (1): قسّمها"] } }; });
+    return seen;
+  }, [[3, [], 1], [2, ["العنوان سؤال: اجعله خبراً"], 2]]);
+  await check("and no third", () => run([false, false, true]).then((r) => [r[0], r[1], r[3].length]), [2, false, 2]);
+  await check("a second call that fails leaves the first answer; a spent allowance stops the run", [
+    await run([false, new Error("timeout")]).then((r) => [r[0], r[1]]),
+    await run([false, Object.assign(new Error("limit"), { meta: { quota: true } })]).then(() => "went on", (e) => e.message),
+    await run([false, Object.assign(new Error("signed out"), { meta: { status: 401 } })]).then(() => "went on", (e) => e.message),
+  ], [[1, false], "limit", "signed out"]);
+  // The checks take a refused figure off the draft they are given: read on a copy, the piece kept it.
+  const draft = { title: "سؤال آخر؟", subtitle: "وصف.", lede: "جمع المكتب 5 مليارات درهم.", body: "فقرة.", keyFacts: [], tags: [], regions: [], diagram: { type: "flows", title: "ما دخل", unit: "مليار درهم", inflows: [{ label: "سندات", value: 9 }], outflows: [{ label: "سداد", value: 8 }] } };
+  checksHolding("السؤال المحفوظ؟", draft, [{ text: "جمع المكتب 5 مليارات درهم." }], { explainer: true });
+  await check("a figure the checks refuse leaves the piece itself; its headline goes back as it came, as the check before publication may have mended it", [draft.title, Boolean(draft.diagram)], ["سؤال آخر؟", false]);
+  const titled = checksHolding("السندات تدفع 9% فمن يشتريها؟", { ...draft, title: "من يشتريها؟" }, [{ text: "جمع المكتب 5 مليارات درهم." }], { explainer: true });
+  await check("and it is the held headline that is read", titled.issues.some((i) => /: 9\./.test(i)), true);
+}
+
+// ---------------------------------------------------------------- the reader who knows nothing of the trade
+{
+  const draft = { title: "لماذا يشترونها؟", subtitle: "الفائدة هي ما يشترونه.", lede: "أصدر المكتب سندات هجينة بلا أجل.", body: "وتلي حقوقُ أصحابها الدائنين الأعلى مرتبة في السداد.\n\nولا تحمل السندات تاريخاً تلتزم فيه المجموعة بردّ المال.", whyItMatters: "", workedRefused: "سر", lessonPlan: "سر" };
+  const answer = (over = {}) => ({ retell: "فهمت أن الناس تشتري الفائدة.", understood: "بعضه", lost: [{ quote: "وتلي حقوق أصحابها الدائنين الأعلى مرتبة", why: "لم أعرف من هم" }, { quote: "جملة ليست في المقال أبداً", why: "؟" }], unknown: ["سندات هجينة", "سندات هجينة (لم تُشرح)", "توريق"], foreign: [{ quote: "ولا تحمل السندات تاريخاً تلتزم فيه المجموعة", say: "ليس لها موعد" }, { quote: "عبارة مخترعة", say: "س" }], stop: "ولا تحمل السندات تاريخاً", ...over });
+  let asked = null;
+  const withAnswer = (data) => async (call) => { asked = call; call.validate(data); return { data }; };
+  const read = await coldRead(draft, { chatWith: withAnswer(answer()) });
+  await check("he is given what the page prints and nothing of how it was made", [asked.user.includes(printedText(draft)), /سر/.test(asked.user), asked.role], [true, false, "critic"]);
+  await check("and what he quotes stands in the piece, once, or is left out", [read.lost.length, read.unknown, read.foreign.length, read.stop], [1, ["سندات هجينة"], 1, "ولا تحمل السندات تاريخاً"]);
+  const said = coldFindings(read).join("\n");
+  await check("the reviser hears each place with what stopped him", ["لم أعرف من هم", "«سندات هجينة»", "ليس لها موعد", "بعضه"].map((w) => said.includes(w)), [true, true, true, true]);
+  const none = { understood: "كله", retell: "", stop: "", lost: [], unknown: [], foreign: [] };
+  await check("a piece he understood asks for nothing, and one that stopped him little is not held for it", [coldFindings(none), coldFindings(null), lostReader(none), lostReader(null), lostReader({ ...none, understood: "بعضه", unknown: ["س"] })], [[], [], false, false, false]);
+  // The six lessons and analyses read on 28 December: the two the owner could not read, then the four he did not name.
+  const some = (n) => Array(n).fill("س");
+  const stopped = (understood, lost, unknown, foreign) => lostReader({ ...none, understood, lost: some(lost), unknown: some(unknown), foreign: some(foreign) });
+  await check("a piece the owner could not read is sent back, and one like the rest is not", [stopped("بعضه", 3, 4, 3), stopped("بعضه", 3, 5, 3), stopped("كله", 2, 2, 2), stopped("بعضه", 2, 1, 2), stopped("كله", 2, 2, 2), stopped("بعضه", 2, 2, 2)], [true, true, false, false, false, false]);
+  await check("each of the three asks by itself: words, sentences, phrases no Arab says; a reader who followed it all is stopped by the last alone; one who followed nothing always is", [stopped("بعضه", 0, 3, 0), stopped("بعضه", 3, 0, 0), stopped("بعضه", 0, 0, 3), stopped("كله", 3, 3, 0), stopped("كله", 0, 0, 3), stopped("لا", 0, 0, 0)], [true, true, true, false, true, true]);
+  await check("the last hand hears him beside the critic, and alone only when he followed nothing", [mendWith([], read), mendWith(["س"], read).length > 1, mendWith([], { ...none, understood: "لا" }).length, mendWith([], null)], [[], true, 1, []]);
+  await check("his answer is read whatever marks he wrote it with, and another word is no answer", [
+    ...(await Promise.all(["كلّه", "بعضه.", "«لا»"].map((understood) => coldRead(draft, { chatWith: withAnswer(answer({ understood })) }).then((r) => r?.understood)))),
+    await coldRead(draft, { chatWith: withAnswer(answer({ understood: "نعم" })) }),
+  ], ["كله", "بعضه", "لا", null]);
+  await check("no answer costs the piece nothing; a spent allowance stops the run", [
+    await coldRead(draft, { chatWith: async () => { throw new Error("timeout"); } }),
+    await coldRead(draft, { chatWith: async () => { throw Object.assign(new Error("limit"), { meta: { quota: true } }); } }).then(() => "went on", (e) => e.message),
+    await coldRead(draft, { chatWith: async () => { throw Object.assign(new Error("signed out"), { meta: { status: 401 } }); } }).then(() => "went on", (e) => e.message),
+  ], [null, "limit", "signed out"]);
+  const run = readFileSync(path.join(ROOT, "pipeline/run.mjs"), "utf8");
+  // run.mjs has no test that runs a long piece whole: these lines are read where they stand.
+  await check("his places go to the revision and to the mend, he can ask for one, and each round is told its own problems under the kind's own checks", [/\|\| lostReader\(cold\)\)/, /\.\.\.coldFindings\(cold\)\]/, /mendWith\(forMend, coldAgain\)/, /reviseArticle\(\{ draft: from, sources: checkSources, issues: asked,/, /checksHolding\(heldTitle, d, checkSources, \{ \.\.\.flags, recentTitles \}\)/].map((re) => re.test(run)), [true, true, true, true, true]);
+}
+
+// ---------------------------------------------------------------- an analysis of one story, or of two that meet
+{
+  // «Watec» beside OCP's bonds (27 December) had figures from both and no argument: the rule asked for a second story, always.
+  const story = (title, lede) => ({ title, lede, section: "companies", keyFacts: [], body: "" });
+  const stories = [story("«إس تي سي» تشتري «أمنية»", "تدفع 575 مليون دولار، وبلغ صافي ربح «أمنية» 126 مليون ريال وإيراداتها 1.17 مليار ريال."), story("الأردن يخفض رسوم الاتصالات", "تخفض الحكومة الرسوم إلى 8% من 12%.")];
+  const pick = (over) => selectAnalysisTopic({ recentArticles: stories, existingAnalyses: [], log: () => {}, chatWith: async (call) => { const data = { theme_ar: "ثمن «أمنية»", theme_en: "price", question_ar: "كم سنة؟", related_titles: [stories[0].title], hook: "ه", measure: "سنوات من الربح", figures: ["575 مليون دولار", "126 مليون ريال", "1.17 مليار ريال"], joins: "", adds: "ثمنها سنوات من ربحها", angle: "ز", ...over }; call.validate(data); return { data }; } }).then((r) => r.related.length, (e) => (/joins/.test(e.message) ? "joins" : /figures/.test(e.message) ? "figures" : e.message));
+  const both = stories.map((s) => s.title);
+  await check("one story whose figures answer is enough; a second has to be joined and bring a figure; none is no analysis", [
+    await pick({}),
+    await pick({ related_titles: both }),
+    await pick({ related_titles: both, joins: "تغيّر الرسوم الربح" }),
+    await pick({ related_titles: both, joins: "تغيّر الرسوم الربح", figures: ["575 مليون دولار", "126 مليون ريال", "8%"] }),
+    await pick({ related_titles: ["عنوان لا وجود له"] }).then((r) => /related_titles/.test(String(r))),
+    // One title mistyped of two left the question about both, and one story to answer it.
+    await pick({ related_titles: [stories[0].title, "عنوان لا وجود له"], joins: "تغيّر الرسوم الربح" }).then((r) => /only one/.test(String(r))),
+  ], [1, "joins", "figures", 2, true, true]);
+}
+
+// ---------------------------------------------------------------- two findings that were false
+{
+  const units = "وتملك المجموعة «إس تي سي» الكويتية و«إس تي سي» البحرينية.";
+  const unplaced = (d) => unplacedActors(d).map((a) => a.nisba);
+  await check("a company the card gives its country is placed, whatever units the body names; one it does not is not", [
+    unplaced({ title: "«إس تي سي» السعودية تتفق على شراء 96% من «أمنية» الأردنية", body: units }),
+    unplaced({ title: "إس تي سي السعودية تتفق على شراء 96% من «أمنية» الأردنية", body: units }),
+    unplaced({ title: "«إس تي سي» تتفق على شراء «أمنية» الأردنية", body: "وقّعت «إس تي سي» السعودية الاتفاق." }),
+    unplaced({ title: "«ثمار» المالية تطلق صندوقاً", body: "أطلقت «ثمار» البحرينية الصندوق." }),
+    // The nisba may be the plant's, the deal's or the branch's.
+    unplaced({ title: "محطة «أكوا» المصرية تقترض 500 مليون دولار", body: "وقالت «أكوا» السعودية إن المحطة تبدأ العمل في 2028." }),
+    unplaced({ title: "أسهم «أكوا» السعودية ترتفع", body: "وتملك «أكوا» السعودية حصة، ووقّعت «أكوا» المغربية عقداً." }),
+    unplaced({ title: "محطة «أكوا» المصرية تقترض 500 مليون دولار", lede: "تقترض محطة «أكوا» المصرية 500 مليون دولار.", body: "وقالت «أكوا» السعودية إن المحطة تبدأ العمل في 2028." }),
+    unplaced({ title: "مجموعة «إس تي سي» السعودية تشتري «أمنية» الأردنية", body: units }),
+  ], [[], [], ["السعودية"], ["البحرينية"], ["السعودية"], [], ["السعودية"], []]);
+  const cited = (body) => styleIssues({ title: "ع", subtitle: "", lede: "مقدمة.", body }).issues.some((i) => i.startsWith("وسيلة إعلام عربية"));
+  await check("where an analyst works is no source of a public fact; an outlet the fact is taken from is", [
+    "وقال محمد زيدان، المحلل المالي الأول في «الشرق بلومبرغ»، إن انحسار السيولة يدل على الإحجام.",
+    "ورأت ماري سالم، المحللة المالية لدى قناة «العربية»، أن التراجعات شملت القطاعات.",
+    "ورفع البنك الفائدة ربع نقطة، بحسب «الشرق الأوسط».",
+    "وقال رئيس الوزراء إن النمو بلغ 5% في «الجزيرة».",
+    "وقال المحلل المالي في «العربية» إن السهم هبط، بحسب «الشرق الأوسط».",
+    "ورفع البنك المركزي الفائدة ربع نقطة، بحسب تقرير اقتصادي في «الشرق الأوسط».",
+    "وأفاد الخبر الرئيسي في «العربية» بأن الصادرات ارتفعت.",
+    "وتوقع كبير المحللين في «الشرق بلومبرغ» محمد زيدان تراجع السيولة.",
+    "وذكر خبير في «العربية» أن الصادرات ارتفعت.",
+    "وقال سعد سالم، محلل أول في «الشرق بلومبرغ»، إن السهم هبط.",
+  ].map(cited), [false, false, true, true, true, true, true, false, true, false]);
+}
+
+console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");
+process.exit(failed ? 1 : 0);

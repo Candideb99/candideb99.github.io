@@ -822,7 +822,11 @@ export function styleIssues(draft, { kind = "news", sources = [], latin = true, 
   if (news) {
     const ARAB_OUTLET = new RegExp(`«(?:${ARAB_OUTLET_NAMES.join("|")})»|(?<![\u0620-\u065F\u0670-\u06D3])(?:سكاي نيوز عربية|اندبندنت عربية|بي بي سي عربي|الجزيرة نت|قناة الجزيرة|قناة العربية|العربية نت|(?:جريدة|صحيفة) (?:الرياض|الخليج|الشرق الأوسط)|اليوم السابع|مصراوي|هسبريس)(?![\u0620-\u065F\u0670-\u06D3])`);
     const EXCLUSIVE = /مصادر|مقابلة|حوار|تصريحات|علمت|اطلعت|حصلت|انفردت|لـ\s?«|(?<![\u0620-\u065F\u0670-\u06D3])ل«/;
-    const cited = sentencesOf(`${lede}\n${body}\n${box}`).filter((s) => ARAB_OUTLET.test(s) && !EXCLUSIVE.test(s));
+    // Where an analyst works is who he is, no source of a public fact: «محمد زيدان، المحلل المالي الأول في «الشرق بلومبرغ»»
+    // (2026-12-27) was sent back, and its mend had to choose between the name and the rule. His title in full and nothing else
+    // before the outlet: «تقرير اقتصادي في «الشرق الأوسط»» and «الخبر الرئيسي في «العربية»» are the outlet cited.
+    const EMPLOYER = /(?<![\u0620-\u065F])(?:ال(?:محلل|خبير|معلق|باحث|استراتيجي)(?:ة|ين|ون)?|(?:كبير|كبيرة|كبيري|رئيس|رئيسة)\s+(?:ال)?(?:محللي|خبراء|باحثي|اقتصاديي|استراتيجيي)(?:ن)?|(?:محلل|محللة|خبير|خبيرة|استراتيجي|استراتيجية)(?=\s+ال)|(?:محلل|محللة)(?:\s+(?:أول|أولى|مالي|مالية|أسواق)){1,2})(?:\s+ال[\u0621-\u065F]+){0,3}\s+(?:في|لدى)\s+(?:(?:قناة|صحيفة|جريدة|شبكة|موقع|منصة)\s+)?«[^»]{2,30}»/g;
+    const cited = sentencesOf(`${lede}\n${body}\n${box}`).filter((s) => ARAB_OUTLET.test(s.replace(EMPLOYER, " ")) && !EXCLUSIVE.test(s));
     if (cited.length) issues.push(`وسيلة إعلام عربية مذكورة مصدراً لواقعة عامة («${cited[0].slice(0, 60)}…»)؛ الصحف العربية لا ينقل بعضها عن بعض الوقائع العامة: احذف اسم الوسيلة وانسب الواقعة إلى الجهة التي أعلنتها أو إلى الوكالة إن ذكرها المقال أو المصدر، أو اتركها بلا إسناد إن كانت علنية، ولا تخترع مصدراً؛ ولا تُسمّى الوسيلة إلا لما انفردت به (مصادرها، مقابلتها).`);
   }
 

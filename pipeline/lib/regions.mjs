@@ -195,6 +195,21 @@ export const countryText = (text) => normalizePlace(String(text ?? "").replace(/
 // A name in «», a Latin gloss in brackets allowed, then its nisba: «أكوا» السعودية، «إي آي جي» (EIG) الأمريكية.
 const NAMED_NATIONALITY = /«([^»]{2,40})»(?:\s*\([^)]{1,60}\))?\s+(ال[ء-ي]+)/g;
 
+/**
+ * Whether the card itself gives this name a country, in quotation marks or bare. The group a headline calls «إس تي سي» السعودية
+ * was sent back on 2026-12-27 for its units in Kuwait and Bahrain, which the body names («إس تي سي» الكويتية). A nisba at the
+ * end of a phrase may be another word's («محطة «أكوا» المصرية» is the plant's): it is the name's where the name, or «مجموعة» or
+ * «شركة» before it, opens the line, or where the story gives the name the same one in another phrase.
+ */
+function placedOnCard(name, card, story) {
+  const said = normalizePlace(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const named = (text) => [...normalizePlace(text).matchAll(new RegExp(`(?<![ء-ي])${said}»?(?:\\s*\\([^)]{1,60}\\))?\\s+ال([ء-ي]+)`, "g"))].filter((m) => NATIONALITY_BY_KEY.has(nationalityKey(m[1])));
+  const before = (m) => m.input.slice(0, m.index);
+  const phrase = (m) => `${nationalityKey(m[1])} ${before(m).match(/([ء-ي]+)\s*«?$/)?.[1] ?? ""}`;
+  const its = named(story);
+  return named(card).some((m) => its.some((s) => nationalityKey(s[1]) === nationalityKey(m[1]) && phrase(s) !== phrase(m)) || /(?:^|[\n:،])\s*(?:(?:مجموعه|شركه|مصرف|بنك)\s+)?«?$/.test(before(m)));
+}
+
 /** The names the headline carries without the nationality the story itself gives them: [{ name, nisba }]. */
 export function unplacedActors({ title = "", subtitle = "", lede = "", body = "" } = {}) {
   const head = normalizePlace(title);
@@ -205,7 +220,7 @@ export function unplacedActors({ title = "", subtitle = "", lede = "", body = ""
     const [, name, nisba] = m;
     const places = NATIONALITY_BY_KEY.get(nationalityKey(nisba.slice(2)));
     if (!places || HOUSEHOLD.has(normalizePlace(name)) || !head.includes(normalizePlace(name)) || out.some((o) => o.name === name)) continue;
-    if (places.some((re) => re.test(shown))) continue;
+    if (places.some((re) => re.test(shown)) || placedOnCard(name, `${title}\n${subtitle}`, `${lede}\n${body}`)) continue;
     out.push({ name, nisba });
   }
   return out;
