@@ -1,24 +1,458 @@
 {
-  "mode": "reports",
-  "run": 52275548969,
-  "startedAt": "2026-12-28T10:26:33.934Z",
-  "durationSec": 1,
-  "published": 0,
+  "mode": "news",
+  "run": 52295199370,
+  "startedAt": "2026-12-28T12:30:40.403Z",
+  "durationSec": 1085,
+  "published": 2,
   "refreshed": 0,
-  "report": [],
+  "report": [
+    {
+      "headline": "النواب المصري يوافق مبدئياً على تعديل قانون الجمارك",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/28/3100526/%D9%85%D8%A7%D8%B0%D8%A7-%D9%8A%D9%81%D8%B9%D9%84-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83-%D8%A8%D9%81%D8%A7%D8%AA%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D8%B6%D8%B1%D9%8A%D8%A8%D8%A9-%D8%A7%D9%84%D8%AA%D9%8A-%D9%84%D9%86-%D8%AA%D8%AE%D9%81%D8%B6-%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-",
+        "https://www.youm7.com/story/2026/12/28/%D9%86%D9%88%D8%A7%D8%A8-%D9%8A%D8%AD%D8%AF%D8%AF%D9%88%D9%86-3-%D9%85%D8%B7%D8%A7%D9%84%D8%A8-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83-%D9%88%D8%AA%D8%B3%D8%B1%D9%8A%D8%B9-%D8%A7%D9%84%D8%A5%D9%81%D8%B1%D8%A7%D8%AC-%D8%B9%D9%86/7671622",
+        "https://alborsaanews.com/2026/12/28/2016564",
+        "https://www.youm7.com/story/2026/12/28/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D9%8A%D9%88%D8%A7%D9%81%D9%82-%D9%85%D8%A8%D8%AF%D8%A6%D9%8A%D8%A7-%D8%B9%D9%84%D9%89-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%AC%D9%85%D8%A7%D8%B1%D9%83-%D8%AA%D9%8A%D8%B3%D9%8A%D8%B1%D8%A7%D8%AA-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A9/7671505"
+      ],
+      "followUp": {
+        "title": "البرلمان المصري يناقش خلال أيام تسهيلات لخفض زمن الإفراج الجمركي وكلفته",
+        "newSince": "وافق مجلس النواب المصري من حيث المبدأ، الاثنين، على مشروع تعديل قانون الجمارك، وأرجأ مناقشة مواده إلى الثلاثاء لحين حضور وزير المالية."
+      },
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "revise",
+              "evidence": "يحدد العنوان البلد والجهة ويبقي قيد «مبدئياً»، وتوضح المقدمة أن المواد لم تُناقش بعد، ويبيّن المتن أن التعريفة ورسوم الإفراج لا تتغير. لكن العنوان الفرعي «التخليص قبل الشحن» يوحي بأن التخليص كله يكتمل قبل الشحن، بينما تتم التسوية والسداد بعد الوصول.",
+              "repair": "«تقديم المستندات قبل الشحن يستهدف تقليص زمن الإفراج عن البضائع ومنع تراكمها في الموانئ»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تحضر أهداف المشروع وردود النائبين والخبيرين مع التعريف بصفاتهم، ومقارنة خمسة أيام بيومين. ويغيب شرح كيفية تقليص التخليص المسبق للوقت، وتُختزل العقوبات في «بتشديد بعض عقوباتها المالية». أما صندوق «لماذا يهمّ» فمقدماته مسندة، واستنتاجه متناسب ومقيد بشرط بقاء تكرار الموافقات.",
+              "repair": "إضافة التقدير المبدئي للضرائب ومراجعة المستندات قبل الوصول، ورفع غرامة المادة 71 من 30 ألفاً إلى 150 ألف جنيه، وتحذير الهادي إبراهيم من احتمال ارتفاع تكاليف بعض السلع المستوردة، وكلها من SOURCE 1."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتناول المتن الإلزام بعد المقدمة مباشرة، وهو ترتيب سليم، لكن جملة «لكن الإلزام أثار تحفظات بين نواب» تربط بالإلزام نقداً عاماً لا يخصه، والقسم المعنون «مراكز للترانزيت» ينتهي بفقرتين عن مجلس الوزراء وتأجيل المناقشة لا صلة لهما بالترانزيت.",
+              "repair": "فصل ملاحظة الدخميسي على التخليص المسبق عن نقد عصام الدين العام، ونقل الخلفية والأهداف إلى موضع أسبق، وحذف العنوان الداخلي أو توسيعه ليطابق فقراته."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "نسبتا 1.5% و1% وأساس احتسابهما عن كل شهر أو جزء منه، ومثال 45 و30 جنيهاً، ومهلة الأشهر الستة، وتاريخ 23 ديسمبر، كلها مطابقة للمصادر. الخلل في نسبة التحفظ على الإلزام إلى أكثر من نائب، وفي عبارة «عزوف بعض المستثمرين» الناقصة.",
+              "repair": "قصر التحفظ المتعلق بالتخليص المسبق على الدخميسي، وإتمام العبارة: «إحجام بعض المستثمرين عن الاستثمار». ويُستحسن ذكر أن مدة التقسيط في القانون القائم لا تتجاوز سنة."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والجهة ويبقي قيد «مبدئياً»، ويوضح العنوان الفرعي أن المستندات تُقدَّم قبل الشحن وأن التسوية النهائية بعد الوصول، فزال الإيحاء باكتمال التخليص قبل الشحن. وتبيّن المقدمة أن المواد لم تُناقش بعد، ويذكر المتن أن التعريفة ورسوم الإفراج لا تتغير.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تحضر التفسيرات التي توفرها المصادر: أهداف المشروع (SOURCE 3)، وآلية التقدير المبدئي ومراجعة المستندات قبل الوصول، ومقارنة خمسة أيام بيومين، ورفع غرامة المادة 71، وتحذير الهادي إبراهيم من ارتفاع كلفة بعض السلع (SOURCE 1)، وموقفا النائبين (SOURCE 2). والخبيران معرَّفان بصفتيهما. ومقدمات صندوق «لماذا يهمّ» مسندة، واستنتاجه أن المستورد قد يتحمل التزاماً جديداً مع استمرار كلفة الانتظار متناسب ومقيد بشرط بقاء تكرار الموافقات.",
+              "repair": ""
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يطوّر المتن عنصر العنوان، أي إلزامية التخليص المسبق، بعد المقدمة مباشرة: المادة 39 ثم آليتها ثم زمن الإفراج وكلفة الانتظار. وفُصلت ملاحظة الدخميسي على الإلزام عن نقد عصام الدين العام، ويطابق كل عنوان داخلي فقراته. وتبقى عبارتان مفهومتان يمكن تحسينهما: «المستندات والبضاعة في الطريق» قد تُقرأ عطفاً لا حالاً، و«هذه الرقابة» تعود إلى رقابة لم تُذكر صراحة قبلها.",
+              "repair": "يُستحسن: «فتراجع الجهات المختصة المستندات قبل وصول البضاعة، بدلاً من أن تبدأ عملها بعد بلوغها الميناء»، و«وقد ترتفع كلفة بعض السلع المستوردة، بحسب الخبير الضريبي الهادي إبراهيم، إذا أنهى تشديد الرقابة على التقييم والتصنيف الجمركي ممارسات كانت تخفض القيمة المعلنة للواردات عن قيمتها الصحيحة»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصادر نسبتا 1.5% و1% وأساس احتسابهما على الضريبة غير المسددة عن كل شهر أو جزء منه، ومثال 45 و30 جنيهاً، وغرامة 30 ألفاً و150 ألف جنيه، وحد 20%، ومهلة الأشهر الستة، وإعفاء الأشهر الثلاثة، ومدة التقسيط التي لا تتجاوز سنة، وتاريخ 23 ديسمبر. وبقي أثر الأسعار منسوباً إلى صاحبه ومشروطاً، واكتملت عبارة «إحجام بعض المستثمرين عن الاستثمار».",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "writer",
+        "s": 194,
+        "calls": 10,
+        "tiers": [
+          "handout got 5 0s: rights 5",
+          "plan 11s 1c",
+          "place got 124 new 70 fit 10 saw 10 28s 2c: file 27 quality 13 used 5 subject 7 front 9 unread 1 abroad 5 judge 2",
+          "sources got 90 new 52 fit 5 saw 5 55s 2c: unread 5 file 15 quality 1 subject 14 used 6 rights 5 abroad 13 judge 1",
+          "writer got 39 new 18 fit 3 saw 3 32s 2c: rights 1 file 7 subject 8 abroad 4",
+          "subject got 152 new 78 fit 11 saw 11 55s 2c: unread 10 file 32 quality 2 used 5 subject 21 rights 5 abroad 9",
+          "people nothing 3s",
+          "compare nothing 8s 1c"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "تعديل المادة 39 يحوّل التخليص المسبق من اختياري إلى إلزامي، ويقدم المستورد أو وكيله المستندات قبل الشحن",
+          "source": 1
+        },
+        {
+          "fact": "انتظار الشحنات في الموانئ يحمّل المستورد تكاليف التخزين والأرضيات وغرامات التأخير ورأس المال المعطل",
+          "source": 1
+        },
+        {
+          "fact": "النائب أحمد عصام الدين يرى أن المشروع لا يعالج بما يكفي تداخل الاختصاصات وتكرار الموافقات وطول الفحص والإفراج",
+          "source": 2
+        }
+      ],
+      "slug": "egypt-parliament-customs-law-mandatory-pre-clearance-bcebbf",
+      "title": "مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق",
+      "score": 9,
+      "image": "photo"
+    },
+    {
+      "headline": "إنتاج الصناعات التحويلية والاستخراجية في مصر يتراجع 7.6% خلال أكتوبر",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://www.masrawy.com/news/news_economy/details/2026/12/28/3100520/%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A5%D9%86%D8%AA%D8%A7%D8%AC-%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%B1%D8%A7%D8%AC%D9%8A%D8%A9-7-6-%D8%AE%D9%84%D8%A7%D9%84-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-2026",
+        "https://alborsaanews.com/2026/12/28/2016558",
+        "https://www.youm7.com/story/2026/12/28/%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1-7-6-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A8%D8%A7%D9%84%D8%B1%D9%82%D9%85-%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D9%8A-%D9%84%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84%D9%8A%D8%A9-%D8%AE%D9%84%D8%A7%D9%84-%D8%B4%D9%87%D8%B1/7671532"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يذكر العنوان مصر والقطاع والنسبة والشهر، ويوضح العنوان الفرعي أن المقارنة بسبتمبر وأن القراءة أولية ولا تشمل الزيت الخام والمنتجات البترولية. وتبين الفقرة الثالثة من المتن أن الملابس الجاهزة والأجهزة الكهربائية خالفتا الاتجاه.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر أسباب التغير في الصناعات الأربع، أي ضعف الطلب والتصدير واحتياجات السوق، وتحملها المسودة كلها. ولا تقدم المصادر سبباً للتراجع العام ولا توقعاً سابقاً ولا رد فعل، فملأت المسودة الفراغ بمنهج الحساب: «ويستخدم الجهاز في حساب المؤشر الرقم القياسي الشهري لأسعار المنتجين». وخلاصة «لماذا يهمّ» تستند إلى مقدمات صحيحة، لكن شرطها «إذا استمر ضعف الطلب» يكرر السبب ولا يضيف نتيجة.",
+              "repair": "حذف الفقرة المنهجية الأخيرة، وإعادة بناء الخلاصة على الفارق بين نشاط دعمه التصدير ونشاطين أضعفهما تراجع الطلب، من دون توقع لا تسنده المصادر."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يطور المتن العنوان مباشرة بعد المقدمة بأبرز المتراجعين ثم الصناعتين الصاعدتين، وتضيف المقارنة بسنة الأساس معنى للأرقام. لكن الخاتمة تنزلق إلى فقرتين عن طريقة القياس، تبدآن بـ«وتقارن نسبة التراجع المعلنة بين قراءتين مختلفتين في درجة الاكتمال» و«ويستخدم الجهاز في حساب المؤشر»، فينتهي الخبر بملاحظات منهجية وبتكرار استثناء النفط.",
+              "repair": "نقل وصفي «أولي» و«نهائي» إلى المقدمة، وحذف الفقرتين الأخيرتين، وإنهاء المتن بمقارنة الصناعات بسنة الأساس."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "النسب والنقاط والأشهر صحيحة في النص والأرقام والرسم، وحساب «دون مستوى سنة الأساس بنحو 30%» و«خمسة أمثال ذلك المستوى» سليم على أساس 100 نقطة، وهو العرف المعتاد في الأرقام القياسية وإن لم تنص عليه المصادر. الخلل في «لا بالتصدير كما في الملابس»، إذ تحول عبارة الجهاز عن احتياجات السوق إلى استبعاد للتصدير لم يصدر عنه.",
+              "repair": "الاكتفاء بعبارة «وربط الجهاز هذه الزيادة باحتياجات السوق»."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يحدد العنوان البلد والقطاع والنسبة والشهر، ويوضح العنوان الفرعي أن المقارنة بسبتمبر وأن القراءة أولية ولا تشمل الزيت الخام والمنتجات البترولية. وتميز المقدمة رقم أكتوبر الأولي من رقم سبتمبر النهائي، كما في SOURCE 3.",
+              "repair": ""
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تقدم المصادر أسباب التغير في الصناعات الأربع، أي انخفاض الطلب وزيادة التصدير واحتياجات السوق، وتحملها المسودة كلها. ولا تقدم سبباً للتراجع العام ولا توقعاً سابقاً ولا رد فعل، فملأت المسودة الفراغ بشرح منهجي: «ويقيس كل مؤشر تغير الصناعة قياساً إلى ماضيها». ومقدمات «لماذا يهمّ» صحيحة، لكن استنتاجها «فتعافي الصناعتين يبدأ بعودة الطلب على منتجاتهما» يعكس السبب المذكور في المتن ولا يضيف نتيجة.",
+              "repair": "حذف الشرح المنهجي، وبناء الخلاصة على أثر الفارق بين نشاط يدعمه التصدير ونشاطين أضعفهما الطلب بصيغة مشروطة، والبحث عن مادة موثقة إضافية قبل النشر."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يطور المتن التراجع المعلن في العنوان بعد المقدمة مباشرة: المشروبات فالأدوية، ثم الصناعتان الصاعدتان، ثم المقارنة بسنة الأساس التي تضيف معنى للأرقام. لكن الخاتمة تترك الحدث إلى درس في القياس: «ولهذا تُقارن حركة الصناعات خلال الشهر بالنسب المئوية».",
+              "repair": "حذف الفقرة الأخيرة وإنهاء المتن بانفراد الأجهزة الكهربائية بمؤشر دون مستوى سنة الأساس رغم صعودها."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "النسب والنقاط والأشهر في النص والأرقام والرسم تطابق المصادر، والمقارنات المحسوبة سليمة: هبوط المشروبات نحو أربعة أمثال التراجع العام، وتراجع الأدوية نحو عُشر هبوط المشروبات، والأجهزة الكهربائية دون سنة الأساس بنحو 30%. وحُذف النفي غير المسند «لا بالتصدير كما في الملابس»، وزال الرقم 100 من النص.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "mendedAfterReview": 5,
+      "mendIssues": [
+        "حشو منهجي في الفقرة الأخيرة: «ويقيس كل مؤشر تغير الصناعة قياساً إلى ماضيها، فلا يدل ارتفاع نقاطه على أنها أكبر حجماً من غيرها. ولهذا تُقارن حركة الصناعات خلال الشهر بالنسب المئوية…». الفقرة درس في قراءة الأرقام القياسية لا يرد في أي مصدر ولا يضيف إلى الحدث شيئاً، وقد حلت محل الفقرتين المنهجيتين اللتين طُلب حذفهما. وفيها تكرار ركيك: «ويقيس… قياساً». الإصلاح: حذفها كلها وإنهاء المتن بمقارنة الصناعات بسنة الأساس.",
+        "العمق (ملاحظة سابقة باقية): تبلغ المقدمة والمتن نحو 309 كلمات، أي دون نطاق 350-650، منها نحو 46 كلمة في الفقرة المنهجية الأخيرة، وبحذفها ينزل النص إلى نحو 263 كلمة، دون حد 300. ولا تقدم المصادر الثلاثة سبباً للتراجع العام ولا توقعاً ولا رد فعل ولا مقارنة سنوية ولا موعداً لاحقاً يسد النقص. الإصلاح: إضافة مادة موثقة من مصدر جديد، مثل بيان الجهاز الكامل أو قراءات الأشهر السابقة، وإلا فلا يُنشر الخبر تقريراً مستقلاً. ولا يجوز سد النقص بشرح منهجي أو بمادة مخترعة.",
+        "«لماذا يهمّ» (ملاحظة سابقة عولجت جزئياً): «وتوسيع الطاقة الإنتاجية لا يعالج تراجعاً من هذا النوع، فتعافي الصناعتين يبدأ بعودة الطلب على منتجاتهما». الشطر الأول يرد على اقتراح لم يطرحه أحد، والثاني يعيد السبب المذكور في المتن معكوساً: تراجعتا لضعف الطلب، فتتعافيان بعودته. الإصلاح: الإبقاء على المقارنة بين نشاط دعمه التصدير ونشاطين أضعفهما الطلب، ثم ذكر نتيجتها مشروطة، مثل: «وإذا بقي الطلب على المشروبات والأدوية ضعيفاً، فقد لا يكفي تحسن صادرات الملابس لتعويض أثره في المؤشر العام».",
+        "تقدم المصادر أسباب التغير في الصناعات الأربع، أي انخفاض الطلب وزيادة التصدير واحتياجات السوق، وتحملها المسودة كلها. ولا تقدم سبباً للتراجع العام ولا توقعاً سابقاً ولا رد فعل، فملأت المسودة الفراغ بشرح منهجي: «ويقيس كل مؤشر تغير الصناعة قياساً إلى ماضيها». ومقدمات «لماذا يهمّ» صحيحة، لكن استنتاجها «فتعافي الصناعتين يبدأ بعودة الطلب على منتجاتهما» يعكس السبب المذكور في المتن ولا يضيف نتيجة. — حذف الشرح المنهجي، وبناء الخلاصة على أثر الفارق بين نشاط يدعمه التصدير ونشاطين أضعفهما الطلب بصيغة مشروطة، والبحث عن مادة موثقة إضافية قبل النشر.",
+        "يطور المتن التراجع المعلن في العنوان بعد المقدمة مباشرة: المشروبات فالأدوية، ثم الصناعتان الصاعدتان، ثم المقارنة بسنة الأساس التي تضيف معنى للأرقام. لكن الخاتمة تترك الحدث إلى درس في القياس: «ولهذا تُقارن حركة الصناعات خلال الشهر بالنسب المئوية». — حذف الفقرة الأخيرة وإنهاء المتن بانفراد الأجهزة الكهربائية بمؤشر دون مستوى سنة الأساس رغم صعودها."
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "neutral",
+        "s": 204,
+        "calls": 18,
+        "tiers": [
+          "handout got 5 0s: rights 5",
+          "plan 10s 1c",
+          "place got 167 new 80 fit 33 saw 13 29s 4c: unread 3 file 24 subject 18 used 1 quality 3 abroad 4 judge 2",
+          "sources got 96 new 44 fit 6 saw 6 50s 4c: unread 5 file 31 subject 16 quality 5 used 1 abroad 15 judge 1",
+          "writer got 44 new 20 fit 6 saw 6 35s 1c: file 13 subject 8 quality 1 unread 1 abroad 2 judge 1",
+          "subject got 168 new 71 fit 13 saw 7 58s 3c: unread 9 file 74 subject 25 used 2 rights 1 quality 7 front 1 abroad 7 judge 1",
+          "last got 72 4s 1c: unread 4 file 48 abroad 4",
+          "neutral got 112 new 7 fit 22 saw 12 19s 4c: unread 10 used 1 file 44 subject 12 rights 1 quality 1 judge 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "أرجع الجهاز المركزي للتعبئة العامة والإحصاء تراجع إنتاج المشروبات في أكتوبر إلى انخفاض الطلب على منتجاتها",
+          "source": 3
+        },
+        {
+          "fact": "فسّر الجهاز تراجع صناعة المستحضرات الصيدلانية والكيميائية والدوائية بانخفاض الطلب على منتجاتها",
+          "source": 3
+        },
+        {
+          "fact": "عزا الجهاز ارتفاع إنتاج الملابس الجاهزة في أكتوبر إلى زيادة التصدير",
+          "source": 3
+        },
+        {
+          "fact": "نزل المؤشر العام إلى 123.46 نقطة في أكتوبر من 133.68 نقطة في سبتمبر",
+          "source": 2
+        }
+      ],
+      "slug": "egypt-manufacturing-extractive-output-falls-october-2026-f2b951",
+      "title": "إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر",
+      "score": 7,
+      "image": "photo"
+    }
+  ],
   "llm": {
-    "calls": 0,
+    "calls": 50,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 0,
-    "completionTokens": 0,
-    "cacheReadTokens": 0,
-    "costUsd": 0,
-    "byModel": {},
-    "byRole": {}
+    "promptTokens": 906051,
+    "completionTokens": 103386,
+    "cacheReadTokens": 136746,
+    "costUsd": 5.3334,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 50
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 174176,
+        "read": 0,
+        "out": 2382,
+        "usd": 0.7443
+      },
+      "desk": {
+        "calls": 10,
+        "in": 87448,
+        "read": 82002,
+        "out": 29231,
+        "usd": 1.0165
+      },
+      "writer": {
+        "calls": 9,
+        "in": 125161,
+        "read": 54744,
+        "out": 27614,
+        "usd": 1.1592
+      },
+      "critic": {
+        "calls": 9,
+        "in": 143579,
+        "read": 0,
+        "out": 20062,
+        "usd": 0.9755
+      },
+      "checker": {
+        "calls": 2,
+        "in": 18642,
+        "read": 0,
+        "out": 14762,
+        "usd": 0.3698
+      },
+      "vision": {
+        "calls": 19,
+        "in": 220299,
+        "read": 0,
+        "out": 9335,
+        "usd": 1.0681
+      }
+    }
   },
   "log": [
-    "[10:26:33] newsroom start mode=reports limit=4 dry-run=false",
-    "[10:26:34] reports: daily budget spent (cap 15 news stories in 24 hours); new editions wait for the next run"
+    "[12:30:40] newsroom start mode=news limit=2 dry-run=false",
+    "[12:30:40] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[12:30:43] feed alriyadh: fetch failed",
+    "[12:30:43] feed arabianbusiness: HTTP 405",
+    "[12:30:48] feed financialexpress: HTTP 403",
+    "[12:30:52] feed milenio-negocios: HTTP 403",
+    "[12:30:54] feed epravda: HTTP 403",
+    "[12:30:56] feed capital-gr: HTTP 403",
+    "[12:30:57] feed kontan: HTTP 403",
+    "[12:31:00] feed sabc-business: fetch failed",
+    "[12:31:01] feed indianexpress-business: HTTP 403",
+    "[12:31:04] feed kommersant: HTTP 502",
+    "[12:31:06] feed report-az: HTTP 403",
+    "[12:31:21] feed katadata: The operation was aborted due to timeout",
+    "[12:31:21] candidates: 3 price-service items left out (gold, dollar and share price tables)",
+    "[12:31:21] candidates: 1250 fresh unseen items",
+    "[12:31:22] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (9d)",
+    "[12:31:41] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1171 in=174176 read=0 out=2382 attempt=1 ms=18880",
+    "[12:31:41] editor raw: 4 stories; first ids=[\"c247\",\"c324\",\"c9\",\"c205\"] section=economy",
+    "[12:31:41] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[12:31:41]   [7] economy (arab) — النواب المصري يوافق مبدئياً على تعديل قانون الجمارك (c247,c324,c9,c205)",
+    "[12:31:41]   [7] economy (arab) — إنتاج الصناعات التحويلية والاستخراجية في مصر يتراجع 7.6% خلال أكتوبر (c292,c11,c323)",
+    "[12:31:41]   [6] technology (none) — «إم تي إن» تدفع 540 مليون دولار لترددات إضافية في نيجيريا (c655,c497,c252,c248) (rotation for أفريقيا جنوب الصحراء: not run)",
+    "[12:31:41]   [6] energy (none) — روسيا تقر بنقص محدود في البنزين وتعوضه بالواردات (c273,c495) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[12:31:41] control group: \"النواب المصري يوافق مبدئياً على تعديل قانون الجمارك\" is written without the lessons",
+    "[12:31:41] already published, for the desk notes to judge: \"البرلمان المصري يناقش خلال أيام تسهيلات لخفض زمن الإفراج الجمركي وكلفته\"",
+    "[12:32:08] desk notes: 4 of 28 facts dropped (not in their source or copied from it)",
+    "[12:32:08] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=562 in=12104 read=0 out=3803 attempt=1 ms=26932",
+    "[12:32:08] follow-up of \"البرلمان المصري يناقش خلال أيام تسهيلات لخفض زمن الإفراج الجمركي وكلفته\": وافق مجلس النواب المصري من حيث المبدأ، الاثنين، على مشروع تعديل قانون الجمارك، وأرجأ مناقشة مواده إلى الثلاثاء لحين حضور وزير المالية.",
+    "[12:32:08] desk notes: 24 facts (? 3, news 6, next 1, background 2, earlier 1, driver 2, numbers 3, reaction 5, remark 1), 1 quotes (claude-cli/claude-opus-5-6)",
+    "[12:32:45] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2057 in=26640 read=0 out=4952 attempt=1 ms=36434",
+    "[12:33:19] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1915 in=19932 read=0 out=4613 attempt=1 ms=33157",
+    "[12:33:19] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,body] rejected=[]",
+    "[12:33:19] desk \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\": rewrote title, subtitle, lede, body",
+    "[12:33:56] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1994 in=25812 read=0 out=4594 attempt=1 ms=36389",
+    "[12:33:56] critic \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\": revise score=6 issues=10",
+    "[12:33:56]   · وسيلة إعلام عربية مذكورة مصدراً لواقعة عامة («وقال الخبير الضريبي الهادي إبراهيم لموقع «مصراوي» إن التعديل…»)؛ الصحف العربية لا ينقل بعضها عن بعض الوقائع العامة",
+    "[12:33:56]   · «لكن الإلزام أثار تحفظات بين نواب أيدوا المشروع»: تعميم لا يسنده SOURCE 2. محمد الدخميسي وحده ربط ملاحظته بالتخليص المسبق، أما أحمد عصام الدين فانتقد عدم كفاية ",
+    "[12:33:56]   · «التخليص قبل الشحن يستهدف تقليص زمن الإفراج»: العنوان الفرعي غير دقيق، فما يسبق الشحن هو تقديم المستندات والحصول على رقم قيد مبدئي، أما التسوية النهائية والسداد",
+    "[12:33:56]   · ينقص التقرير: آلية التخليص المسبق، وهي جوهر العنوان. يذكر المتن رقم القيد المبدئي ولا يشرح كيف يختصر الإجراء الوقت. في SOURCE 1، بحسب عبد المنعم السيد، تُقدَّر ",
+    "[12:34:27] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1145 in=15468 read=18248 out=4449 attempt=1 ms=30973",
+    "[12:34:54] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1189 in=6431 read=13667 out=4015 attempt=1 ms=27767",
+    "[12:34:54] desk model=claude-cli/claude-opus-5-6 applied=[lede,body] rejected=[]",
+    "[12:34:54] desk \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\": rewrote lede, body",
+    "[12:35:17] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1580 in=28939 read=0 out=2930 attempt=1 ms=22667",
+    "[12:35:17] critic (second pass) \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\": publish score=9 issues=1",
+    "[12:36:11] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=604 in=11873 read=0 out=8495 attempt=1 ms=54174",
+    "[12:36:11] precheck \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\": clean",
+    "[12:36:55] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[12:39:25] published \"مجلس النواب المصري يوافق مبدئياً على إلزام المستوردين بالتخليص الجمركي المسبق\" -> egypt-parliament-customs-law-mandatory-pre-clearance-bcebbf",
+    "[12:39:47] desk notes: 1 of 17 facts dropped (not in their source or copied from it)",
+    "[12:39:47] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=815 in=9724 read=0 out=2869 attempt=1 ms=20630",
+    "[12:39:47] desk notes: 16 facts (? 1, numbers 6, news 2, background 2, driver 4, remark 1), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[12:40:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2298 in=27956 read=0 out=4861 attempt=1 ms=38204",
+    "[12:40:49] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1099 in=19112 read=0 out=3142 attempt=1 ms=23390",
+    "[12:40:57] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=113 in=2884 read=13667 out=1174 attempt=1 ms=8652",
+    "[12:40:57] desk: body refused again (length: the story would fall to 289 words, under 300)",
+    "[12:40:57] desk model=claude-cli/claude-opus-5-6 applied=[lede,whyItMatters] rejected=[body:length 0.72x]",
+    "[12:40:57] desk \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": rewrote lede, whyItMatters; refused body (length 0.72x)",
+    "[12:41:39] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3030 in=21007 read=0 out=5522 attempt=1 ms=41987",
+    "[12:41:39] critic \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": revise score=7 issues=8",
+    "[12:41:39]   · أرقام لا تظهر في المصادر: 100. احذف كل رقم غير مذكور في المصادر أو صحّحه.",
+    "[12:41:39]   · «وربط الجهاز هذه الزيادة باحتياجات السوق، لا بالتصدير كما في الملابس»: النفي زيادة لا يقولها أي مصدر. قال الجهاز إن الارتفاع جاء «وفقا لاحتياج السوق» (SOURCE 3،",
+    "[12:41:39]   · حشو منهجي في الفقرة الأخيرة: «ويستخدم الجهاز في حساب المؤشر الرقم القياسي الشهري لأسعار المنتجين. ولأن الزيت الخام والمنتجات البترولية خارج الحساب، تخص نسبة 7.6",
+    "[12:41:39]   · حشو في الفقرة قبل الأخيرة: «وتقارن نسبة التراجع المعلنة بين قراءتين مختلفتين في درجة الاكتمال… ولذلك قد تتغير نسبة الانخفاض، صعوداً أو نزولاً…». المعلومة المفيد",
+    "[12:42:26] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=3470 in=11866 read=18248 out=6259 attempt=1 ms=46368",
+    "[12:42:50] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1120 in=5496 read=13667 out=3367 attempt=1 ms=24534",
+    "[12:43:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=217 in=3172 read=13667 out=1365 attempt=1 ms=9527",
+    "[12:43:00] desk: body accepted on the second try",
+    "[12:43:00] desk model=claude-cli/claude-opus-5-6 applied=[whyItMatters,body] rejected=[lede:length: the story would fall to 296 words, under 300]",
+    "[12:43:00] desk refused lede: «تراجع إنتاج الصناعات التحويلية والاستخراجية في مصر 7.6% في أكتوبر مقارنة بسبتمبر، وفق بيانات نشرها الجهاز المركزي للتعبئة العامة والإحصاء الاثنين. ونزل المؤشر العام للإنتاج، الذي يستثني الزيت الخام والمنتجات البترولية، إلى 123.46 نقطة في قراءته الأولية، من 133»",
+    "[12:43:00] desk \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": rewrote whyItMatters, body; refused lede (length: the story would fall to 296 words, under 300)",
+    "[12:43:34] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2553 in=23272 read=0 out=4646 attempt=1 ms=33768",
+    "[12:43:34] critic (second pass) \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": revise score=7 issues=5",
+    "[12:44:05] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1533 in=13379 read=18248 out=4302 attempt=1 ms=31710",
+    "[12:44:31] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1186 in=5476 read=13667 out=3450 attempt=1 ms=25416",
+    "[12:44:41] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=279 in=3117 read=13667 out=1433 attempt=1 ms=10465",
+    "[12:44:41] desk: body accepted on the second try",
+    "[12:44:41] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[lede:length: the story would fall to 286 words, under 300]",
+    "[12:44:41] desk refused lede: «تراجع إنتاج الصناعات التحويلية والاستخراجية في مصر 7.6% في أكتوبر مقارنة بسبتمبر، وفق بيانات نشرها الجهاز المركزي للتعبئة العامة والإحصاء الاثنين. ونزل الرقم القياسي للإنتاج، الذي يستثني الزيت الخام والمنتجات البترولية، إلى 123.46 نقطة في قراءته الأولية، من 13»",
+    "[12:44:41] desk \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": rewrote body; refused lede (length: the story would fall to 286 words, under 300)",
+    "[12:44:41] mended \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": the second pass's 5 finding(s) sent back once more",
+    "[12:45:21] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=467 in=6769 read=0 out=6267 attempt=1 ms=39869",
+    "[12:45:21] precheck \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\": clean",
+    "[12:47:54] image: dropped \"Samsung Factory in Egypt.jpg\" — shows mostafa, not the story's people",
+    "[12:47:54] image: dropped \"Princess Alexandra, first cousin of Queen Elizabeth, inaugurate The Fi\" — dated 1978, an archival picture",
+    "[12:47:54] image: dropped \"Flickr - archer10 (Dennis) - Egypt-4B-011.jpg\" — dated 2004, an archival picture",
+    "[12:47:54] image: dropped \"Workers producing bricks using traditional methods in Cairo Governorat\" — names too little of factory",
+    "[12:47:54] image: dropped \"Laborers stacking bricks inside a kiln in Al Qanatir Al Khayriyyah, Eg\" — names too little of factory",
+    "[12:47:54] image: dropped \"Captivating street photograph of a young man in front of a workshop in\" — names too little of factory",
+    "[12:47:56] commons \"bottling plant Egypt\": 3 usable of 12",
+    "[12:47:56] image: dropped \"Egyptian - \"Malqata Kateriskos\" Vessel - Walters 4732.jpg\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"A guide to the third and fourth Egyptian rooms - predynastic antiquite\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"Animal flask MET DP216062.jpg\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"High-quality glass bottles being processed on a factory production lin\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"Glass bottles on a production line in a modern glass factory, showcasi\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"Water bottles being processed on an automated conveyor in a modern fac\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"Glass bottles on an automated line in a factory, showcasing industrial\" — names too little of bottling, plant",
+    "[12:47:56] image: dropped \"Glass bottles on an automated line in a Lipik factory, Croatia.\" — names too little of bottling, plant",
+    "[12:47:59] commons \"beverage bottling line\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:00] commons \"beverage bottling\": 8 usable of 24",
+    "[12:48:00] image: dropped \"Water bottles being processed on an automated conveyor in a modern fac\" — names too little of beverage, bottling, line",
+    "[12:48:00] image: dropped \"Orbitz Bottle.jpg\" — taken in Canada, which the story does not name",
+    "[12:48:00] image: dropped \"A worker in protective gear supervises operations in a modern Ankara f\" — taken in Turkey, which the story does not name",
+    "[12:48:00] image: dropped \"Villa Champagnebrus (2018).jpg\" — taken in Norway, which the story does not name",
+    "[12:48:00] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:00] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:00] image: dropped \"Francis Ford Coppola Winery bottling plant, near Geyserville, 2011.jpg\" — taken in United States, which the story does not name",
+    "[12:48:00] image: dropped \"Glass bottles on an automated line in a Lipik factory, Croatia.\" — taken in Croatia, which the story does not name",
+    "[12:48:10] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=907 in=11909 read=0 out=1176 attempt=1 ms=10148",
+    "[12:48:10] image: \"Egypt EFACO Factory El-Atawany R01.jpg\" names the story's topic without saying its point (Only usable frame placed in Egypt that shows its manufacturing sector: a whole working plant in daylight, dated 2018. It is weak: hazy, with rubble and litter i); checked now and kept in reserve while the desk looks further",
+    "[12:48:16] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=367 in=8961 read=0 out=461 attempt=1 ms=5609",
+    "[12:48:16] image: second check (claude-cli/claude-opus-5-6) UNCLEAR — refused \"Egypt EFACO Factory El-Atawany R01.jpg\": The Egyptian plant is a hazy, distant shape in smoke behind a long wall, while a rail signal mast and a foreground of ru",
+    "[12:48:22] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=181 in=11881 read=0 out=509 attempt=1 ms=6366",
+    "[12:48:22] image: vision rejected all candidates (fallback pass) (No candidate fits. 1: a worker's face is clearly visible with nothing placing her in Egypt, and it shows sewing, while garment output rose in this story. 2: a close-up of a masked stranger in an unidentified workshop, with no link to the sectors named. 3: taken in Egypt, but it shows a child working and a donkey carrying bricks, a poverty cliché that would embarrass the paper, and bricks are not in the story. 4: a 2007 strike crowd with recognisable faces, a different event. 5: a tequila bottling plant with Spanish writing on the boxes, which places it outside Egypt. 6: closest to the beverages angle, but a stranger's face is seen close with nothing placing her in Egypt, and the Coca-Cola labels make it read as news about a brand the story does not name. A bottling or beverage production line in Egypt, or one with no faces and no readable brand, would suit the story.)",
+    "[12:48:25] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=188 in=2913 read=0 out=229 attempt=1 ms=2759",
+    "[12:48:25] image: last resort: beverage bottling line Egypt | beverage bottling line | beverage bottling line industrial",
+    "[12:48:25] commons \"beverage bottling line Egypt\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] commons \"line Egypt\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] commons \"beverage bottling\": 8 usable of 24",
+    "[12:48:26] commons \"beverage bottling line\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] commons \"beverage bottling\": 8 usable of 24",
+    "[12:48:26] commons \"beverage bottling line industrial\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] commons \"beverage bottling\": 8 usable of 24",
+    "[12:48:26] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:26] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:26] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:26] image: dropped \"SZ Shenzhen Nanshan Longzhu Blvd Shirble Plaza mall shop Freshippo Sup\" — taken in China, which the story does not name",
+    "[12:48:26] image: last pass, a neutral illustration: factory workers | soft drink bottling plant | bottling line workers | bottling plant | beverage bottling line",
+    "[12:48:26] commons \"factory workers\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] pexels \"beverage bottling line\": 8 usable",
+    "[12:48:26] pexels \"bottling plant\": 8 usable",
+    "[12:48:26] pexels \"factory workers\": 8 usable",
+    "[12:48:26] image: set aside \"A textile worker in a factory folds products surrounded by industrial \" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[12:48:26] pexels \"bottling line workers\": 8 usable",
+    "[12:48:26] commons \"soft drink bottling plant\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:26] commons \"soft drink\": 7 usable of 24",
+    "[12:48:27] pexels \"soft drink bottling plant\": 8 usable",
+    "[12:48:27] image: dropped \"Glass bottles on an automated line in a Lipik factory, Croatia.\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"Close-up of beer bottles on an automated bottling line in a brewery fa\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"Interior view of an automated beverage bottling factory with machinery\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"A close-up of glass Pepsi bottles arranged in a blue plastic crate, sh\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"Rows of wine bottles on a production line in an industrial setting.\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"Vibrant display of various glass bottled drinks on wooden shelves unde\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] image: dropped \"Vibrant bottled beverages arranged on a bar counter with decor.\" — names too little of soft, drink, bottling, plant",
+    "[12:48:27] commons \"bottling line workers\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:27] commons \"bottling line\": 12 usable of 24",
+    "[12:48:27] image: dropped \"Bottling milk for the Infant Welfare Centre, Brussels, 1897 Wellcome M\" — dated 1897, an archival picture",
+    "[12:48:27] image: dropped \"A woman wearing a hijab organizes bottles in a warehouse environment.\" — names too little of bottling, line, workers",
+    "[12:48:27] commons \"bottling plant\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:27] image: dropped \"Glass bottles on a production line in a modern glass factory, showcasi\" — names too little of bottling, plant",
+    "[12:48:27] image: dropped \"High-quality glass bottles being processed on a factory production lin\" — names too little of bottling, plant",
+    "[12:48:27] image: dropped \"Glass bottles on an automated line in a factory, showcasing industrial\" — names too little of bottling, plant",
+    "[12:48:27] image: dropped \"Water bottles being processed on an automated conveyor in a modern fac\" — names too little of bottling, plant",
+    "[12:48:27] commons \"beverage bottling line\": not answered (cirrussearch-too-busy-error)",
+    "[12:48:27] commons \"beverage bottling\": 8 usable of 24",
+    "[12:48:27] image: dropped \"Water bottles being processed on an automated conveyor in a modern fac\" — names too little of beverage, bottling, line",
+    "[12:48:30] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=0 in=11224 read=0 out=214 attempt=1 ms=2887",
+    "[12:48:30] image: vision rejected all candidates (fallback pass) (No candidate fits. Images 1-3 show textile or factory workers whose faces are close and clearly visible, which is barred for a stand-in; image 1 also shows an Indian flag, and textiles/garments rose in this story rather than fell. Images 4-6 are product shots of named foreign drink brands (Orbitz, Villa, Gatorade/Watsons), with Hong Kong dollar price tags in image 6; none shows a production line or a drop in factory output. Better to run without a photograph and search for a beverage bottling line with no visible faces, brands or place markers.)",
+    "[12:48:37] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=406 in=11718 read=0 out=687 attempt=1 ms=6916",
+    "[12:48:40] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=129 in=1220 read=0 out=161 attempt=1 ms=2715",
+    "[12:48:45] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=345 in=8592 read=0 out=439 attempt=1 ms=5017",
+    "[12:48:45] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Close-up view of glass bottles on an industrial production l\": Empty glass bottles moving along a factory bottling line show at a glance the beverage industry the standfirst names as ",
+    "[12:48:45] image: \"Close-up view of glass bottles on an industrial production l\" stands in: its record places it in none of the story's countries; captioned «صورة تعبيرية»",
+    "[12:48:45] published \"إنتاج الصناعات التحويلية والاستخراجية في مصر ينخفض 7.6% في أكتوبر\" -> egypt-manufacturing-extractive-output-falls-october-2026-f2b951"
   ]
 }
