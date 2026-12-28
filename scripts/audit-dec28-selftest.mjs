@@ -6,6 +6,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { judgeRewrite } from "../pipeline/lib/copydesk.mjs";
 import { coldFindings, coldRead, lostReader, mendWith, printedText } from "../pipeline/lib/coldread.mjs";
 import { builtRates, diagramFaults, groundWorked, normalizeWorked, scaledDown } from "../pipeline/lib/lesson.mjs";
 import { unplacedActors } from "../pipeline/lib/regions.mjs";
@@ -221,6 +222,32 @@ async function check(name, got, want) {
     "وذكر خبير في «العربية» أن الصادرات ارتفعت.",
     "وقال سعد سالم، محلل أول في «الشرق بلومبرغ»، إن السهم هبط.",
   ].map(cited), [false, false, true, true, true, true, true, false, true, false]);
+}
+
+// ---------------------------------------------------------------- a figure told in letters is told
+{
+  // Iraq's oil investments, 26 December: «خمسة ملايين برميل» written «5 ملايين برميل» beside «5 مليارات دولار» cost the story
+  // its whole rewritten body, twice, and it went out as the writer had left it.
+  const desk = (was, now) => {
+    const { rejected } = judgeRewrite({ title: "", subtitle: "", lede: was, whyItMatters: "", body: "" }, { lede: now }, ["lede"]);
+    return rejected.length ? "refused" : "accepted";
+  };
+  const oil = "تنتج البلاد أكثر من خمسة ملايين برميل يومياً، وتقدَّر تكلفة الأنبوب بنحو 5 مليارات دولار.";
+  const sound = [
+    [oil, oil.replace("خمسة", "5")],
+    ["تضم الشركة ثلاثة آلاف موظف، وبلغت أرباحها 3 ملايين دولار هذا العام.", "تضم الشركة 3 آلاف موظف، وبلغت أرباحها 3 ملايين دولار هذا العام."],
+    ["ارتفعت الأسعار 5% هذا العام، وباعت الشركة خمسة ملايين سهم في السوق.", "ارتفعت الأسعار 5% هذا العام، وباعت الشركة 5 ملايين سهم في السوق."],
+    ["رفع البنك الفائدة ثلاث نقاط مئوية بعدما ارتفعت الأسعار 3% هذا العام.", "رفع البنك الفائدة 3 نقاط مئوية بعدما ارتفعت الأسعار 3% هذا العام."],
+  ];
+  const wrong = [
+    [oil, oil.replace("خمسة", "5").replace("مليارات", "ملايين")],
+    ["تقدَّر تكلفة الأنبوب بنحو خمسة مليارات دولار، ويكتمل بناؤه في العام المقبل.", "تقدَّر تكلفة الأنبوب بنحو 5 ملايين دولار، ويكتمل بناؤه في العام المقبل."],
+    ["باع خمسة وعشرين مليون سهم، وبلغت قيمة الصفقة 20 مليار دولار هذا العام.", "باع 20 مليون سهم، وبلغت قيمة الصفقة 20 مليار دولار هذا العام."],
+    ["باعت مئة وخمسة ملايين سهم، وبلغت قيمة الصفقة 5 مليارات دولار هذا العام.", "باعت 5 ملايين سهم، وبلغت قيمة الصفقة 5 مليارات دولار هذا العام."],
+    ["انخفض الإنتاج خمسة ملايين برميل، وبلغت الكلفة 5 مليارات دولار.", "ارتفع الإنتاج 5 ملايين برميل، وبلغت الكلفة 5 مليارات دولار."],
+  ];
+  await check("the desk may write a count in digits beside another figure of the same digits", sound.map(([was, now]) => desk(was, now)), sound.map(() => "accepted"));
+  await check("and still may not change its scale, take a part of it or turn it round", wrong.map(([was, now]) => desk(was, now)), wrong.map(() => "refused"));
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");

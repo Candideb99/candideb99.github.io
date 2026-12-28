@@ -473,6 +473,18 @@ export function fieldGuard(field, before, after, { floor } = {}) {
 
 /** Words by which a sentence says a figure is a fall or below zero, so that its minus sign may go. */
 const BELOW_ZERO = /خسار|خسائر|عجز|سالب|سلبي|دون الصفر|تحت الصفر/;
+/** What a count in letters has after it when it is a figure: its scale, or the unit it is told in. */
+const FIGURE_AFTER = /^\s+(?:[آأ]لاف|ألف|ملايين|مليون|مليارات|مليار|تريليونات|تريليون|نقاط|نقطة|دولار|يورو|ريال|درهم|دينار|جنيه|(?:في|ب)\s?الم(?:ئة|ائة))/u;
+/** «خمسة ملايين» as «5 ملايين»: a count of one word before its scale or unit; a compound («خمسة وعشرين مليون») stays as it is. */
+const inDigits = (text) =>
+  String(text ?? "").replace(NUMBER_WORDS, (word, bare, ...rest) => {
+    const [at, all] = rest.slice(rest.findIndex((x) => typeof x === "number"));
+    const value = Number(NUMBER_VALUES[numberStem(bare)]);
+    if (!(value > 1 && value < 1000) || !FIGURE_AFTER.test(all.slice(at + word.length))) return word;
+    const last = all.slice(0, at).match(/([\p{L}\p{M}]+)\s+$/u)?.[1] ?? "";
+    return NUMBER_VALUES[numberStem(last.replace(/^[وفبلك](?=.{3})/, ""))] || NUMBER_VALUES[numberStem(last)] ? word : `${word.slice(0, word.length - bare.length)} ${value}`;
+  });
+
 /**
  * A figure of the story that a rewrite gives another meaning, or null: the same digits as a percentage where the story
  * has points, in millions where it has none, with a minus it never had, or rising where the story has it only fall. The guard had read digits alone, so all of these passed (2026-12-23, found
@@ -481,6 +493,10 @@ const BELOW_ZERO = /خسار|خسائر|عجز|سالب|سلبي|دون الصف
  */
 export function changedMeaning(before, after) {
   const told = writtenFigures(before);
+  // A figure told in letters is told: «خمسة ملايين برميل» beside «5 مليارات دولار», which the desk wrote «5 ملايين برميل» as
+  // the house does, was read as the billions turned into millions, and the story lost its whole rewritten body, twice
+  // (Iraq's oil investments, 2026-12-26). It answers for a figure of its own scale and unit alone.
+  const inLetters = writtenFigures(inDigits(before));
   // «ارتفعت المبيعات 20% وتراجعت الأرباح 10%» come back with the two figures in each other's place.
   const changedPlaces = (f, own) => own.every((o) => o.way * f.way < 0) && told.some((g) => g.kind === f.kind && g.value !== f.value && sameThing(g, f) && now.some((h) => h.value === g.value && own.some((o) => sameThing(h, o))));
   const clash = (f, o) => f.scale !== o.scale || (f.kind && o.kind && f.kind !== o.kind && !(/^(?:points|point|basis)$/.test(f.kind) && /^(?:points|point|basis)$/.test(o.kind) && [f.kind, o.kind].includes("point"))) || (f.whose && o.whose && f.whose !== o.whose);
@@ -488,6 +504,7 @@ export function changedMeaning(before, after) {
   for (const f of now) {
     const own = told.filter((o) => o.value === f.value);
     if (!own.length) continue;
+    own.push(...inLetters.filter((o) => o.value === f.value && o.scale === f.scale && o.kind === f.kind && !own.some((x) => x.scale === o.scale && x.kind === o.kind)));
     if ((f.kind || f.scale !== 1) && own.every((o) => (o.kind || o.scale !== 1) && clash(f, o))) return `${figureName(own[0])} → ${figureName(f)}`;
     if (f.minus && own.every((o) => !o.minus && o.way >= 0)) return `${figureName(own[0])} → ${figureName(f)}`;
     if ((f.kind || f.scale !== 1) && f.way && (own.every((o) => turned(o, f)) || changedPlaces(f, own))) return `${figureName(own[0])}: a ${f.way > 0 ? "fall" : "rise"} told as a ${f.way > 0 ? "rise" : "fall"}`;

@@ -152,6 +152,8 @@ const auditDec25 = spawnSync(process.execPath, [path.join("scripts", "audit-dec2
 if (auditDec25.status !== 0) fail("the audit of 25 December (scripts/audit-dec25-selftest.mjs)", auditDec25.stdout + auditDec25.stderr);
 const auditDec28 = spawnSync(process.execPath, [path.join("scripts", "audit-dec28-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (auditDec28.status !== 0) fail("the work of 28 December (scripts/audit-dec28-selftest.mjs)", auditDec28.stdout + auditDec28.stderr);
+const wholePiece = spawnSync(process.execPath, [path.join("scripts", "whole-piece-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (wholePiece.status !== 0) fail("a whole lesson and analysis on a stand-in model (scripts/whole-piece-selftest.mjs)", wholePiece.stdout + wholePiece.stderr);
 const deskPage = spawnSync(process.execPath, [path.join("scripts", "desk-page-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (deskPage.status !== 0) fail("the desk's page (scripts/desk-page-selftest.mjs)", deskPage.stdout + deskPage.stderr);
 console.log(`[ok] figures keep their unit, sign and direction, and the desk's page answers its buttons (${seconds(t)})`);
