@@ -248,6 +248,21 @@ async function check(name, got, want) {
   ];
   await check("the desk may write a count in digits beside another figure of the same digits", sound.map(([was, now]) => desk(was, now)), sound.map(() => "accepted"));
   await check("and still may not change its scale, take a part of it or turn it round", wrong.map(([was, now]) => desk(was, now)), wrong.map(() => "refused"));
+  // Found by trying to break the case above: a loss came back as a profit, in digits or in letters, and nothing said so.
+  const turnedRound = [
+    ["خسرت الشركة 5 ملايين دولار هذا العام.", "ربحت الشركة 5 ملايين دولار هذا العام."],
+    ["خسرت الشركة خمسة ملايين دولار، وبلغت مبيعاتها 5 مليارات دولار.", "ربحت الشركة 5 ملايين دولار، وبلغت مبيعاتها 5 مليارات دولار."],
+    ["سجلت الشركة خسائر بلغت 5 ملايين دولار.", "سجلت الشركة أرباحاً بلغت 5 ملايين دولار."],
+    ["سجلت الموازنة فائضاً قدره 12 مليار ريال.", "سجلت الموازنة عجزاً قدره 12 مليار ريال."],
+  ];
+  const samePlace = [
+    ["خسرت الشركة 5 ملايين دولار هذا العام.", "تكبدت الشركة خسارة قدرها 5 ملايين دولار هذا العام."],
+    ["تحولت الشركة من ربح 3 ملايين دولار إلى خسارة 5 ملايين دولار.", "خسرت الشركة 5 ملايين دولار بعد أرباح بلغت 3 ملايين دولار."],
+    ["خسر السهم 5% في جلسة الأحد.", "هبط السهم 5% في جلسة الأحد."],
+    ["سجلت الموازنة عجزاً قدره 12 مليار ريال.", "بلغ عجز الموازنة 12 مليار ريال، بعد فائض في العام السابق."],
+  ];
+  await check("a loss is not retold as a profit, nor a surplus as a deficit", turnedRound.map(([was, now]) => desk(was, now)), turnedRound.map(() => "refused"));
+  await check("and is retold in other words", samePlace.map(([was, now]) => desk(was, now)), samePlace.map(() => "accepted"));
 }
 
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");

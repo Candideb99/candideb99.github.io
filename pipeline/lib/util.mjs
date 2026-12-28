@@ -544,7 +544,7 @@ const MONEY_SIGN = { "$": "دولار", "€": "يورو", "£": "جنيه" };
  * 2026-12-23, of the language fix; the copy desk's guard and the repair before publication did the same). The forms of
  * one unit are one: «في المئة» is «%», «ملايين» is «مليون», «46%-» is «−46%», «3-5%» is three per cent to five. `way` is
  * where the words beside the figure send it: −1 a fall (or its own minus sign), 1 a rise, 0 when they do not say; `level`
- * whether it is where the move ends («إلى 5%»); `of` what they say moves, since a loss that rises and a profit that falls are no contradiction.
+ * whether it is where the move ends («إلى 5%»); `side` whether it is told as a loss (−1) or a gain (1); `of` what they say moves, since a loss that rises and a profit that falls are no contradiction.
  */
 export function writtenFigures(text) {
   const t = rangeUnits(String(text ?? "").replace(/[\u200E\u200F\u2066-\u2069\u064C-\u0652\u0640]/g, "")).replace(/(\d\s+)الف(?![\p{L}\p{M}])/gu, "$1ألف");
@@ -577,7 +577,7 @@ export function writtenFigures(text) {
     const last = figures.slice(0, i).findLast((g) => g.kind || g.scale !== 1);
     const beside = wayBeside(t.slice(last?.end ?? 0, f.at), t.slice(f.end));
     const level = /(?<![\p{L}])(?:إلى|عند|فوق|دون|تحت|مستوى)\s+(?:[\p{L}]+\s+)?[$€£]?$/u.test(t.slice(0, f.at));
-    return { ...f, ...beside, level, ...(f.minus ? { way: -1 } : {}) };
+    return { ...f, ...beside, level, side: sideBeside(t.slice(last?.end ?? 0, f.at), t.slice(f.end)), ...(f.minus ? { way: -1 } : {}) };
   });
 }
 /** One figure's name: its sign, digits, scale and unit. */
@@ -624,6 +624,16 @@ function movedThing(clause) {
   if (at === undefined) return [];
   const words = (t.slice(at).match(/[\p{L}]+/gu) ?? []).slice(1).filter((w) => !/^(?:في|من|الى|عن|على|عند|ب?نسبة|بنحو|نحو|بواقع|قدر\p{L}*|بلغ\p{L}*|حاد\p{L}*|طفيف\p{L}*|سنوي\p{L}*|قد|ان|بمقدار|بقيمة)$/u.test(w)).map(plainWord);
   return words.length ? words.slice(0, HEADS.test(words[0]) ? 2 : 1) : [];
+}
+const LOSS = /(?<![\p{L}])[وفبلك]{0,2}(?:ال)?(?:خسائر|خسار[ةت]|[يتن]?خسر(?:ت|وا)?|عجز)(?:ه|ها|هم|ا)?(?![\p{L}])/u;
+const GAIN = /(?<![\p{L}])[وفبلك]{0,2}(?:ال)?(?:[أا]رباح|[يتن]?ربح(?:ت|وا)?|مكاسب|[يتن]?كسب(?:ت|وا)?|فائض)(?:ه|ها|هم|ا)?(?![\p{L}])/u;
+/** Whether the words beside a figure tell it as a loss (−1: a loss, a deficit) or a gain (1: a profit, a surplus): the nearest clause before it, in its sentence, that says; 0 when it says both, or the words after it say the other. */
+function sideBeside(before, after) {
+  const plain = (x) => x.replace(/[\u064B-\u0652\u0640]/g, "");
+  const clause = plain(before).split(/[.!؟?](?:\s|$)|\n/).at(-1).split(/[،؛:()]/).findLast((c) => LOSS.test(c) || GAIN.test(c)) ?? "";
+  const next = plain(after).match(/^[^،؛.:()\n\d]*/)[0];
+  const [loss, gain] = [LOSS.test(clause), GAIN.test(clause)];
+  return loss === gain || (loss ? GAIN : LOSS).test(next) ? 0 : loss ? -1 : 1;
 }
 /** Which way the words beside a figure send it: the nearest clause before it, in its sentence, that has a word of moving, when all of them go one way; or the noun right after it («20% نمواً»). */
 function wayBeside(before, after) {

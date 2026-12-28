@@ -502,6 +502,9 @@ export function changedMeaning(before, after) {
   const clash = (f, o) => f.scale !== o.scale || (f.kind && o.kind && f.kind !== o.kind && !(/^(?:points|point|basis)$/.test(f.kind) && /^(?:points|point|basis)$/.test(o.kind) && [f.kind, o.kind].includes("point"))) || (f.whose && o.whose && f.whose !== o.whose);
   const now = writtenFigures(after);
   for (const f of now) {
+    // «خسرت 5 ملايين دولار» came back as «ربحت 5 ملايين دولار» and passed: a profit is no word of rising (2026-12-28).
+    const alike = f.side ? [...told, ...inLetters].filter((o) => o.value === f.value && o.scale === f.scale && (o.kind === f.kind || !o.kind || !f.kind)) : [];
+    if ((f.kind || f.scale !== 1) && alike.length && alike.every((o) => o.side * f.side < 0)) return `${figureName(f)}: a ${f.side > 0 ? "loss" : "gain"} told as a ${f.side > 0 ? "gain" : "loss"}`;
     const own = told.filter((o) => o.value === f.value);
     if (!own.length) continue;
     own.push(...inLetters.filter((o) => o.value === f.value && o.scale === f.scale && o.kind === f.kind && !own.some((x) => x.scale === o.scale && x.kind === o.kind)));
