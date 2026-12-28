@@ -265,5 +265,14 @@ async function check(name, got, want) {
   await check("and is retold in other words", samePlace.map(([was, now]) => desk(was, now)), samePlace.map(() => "accepted"));
 }
 
+// ---------------------------------------------------------------- the site with its old stories deleted, and in its first weeks
+{
+  const { tagRedirects } = await import("../src/lib/tag-map.mjs");
+  const to = (stories) => tagRedirects(stories)["/tags/هرمز/"] ?? null;
+  const strait = ["مضيق هرمز", "النفط"];
+  await check("a second spelling forwards once two stories make its file", [to([]), to([strait]), to([strait, ["هرمز"]])], [null, null, "/tags/مضيق هرمز/"]);
+  await check("with no story, no address forwards to a tag's page", Object.values(tagRedirects([])).filter((x) => x.startsWith("/tags/")), []);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");
 process.exit(failed ? 1 : 0);

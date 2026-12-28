@@ -8,9 +8,9 @@
 import type { Article } from "./articles";
 import { allTags } from "./articles";
 import { DESKS } from "./regions";
-import { canonicalTag, isFileTag } from "./tag-map.mjs";
+import { canonicalTag, FILE_MIN, isFileTag } from "./tag-map.mjs";
 
-export const FILE_MIN = 2;
+export { FILE_MIN };
 
 const sizes = new WeakMap<Article[], Map<string, number>>();
 

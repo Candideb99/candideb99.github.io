@@ -49,6 +49,9 @@ const ALIASES = new Map(Object.entries(read("tag-aliases.json")).map(([from, to]
 /** @type {Map<string, string>} */
 const SECTION_TAGS = new Map(read("sections.json").filter((s) => !HUBS.has(s.id)).map((s) => [normalizeArabic(s.name), s.id]));
 
+/** How many stories a tag needs before it has a page of its own. */
+export const FILE_MIN = 2;
+
 /** A tag in its one spelling: «هرمز» is «مضيق هرمز». @param {string} tag */
 export function canonicalTag(tag) {
   return ALIASES.get(normalizeArabic(tag)) ?? tag;
@@ -76,30 +79,36 @@ export function tagHref(tag) {
 /**
  * The old tag addresses that now forward, for Astro's `redirects`: every tag the stories carry that is a subject, a
  * section's name or a second spelling, and every second spelling listed. A tiny page per address, not a copy of the
- * site's stylesheet (the pages built as ordinary tag pages carried 30 KB of it).
- * @param {Iterable<string>} tags
+ * site's stylesheet (the pages built as ordinary tag pages carried 30 KB of it). A second spelling forwards only to a file
+ * that is built: with the stories deleted, as the owner will at launch, 18 addresses led nowhere and failed the gate (a
+ * rehearsal on an empty archive, 2026-12-28).
+ * @param {string[][]} stories the tags of each story
  * @returns {Record<string, string>}
  */
-export function tagRedirects(tags) {
+export function tagRedirects(stories) {
   /** @type {Record<string, string>} */
   const out = {};
-  for (const tag of new Set([...tags, ...Object.keys(read("tag-aliases.json"))])) {
-    if (isFileTag(tag) && !ALIASES.has(normalizeArabic(tag))) continue;
+  /** @type {Map<string, number>} */
+  const size = new Map();
+  for (const tags of stories) for (const tag of new Set(tags.map(canonicalTag))) size.set(tag, (size.get(tag) ?? 0) + 1);
+  for (const tag of new Set([...stories.flat(), ...Object.keys(read("tag-aliases.json"))])) {
+    if (isFileTag(tag) && (!ALIASES.has(normalizeArabic(tag)) || (size.get(canonicalTag(tag)) ?? 0) < FILE_MIN)) continue;
     // Astro encodes the destination itself: an already-encoded «/tags/%D9…/» came out as «%25D9…», a page that is not there.
     out[`/tags/${tag}/`] = decodeURIComponent(tagHref(tag));
   }
   return out;
 }
 
-/** Every tag the published stories carry, read from their front matter (for the redirects, at config time). */
+/** The tags each published story carries, read from their front matter (for the redirects, at config time). @returns {string[][]} */
 export function storyTags() {
   const dir = path.join(process.cwd(), "content", "articles");
-  const tags = new Set();
+  /** @type {string[][]} */
+  const stories = [];
   let files = [];
   try {
     files = readdirSync(dir).filter((f) => f.endsWith(".md"));
   } catch {
-    return tags;
+    return stories;
   }
   for (const f of files) {
     const front = readFileSync(path.join(dir, f), "utf8").replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---/);
@@ -111,7 +120,7 @@ export function storyTags() {
       continue;
     }
     if (data?.draft) continue;
-    for (const tag of data?.tags ?? []) if (String(tag).trim()) tags.add(String(tag).trim());
+    stories.push((data?.tags ?? []).map((/** @type {unknown} */ tag) => String(tag).trim()).filter(Boolean));
   }
-  return tags;
+  return stories;
 }
