@@ -1,7 +1,7 @@
 /**
  * Loaded before pipeline/run.mjs by scripts/whole-piece-selftest.mjs (`node --import`): the newsroom's own code runs, with
- * `chat()` answered from WHOLE_PIECE (a scene in JSON) instead of by Claude, and the articles read from a folder of the
- * test's. Nothing is asked of the network or the plan's allowance.
+ * `chat()` answered from WHOLE_PIECE (a scene in JSON) instead of by Claude, and the articles and their evidence read from
+ * folders of the test's. Nothing is asked of the network or the plan's allowance.
  */
 import { registerHooks } from "node:module";
 import { readFileSync } from "node:fs";
@@ -17,6 +17,7 @@ registerHooks({
   load(url, context, next) {
     if (/\/pipeline\/lib\/llm\.mjs$/.test(url)) return put(url, "export async function chat(", "export const chat = (asked) => globalThis.__answer(asked);\nasync function realChat(");
     if (/\/pipeline\/lib\/article\.mjs$/.test(url)) return put(url, `path.join(process.cwd(), "content", "articles")`, JSON.stringify(scene.articles));
+    if (/\/pipeline\/lib\/snapshots\.mjs$/.test(url)) return put(url, `path.join(process.cwd(), "evidence")`, JSON.stringify(scene.evidence));
     return next(url, context);
   },
 });
@@ -52,6 +53,8 @@ function answerTo({ role, system, user, validate }) {
 globalThis.__answer = async (asked) => {
   const data = structuredClone(answerTo(asked));
   if (asked.role === "writer") console.log(`WRITER ASKED${/كلام لا أعرفه/.test(asked.user) ? ", with what stopped the lay reader" : ""}`);
+  // Who was shown the passage of the source that says otherwise (lib/disagree.mjs).
+  if (scene.passage && asked.user.includes(scene.passage)) console.log(`SHOWN THE OTHER FIGURE: ${asked.role}`);
   asked.validate?.(data, { attempt: 1, last: false });
   return { data, text: JSON.stringify(data), model: "stand-in", ms: 1, usage: {} };
 };

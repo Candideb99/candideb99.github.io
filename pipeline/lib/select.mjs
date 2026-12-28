@@ -2,6 +2,7 @@ import { chat } from "./llm.mjs";
 import { ARABIC_SCALES, fingerprint, hoursSince, normalizeDigits, rangeUnits, roundsTo, scaledCounts, truncate, ungroundedNumbers } from "./util.mjs";
 import { DESK_NAMES, WORLD_AREAS, canonicalRegions, groundedRegions, worldAreasNamed } from "./regions.mjs";
 import { reportingOrigin } from "./outlets.mjs";
+import { disagreements, inFigures } from "./disagree.mjs";
 
 const EDITOR_SYSTEM = `You are the managing editor of خازندار (Khazendar), an Arabic-language economics and business publication read across the Gulf, Egypt, the Levant, North Africa and the diaspora.
 You decide which stories the newsroom will write in the next hours. You are rigorous, allergic to fluff, and you think about what an educated Arab reader needs to understand the economy today.
@@ -616,13 +617,15 @@ export function figureStories(figures, stories) {
 export async function selectAnalysisTopic({ recentArticles, existingAnalyses, log, chatWith = chat }) {
   const lines = recentArticles.map((a, i) => {
     const facts = (a.keyFacts ?? []).map((f) => [f.label, f.value].filter(Boolean).join(": ")).join("؛ ");
-    return `${i + 1}. [${a.section}] "${a.title}" — ${truncate(a.lede ?? "", 260)}${facts ? ` — key facts: ${truncate(facts, 220)}` : ""}`;
+    // The question is chosen here, with the figures it rests on: one its story's sources dispute is seen before, not after (2026-12-28).
+    const disputed = disagreements(a).filter(inFigures).map((d) => `\n   DISPUTED: ${truncate(d.ours[0], 220)} — another source of the story: ${truncate(d.says, 260)}`).join("");
+    return `${i + 1}. [${a.section}] "${a.title}" — ${truncate(a.lede ?? "", 260)}${facts ? ` — key facts: ${truncate(facts, 220)}` : ""}${disputed}`;
   });
   const user = `Today is ${new Date().toISOString().slice(0, 10)} (UTC).
 
 خازندار'S NEWS COVERAGE OF THE LAST 72 HOURS (section, exact title, lede, key facts):
 ${lines.join("\n") || "- (none)"}
-
+${lines.some((l) => l.includes("\n   DISPUTED: ")) ? "A DISPUTED line gives another source's figure for the same thing: a question whose answer changes with the figure taken is no question for this analysis, unless both figures lead to the same answer.\n" : ""}
 ANALYSES ALREADY PUBLISHED (do not choose a theme that repeats one of these):
 ${existingAnalyses.map((t) => `- ${t}`).join("\n") || "- (none)"}
 

@@ -7,6 +7,7 @@ import { chat, reusedSystem } from "./llm.mjs";
 import { EDITORIAL_CRAFT, NEWS_DEPTH, NEWS_FLOOR, SHORT_STORY, SHORT_WORDS, followUpBrief, followUpNotesBrief } from "./editorial.mjs";
 import { boxFacts, figureOnly, FIGURES_RULE, isFigure, repeatsTable } from "./keyfacts.mjs";
 import { cleanTags, storyText as taggedText } from "./tags.mjs";
+import { DISAGREE_RULE, disagreementNote } from "./disagree.mjs";
 import { labelLine, quotedOutletsBlock } from "./outlets.mjs";
 import { fixNames } from "./copydesk.mjs";
 import { contentWords } from "./style.mjs";
@@ -494,7 +495,7 @@ ${JSON.stringify(shown, null, 2)}
 
 ${paper ? paperNotesBlock(notes) : notesBlock(notes)}${omissionNote}SOURCE MATERIAL
 ${sources.map(writerSourceBlock(notes, reveal, { all: paper })).join("\n\n")}
-
+${sources.some((s) => s.disagrees) ? `\n${DISAGREE_RULE}\n` : ""}
 ${quotedOutletsBlock(sources)}${lessons}${lessons && news && !short ? "SCOPE OF THE LEARNED RULES: they protect reported facts and attribution; WHY IT MATTERS separately permits a bounded house inference from sourced premises. Never convert an analyst's opinion into an established fact.\n\n" : ""}${!news ? "" : short ? SHORT_STORY : newsDepthBrief(sources)}
 An editor found the following problems. Fix every one of them strictly using the source material. Remove any claim or number that the sources do not support. A wording the editor suggests is a direction, not copy to paste: write the repair in your own construction, keep every condition and period it must carry, and read it against the headline and the box (2026-10-29: an analysis whose box, pasted from its critic, contradicted its own headline). Before adding a fact a problem calls missing, check that the draft does not already state it in other words; if it does, leave the draft as it is rather than telling it twice. ${short ? `Keep everything else intact, and keep the story within 150-250 words (lede + body); never pad with unsupported material.` : `Preserve useful explanations, identification and developed comparisons${analysis ? "" : "; do not shrink the report into a digest during revision"}. Keep everything else intact, and keep the article ${analysis ? "within 500-700" : `at least ${essay ? 560 : kind === "explainer" ? 380 : wordLimits?.target ?? 350}`} words (lede + body)${wordLimits || kind ? " when the sources allow it" : `; a news story under ${NEWS_FLOOR} words is refused. When a problem says the report lacks an element («ينقص التقرير»), add it from the named source`}; never pad with unsupported material.`}
 ${settledNote}${lessonNote}${analysisNote}${briefNote}PROBLEMS
@@ -773,7 +774,7 @@ THE CONCEPT IT TURNS ON: ${topic.concept_ar} (${topic.concept_en})
 
 MATERIAL: the خازندار stories that raised the question. Every fact of these weeks in the plan comes from them, with its figure exactly as they give it.
 ${relatedArticles.map(relatedBlock).join("\n\n")}
-${backgroundBlock(background, relatedArticles.length)}
+${backgroundBlock(background, relatedArticles.length)}${disagreeRule([...relatedArticles, ...background])}
 ${PREMISE_CHECK}
 Then work it out in this order:
 0. THE ANSWER TO A FRIEND ("plain"): before any term, answer the question as you would aloud, to a friend who has never bought a share: two or three sentences, who pays, who gets what, and why they accept. It is the piece in small. Each step below makes one part of it clear, and a step, a term, a calculation or a figure this answer can do without is left out, however well a course would teach it; the concept named above is the editor's guess, and goes too when the answer does not need it.
@@ -823,7 +824,7 @@ Today (UTC): ${new Date(today).toISOString().slice(0, 10)}
 ${plan ? `\nTHE PLAN, worked out by a researcher before writing (write from it):\n${JSON.stringify(plan, null, 1)}\n` : ""}
 MATERIAL: the خازندار stories that raised the question, the first being the one to open on. Every fact of these weeks you state (a price, a figure, a date, a decision, a name) must come from them, attributed as they attribute it.
 ${relatedArticles.map(relatedBlock).join("\n\n")}
-${backgroundBlock(background, relatedArticles.length)}
+${backgroundBlock(background, relatedArticles.length)}${disagreeRule([...relatedArticles, ...background])}
 HOW TO WRITE IT
 - For two readers at once: one with no economics, who follows every sentence, and a student of the field, who finds nothing wrong and something worth reading. A researcher's understanding, told as a story, true to the subject.
 - THE ANSWER IS THE PIECE${plan?.plain ? ", and the plan's \"plain\" is that answer in the reader's own words: the piece is it, told with its reasons, and stays as easy to say aloud" : ""}. Every sentence either takes the reader a step toward the headline's answer or goes. Before keeping a sentence, ask what the reader would fail to understand without it; a definition, a caveat, a second example, an analyst's remark or a figure that passes no such test is cut, however true. The published lessons went from 470 words to 740 in a month without explaining more.
@@ -980,7 +981,7 @@ ${references.map(referenceBlock).join("\n\n")}
 
 THIS WEEK'S STORIES (every fact of these weeks comes from them, with its figure exactly as they give it):
 ${relatedArticles.map(relatedBlock).join("\n\n")}
-
+${disagreeRule(relatedArticles)}
 ${PREMISE_CHECK} The economist it names stays in it.
 Then work it out in this order:
 1. THE IDEA: what the economist claimed, in one plain sentence, as the references state it (never the popular distortion), with the question he or she was answering at the time.
@@ -1044,7 +1045,7 @@ ${references.map(referenceBlock).join("\n\n")}
 
 THIS WEEK'S STORIES, the first being the piece's example. Every fact of these weeks (a price, a figure, a date, a decision, a name) comes from them, attributed as they attribute it.
 ${relatedArticles.map(relatedBlock).join("\n\n")}
-
+${disagreeRule(relatedArticles)}
 HOW TO WRITE IT
 - ${plan ? "THE PLAN GIVES THE MATTER, YOU GIVE THE PIECE: its path, its one objection and its ending, in its order; its phrases are notes, never sentences to copy; what it leaves out stays out" : "PLAN BEFORE WRITING: the idea in one sentence, the way in, two or three steps from its question to this week's story, the one objection that changes how the story reads, and what to leave out"}.
 - THE WAY IN opens the piece. A moment of the idea's own time is told as something that happened, with what could be seen in it, and the week's story follows in the next paragraph as the same question met today, its event told once with its figure and its day. Nothing else of the life enters.
@@ -1107,8 +1108,11 @@ function relatedBlock(article, index) {
 ${article.lede ?? ""}
 
 ${article.body ?? ""}
-${facts ? `\nKey facts: ${facts}` : ""}${article.whyItMatters ? `\nWhy it matters: ${article.whyItMatters}` : ""}`;
+${facts ? `\nKey facts: ${facts}` : ""}${article.whyItMatters ? `\nWhy it matters: ${article.whyItMatters}` : ""}${disagreementNote(article)}`;
 }
+
+/** The rule for the notes above, said once and only when a story carries one (lib/disagree.mjs, 2026-12-28). */
+const disagreeRule = (stories) => (stories.some((a) => disagreementNote(a)) ? `\n${DISAGREE_RULE}\n` : "");
 
 /**
  * Older stories an explainer may take one figure from (2026-12-22): the yen lesson of 19 December compared Japan's rate
@@ -1134,7 +1138,7 @@ Today (UTC): ${new Date().toISOString().slice(0, 10)}
 
 MATERIAL: خازندار's own recent reporting (use only this material; every figure, date, name and quotation must come from it)
 ${relatedArticles.map(relatedBlock).join("\n\n")}
-
+${disagreeRule(relatedArticles)}
 TASK
 Write the analysis for خازندار. State the argument in the first two paragraphs, then develop it in the order the argument needs, with no fixed sections. The material is where the evidence comes from, not a list to cover: an analysis that goes through its stories one after another is a roundup, and four of the sixteen published since October were (2026-11-11). The editor's theme and angle are direction only: where the material does not support a part of them, drop that part rather than inventing support. Attribute facts as the material attributes them (the original institution or outlet), never to vague "reports". Do not add facts, figures or quotations from memory; if the material lacks a number, say so or leave it out. Restate the facts in fresh sentences of your own; do not copy sentences from the material. Never assert what will happen: a forecast is one sentence with what it depends on, and the piece needs one or two of them, not a section that goes through what follows if this happens and if that does. Where the material gives a figure, argue from the figure; you may work out one or two in the whole piece yourself, those the claim turns on: only the difference between two of its figures, that difference as a percentage, one as a share of the other, a percentage of one of its amounts (a duty of 5% on 40 million is 2 million), or the level before a move from the level after it and its percentage (52.50 after a rise of 5% was 50.00), with both printed in the same paragraph («من 90.61 إلى 93.63 دولار، أي 3.02 دولار»), and it is worth more than a paragraph of guesses. Never an amount of your own to show it on (a bill of a thousand, a family of five), which no story carries: the percentage says it for every amount; a paragraph that holds only what might be is left out, and the piece is better shorter. A consequence or causal link that the material does not itself report is Khazendar's reading: state it hedged (marked once where that reading begins, then written plainly: at most one hedge in a paragraph, never the same hedge twice, never two sentences in a row opening with one) and in proportion to the evidence, never as established fact, and never generalise one country's figure to a whole region. The title states a claim the material supports; it must not overstate.
 THEN READ IT as its reader would, someone who knows the week's news already. Where two or three short sentences are one thought, make them one with the reason or the result between them; where three long ones follow each other, let one end sooner; where a paragraph is a row of sums, keep the one that carries the claim; where he would put the piece down, write that passage again. Then return it.
@@ -1200,7 +1204,7 @@ Today (UTC): ${new Date().toISOString().slice(0, 10)}
 
 MATERIAL: خازندار's own reporting on this file, OLDEST FIRST (use only this material; every figure, date, name and quotation must come from it; each story carries its publication date)
 ${stories.map(relatedBlock).join("\n\n")}
-
+${disagreeRule(stories)}
 TASK
 Write «في العمق» for خازندار: the whole file in order, then its numbers, what it means for the region, and what is still open, under the four required subheads, with the timeline table. The editor's theme and angle are direction only: where the material does not support a part of them, drop that part rather than inventing support. Tell each step as its story reports it, with its date and the institution or outlet its story names; never a cause, motive or consequence the story does not state, except where you mark Khazendar's own reading (hedged once where it begins, then plainly; at most one hedge in a paragraph; never two sentences in a row opening with one). Restate in fresh sentences; never copy a sentence from the material. Do not add facts, figures, dates or quotations from memory. Every forecast is a possibility with its trigger, never an assertion.
 LENGTH: 1200-1700 words in the lede and body together; each of the four sections needs three or four full paragraphs. A draft under 1000 words is rejected automatically.
@@ -1282,7 +1286,7 @@ const WEEKLY_SCHEMA = `{
 export async function writeWeekly({ articles, calendarText, market = null, date, log, chatWith = chat }) {
   const news = articles.filter((a) => a.kind !== "analysis");
   const readings = articles.filter((a) => a.kind === "analysis");
-  const texts = articles.map(storyText);
+  const texts = articles.map((a) => `${storyText(a)}${disagreementNote(a)}`);
   const user = `BRIEF: THE WEEK'S REVIEW (حصاد الأسبوع), published every Friday. Today (UTC): ${date}.
 Its reader followed little of the week. In three minutes he knows what happened, what it means for the economies of his region, and what is due next.
 
@@ -1292,7 +1296,7 @@ ${news.map(relatedBlock).join("\n\n")}
 ${readings.length ? `KHAZENDAR'S ANALYSES OF THE WEEK, already published. They have worked out what some of these events mean; the part on the region draws on them, with their figures:
 ${readings.map((a, i) => relatedBlock(a, news.length + i)).join("\n\n")}
 
-` : ""}${market ? `THE MARKETS IN SEVEN DAYS, computed from the closes; the site prints them as a table under the text, so the text uses one or two of them at most, where they carry the claim:
+` : ""}${disagreeRule(articles)}${market ? `THE MARKETS IN SEVEN DAYS, computed from the closes; the site prints them as a table under the text, so the text uses one or two of them at most, where they carry the claim:
 ${market.text}
 
 ` : ""}CALENDAR, the dated decisions and releases of the coming days, from the institutions' own schedules (the only source for the part on the coming week):

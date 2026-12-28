@@ -1130,6 +1130,17 @@ Judge it as a short story: never ask for a developed report, more words, subhead
   },
 };
 
+/**
+ * What the critic does with a passage of another outlet that disagrees with a story of ours (lib/disagree.mjs, 2026-12-28).
+ * Until then it saw the story alone: the analysis that argued from 15% of Somali households passed at 10, and Al Jazeera's
+ * 40 to 60 percent, in the evidence of the very story it read, was shown to nobody.
+ */
+const disputedNote = (sources) => {
+  const numbers = sources.map((s, i) => (s.disagrees ? i + 1 : 0)).filter(Boolean);
+  if (!numbers.length) return "";
+  return `WHERE THE STORIES' OWN SOURCES DISAGREE: ${numbers.map((n) => `SOURCE ${n}`).join(", ")} ${numbers.length > 1 ? "are" : "is"} no story of خازندار's but the passage of another outlet that gives something in a story another figure or date. A step of the draft's argument that turns on one of the two, as if the other did not exist, is a real error: quote the sentence and give the other figure. The two given as a range, or each with the institution that made it, is sound. What can be true together (a price read at another hour, a rounding, another base or scope) or serves no step of the argument is no fault, and never ask the draft to say which outlet printed what.`;
+};
+
 /** Critic pass. Returns { verdict: "publish"|"revise"|"reject", score, issues[], model }. */
 export async function critique({ draft, sources, explainer = false, idea = false, analysis = false, paper = false, weekly = false, feature = false, short = false, previousIssues = null, followUp = null, brief = null, log }) {
   const news = !explainer && !idea && !analysis && !paper && !weekly && !feature;
@@ -1143,7 +1154,7 @@ export async function critique({ draft, sources, explainer = false, idea = false
   // Each source with its date: a timeline («في العمق») is checked row by row against its stories' dates.
   const material = sources.map((s, i) => `SOURCE ${i + 1}: ${s.sourceNameEn} (${s.lang}) — "${s.title}"${s.publishedAt ? ` — published ${String(s.publishedAt).slice(0, 10)}` : ""}${s.kind === "official" ? " — PRIMARY INSTITUTIONAL DOCUMENT (stated aims remain attributed claims)" : ""}${s.kind === "report" ? " — THE PUBLISHER'S OWN REPORT (its estimates and forecasts are attributed to it; [p.N] marks its page; a figure read off a bare run of table numbers is unsupported)" : ""}${s.kind === "reference" ? " — REFERENCE on the idea" : ""}\n${labelLine(s)}${s.text || s.summary || ""}`).join("\n\n");
   const user = `SOURCE MATERIAL
-${[rubric.material, material || (explainer ? "" : "(no sources supplied)")].filter(Boolean).join("\n\n")}
+${[rubric.material, material || (explainer ? "" : "(no sources supplied)"), disputedNote(sources)].filter(Boolean).join("\n\n")}
 
 DRAFT ARTICLE (JSON)
 ${JSON.stringify({ title: draft.title, subtitle: draft.subtitle, lede: draft.lede, body: draft.body, key_facts: draft.keyFacts, why_it_matters: draft.whyItMatters, ...(news ? { why_basis: draft.whyBasis ?? [] } : {}), chart: draft.dataChart ? `(a chart of official data, filled by code from ${draft.chart?.source ?? "the IMF or the World Bank"}; not in the sources, and not to be judged against them)` : draft.chart, table: draft.dataTable ? "(the markets' week, computed by code from the closing prices; not to be judged)" : draft.table, ...(draft.worked ? { worked: draft.worked } : {}), ...(draft.diagram ? { diagram: draft.diagram } : {}) }, null, 2)}

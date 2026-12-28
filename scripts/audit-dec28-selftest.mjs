@@ -301,5 +301,34 @@ async function check(name, got, want) {
   await check("a line break parts two words", /الأولى\nالثانية/.test(read(`<p>الجملة الأولى<br>الثانية. ${filler}</p>`)), true);
 }
 
+// ---------------------------------------------------------------- where a story's own sources disagree
+{
+  // The analysis of the remittance ban argued from 15% of Somali households; Al Jazeera, a source of its story, gives 40 to 60.
+  const { disagreements, disagreementNote, disagreementSources, filedSources, inFigures } = await import("../pipeline/lib/disagree.mjs");
+  const ours = "ووجد مسح للبنك الدولي أن نحو 15% من الأسر تتلقاها.";
+  const says = "An estimated 40 to 60 percent of households rely on money transfers from relatives abroad.";
+  const story = { slug: "a-story", title: "ترامب يحظر تحويلات بقيمة 215 مليون دولار", lede: "حظر ترامب التحويلات.", body: `يعيش كثيرون على التحويلات. ${ours}`, keyFacts: [{ label: "الأسر التي تتلقى تحويلات", value: "نحو 15%" }] };
+  const sources = [{ url: "https://one.example/a", name: "الأولى", nameEn: "One", title: "First" }, { url: "https://two.example/b", name: "الثانية", nameEn: "Two", title: "Second", lang: "en" }];
+  const claim = (more) => ({ field: "body", sentence: ours, status: "conflict", source: 2, quote: says, ...more });
+  const evidence = (...claims) => ({ load: () => ({ sources, claims }) });
+  const told = (article, options) => disagreements(article, options).map((d) => [d.source.name, d.ours.length, d.says]);
+  await check("a passage that answers a sentence and a line of the box is told once, against both", told(story, evidence(claim(), claim({ field: "keyFacts", sentence: "الأسر التي تتلقى تحويلات: نحو 15%" }))), [["الثانية", 2, says]]);
+  await check("a sentence the story no longer carries has nothing left to disagree with", told({ ...story, body: "يعيش كثيرون على التحويلات." }, evidence(claim())), []);
+  await check("only a disagreement counts, and only with a source that has an address", told(story, evidence(claim({ status: "supported" }), claim({ source: 0 }), claim({ source: 9 }), claim({ quote: "" }))), []);
+  await check("a story with no evidence, or none that reads, has none", [told(story, { load: () => null }), told(story, { load: () => { throw new Error("unreadable"); } }), told({}, evidence(claim())), disagreementNote(story, { load: () => null })], [[], [], [], ""]);
+  await check("the editor is told of figures that differ, not of a title told two ways", [["قتل شخصان في الهجوم، وأصيب 10.", "Al Masirah said one person was killed and 10 hurt."], ["أصول الشركة: نحو 10.2 مليار ريال", "أصول الشركة البالغة 9.4 مليار ريال"], ["صعد المؤشر الاثنين: 0.2%", "وقفز المؤشر 0.3%"], ["وقال المدير العام للجهاز إن الصفقة توسع قاعدة الملكية.", "قال رئيس الجهاز إن الاستحواذ على 10% يوسع قاعدة الملكية"], ["ارتفع التضخم إلى 3.1%.", "Inflation rose to 3.1 percent."]].map(([a, b]) => inFigures({ ours: [a], says: b })), [false, true, true, false, false]);
+  const [other] = disagreementSources([story], evidence(claim()));
+  await check("the passage stands as a source of its own, with its address and no figure of ours", [other.url, other.text.includes(says), /15|215/.test(other.text), other.disagrees], ["https://two.example/b", true, false, "a-story"]);
+  const internal = { load: () => ({ sources: [sources[0], { url: "/articles/b-story/", name: "خازندار", nameEn: "Khazendar", title: "x" }], claims: [claim()] }) };
+  await check("a story the piece reads whole is not quoted again", disagreementSources([story, { slug: "b-story", title: "y" }], internal).length, 0);
+  const material = [{ url: "/articles/a-story/", title: story.title, text: `${story.lede}\n${story.body}` }, other];
+  const filed = (body) => filedSources({ title: "عنوان", lede: "مقدمة.", body, keyFacts: [] }, material, material).map((s) => s.url);
+  // The first trial printed «ما بين 40 و60%» and credited nobody: its story has another 60, the share of the transfers one bank passed.
+  const crowded = [{ ...material[0], text: `${material[0].text}\nومرّ عبر البنك ما بين 60 و80% من التحويلات.` }, other];
+  const filedOf = (body) => filedSources({ title: "عنوان", lede: "مقدمة.", body, keyFacts: [] }, crowded, crowded).length;
+  await check("its figure is known by its company, not by its digits", [filedOf("تتباعد التقديرات من نحو 15% إلى ما بين 40 و60% من الأسر."), filedOf("تعتمد عليها ما بين 40 و60% من الأسر."), filedOf("مرّ عبر البنك ما بين 60 و80% من التحويلات.")], [2, 2, 1]);
+  await check("the other outlet is filed under a piece that takes its figure, and no other", [filed("تتراوح التقديرات بين 15% و60% من الأسر."), filed("تتلقاها نحو 15% من الأسر."), filed("تعيش الأسر على 73% من دخلها.")], [["/articles/a-story/", "https://two.example/b"], ["/articles/a-story/"], ["/articles/a-story/"]]);
+}
+
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nall checks passed");
 process.exit(failed ? 1 : 0);

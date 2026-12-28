@@ -35,7 +35,11 @@ const hubNote =
 /** Under «مواد ذات صلة في خازندار» every line was a story of ours and printed «خازندار» as its source's name, the
  *  heading's own word again (280 lines on 89 pages, 2026-11-20): such a line gives its headline and date alone. A list
  *  that mixes ours with other sources (an idea piece's «المصادر») keeps every name. */
-const ours = (s: { name: string; url: string }) => explainer && s.name.trim() === site.name && (s.url === "" || s.url.startsWith("/"));
+const isOurs = (s: { name: string; url: string }) => s.name.trim() === site.name && (s.url === "" || s.url.startsWith("/"));
+/** A hub piece that took a figure from an outlet its story's sources disagree with files that outlet too (2026-12-28,
+ *  pipeline/lib/disagree.mjs): its list is then «المصادر», every name printed. */
+const onlyOurs = explainer && Astro.props.sources.every(isOurs);
+const ours = (s: { name: string; url: string }) => onlyOurs && isOurs(s);
 // An address that is not a web page is named, not linked, like a retired internal source (lib/safe-url.mjs).
 const sources = Astro.props.sources.map((s) => ({ ...s, url: safeHref(s.url) ?? "" }));
 function host(url: string) {
@@ -70,7 +74,7 @@ const Fold = oneLine ? "details" : "div";
         <span class="sources__more ui"><span class="sources__show">عرض الروابط</span><span class="sources__hide">إخفاء الروابط</span></span>
       </summary>
     ) : (
-      <h2 id="sources-title" class="module__head">{explainer ? "مواد ذات صلة في خازندار" : "المصادر"}</h2>
+      <h2 id="sources-title" class="module__head">{onlyOurs ? "مواد ذات صلة في خازندار" : "المصادر"}</h2>
     )}
     {sources.length > 0 ? (
       <ol class="sources__list">

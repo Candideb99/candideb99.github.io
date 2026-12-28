@@ -43,6 +43,7 @@ import { nothingNewSince, relatedRecent, repeatsRecent } from "./lib/events.mjs"
 import { serviceItem } from "./lib/intake.mjs";
 import { DESK_NAMES } from "./lib/regions.mjs";
 import { saveSnapshot } from "./lib/snapshots.mjs";
+import { disagreementSources, filedSources } from "./lib/disagree.mjs";
 import { WEEK_TABLE, marketWeek } from "./lib/weekly.mjs";
 import { pickImage } from "./lib/images.mjs";
 import { photoFree, usedPhotos } from "./lib/photo-key.mjs";
@@ -1119,7 +1120,7 @@ function articleText(a) {
  * "مواد ذات صلة". With `withText` they also carry the story text for the checks and the critic.
  */
 function internalSources(articles, { withText = false } = {}) {
-  return articles.map((a) => ({
+  const stories = articles.map((a) => ({
     sourceName: "خازندار",
     sourceNameEn: "Khazendar",
     title: a.title,
@@ -1128,6 +1129,8 @@ function internalSources(articles, { withText = false } = {}) {
     publishedAt: a.publishedAt,
     ...(withText ? { text: articleText(a), summary: a.lede } : {}),
   }));
+  // With the text go the passages of the stories' own sources that say otherwise (lib/disagree.mjs, 2026-12-28).
+  return withText ? [...stories, ...disagreementSources(articles)] : stories;
 }
 
 /**
@@ -1367,7 +1370,7 @@ async function finishHubPiece({ kind, section, draft: firstDraft, sources, check
     slug,
     section,
     kind,
-    sources,
+    sources: filedSources(draft, sources, checkSources),
     image,
     deskedAt: deskModel ? isoNow() : null,
     idea,
