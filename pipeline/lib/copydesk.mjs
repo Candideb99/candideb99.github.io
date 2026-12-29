@@ -552,6 +552,9 @@ function repeatedShare(draft) {
  * must still be hedged; a field that broke that goes back to its original, until the story holds.
  * Returns { accepted: {field: text}, rejected: [{field, reason, proposal}] }.
  */
+/** A refusal for the story's length, and the words it would have kept. */
+const FELL_UNDER = /^length: the story would fall to (\d+) words/;
+
 export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTCFullYear(), minFloor = 0.55, minWords = 0 } = {}) {
   const before = storyText(draft);
   // The current year is the one figure a rewrite may drop (the desks print the year only when it is not this
@@ -606,7 +609,11 @@ export function judgeRewrite(draft, proposal, fields, { year = new Date().getUTC
     const words = (d) => wordCount(`${d.lede ?? ""}\n${d.body ?? ""}`);
     const now = words({ ...draft, ...accepted });
     if (now < minWords && now < words(draft)) {
-      for (const f of ["body", "lede"].filter((x) => accepted[x] != null)) {
+      // Only what has to go back does (2026-12-29): both were refused for one of them, and a sound lede was lost to the
+      // body's length. The body's rewrite is kept first, being most of the story's Arabic.
+      const without = (f) => words({ ...draft, ...accepted, [f]: draft[f] });
+      const back = ["lede", "body"].find((f) => accepted[f] != null && without(f) >= minWords);
+      for (const f of (back ? [back] : ["body", "lede"]).filter((x) => accepted[x] != null)) {
         rejected.push({ field: f, reason: `length: the story would fall to ${now} words, under ${minWords}`, proposal: f === "body" ? undefined : accepted[f] });
         delete accepted[f];
       }
@@ -754,6 +761,10 @@ If nothing needs changing, return the fields unchanged and an empty "changes" li
   });
 
   let { accepted, rejected } = judgeRewrite(draft, data, fields, { year, minFloor, minWords });
+  // How many words the story is worth in the desk's hands, when its body was refused for falling under the floor: what
+  // stands above that is repetition the desk would cut (`thin` in the answer; run.mjs, thinRoute()).
+  const underFloor = (list) => Number(list.find((r) => r.field === "body")?.reason.match(FELL_UNDER)?.[1]) || null;
+  let thin = underFloor(rejected);
 
   // A body the guard refused gets one second try, with the desk told exactly what it broke. The model is
   // stochastic and the guard is exact: on 2026-09-22 four bodies in ten were refused for a figure moved or
@@ -785,10 +796,20 @@ ${kindNote}`,
         log,
         validate: validateDeskAnswer(["body"]),
       });
-      const second = judgeRewrite(draft, { ...accepted, body: again.body }, [...Object.keys(accepted), "body"], { year, minFloor, minWords });
+      // A lede refused for the length of the body it came with is tried again beside this one (2026-12-29); where the two
+      // together cost the body, the body is judged without it, as before.
+      const waiting = rejected.filter((r) => r.field === "lede" && FELL_UNDER.test(r.reason)).map((r) => r.field);
+      const judge = (extra) => judgeRewrite(draft, { ...accepted, ...Object.fromEntries(extra.map((f) => [f, data[f]])), body: again.body }, [...Object.keys(accepted), ...extra, "body"], { year, minFloor, minWords });
+      let second = judge(waiting);
+      let tried = waiting;
+      if (waiting.length && !second.accepted.body) {
+        second = judge([]);
+        tried = [];
+      }
+      thin = second.accepted.body ? null : (underFloor(second.rejected) ?? thin);
       if (second.accepted.body) {
         accepted = second.accepted;
-        rejected = [...rejected.filter((r) => r !== bodyRefusal && !(r.field === "body")), ...second.rejected];
+        rejected = [...rejected.filter((r) => r.field !== "body" && !tried.includes(r.field)), ...second.rejected];
         log("desk: body accepted on the second try");
       } else {
         log(`desk: body refused again (${second.rejected.find((r) => r.field === "body")?.reason ?? "unknown"})`);
@@ -805,5 +826,5 @@ ${kindNote}`,
   const changes = Array.isArray(data.changes) ? data.changes.filter((c) => typeof c === "string").slice(0, 10) : [];
   log(`desk model=${model} applied=[${applied.join(",")}] rejected=[${rejected.map((r) => `${r.field}:${r.reason}`).join(",")}]`);
   for (const line of refusedLines(rejected)) log(line);
-  return { draft: out, changed: applied.length > 0, applied, rejected, changes, model };
+  return { draft: out, changed: applied.length > 0, applied, rejected, changes, model, thin };
 }

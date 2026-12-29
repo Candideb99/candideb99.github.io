@@ -152,6 +152,9 @@ const auditDec25 = spawnSync(process.execPath, [path.join("scripts", "audit-dec2
 if (auditDec25.status !== 0) fail("the audit of 25 December (scripts/audit-dec25-selftest.mjs)", auditDec25.stdout + auditDec25.stderr);
 const auditDec28 = spawnSync(process.execPath, [path.join("scripts", "audit-dec28-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (auditDec28.status !== 0) fail("the work of 28 December (scripts/audit-dec28-selftest.mjs)", auditDec28.stdout + auditDec28.stderr);
+// The rounds of 28 and 29 December: a lede lost to its body, a story padded to the floor, a budget of 117%, a name cut in two.
+const auditDec29 = spawnSync(process.execPath, [path.join("scripts", "audit-dec29-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
+if (auditDec29.status !== 0) fail("the rounds of 28 and 29 December (scripts/audit-dec29-selftest.mjs)", auditDec29.stdout + auditDec29.stderr);
 const wholePiece = spawnSync(process.execPath, [path.join("scripts", "whole-piece-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });
 if (wholePiece.status !== 0) fail("a whole lesson and analysis on a stand-in model (scripts/whole-piece-selftest.mjs)", wholePiece.stdout + wholePiece.stderr);
 const deskPage = spawnSync(process.execPath, [path.join("scripts", "desk-page-selftest.mjs")], { cwd: ROOT, encoding: "utf8" });

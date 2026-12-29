@@ -348,6 +348,15 @@ export function readoutRoute(draft, warnings, { floor, room }) {
 }
 
 /**
+ * A long story the desk could not keep over the floor (2026-12-29): with what repeats cut, its body came to fewer words
+ * than a developed report and was refused, so the padding stayed. Egypt's factory output of 28 December: 16 facts, the
+ * desk's text 289 words, refused twice; the revision filled the floor with sums on the figures it had, and the critic gave
+ * 7 twice, naming the filler. Its revision is then the short story's, as after a table read out (readoutRoute()), and only
+ * where the story is going to a revision anyway: one the critic passes as it stands goes out as it stands.
+ */
+export const thinRoute = ({ thin, floor, room, short }) => Boolean(!short && room && thin && thin < floor);
+
+/**
  * An essay chopped into statements (2026-12-24; the owner, on the Coase piece of «الفكر الاقتصادي»: "feels machine written").
  * Counted against 20 columns of الشرق الأوسط and 7 Arabic essays of the IMF's «التمويل والتنمية»: short sentences are no
  * fault (18% and 22% of theirs run to 12 words or fewer), the missing long ones are. Sentences of 25 words or more, which

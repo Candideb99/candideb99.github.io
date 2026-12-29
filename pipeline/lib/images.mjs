@@ -472,7 +472,7 @@ const PLACE_BEFORE_RANK = /(?:^|[^\p{L}])(?:Derb|Bab|Souk|Souq|Suq|Hay|Rue|Avenu
  * word after a surname is often a verb ("Kerry Poses", "Bessent Meets"); a person counts as wanted when
  * ANY of the words is in the search, so a wanted person is not lost to the verb beside the name.
  */
-function namedPeople(image) {
+export function namedPeople(image) {
   const text = `${image.title ?? ""} ${image.description ?? ""}`;
   const people = [];
   for (const m of text.matchAll(RANK)) {
@@ -480,6 +480,8 @@ function namedPeople(image) {
     // Chase.jpg», his own photograph, was dropped as showing someone called Chase (2026-11-06). A person named after a
     // place has a first and a last name: «Prime Minister of India Narendra Modi».
     if (m[1] && !/\s/.test(m[2])) continue;
+    // The description stops there (commons.mjs clipDescription()): «Sheikh Zayed…» may be the road.
+    if (text[m.index + m[0].length] === "…") continue;
     // The name's first word, so «Prime Minister Modi Mumbai visit» keeps Modi.
     if (PLACE_BEFORE_RANK.test(text.slice(0, m.index)) || PHOTO_PLACE_RE.some(([, re]) => re.test(m[2].split(/\s+/)[0]))) continue;
     const words = m[2].split(/\s+/).map((w) => fold(w));

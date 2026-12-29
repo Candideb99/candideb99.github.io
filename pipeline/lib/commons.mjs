@@ -17,6 +17,18 @@ export const BAD_TITLE = /(?<!\p{L})(?:logos?|maps?|diagrams?|screenshots?|chart
 const LOGO_WORD = /(?<!\p{L})logos?(?!\p{L})/giu;
 const LOGO_SCENE = /(?<!\p{L})(?:signs?|signage|stations?|forecourts?|stores?|shops?|outlets?|branch(?:es)?|buildings?|offices?|headquarters|towers?|trucks?|lorr(?:y|ies)|vans?|bus(?:es)?|cars?|aircraft|planes?|airliners?|ships?|vessels?|tankers?|pumps?|canop(?:y|ies)|facades?|walls?|streets?|roads?|malls?|airports?|plants?|factor(?:y|ies)|refiner(?:y|ies)|stands?|booths?|exhibitions?)(?!\p{L})/iu;
 /**
+ * A description short enough for a judge's list, cut between words and marked «…». Cut at the 200th character whatever
+ * stood there, «The towers of Sheikh Zayed Road» ended at «Sheikh Za», and the photographs were dropped as showing a person
+ * called Za (2026-12-29): whoever reads names out of it must see that it stops (images.mjs namedPeople()).
+ */
+export function clipDescription(text, max = 200) {
+  const s = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max);
+  return `${(/\s/.test(s[max]) ? cut : cut.replace(/\s+\S*$/, "")).trimEnd()}…`;
+}
+
+/**
  * A title BAD_TITLE refuses, unless all it refuses is «logo» in a photograph of one where a reader meets it: «BP logo at
  * petrol station» is the brand pass's own picture (images.mjs brandPhoto(), 2026-10-30), and the word alone dropped it at
  * the search, before any pass saw it (a review of 2026-11-01). A logo by itself is still a graphic.
@@ -230,7 +242,7 @@ function photographs(pages, tally = () => {}) {
         license,
         licenseUrl: meta.LicenseUrl?.value ?? "",
         artist,
-        description: stripHtml(meta.ImageDescription?.value ?? "").slice(0, 200),
+        description: clipDescription(stripHtml(meta.ImageDescription?.value ?? "")),
         date: takenOn(meta.DateTimeOriginal?.value),
         uploaded: String(info.timestamp ?? "").slice(0, 10),
         categories: stripHtml(meta.Categories?.value ?? "").slice(0, 500),

@@ -34,7 +34,7 @@ import { NEWS_FLOOR, NEWS_MIN_EXPLAINING, NEWS_MIN_FACTS, SHORT_DAILY_CAP, SHORT
 import { checksHolding, correctedInTurns, critique, CUTTABLE, cutFaultySentences, cutToSources, mendAddsTextSum, offPlan, programmaticChecks, straightOut, WORKED_LOST } from "./lib/verify.mjs";
 import { coldFindings, coldRead, lostReader, mendWith } from "./lib/coldread.mjs";
 import { asksForWorked, assumedResults, lessonResults, unshownResults } from "./lib/lesson.mjs";
-import { READOUT, readoutRoute, structural } from "./lib/style.mjs";
+import { READOUT, readoutRoute, thinRoute, structural } from "./lib/style.mjs";
 import { copyEdit } from "./lib/copydesk.mjs";
 import { keptBlock, lessonsBlock, lessonsHash, loadLessons } from "./lib/lessons.mjs";
 import { JUDGE_VERSION, draftWith, judge } from "./lib/paired.mjs";
@@ -676,9 +676,15 @@ async function produceStory({ story, candidates, existing, recentTitles, models,
     if (!issues.length) issues.push(`المحرر أعطى المسودة ${review.score}/10 (${review.verdict})${review.summary ? `: ${review.summary}` : ""}؛ راجع الدقة والعزو والعربية.`);
     const reviewed = draft;
     const visuals = { chart: draft.chart ?? null, table: draft.table ?? null };
+    // Nor is a story padded to the floor sent back to pad it again (lib/style.mjs thinRoute(), 2026-12-29).
+    const thin = !route.short && thinRoute({ thin: desk.thin, floor: NEWS_FLOOR, room: !refresh && shortToday() < SHORT_DAILY_CAP, short });
     if (route.short) goShort(`about ${route.left} words would remain once its table read out gives way`);
+    if (thin) {
+      issues.unshift(`مادة الخبر لا تكفي لتقرير مطوّل: بعد حذف ما يتكرر يبقى منه نحو ${desk.thin} كلمة. اكتبه خبراً قصيراً بالوقائع التي تحملها المصادر، واحذف كل حساب أو مقارنة لا تضيف إلى القارئ معلومة.`);
+      goShort(`the desk's text came to ${desk.thin} words, under ${NEWS_FLOOR}`);
+    }
     const revision = await reviseArticle({ draft, sources, issues, log, notes, lessons, short });
-    if (route.short) revision.draft = { ...revision.draft, ...visuals };
+    if (route.short || thin) revision.draft = { ...revision.draft, ...visuals };
     draft = (await copyDeskPass(revision.draft, { includeBody: true, sources, minWords })).draft;
     writerModel = `${writerModel} → ${revision.model}`;
     revised = true;
@@ -933,6 +939,7 @@ async function runNews(report) {
     return { report, published: 0 };
   }
   const runLimit = Math.min(LIMIT, room);
+  if (runLimit < LIMIT) log(`the day's pace leaves room for ${runLimit} of ${LIMIT} stories: ${publishedToday} news stories in the last 24 hours (cap ${DAILY_CAP})`);
   const recent = existing.filter((a) => hoursSince(a.publishedAt) < 96).map((a) => ({ title: a.title, publishedAt: a.publishedAt }));
   // The places with no story lately, for the editor's rotation (select.mjs, THE WEIGHTS); none on a run for chosen sections.
   const quiet = SECTIONS.length ? null : quietPlaces(existing.filter((a) => !a.draft));
