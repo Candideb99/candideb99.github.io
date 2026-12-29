@@ -1,0 +1,394 @@
+{
+  "mode": "news",
+  "run": 52415812236,
+  "startedAt": "2026-12-29T00:19:35.854Z",
+  "durationSec": 966,
+  "published": 2,
+  "refreshed": 0,
+  "report": [
+    {
+      "headline": "الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://www.albayan.ae/economy/1574806",
+        "https://economymiddleeast.com/news/sharjah-ruler-approves-14-65-billion-budget-for-2027-up-16-percent/",
+        "https://www.thenationalnews.com/business/economy/2026/12/28/sharjah-2027-budget-infrastructure/",
+        "https://gulfnews.com/business/economy/sharjah-ruler-approves-dh538-billion-budget-for-2027-up-16-1.500798315"
+      ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يحددان الجهة (الشارقة) والحدث (اعتماد موازنة 2027) والحجم والزيادة 16%، ووصف «أكبر موازنة في تاريخها» مدعوم في SOURCE 1 وSOURCE 3. ونمو الإيرادات موصوف بأنه «متوقع».",
+              "repair": "يُستحسن ذكر الدولة مرة في المقدمة: «حاكم إمارة الشارقة في الإمارات»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تورد المصادر سبب الزيادة (تمويل الجهات الحكومية وسياسة الإنفاق الموجّه) وموقف المسؤولين، وكلاهما حاضر في المسودة، ولا تورد توقعاً سابقاً لحجم الموازنة. أما مقارنة نمو النفقات 16% بنمو الإيرادات 10% فلا ترد في المتن، مع أن «لماذا يهمّ» يستند إليها في قوله «فمصروفاتها تنمو أسرع من دخلها المتوقع». واستنتاج الصندوق بشأن الرسوم والاقتراض مشروط ومتناسب مع مقدماته.",
+              "repair": "إدراج نمو الإيرادات العامة 10% في أول قسم الإيرادات مقروناً بزيادة النفقات 16% (SOURCE 2 وSOURCE 3)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتناول المتن بعد المقدمة مباشرة الرقم القياسي بمقارنته بموازنة 2025، وهذا سليم. لكن مبرر التوسع موزع بين تصريح الصايغ الأول والفقرة الختامية «ويرى الصايغ أن المشاريع الحكومية تفيد قطاعات كثيرة…»، وجملة «لكن التوسع لا يشمل كل البنود بالقدر نفسه» تصل بين فكرتين بلا سند.",
+              "repair": "نقل الفقرة الختامية إلى جوار تصريح الصايغ الأول، وحذف جملة «لكن التوسع…» والاكتفاء بمضمون الخطة المالية، ثم ختم التقرير بتصريح رئيس الدائرة عن الخصومات ومراجعة الرسوم."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "حصص القطاعات والرسم البياني ونسب الإيرادات مطابقة للمصادر، لكن «تليها الرواتب والأجور بنسبة 29%، ثم الدعم والمساعدات بنحو 16%» يتخطى المصروفات التشغيلية البالغة 24%، فيعطي ترتيباً غير صحيح.",
+              "repair": "إضافة المصروفات التشغيلية بنسبة 24% بعد الرواتب وقبل الدعم والمساعدات."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن الشارقة اعتمدت أكبر موازنة في تاريخها بنفقات 53.8 مليار درهم، بزيادة 16% مقابل نمو متوقع في الإيرادات نسبته 10%. وتحدد المقدمة الدولة وصاحب القرار ويوم صدور القانون، ويبقى نمو الإيرادات موصوفاً بأنه متوقع.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر مبرر الزيادة وموقف المسؤولين، وكلاهما حاضر: قول الصايغ إن الحكومة اختارت زيادة مدروسة، وتمويل الجهات الحكومية، والخطة المالية 2023-2030، ومراجعة الرسوم. ولا تورد المصادر توقعاً سابقاً لحجم الموازنة. والمقارنة بموازنة 2025 تضع الرقم القياسي في سياقه. ويستند «لماذا يهمّ» إلى فارق النمو بين النفقات والإيرادات وإلى رهان الصايغ على عائد المشاريع، واستنتاجه بشأن الرسوم والاقتراض مشروط ومتناسب مع مقدماته.",
+              "repair": "تحسين اختياري: إيرادات النفط والغاز محسوبة أصلاً ضمن نمو الإيرادات البالغ 10%، فالأدق في الصندوق: «فنفقاتها تنمو أسرع من إيراداتها المتوقعة، حتى مع قفزة إيرادات النفط والغاز» بدلاً من «وقفزة إيرادات النفط والغاز أصغر من أن تسد الفارق»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتناول المتن الرقم القياسي بعد المقدمة مباشرة بمقارنته بموازنة 2025، ثم يجمع قرار زيادة الإنفاق ومبرره في فقرة الصايغ، وبعدها أهداف الحكومة وتصريح رئيس الدائرة، فالقطاعات وأوجه الصرف والإيرادات. وقد حُذف الرابط السببي غير المسند «لكن التوسع لا يشمل كل البنود». ويغطي كل عنوان داخلي فقرتين أو أكثر.",
+              "repair": "تحسين اختياري: يرد نمو الإيرادات 10% في العنوان الفرعي وصندوق الأرقام، ويشير إليه المتن بلا رقم في «أبطأ قليلاً من نمو الإيرادات في مجملها». ويمكن أن تصبح العبارة: «أي بوتيرة أبطأ قليلاً من نمو الإيرادات في مجملها البالغ 10%»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "حصص القطاعات الأربعة ونسب زيادتها والرسم البياني ونسب الإيرادات مطابقة للمصدرين 2 و3. وصُحح ترتيب أوجه الصرف بإضافة المصروفات التشغيلية بنسبة 24%. وعبارة «بنصف وتيرة نمو الإنفاق الإجمالي» حساب صحيح (8% مقابل 16%). وصندوق الأرقام يقتصر على موازنة 2027.",
+              "repair": "تحسين اختياري: نسب أوجه الصرف الواردة في المتن (35 و29 و24 و16 و13) مجموعها 117%، وهو خلل في الأرقام كما نشرتها المصادر لا في نقلها. ولتجنب ظهورها كتقسيم كامل، يمكن الاكتفاء بأكبر بندين ثم خدمة الدين: «وبحسب أوجه الصرف، تبلغ حصة المشاريع الرأسمالية 35%، تليها الرواتب والأجور بنسبة 29%. أما خدمة الدين…»."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "text",
+        "s": 180,
+        "calls": 15,
+        "tiers": [
+          "handout got 11 0s: rights 9",
+          "plan 8s 1c",
+          "sources nothing 8s 1c",
+          "writer got 27 new 7 fit 3 saw 3 40s 1c: unread 3 file 15 front 2 judge 1",
+          "subject got 174 new 77 fit 11 saw 11 53s 2c: file 65 subject 39 used 3 rights 2 front 10 quality 2 abroad 1 judge 2",
+          "last got 74 new 21 fit 11 saw 11 25s 3c: file 37 subject 2 front 1 abroad 1 judge 2",
+          "rested fit 2 saw 2 19s 4c: quality 1 judge 1",
+          "neutral got 171 new 39 fit 18 saw 18 27s 3c: file 78 subject 13 used 3 quality 3 unread 1 front 5 judge 3"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "نفقات موازنة 2027 تزيد 16% على موازنة 2026",
+          "source": 1
+        },
+        {
+          "fact": "الإيرادات العامة المتوقعة ترتفع 10%، وإيرادات النفط والغاز تمثل نحو 3% منها رغم زيادتها 106%",
+          "source": 2
+        },
+        {
+          "fact": "أقساط القروض وفوائدها تمثل 13% من موازنة 2027",
+          "source": 2
+        },
+        {
+          "fact": "يرى الصايغ أن المشاريع الحكومية تسهم في زيادة الإيرادات مستقبلاً، وتتضمن الموازنة خصومات ومراجعة لرسوم الخدمات",
+          "source": 1
+        }
+      ],
+      "slug": "sharjah-approves-record-2027-budget-infrastructure-bb15f3",
+      "title": "الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027",
+      "score": 9,
+      "image": "cover-art"
+    },
+    {
+      "headline": "«إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://aawsat.com/node/5357869",
+        "https://asharqbusiness.com/economics/162064/%D8%A5%D9%83%D8%B3%D8%A8%D9%88-2030-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%8A%D8%B1%D8%B3%D9%8A-%D8%B9%D9%82%D9%88%D8%AF%D8%A7-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A/",
+        "https://www.arabnews.com/saudi-arabia/expo-2030-riyadh-awards-sr24bn-construction-contracts-for-two-landmark-projects-3018085",
+        "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A5%D9%83%D8%B3%D8%A8%D9%88-2030-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%8A%D8%B1%D8%B3%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A-%D8%A8%D9%8024-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84-3000208"
+      ],
+      "format": "short",
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي ما استجد، وهو ترسية عقود بناء جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال. ويعرف منهما القارئ البلد وجنسية «البواني» ومقر «سيكس كونستركت» في بلجيكا وأن التحالف هو المنفذ. ولا يوحي النص بأن البناء اكتمل.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "لا تقدم المصادر سبباً محدداً للترسية ولا توقعاً سابقاً لقيمتها ولا رد فعل من طرف مسمى. ويحمل النص السياق المفيد المتاح: سبق الموعد المقرر، وبقاء الجناح بعد المعرض، وملكية الشركة لصندوق الاستثمارات العامة، ووظيفة «قرية إكسبو»، والأثر الاقتصادي المتوقع. ولا ينطبق فحص «لماذا يهمّ» على هذا الشكل.",
+              "repair": "تحسين اختياري: يمكن أن تبدأ الفقرة الثالثة ببدء إنشاء 6 من المعالم الرئيسية قبل مواعيدها (المصادر 1 و2 و3)، مثل: «وبدأ إنشاء 6 من معالم المعرض الرئيسية قبل مواعيدها، بالتوازي مع أعمال البنية التحتية وإمدادات الكهرباء الدائمة»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتطور خبر العنوان مباشرة بعد المقدمة: توقيت الترسية وحدود المعلن عنها، ثم وصف الجناح والمعلم في فقرة واحدة، ثم أعمال الموقع، فالأثر المتوقع، فموعد المعرض ومصير موقعه. ولكل فقرة وظيفة واضحة، والطول ضمن حدود الخبر القصير.",
+              "repair": "تحسين اختياري: يمكن إيضاح عبارة «مستوحاة من معنى اسم الرياض» بالقول «مستوحاة من اسم الرياض الذي يعني الحدائق» (المصدر 3)."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "تطابق المصادر قيمة 2.4 مليار ريال (640 مليون دولار)، ومساحة 6 ملايين متر مربع، وشراكة 3.2 مليار ريال، ونحو 2300 وحدة، وأكثر من 262 مليار ريال، و171 ألف وظيفة مباشرة وغير مباشرة، ونحو 42 مليون زيارة، وموعد المعرض من 1 أكتوبر 2030 إلى 31 مارس 2031. وبقيت التوقعات والمستهدفات بصيغتها («يتوقع»، «تستهدف»، «تخطط»)، وعدم إعلان توزيع القيمة والمدة مدعوم بالمصدر 2.",
+              "repair": ""
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "text",
+        "s": 214,
+        "calls": 16,
+        "tiers": [
+          "handout got 19 0s: rights 19",
+          "plan 18s 1c",
+          "place got 28 new 17 fit 2 saw 2 14s 1c: unread 3 subject 8 file 4 quality 1 abroad 4 judge 1",
+          "sources nothing 4s 1c",
+          "writer got 22 new 9 fit 2 saw 2 52s 2c: rights 2 file 11 quality 4 unread 3 subject 4",
+          "subject got 141 new 67 fit 15 saw 7 65s 4c: unread 8 file 16 used 2 quality 6 subject 13 rights 2 abroad 4",
+          "last got 69 new 22 fit 5 saw 5 21s 2c: file 23 quality 1 rights 5 abroad 7 judge 1",
+          "neutral got 160 new 57 fit 30 saw 13 40s 5c: unread 5 file 47 rights 3 subject 3 quality 3 used 2 judge 2 abroad 1"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [],
+      "slug": "expo-2030-riyadh-saudi-pavilion-icon-contracts-385ede",
+      "title": "«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال",
+      "score": 10,
+      "image": "cover-art"
+    }
+  ],
+  "llm": {
+    "calls": 51,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 817470,
+    "completionTokens": 92083,
+    "cacheReadTokens": 50163,
+    "costUsd": 5.0503,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 51
+    },
+    "byRole": {
+      "editor": {
+        "calls": 1,
+        "in": 161700,
+        "read": 0,
+        "out": 2231,
+        "usd": 0.6914
+      },
+      "desk": {
+        "calls": 6,
+        "in": 86855,
+        "read": 13667,
+        "out": 21991,
+        "usd": 0.8337
+      },
+      "writer": {
+        "calls": 9,
+        "in": 115334,
+        "read": 36496,
+        "out": 20280,
+        "usd": 0.96
+      },
+      "critic": {
+        "calls": 9,
+        "in": 125880,
+        "read": 0,
+        "out": 12930,
+        "usd": 0.7621
+      },
+      "checker": {
+        "calls": 6,
+        "in": 68826,
+        "read": 0,
+        "out": 22831,
+        "usd": 0.7319
+      },
+      "vision": {
+        "calls": 20,
+        "in": 208712,
+        "read": 0,
+        "out": 11820,
+        "usd": 1.0712
+      }
+    }
+  },
+  "log": [
+    "[00:19:35] newsroom start mode=news limit=4 dry-run=false",
+    "[00:19:35] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[00:19:39] feed arabianbusiness: HTTP 405",
+    "[00:19:39] feed alriyadh: fetch failed",
+    "[00:19:43] feed financialexpress: HTTP 403",
+    "[00:19:51] feed epravda: HTTP 403",
+    "[00:19:52] feed capital-gr: HTTP 403",
+    "[00:19:53] feed kontan: HTTP 403",
+    "[00:19:55] feed financialafrik: fetch failed",
+    "[00:19:56] feed indianexpress-business: HTTP 403",
+    "[00:19:57] feed sabc-business: fetch failed",
+    "[00:20:00] feed report-az: HTTP 403",
+    "[00:20:05] candidates: 2 price-service items left out (gold, dollar and share price tables)",
+    "[00:20:05] candidates: 1326 fresh unseen items",
+    "[00:20:05] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (9d)",
+    "[00:20:23] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1131 in=161700 read=0 out=2231 attempt=1 ms=18076",
+    "[00:20:23] editor raw: 4 stories; first ids=[\"c787\",\"c725\",\"c638\",\"c923\"] section=economy",
+    "[00:20:23] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[00:20:23]   [7] economy (arab) — الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027 (c787,c725,c638,c923)",
+    "[00:20:23]   [7] economy (arab) — «إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني (c341,c414,c379,c440)",
+    "[00:20:23]   [6] energy (none) — روسيا تقر بنقص محدود في البنزين وتعوّضه بزيادة الواردات (c928,c1013) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[00:20:23]   [6] technology (none) — «إم تي إن نيجيريا» تستحوذ على طيف «مافاب» للجيل الخامس بـ754 مليار نايرا (c921,c1014,c919) (rotation for أفريقيا جنوب الصحراء: not run)",
+    "[00:20:25] already published, for the desk notes to judge: \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\"",
+    "[00:20:51] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=901 in=17019 read=0 out=3659 attempt=1 ms=25902",
+    "[00:20:51] desk notes: 26 facts (? 3, news 2, background 5, numbers 11, driver 2, reaction 3), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[00:21:32] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2353 in=32093 read=0 out=5323 attempt=1 ms=40678",
+    "[00:22:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1234 in=19661 read=0 out=3943 attempt=1 ms=27277",
+    "[00:22:00] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[00:22:00] desk \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": rewrote body",
+    "[00:22:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2107 in=27919 read=0 out=4667 attempt=1 ms=36963",
+    "[00:22:37] critic \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": revise score=6 issues=10",
+    "[00:22:37]   · ترتيب خاطئ لأوجه الصرف: «تشكل المشاريع الرأسمالية 35% من الموازنة، تليها الرواتب والأجور بنسبة 29%، ثم الدعم والمساعدات بنحو 16%». البند الثالث هو المصروفات الت",
+    "[00:22:37]   · رابط سببي لا يورده أي مصدر: «لكن التوسع لا يشمل كل البنود بالقدر نفسه، فالموازنة تتوافق مع خطة مالية للأعوام 2023-2030». المصادر لا تعزو تفاوت الزيادات بين البن",
+    "[00:22:37]   · ينقص التقرير: الأرقام في سياقها؛ فنمو الإيرادات العامة المتوقع بنسبة 10% (SOURCE 2 وSOURCE 3) يرد في العنوان الفرعي وصندوق الأرقام ولا يظهر في المقدمة ولا في ال",
+    "[00:22:37]   · تفسير زيادة الإنفاق مشتت: يرد قول الصايغ إن الحكومة اختارت زيادة الإنفاق في الفقرة الثانية من المتن، ثم تأتي حجته في الفقرة الأخيرة: «ويرى الصايغ أن المشاريع ال",
+    "[00:23:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=846 in=16525 read=18248 out=3876 attempt=1 ms=26525",
+    "[00:23:39] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1832 in=5831 read=13667 out=4801 attempt=1 ms=35390",
+    "[00:23:39] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
+    "[00:23:39] desk \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": rewrote subtitle, lede, whyItMatters, body",
+    "[00:24:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2155 in=30135 read=0 out=3710 attempt=1 ms=30811",
+    "[00:24:10] critic (second pass) \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": publish score=9 issues=3",
+    "[00:24:12] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=13601 read=0 out=121 attempt=1 ms=1782",
+    "[00:24:12] size check: 4 sentence(s) with a large total, none shown impossible",
+    "[00:24:52] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1203 in=13595 read=0 out=6197 attempt=1 ms=41901",
+    "[00:24:52] precheck \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": clean",
+    "[00:27:52] published \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\" -> sharjah-approves-record-2027-budget-infrastructure-bb15f3",
+    "[00:28:35] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1138 in=13633 read=0 out=6335 attempt=1 ms=42441",
+    "[00:29:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=693 in=13532 read=0 out=3725 attempt=1 ms=25543",
+    "[00:29:42] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2331 in=29787 read=0 out=5408 attempt=1 ms=41259",
+    "[00:30:28] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1116 in=13647 read=0 out=7050 attempt=1 ms=46393",
+    "[00:30:28] evidence pair \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": 0 proved error(s) live (v82), 0 with the kept lessons (v0); the private drafts are not published",
+    "[00:30:29] already published, for the desk notes to judge: \"السعودية وسوريا تبحثان 26 فرصة زراعية بـ4 مليارات ريال\" | \"«العقارية» و«الرياض للتعمير» السعوديتان تدرسان اندماجاً بأصول 14.7 مليار ريال\" | \"«نسما وشركاهم» تفوز بعقد يُقدّر بمليار ريال لتطوير طريق العروبة بالرياض\"",
+    "[00:30:48] desk notes: 4 of 25 facts dropped (not in their source or copied from it)",
+    "[00:30:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=360 in=12608 read=0 out=2710 attempt=1 ms=19323",
+    "[00:30:48] desk notes: 21 facts (? 3, news 4, driver 1, numbers 5, background 6, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[00:30:48] short story: \"«إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني\" has 1 facts explaining it (causes and reactions), fewer than 2 (1 of 7 short stories in 24 hours)",
+    "[00:31:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=860 in=7281 read=18248 out=2081 attempt=1 ms=15627",
+    "[00:31:28] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1621 in=18204 read=0 out=3153 attempt=1 ms=24277",
+    "[00:31:28] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,body] rejected=[]",
+    "[00:31:28] desk \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": rewrote title, subtitle, lede, body",
+    "[00:31:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1223 in=18309 read=0 out=2458 attempt=1 ms=19243",
+    "[00:31:48] critic \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": publish score=10 issues=2",
+    "[00:31:48]   · تحسين اختياري: يمكن أن تبدأ الفقرة الثالثة ببدء إنشاء 6 من المعالم الرئيسية قبل مواعيدها (المصادر 1 و2 و3)، مثل: «وبدأ إنشاء 6 من معالم المعرض الرئيسية قبل مواع",
+    "[00:31:48]   · تحسين اختياري: يمكن إيضاح عبارة «مستوحاة من معنى اسم الرياض» بالقول «مستوحاة من اسم الرياض الذي يعني الحدائق» (المصدر 3).",
+    "[00:31:50] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=7447 read=0 out=121 attempt=1 ms=1938",
+    "[00:31:50] size check: 4 sentence(s) with a large total, none shown impossible",
+    "[00:32:08] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=348 in=6903 read=0 out=3007 attempt=1 ms=20147",
+    "[00:32:08] precheck \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": clean",
+    "[00:32:26] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[00:33:51] commons \"tower cranes Riyadh\": 0 usable of 0",
+    "[00:33:52] commons \"cranes Riyadh\": 6 usable of 6",
+    "[00:33:52] image: dropped \"Defense.gov News Photo 960826-F-2829R-006.jpg\" — dated 1996, an archival picture",
+    "[00:33:52] image: dropped \"Vibrant city skyline captured at night, showcasing beautifully lit mod\" — names too little of tower, cranes",
+    "[00:33:55] commons \"building under construction Riyadh\": 5 usable of 8",
+    "[00:33:55] image: dropped \"Cityscape of Riyadh with busy streets and modern skyscrapers on a sunn\" — names too little of building, construction",
+    "[00:33:58] commons \"construction site Riyadh\": 5 usable of 10",
+    "[00:33:58] image: dropped \"601 Cameron relay site at Riyadh - USACE-p15141coll5-15748.jpeg\" — dated 1967, an archival picture",
+    "[00:33:58] image: dropped \"600 Cameron relay site at Jiddah - USACE-p15141coll5-15601.jpeg\" — dated 1967, an archival picture",
+    "[00:33:58] image: dropped \"602 Cameron relay site at Taif - USACE-p15141coll5-15749.jpeg\" — dated 1966, an archival picture",
+    "[00:33:58] image: dropped \"315 Cameron Corps personnel at air academy - USACE-p15141coll5-15613.j\" — dated 1961, an archival picture",
+    "[00:33:58] image: dropped \"Majdoul Tower spirals into a blue sky, showcasing modern architecture \" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Beautiful view of Riyadh Water Tower silhouetted against a stunning su\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Capture of a classic architectural building facade in Saudi Arabia wit\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Skyline view of Riyadh's modern architecture with distinctive skyscrap\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Dramatic aerial twilight view of Riyadh city skyline with lit streets.\" — names too little of construction, site",
+    "[00:34:06] commons \"construction cranes Saudi Arabia\": not answered (cirrussearch-too-busy-error)",
+    "[00:34:08] commons \"cranes Saudi Arabia\": 15 usable of 21",
+    "[00:34:08] image: dropped \"Abayudaya.JPG\" — a scan of a note's or a coin's face, not a photograph",
+    "[00:34:08] image: dropped \"Cement processing plant in the Saudi Arabian desert. Industrial archit\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"Aerial shot of Masjid al-Haram's minarets in Mecca, showcasing Islamic\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"A detailed aerial photograph of the Grand Mosque in Mecca, capturing i\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"Power transmission towers under a cloudy sky spanning across a desert \" — names too little of construction, cranes",
+    "[00:34:08] commons \"construction workers\": 22 usable of 24",
+    "[00:34:08] image: dropped \"Construction workers in Mexico.jpg\" — taken in Mexico, which the story does not name",
+    "[00:34:08] image: dropped \"Crowned crane, Ngorongoro Crater (28623914906).jpg\" — taken in Tanzania, which the story does not name",
+    "[00:34:08] image: dropped \"Crowned crane, Ruaha National Park (28644496701).jpg\" — taken in Tanzania, which the story does not name",
+    "[00:34:08] image: dropped \"Workers on suspended scaffold in Korolyov.jpg\" — taken in Russia, which the story does not name",
+    "[00:34:24] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=490 in=11296 read=0 out=775 attempt=1 ms=7290",
+    "[00:34:24] image: \"Building Under Construction 01.JPG\" names the story's topic without saying its point (Only candidate that clearly shows building work placed in Riyadh by its file: a large structure under scaffolding, in daylight, sharp and readable at a glance, ); checked now and kept in reserve while the desk looks further",
+    "[00:34:28] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=266 in=8117 read=0 out=372 attempt=1 ms=3674",
+    "[00:34:28] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Building Under Construction 01.JPG\": The frame is a tilted, texture-like view of scaffolding on a 2012 King Saud University building, another institution's s",
+    "[00:34:38] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=825 in=11228 read=0 out=1101 attempt=1 ms=9788",
+    "[00:34:38] image: \"Building Under Construction 02.JPG\" names the story's topic without saying its point (The only sharp, daylight construction scene its file places in Riyadh: scaffolding on a building going up, which suits a story about construction contracts. Wea); checked now and kept in reserve while the desk looks further",
+    "[00:34:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=175 in=8118 read=0 out=279 attempt=1 ms=3187",
+    "[00:34:41] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Building Under Construction 02.JPG\": The tilted frame is a wall-to-wall scaffolding texture with no readable building or site, and the file and caption place",
+    "[00:34:43] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=89 in=2095 read=0 out=130 attempt=1 ms=2040",
+    "[00:34:43] image: last resort: construction site tower cranes Saudi Arabia | construction site tower cranes | construction site tower cranes industrial",
+    "[00:34:46] commons \"construction site tower cranes Saudi Arabia\": 0 usable of 0",
+    "[00:34:46] commons \"cranes Saudi Arabia\": 15 usable of 21",
+    "[00:34:46] image: dropped \"Abayudaya.JPG\" — a scan of a note's or a coin's face, not a photograph",
+    "[00:34:47] commons \"construction site tower cranes\": 10 usable of 24",
+    "[00:34:51] commons \"construction site tower cranes industrial\": 16 usable of 24",
+    "[00:34:51] image: dropped \"Tower cranes at construction site of Gartneritaket in Vestby, Akershus\" — taken in Norway, which the story does not name",
+    "[00:34:51] image: dropped \"Tower cranes at construction site of Gartneritaket in Vestby, Akershus\" — taken in Norway, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Tour Silex 2 (construction site) and tower cranes from the train stati\" — taken in France, which the story does not name",
+    "[00:35:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=615 in=11190 read=0 out=932 attempt=1 ms=10284",
+    "[00:35:02] image: vision rejected all candidates (fallback pass) (No candidate shows building work that fits the story. 1 is placed in Nuremberg, Germany, so it is the wrong country, and an office block dominates the frame. 2 is a parked mobile crane beside a car park, with the Tadano brand as its most legible element and no construction in view. 3 is a dim, hazy sunset shot through a fence, with the crane tiny in the distance. 4 is the clearest Saudi frame, but it shows a truck crane driving on a public road in Jubail, not a site being built, and it is a dated 2012 phone-quality snapshot. 5 is a dim view of pipes, crates and a truck from an industrial project in Jubail, with a railing across the foreground. None says that Riyadh is moving to actual construction of the Expo 2030 landmarks. A daylight photograph of an active building site in Riyadh, with tower cranes or workers, is needed.)",
+    "[00:35:02] image: last pass, a neutral illustration: construction workers | tower cranes | building construction | construction site | construction cranes",
+    "[00:35:02] commons \"construction workers\": 22 usable of 24",
+    "[00:35:02] pexels \"construction workers\": 8 usable",
+    "[00:35:02] pexels \"construction site\": 8 usable",
+    "[00:35:02] pexels \"construction cranes\": 8 usable",
+    "[00:35:02] pexels \"tower cranes\": 8 usable",
+    "[00:35:02] pexels \"building construction\": 8 usable",
+    "[00:35:03] commons \"tower cranes\": 13 usable of 24",
+    "[00:35:03] image: dropped \"Columbia.sts-1.01.jpg\" — names too little of tower, cranes",
+    "[00:35:03] image: dropped \"Trier, 07-12-2023 (actm.) 01.jpg\" — names too little of tower, cranes",
+    "[00:35:11] commons \"building construction\": 10 usable of 24",
+    "[00:35:11] image: dropped \"Shasta dam under construction new edit.jpg\" — dated 1942, an archival picture",
+    "[00:35:11] image: dropped \"QV Building construction site, Melbourne - March 2002.jpg\" — dated 2002, an archival picture",
+    "[00:35:13] commons \"construction site\": 16 usable of 24",
+    "[00:35:13] image: set aside \"Caterpillar 328D LCR at construction site in Sunnyvale.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:35:14] commons \"construction cranes\": 9 usable of 24",
+    "[00:35:14] image: dropped \"Trier, 07-12-2023 (actm.) 01.jpg\" — names too little of construction, cranes",
+    "[00:35:14] image: dropped \"Columbia.sts-1.01.jpg\" — names too little of construction, cranes",
+    "[00:35:14] image: dropped \"Six workers on crane in Shibuya.jpg\" — dated 1970, an archival picture",
+    "[00:35:20] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=361 in=10643 read=0 out=616 attempt=1 ms=6102",
+    "[00:35:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=65 in=1222 read=0 out=89 attempt=1 ms=3175",
+    "[00:35:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=251 in=7700 read=0 out=328 attempt=1 ms=3563",
+    "[00:35:27] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Cluster of yellow tower cranes at a construction site with a\": The name «TREBBE», another construction company, is clearly readable on the right-hand crane, under a story about contra",
+    "[00:35:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=393 in=10649 read=0 out=604 attempt=1 ms=8321",
+    "[00:35:35] image: vision rejected all candidates (fallback pass) (No candidate is safe under this headline. 1 has real tower cranes, but a dark, old European-style masonry block fills the foreground, with no new structure rising, so it points away from Riyadh and from a new landmark. 2 shows old harbour cranes, which read as a port, not a building site. 3 is black and white, with a wet street in front. 4 is rock drilling in a green northern forest, which contradicts Riyadh's desert setting. 5 is a European street junction with road signs and an old office block. 6 has prominent Japanese lettering and a cluttered frame.)",
+    "[00:35:41] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=190 in=10564 read=0 out=443 attempt=1 ms=6039",
+    "[00:35:41] image: vision rejected all candidates (fallback pass) (No candidate passes. 1 and 5 are black-and-white, and 5 is a high-contrast silhouette. 2 is a cramped indoor renovation with strangers' faces and a legible 'INFINITY' company name on the vests. 3 is the nearest in subject (steel reinforcement on an open site), but a worker's clearly visible face is the frame's main subject, which is barred in a stand-in with no known location. 4 is a cluttered snapshot with a worker facing the camera, a crane with company lettering and local-language signs. 6 shows a crane over recognisably European apartment buildings and ornate street lamps, with a company's branding on it, which contradicts a Riyadh setting.)",
+    "[00:35:41] image: dropped \"Caterpillar 328D LCR at construction site in Sunnyvale.jpg\" — taken in United States, which the story does not name",
+    "[00:35:41] published \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\" -> expo-2030-riyadh-saudi-pavilion-icon-contracts-385ede"
+  ]
+}

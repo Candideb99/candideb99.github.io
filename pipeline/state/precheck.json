@@ -1,85 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "iraq-stock-exchange-joins-adx-tabadul-7fd321": {
-      "at": "2026-09-29T22:43:30.503Z",
-      "title": "العراق يبدأ التداول عبر منصة «تبادُل» ثامنَ سوق مشارك",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v25",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 19,
-            "checked": 19,
-            "supported": 16,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 9,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "قيمة التداول عبر «تبادُل» في النصف الأول: 13.5 مليار درهم",
-              "quote": "ويأتي توسع \"تبادُل\" في وقت تسجل فيه مستويات قياسية من نشاط التداول، إذ بلغت قيمة التداول عبرها 13.5 مليار درهم ً حتى الآن خلال عام 2026، متجاوزة إجمالي القيمة المسجلة خلال عام 2025 بأكمله.",
-              "source": "Sky News Arabia",
-              "sourceN": 2,
-              "correction": ""
-            },
-            {
-              "id": 18,
-              "field": "body",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "وقال سوق أبوظبي إن قيمة التداول عبر «تبادُل» بلغت 13.5 مليار درهم بنهاية النصف الأول من العام، لتتجاوز القيمة التي سجلتها المنصة طوال 2025.",
-              "quote": "ويأتي توسع \"تبادُل\" في وقت تسجل فيه مستويات قياسية من نشاط التداول، إذ بلغت قيمة التداول عبرها 13.5 مليار درهم ً حتى الآن خلال عام 2026، متجاوزة إجمالي القيمة المسجلة خلال عام 2025 بأكمله.",
-              "source": "Sky News Arabia",
-              "sourceN": 2,
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "uae-egypt-renew-dirham-pound-currency-swap-77af8a": {
-      "at": "2026-09-30T05:53:48.235Z",
-      "title": "الإمارات ومصر تجددان مقايضة عملات بـ5 مليارات درهم لخمس سنوات",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "oil-rises-trump-denies-iran-sanctions-relief-60403e": {
       "at": "2026-09-30T06:00:50.984Z",
       "title": "برنت يرتفع إلى 103.3 دولار بعد نفي ترامب تخفيف العقوبات على إيران",
@@ -22660,6 +22581,70 @@
           "noted": [],
           "totals": {
             "read": 5,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "sharjah-approves-record-2027-budget-infrastructure-bb15f3": {
+      "at": "2026-12-29T00:27:52.804Z",
+      "title": "الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 29,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "expo-2030-riyadh-saudi-pavilion-icon-contracts-385ede": {
+      "at": "2026-12-29T00:35:41.991Z",
+      "title": "«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 12,
+            "checked": 12,
+            "supported": 12,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 4,
             "impossible": 0
           }
         }

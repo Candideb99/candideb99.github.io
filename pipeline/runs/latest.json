@@ -1,21 +1,131 @@
 {
   "mode": "news",
-  "run": 52345676951,
-  "startedAt": "2026-12-28T17:17:30.031Z",
-  "durationSec": 941,
+  "run": 52415812236,
+  "startedAt": "2026-12-29T00:19:35.854Z",
+  "durationSec": 966,
   "published": 2,
   "refreshed": 0,
   "report": [
     {
-      "headline": "المركزي الإماراتي يخفض توقعات نمو 2027 إلى 9.4% ويرفع تقديرات القطاع غير النفطي",
+      "headline": "الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027",
       "section": "economy",
-      "importance": 8,
+      "importance": 7,
       "sources": [
-        "https://asharqbusiness.com/economics/162041/%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%8A%D8%AF%D9%81%D8%B9-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA%D9%8A-%D9%84%D8%AE%D9%81%D8%B6-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D9%85%D9%88-%D9%81%D9%8A-2027/",
-        "https://www.thenationalnews.com/business/economy/2026/12/28/uae-central-bank-cuts-2027-growth-forecast-to-94-but-lifts-non-oil-outlook/",
-        "https://www.snabusiness.com/article/1914244-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D9%86%D9%85%D9%88-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF-%D8%A7%D9%84%D8%A5%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-9-4-2027",
-        "https://economymiddleeast.com/news/uae-central-bank-forecasts-9-4-percent-gdp-growth-in-2027-as-hydrocarbon-economy-set-to-expand-19-percent-non-oil-gdp-6-2-percent/"
+        "https://www.albayan.ae/economy/1574806",
+        "https://economymiddleeast.com/news/sharjah-ruler-approves-14-65-billion-budget-for-2027-up-16-percent/",
+        "https://www.thenationalnews.com/business/economy/2026/12/28/sharjah-2027-budget-infrastructure/",
+        "https://gulfnews.com/business/economy/sharjah-ruler-approves-dh538-billion-budget-for-2027-up-16-1.500798315"
       ],
+      "editorialReviews": [
+        {
+          "pass": 1,
+          "verdict": "revise",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "العنوان والعنوان الفرعي يحددان الجهة (الشارقة) والحدث (اعتماد موازنة 2027) والحجم والزيادة 16%، ووصف «أكبر موازنة في تاريخها» مدعوم في SOURCE 1 وSOURCE 3. ونمو الإيرادات موصوف بأنه «متوقع».",
+              "repair": "يُستحسن ذكر الدولة مرة في المقدمة: «حاكم إمارة الشارقة في الإمارات»."
+            },
+            "context": {
+              "status": "revise",
+              "evidence": "تورد المصادر سبب الزيادة (تمويل الجهات الحكومية وسياسة الإنفاق الموجّه) وموقف المسؤولين، وكلاهما حاضر في المسودة، ولا تورد توقعاً سابقاً لحجم الموازنة. أما مقارنة نمو النفقات 16% بنمو الإيرادات 10% فلا ترد في المتن، مع أن «لماذا يهمّ» يستند إليها في قوله «فمصروفاتها تنمو أسرع من دخلها المتوقع». واستنتاج الصندوق بشأن الرسوم والاقتراض مشروط ومتناسب مع مقدماته.",
+              "repair": "إدراج نمو الإيرادات العامة 10% في أول قسم الإيرادات مقروناً بزيادة النفقات 16% (SOURCE 2 وSOURCE 3)."
+            },
+            "flow": {
+              "status": "revise",
+              "evidence": "يتناول المتن بعد المقدمة مباشرة الرقم القياسي بمقارنته بموازنة 2025، وهذا سليم. لكن مبرر التوسع موزع بين تصريح الصايغ الأول والفقرة الختامية «ويرى الصايغ أن المشاريع الحكومية تفيد قطاعات كثيرة…»، وجملة «لكن التوسع لا يشمل كل البنود بالقدر نفسه» تصل بين فكرتين بلا سند.",
+              "repair": "نقل الفقرة الختامية إلى جوار تصريح الصايغ الأول، وحذف جملة «لكن التوسع…» والاكتفاء بمضمون الخطة المالية، ثم ختم التقرير بتصريح رئيس الدائرة عن الخصومات ومراجعة الرسوم."
+            },
+            "precision": {
+              "status": "revise",
+              "evidence": "حصص القطاعات والرسم البياني ونسب الإيرادات مطابقة للمصادر، لكن «تليها الرواتب والأجور بنسبة 29%، ثم الدعم والمساعدات بنحو 16%» يتخطى المصروفات التشغيلية البالغة 24%، فيعطي ترتيباً غير صحيح.",
+              "repair": "إضافة المصروفات التشغيلية بنسبة 24% بعد الرواتب وقبل الدعم والمساعدات."
+            }
+          }
+        },
+        {
+          "pass": 2,
+          "verdict": "publish",
+          "readerCheck": {
+            "scope": {
+              "status": "clear",
+              "evidence": "يوضح العنوان والعنوان الفرعي أن الشارقة اعتمدت أكبر موازنة في تاريخها بنفقات 53.8 مليار درهم، بزيادة 16% مقابل نمو متوقع في الإيرادات نسبته 10%. وتحدد المقدمة الدولة وصاحب القرار ويوم صدور القانون، ويبقى نمو الإيرادات موصوفاً بأنه متوقع.",
+              "repair": ""
+            },
+            "context": {
+              "status": "clear",
+              "evidence": "تورد المصادر مبرر الزيادة وموقف المسؤولين، وكلاهما حاضر: قول الصايغ إن الحكومة اختارت زيادة مدروسة، وتمويل الجهات الحكومية، والخطة المالية 2023-2030، ومراجعة الرسوم. ولا تورد المصادر توقعاً سابقاً لحجم الموازنة. والمقارنة بموازنة 2025 تضع الرقم القياسي في سياقه. ويستند «لماذا يهمّ» إلى فارق النمو بين النفقات والإيرادات وإلى رهان الصايغ على عائد المشاريع، واستنتاجه بشأن الرسوم والاقتراض مشروط ومتناسب مع مقدماته.",
+              "repair": "تحسين اختياري: إيرادات النفط والغاز محسوبة أصلاً ضمن نمو الإيرادات البالغ 10%، فالأدق في الصندوق: «فنفقاتها تنمو أسرع من إيراداتها المتوقعة، حتى مع قفزة إيرادات النفط والغاز» بدلاً من «وقفزة إيرادات النفط والغاز أصغر من أن تسد الفارق»."
+            },
+            "flow": {
+              "status": "clear",
+              "evidence": "يتناول المتن الرقم القياسي بعد المقدمة مباشرة بمقارنته بموازنة 2025، ثم يجمع قرار زيادة الإنفاق ومبرره في فقرة الصايغ، وبعدها أهداف الحكومة وتصريح رئيس الدائرة، فالقطاعات وأوجه الصرف والإيرادات. وقد حُذف الرابط السببي غير المسند «لكن التوسع لا يشمل كل البنود». ويغطي كل عنوان داخلي فقرتين أو أكثر.",
+              "repair": "تحسين اختياري: يرد نمو الإيرادات 10% في العنوان الفرعي وصندوق الأرقام، ويشير إليه المتن بلا رقم في «أبطأ قليلاً من نمو الإيرادات في مجملها». ويمكن أن تصبح العبارة: «أي بوتيرة أبطأ قليلاً من نمو الإيرادات في مجملها البالغ 10%»."
+            },
+            "precision": {
+              "status": "clear",
+              "evidence": "حصص القطاعات الأربعة ونسب زيادتها والرسم البياني ونسب الإيرادات مطابقة للمصدرين 2 و3. وصُحح ترتيب أوجه الصرف بإضافة المصروفات التشغيلية بنسبة 24%. وعبارة «بنصف وتيرة نمو الإنفاق الإجمالي» حساب صحيح (8% مقابل 16%). وصندوق الأرقام يقتصر على موازنة 2027.",
+              "repair": "تحسين اختياري: نسب أوجه الصرف الواردة في المتن (35 و29 و24 و16 و13) مجموعها 117%، وهو خلل في الأرقام كما نشرتها المصادر لا في نقلها. ولتجنب ظهورها كتقسيم كامل، يمكن الاكتفاء بأكبر بندين ثم خدمة الدين: «وبحسب أوجه الصرف، تبلغ حصة المشاريع الرأسمالية 35%، تليها الرواتب والأجور بنسبة 29%. أما خدمة الدين…»."
+            }
+          }
+        }
+      ],
+      "precheck": {
+        "ok": true,
+        "repairs": 0,
+        "rounds": 1,
+        "found": 0
+      },
+      "photoSearch": {
+        "end": "text",
+        "s": 180,
+        "calls": 15,
+        "tiers": [
+          "handout got 11 0s: rights 9",
+          "plan 8s 1c",
+          "sources nothing 8s 1c",
+          "writer got 27 new 7 fit 3 saw 3 40s 1c: unread 3 file 15 front 2 judge 1",
+          "subject got 174 new 77 fit 11 saw 11 53s 2c: file 65 subject 39 used 3 rights 2 front 10 quality 2 abroad 1 judge 2",
+          "last got 74 new 21 fit 11 saw 11 25s 3c: file 37 subject 2 front 1 abroad 1 judge 2",
+          "rested fit 2 saw 2 19s 4c: quality 1 judge 1",
+          "neutral got 171 new 39 fit 18 saw 18 27s 3c: file 78 subject 13 used 3 quality 3 unread 1 front 5 judge 3"
+        ]
+      },
+      "outcome": "published",
+      "whyBasis": [
+        {
+          "fact": "نفقات موازنة 2027 تزيد 16% على موازنة 2026",
+          "source": 1
+        },
+        {
+          "fact": "الإيرادات العامة المتوقعة ترتفع 10%، وإيرادات النفط والغاز تمثل نحو 3% منها رغم زيادتها 106%",
+          "source": 2
+        },
+        {
+          "fact": "أقساط القروض وفوائدها تمثل 13% من موازنة 2027",
+          "source": 2
+        },
+        {
+          "fact": "يرى الصايغ أن المشاريع الحكومية تسهم في زيادة الإيرادات مستقبلاً، وتتضمن الموازنة خصومات ومراجعة لرسوم الخدمات",
+          "source": 1
+        }
+      ],
+      "slug": "sharjah-approves-record-2027-budget-infrastructure-bb15f3",
+      "title": "الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027",
+      "score": 9,
+      "image": "cover-art"
+    },
+    {
+      "headline": "«إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني",
+      "section": "economy",
+      "importance": 7,
+      "sources": [
+        "https://aawsat.com/node/5357869",
+        "https://asharqbusiness.com/economics/162064/%D8%A5%D9%83%D8%B3%D8%A8%D9%88-2030-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%8A%D8%B1%D8%B3%D9%8A-%D8%B9%D9%82%D9%88%D8%AF%D8%A7-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A/",
+        "https://www.arabnews.com/saudi-arabia/expo-2030-riyadh-awards-sr24bn-construction-contracts-for-two-landmark-projects-3018085",
+        "https://www.aleqt.com/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A5%D9%83%D8%B3%D8%A8%D9%88-2030-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D9%8A%D8%B1%D8%B3%D9%8A-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9-%D9%84%D8%A8%D9%86%D8%A7%D8%A1-%D8%AC%D9%86%D8%A7%D8%AD-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D9%88%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%85-%D8%A7%D9%84%D8%A3%D9%8A%D9%82%D9%88%D9%86%D9%8A-%D8%A8%D9%8024-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%B1%D9%8A%D8%A7%D9%84-3000208"
+      ],
+      "format": "short",
       "editorialReviews": [
         {
           "pass": 1,
@@ -23,23 +133,23 @@
           "readerCheck": {
             "scope": {
               "status": "clear",
-              "evidence": "يحدد العنوان البلد والجهة والرقم الجديد وسبب الخفض، ويبيّن العنوان الفرعي أن تقدير نمو الناتج غير النفطي رُفع إلى 6.2%. وتوضح المقدمة أن 9.4% تعني تسارعاً من 1.3% في 2026، فلا يلتبس خفض التوقع بانكماش الاقتصاد.",
-              "repair": "تحسين اختياري: «بعد تقليص تقديرات النفط» عبارة مضغوطة، والأوضح «المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات نمو القطاع النفطي»."
+              "evidence": "يوضح العنوان والعنوان الفرعي ما استجد، وهو ترسية عقود بناء جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال. ويعرف منهما القارئ البلد وجنسية «البواني» ومقر «سيكس كونستركت» في بلجيكا وأن التحالف هو المنفذ. ولا يوحي النص بأن البناء اكتمل.",
+              "repair": ""
             },
             "context": {
               "status": "clear",
-              "evidence": "تورد المصادر سبب الخفض، وهو مراجعة نمو القطاع النفطي من 26.8% إلى 19%، والمقارنة بتوقعات صندوق النقد (7.3% في 2027 و0.2% في 2026)، والمسودة تحمل الاثنين. ولا تورد المصادر رد فعل من الأسواق أو من جهة مسماة. ويستند صندوق «لماذا يهمّ» إلى مقدمات مثبتة: خفض النمو الكلي رغم تحسن غير النفطي، وخط الأنابيب الجديد، وتحول الميزانية إلى عجز. ويستنتج منها عبئاً محتملاً على الإنفاق العام، مشروطاً بتأخر توسيع منافذ التصدير، وهو استنتاج متناسب ومقيّد.",
-              "repair": "إضافة اختيارية بعد فقرة التضخم: يواصل المصرف تشديد سياسته النقدية تماشياً مع الاحتياطي الفيدرالي في ظل ارتباط الدرهم بالدولار (المصدر 1). ويمكن أيضاً ذكر نمو الناتج الهيدروكربوني المتوقع في 2026 البالغ 2.6% بجانب نسبة 19% (المصدران 2 و3)."
+              "evidence": "لا تقدم المصادر سبباً محدداً للترسية ولا توقعاً سابقاً لقيمتها ولا رد فعل من طرف مسمى. ويحمل النص السياق المفيد المتاح: سبق الموعد المقرر، وبقاء الجناح بعد المعرض، وملكية الشركة لصندوق الاستثمارات العامة، ووظيفة «قرية إكسبو»، والأثر الاقتصادي المتوقع. ولا ينطبق فحص «لماذا يهمّ» على هذا الشكل.",
+              "repair": "تحسين اختياري: يمكن أن تبدأ الفقرة الثالثة ببدء إنشاء 6 من المعالم الرئيسية قبل مواعيدها (المصادر 1 و2 و3)، مثل: «وبدأ إنشاء 6 من معالم المعرض الرئيسية قبل مواعيدها، بالتوازي مع أعمال البنية التحتية وإمدادات الكهرباء الدائمة»."
             },
             "flow": {
               "status": "clear",
-              "evidence": "جديد العنوان هو خفض التوقعات بسبب النفط، ويتناوله المتن بعد المقدمة مباشرة في فقرتي الناتج الهيدروكربوني وإنتاج الخام، ثم ينتقل إلى غير النفطي فصندوق النقد فأثر الحرب فالإنفاق. وتُختتم القصة بخط الأنابيب المرتقب مطلع 2027، وهو خطوة مقبلة تتصل بتعافي النفط. ويضيف صندوق «لماذا يهمّ» صلة بين منافذ التصدير والمالية العامة لا يكررها المتن.",
-              "repair": "تحسين اختياري: «ويقارن المصرف تعافي 2027 بعام تأثر بتداعيات الحرب» صياغة غير دقيقة تماماً، والأقرب إلى المصدر 1 «ويأتي التعافي الذي يترقبه المصرف في 2027 بعد عام تأثر بتداعيات الحرب مع إيران واضطراب الملاحة في مضيق هرمز»."
+              "evidence": "يتطور خبر العنوان مباشرة بعد المقدمة: توقيت الترسية وحدود المعلن عنها، ثم وصف الجناح والمعلم في فقرة واحدة، ثم أعمال الموقع، فالأثر المتوقع، فموعد المعرض ومصير موقعه. ولكل فقرة وظيفة واضحة، والطول ضمن حدود الخبر القصير.",
+              "repair": "تحسين اختياري: يمكن إيضاح عبارة «مستوحاة من معنى اسم الرياض» بالقول «مستوحاة من اسم الرياض الذي يعني الحدائق» (المصدر 3)."
             },
             "precision": {
               "status": "clear",
-              "evidence": "الأرقام مطابقة للمصادر في فتراتها ووحداتها: 3.8 مليون برميل يومياً متوسط الربع الثالث بارتفاع فصلي 44%، وأربعة ملايين في أكتوبر بزيادة سنوية 19.3%، ونمو فعلي 0.4% في النصف الأول. والتوقعات مصوغة بوصفها توقعات منسوبة إلى المصرف أو الصندوق. وتجنبت المسودة اختلاف المصدرين 1 و2 في شهر التوقع السابق (سبتمبر أو أكتوبر) بعبارة «تقريره السابق»، واعتمدت أحدث تقديرات الصندوق. وقيم الرسم البياني الأربع صحيحة في قطاعاتها وتقاريرها.",
-              "repair": "تحسين اختياري: حذف «نحو» من «نحو 1.3%» في المقدمة وصندوق الأرقام، لأن المصادر تورد النسبة 1.3% من دون تقريب."
+              "evidence": "تطابق المصادر قيمة 2.4 مليار ريال (640 مليون دولار)، ومساحة 6 ملايين متر مربع، وشراكة 3.2 مليار ريال، ونحو 2300 وحدة، وأكثر من 262 مليار ريال، و171 ألف وظيفة مباشرة وغير مباشرة، ونحو 42 مليون زيارة، وموعد المعرض من 1 أكتوبر 2030 إلى 31 مارس 2031. وبقيت التوقعات والمستهدفات بصيغتها («يتوقع»، «تستهدف»، «تخطط»)، وعدم إعلان توزيع القيمة والمدة مدعوم بالمصدر 2.",
+              "repair": ""
             }
           }
         }
@@ -51,369 +161,234 @@
         "found": 0
       },
       "photoSearch": {
-        "end": "writer",
-        "s": 188,
-        "calls": 14,
+        "end": "text",
+        "s": 214,
+        "calls": 16,
         "tiers": [
-          "handout got 16 0s: rights 16",
-          "plan 16s 1c",
-          "place got 54 new 42 fit 7 saw 7 43s 7c: unread 1 used 5 subject 7 file 6 front 1 abroad 4 quality 2",
-          "sources nothing 12s 1c",
-          "writer got 9 new 5 fit 3 saw 3 49s 2c: file 3 unread 3 used 1 subject 1",
-          "subject got 143 new 74 fit 10 saw 10 37s 2c: unread 4 file 20 subject 24 used 20 rights 5 front 1 quality 2 abroad 6",
-          "people nothing 27s: unread 2",
-          "compare nothing 4s 1c"
+          "handout got 19 0s: rights 19",
+          "plan 18s 1c",
+          "place got 28 new 17 fit 2 saw 2 14s 1c: unread 3 subject 8 file 4 quality 1 abroad 4 judge 1",
+          "sources nothing 4s 1c",
+          "writer got 22 new 9 fit 2 saw 2 52s 2c: rights 2 file 11 quality 4 unread 3 subject 4",
+          "subject got 141 new 67 fit 15 saw 7 65s 4c: unread 8 file 16 used 2 quality 6 subject 13 rights 2 abroad 4",
+          "last got 69 new 22 fit 5 saw 5 21s 2c: file 23 quality 1 rights 5 abroad 7 judge 1",
+          "neutral got 160 new 57 fit 30 saw 13 40s 5c: unread 5 file 47 rights 3 subject 3 quality 3 used 2 judge 2 abroad 1"
         ]
       },
       "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "خفض توقعات نمو 2027 إلى 9.4% من 10.4% رغم رفع تقدير نمو الناتج غير النفطي إلى 6.2% من 4.9%",
-          "source": 2
-        },
-        {
-          "fact": "خفض تقديرات النمو جاء مدفوعاً بمراجعة توقعات القطاع النفطي",
-          "source": 1
-        },
-        {
-          "fact": "تستعد «أدنوك» لتشغيل خط أنابيب جديد مطلع 2027 لتعزيز التصدير بعيداً عن مضيق هرمز",
-          "source": 1
-        },
-        {
-          "fact": "تحولت الميزانية الحكومية المجمعة من فائض إلى عجز في النصف الأول من 2026 مع زيادة الإنفاق وانخفاض الإيرادات",
-          "source": 1
-        }
-      ],
-      "slug": "uae-central-bank-cuts-2027-growth-forecast-95031e",
-      "title": "المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط",
+      "whyBasis": [],
+      "slug": "expo-2030-riyadh-saudi-pavilion-icon-contracts-385ede",
+      "title": "«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال",
       "score": 10,
-      "image": "photo"
-    },
-    {
-      "headline": "إسرائيل تراجع سياسة تصدير الغاز والأنظار على صفقتها مع مصر",
-      "section": "energy",
-      "importance": 8,
-      "sources": [
-        "https://aawsat.com/node/5357769",
-        "https://asharqbusiness.com/power/162016/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%AC%D8%A7%D8%AA%D9%87%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D9%88%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D8%A7%D8%B1-%D8%AA%D8%AA%D8%AC%D9%87-%D9%84%D8%B5%D9%81%D9%82%D8%A9-%D9%85%D8%B5%D8%B1/",
-        "https://www.independentarabia.com/node/666203/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%A7%D9%84%D8%A8%D8%AA%D8%B1%D9%88%D9%84-%D9%88%D8%A7%D9%84%D8%BA%D8%A7%D8%B2/%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D8%BA%D8%A7%D8%B2-%D9%87%D9%84-%D8%B5%D9%81%D9%82%D8%A9-%D9%85%D8%B5%D8%B1-%D9%81%D9%8A-%D9%82%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%D8%9F"
-      ],
-      "editorialReviews": [
-        {
-          "pass": 1,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "العنوان والعنوان الفرعي والمقدمة تحدد البلد والجهة: سياسة التصدير قيد المراجعة خلال 45 يوماً، بينما صفقة مصر ليست في خطر بحسب الوزارة، ولم تُشر الوزيرة إلى نيتها إعادة النظر في التصاريح الممنوحة. لا يُقدَّم احتمال التقييد على أنه قرار.",
-              "repair": ""
-            },
-            "context": {
-              "status": "revise",
-              "evidence": "السبب حاضر (طلب مراكز البيانات وتقرير بنك إسرائيل)، وموقف الوزارة من صفقة مصر حاضر في العنوان الفرعي. لكن النص يغفل توصية اللجنة بإبقاء 440 مليار متر مكعب للسوق المحلية وتفضيلها التنقيب، ويذكر «الكمية المتفق عليها» من دون رقم. أما «لماذا يهمّ» فاستنتاجه متناسب ومشروط بارتفاع تقديرات الطلب المحلي وباستمرار تراجع إنتاج مصر.",
-              "repair": "إضافة توصية سبتمبر وبديلها من SOURCE 1 وSOURCE 2، وكمية الصفقة (131 مليار متر مكعب) وقيمتها. ويمكن أيضاً دعم فقرة مراكز البيانات بإعلان «إنفيديا» الشهر الماضي عن توسع ضخم في البنية التحتية للذكاء الاصطناعي في إسرائيل (SOURCE 1)."
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة في الفقرتين الأولى والثانية. لكن وقائع اللجنة موزعة بين الفقرة الثالثة والفقرتين الأخيرتين، ويختم النص بجملة «وكانت التوصيات الحكومية قد دعت إلى مواصلة البحث عن أسواق تصدير إضافية» منفصلة عن بقية التوصيات.",
-              "repair": "نقل رفض اللجنة مقترح وزارة المالية إلى قسم «توصيات تنتظر الحكومة»، وجمعه مع توصية 440 مليار متر مكعب والسعي إلى أسواق إضافية، ثم الختام بأن التوصيات لم تُرفع بعد إلى الحكومة وأن إعادة التقييم تسبق اعتمادها."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "أرقام 45 يوماً و70% و515 و440 مليار متر مكعب مطابقة للمصادر، وصيغ الاحتمال محفوظة. لكن «أعلن في نهاية 2025 إبرام الصفقة» يخلط الموافقة بالتوقيع الذي جرى في أغسطس 2025، و«التوصيات الحكومية» توحي بأن الحكومة تبنّت ما لم تقرّه بعد.",
-              "repair": "كتابة «أعلن موافقة إسرائيل على الصفقة» مع ذكر توقيعها في أغسطس 2025 (SOURCE 3)، واستبدال «توصيات اللجنة» بعبارة «التوصيات الحكومية»."
-            }
-          }
-        },
-        {
-          "pass": 2,
-          "verdict": "revise",
-          "readerCheck": {
-            "scope": {
-              "status": "clear",
-              "evidence": "يوضح العنوان والعنوان الفرعي أن إسرائيل تراجع سياسة تصدير الغاز، وأن صفقة مصر ليست في خطر والمراجعة تقتصر على الاتفاقيات المستقبلية. وتضيف المقدمة أن الوزيرة لم تشر إلى إعادة النظر في التصاريح الممنوحة، فلا يفهم القارئ أن الصادرات قُيّدت فعلاً.",
-              "repair": ""
-            },
-            "context": {
-              "status": "clear",
-              "evidence": "السبب حاضر في طلب مراكز البيانات وتقرير بنك إسرائيل، وموقف الوزارة حاضر في العنوان الفرعي، وخلفية اللجنة وتوصية 440 مليار متر مكعب وصفقة مصر بكميتها وقيمتها مذكورة. ولا تورد المصادر توقعاً سابقاً للقرار يقاس عليه. ويستنتج «لماذا يهمّ» أن التصاريح الجديدة قد تكون أول ما يُقيَّد، بشرط ارتفاع تقديرات الطلب المحلي، ويربط أثر ذلك على مصر باستمرار تراجع إنتاجها، وهو استنتاج متناسب مع مقدماته.",
-              "repair": ""
-            },
-            "flow": {
-              "status": "revise",
-              "evidence": "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة، وجُمعت وقائع اللجنة في قسم واحد ينتهي بمصير التوصيات. لكن جملة «فهي ما ربطت به الحاجة إلى تقييم محدّث» ملتوية وتعطل القراءة في قسم التصاريح.",
-              "repair": "«وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً»."
-            },
-            "precision": {
-              "status": "revise",
-              "evidence": "الأرقام والتواريخ مطابقة للمصادر، وصُحح التمييز بين توقيع الاتفاق في أغسطس 2025 والموافقة عليه في نهاية العام، وصيغ الاحتمال محفوظة. لكن «تقديرات حكومية تفيد» تنسب إلى الحكومة ما ينسبه SOURCE 3 إلى لجنة حكومية، ويضم صندوق الأرقام رقمين من الخلفية والتوقعات.",
-              "repair": "كتابة «وبحسب تقديرات لجنة حكومية» بدلاً من «لكن تقديرات حكومية تفيد»، وحذف رقمي 70% و515 مليار متر مكعب من صندوق الأرقام مع إبقائهما في المتن."
-            }
-          }
-        }
-      ],
-      "mendedAfterReview": 5,
-      "mendIssues": [
-        "«لكن تقديرات حكومية تفيد بأن الاقتصاد سيحتاج إلى 515 مليار متر مكعب إضافية»: نسبة موسّعة. SOURCE 3 ينسب الرقم إلى «تقديرات لجنة حكومية إسرائيلية»، لا إلى الحكومة، وهي لم تقرّ بعد أي توصيات (SOURCE 2). كما أن «لكن» بعد توصيات اللجنة توحي بأن الحكومة تعارضها، ولا يقول ذلك أي مصدر. الإصلاح: «وبحسب تقديرات لجنة حكومية، سيحتاج الاقتصاد الإسرائيلي إلى 515 مليار متر مكعب إضافية بحلول 2048، مقابل إمدادات متوقعة قدرها 440 ملياراً».",
-        "«أما الطلبات الجديدة لتصاريح التصدير، المعروضة على الوزيرة حالياً أو المتوقعة لاحقاً، فهي ما ربطت به الحاجة إلى تقييم محدّث»: تركيب ملتوٍ يؤخر الفاعل والفعل. الإصلاح: «وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً» (SOURCE 1).",
-        "صندوق «الأرقام» يضم ما ليس من أرقام الحدث نفسه: «حصة الغاز في توليد كهرباء إسرائيل حالياً: 70%» خلفية، و«تقديرات الاحتياجات الإضافية من الغاز بحلول 2048: 515 مليار متر مكعب» توقع سابق للمراجعة (SOURCE 3). يُحذفان من الصندوق ويبقيان في المتن.",
-        "يتطور عنصر العنوان، أي طلب مراكز البيانات، بعد المقدمة مباشرة، وجُمعت وقائع اللجنة في قسم واحد ينتهي بمصير التوصيات. لكن جملة «فهي ما ربطت به الحاجة إلى تقييم محدّث» ملتوية وتعطل القراءة في قسم التصاريح. — «وربطت الوزيرة الحاجة إلى تقييم محدّث بطلبات تصاريح التصدير الجديدة، المعروضة عليها حالياً والمتوقعة لاحقاً».",
-        "الأرقام والتواريخ مطابقة للمصادر، وصُحح التمييز بين توقيع الاتفاق في أغسطس 2025 والموافقة عليه في نهاية العام، وصيغ الاحتمال محفوظة. لكن «تقديرات حكومية تفيد» تنسب إلى الحكومة ما ينسبه SOURCE 3 إلى لجنة حكومية، ويضم صندوق الأرقام رقمين من الخلفية والتوقعات. — كتابة «وبحسب تقديرات لجنة حكومية» بدلاً من «لكن تقديرات حكومية تفيد»، وحذف رقمي 70% و515 مليار متر مكعب من صندوق الأرقام مع إبقائهما في المتن."
-      ],
-      "precheck": {
-        "ok": true,
-        "repairs": 0,
-        "rounds": 1,
-        "found": 0
-      },
-      "photoSearch": {
-        "end": "subject",
-        "s": 164,
-        "calls": 13,
-        "tiers": [
-          "handout got 14 0s: rights 14",
-          "plan 10s 1c",
-          "place got 99 new 33 fit 8 saw 7 28s 5c: unread 3 file 13 subject 11 used 2 quality 7 abroad 6",
-          "sources got 69 new 17 27s 1c: unread 6 subject 9 used 3 file 10 quality 1 abroad 14",
-          "writer got 60 new 23 fit 3 saw 3 34s 2c: unread 1 file 32 subject 7 used 4 abroad 5",
-          "subject got 179 new 63 fit 15 saw 12 58s 3c: unread 6 file 65 subject 20 quality 2 used 7 rights 1 abroad 4",
-          "compare nothing 7s 1c"
-        ]
-      },
-      "outcome": "published",
-      "whyBasis": [
-        {
-          "fact": "يولّد الغاز الطبيعي 70% من كهرباء إسرائيل حالياً، مع ترجيحات بارتفاع الكمية نتيجة التوقف عن استخدام الفحم.",
-          "source": 3
-        },
-        {
-          "fact": "قالت وزارة الطاقة الإسرائيلية إن صفقة مصر ليست في خطر وإن المسألة تقتصر على اتفاقيات التصدير المستقبلية.",
-          "source": 1
-        },
-        {
-          "fact": "قد تفضي المراجعة إلى قيود أشد على الصادرات مستقبلاً، من دون إشارة من الوزيرة إلى نيتها إعادة النظر في التصاريح الممنوحة.",
-          "source": 2
-        },
-        {
-          "fact": "بدأ إنتاج مصر من الغاز بالتراجع في 2022 وزاد اعتمادها على إسرائيل لسد النقص.",
-          "source": 3
-        }
-      ],
-      "slug": "israel-reviews-gas-export-policy-data-centres-59819c",
-      "title": "إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء",
-      "score": 8,
-      "image": "photo"
+      "image": "cover-art"
     }
   ],
   "llm": {
-    "calls": 46,
+    "calls": 51,
     "failures": 0,
     "refused": 0,
-    "promptTokens": 819715,
-    "completionTokens": 90036,
-    "cacheReadTokens": 109015,
-    "costUsd": 4.8703,
+    "promptTokens": 817470,
+    "completionTokens": 92083,
+    "cacheReadTokens": 50163,
+    "costUsd": 5.0503,
     "byModel": {
-      "claude-cli/claude-opus-5-6": 46
+      "claude-cli/claude-opus-5-6": 51
     },
     "byRole": {
       "editor": {
         "calls": 1,
-        "in": 163627,
+        "in": 161700,
         "read": 0,
-        "out": 2061,
-        "usd": 0.6957
+        "out": 2231,
+        "usd": 0.6914
       },
       "desk": {
-        "calls": 7,
-        "in": 84129,
-        "read": 72519,
-        "out": 27982,
-        "usd": 1.0291
+        "calls": 6,
+        "in": 86855,
+        "read": 13667,
+        "out": 21991,
+        "usd": 0.8337
       },
       "writer": {
-        "calls": 7,
-        "in": 113288,
+        "calls": 9,
+        "in": 115334,
         "read": 36496,
-        "out": 20794,
-        "usd": 0.9628
+        "out": 20280,
+        "usd": 0.96
       },
       "critic": {
-        "calls": 13,
-        "in": 162510,
+        "calls": 9,
+        "in": 125880,
         "read": 0,
-        "out": 15374,
-        "usd": 0.9576
+        "out": 12930,
+        "usd": 0.7621
       },
       "checker": {
-        "calls": 4,
-        "in": 35599,
+        "calls": 6,
+        "in": 68826,
         "read": 0,
-        "out": 14412,
-        "usd": 0.4306
+        "out": 22831,
+        "usd": 0.7319
       },
       "vision": {
-        "calls": 14,
-        "in": 151547,
+        "calls": 20,
+        "in": 208712,
         "read": 0,
-        "out": 9413,
-        "usd": 0.7945
+        "out": 11820,
+        "usd": 1.0712
       }
     }
   },
   "log": [
-    "[17:17:30] newsroom start mode=news limit=3 dry-run=false",
-    "[17:17:30] lessons: version 82, 10 active, read by the desk notes and the writer",
-    "[17:17:33] feed alriyadh: fetch failed",
-    "[17:17:33] feed arabianbusiness: HTTP 405",
-    "[17:17:38] feed financialexpress: HTTP 403",
-    "[17:17:45] feed epravda: HTTP 403",
-    "[17:17:47] feed capital-gr: HTTP 403",
-    "[17:17:48] feed kontan: HTTP 403",
-    "[17:17:51] feed sabc-business: fetch failed",
-    "[17:17:52] feed indianexpress-business: HTTP 403",
-    "[17:17:55] feed report-az: HTTP 403",
-    "[17:18:00] candidates: 4 price-service items left out (gold, dollar and share price tables)",
-    "[17:18:00] candidates: 1334 fresh unseen items",
-    "[17:18:00] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (9d)",
-    "[17:18:18] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=919 in=163627 read=0 out=2061 attempt=1 ms=17771",
-    "[17:18:18] editor raw: 4 stories; first ids=[\"c331\",\"c587\",\"c519\"] section=energy",
-    "[17:18:18] editor (claude-cli/claude-opus-5-6) selected 4 stories",
-    "[17:18:18]   [8] economy (arab) — المركزي الإماراتي يخفض توقعات نمو 2027 إلى 9.4% ويرفع تقديرات القطاع غير النفطي (c238,c162,c212,c469)",
-    "[17:18:18]   [8] energy (direct) — إسرائيل تراجع سياسة تصدير الغاز والأنظار على صفقتها مع مصر (c331,c587,c519)",
-    "[17:18:18]   [6] technology (none) — «إم تي إن نيجيريا» تستحوذ على ترددات «مافاب» للجيل الخامس بـ754 مليار نايرا (c760,c214,c875,c757) (rotation for أفريقيا جنوب الصحراء: not run)",
-    "[17:18:18]   [6] energy (none) — روسيا تقر بنقص محدود في البنزين وتعوّضه بزيادة الواردات (c768,c874) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
-    "[17:18:43] desk notes: 1 of 30 facts dropped (not in their source or copied from it)",
-    "[17:18:43] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=539 in=11013 read=0 out=3452 attempt=1 ms=23746",
-    "[17:18:43] desk notes: 29 facts (? 1, news 3, driver 4, background 9, numbers 7, next 2, reaction 3), 0 quotes (claude-cli/claude-opus-5-6)",
-    "[17:19:19] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1982 in=30097 read=0 out=4985 attempt=1 ms=36501",
-    "[17:19:54] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1923 in=19645 read=0 out=4666 attempt=1 ms=34094",
-    "[17:20:12] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=564 in=4188 read=31518 out=2170 attempt=1 ms=17268",
-    "[17:20:12] desk: body accepted on the second try",
-    "[17:20:12] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,whyItMatters,body] rejected=[]",
-    "[17:20:12] desk \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": rewrote title, subtitle, lede, whyItMatters, body",
-    "[17:20:42] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2043 in=22773 read=0 out=3722 attempt=1 ms=30165",
-    "[17:20:42] critic \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": publish score=10 issues=4",
-    "[17:20:42]   · تحسين اختياري: «بعد تقليص تقديرات النفط» عبارة مضغوطة، والأوضح «المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات نمو القطاع النفطي».",
-    "[17:20:42]   · إضافة اختيارية بعد فقرة التضخم: يواصل المصرف تشديد سياسته النقدية تماشياً مع الاحتياطي الفيدرالي في ظل ارتباط الدرهم بالدولار (المصدر 1). ويمكن أيضاً ذكر نمو ال",
-    "[17:20:42]   · تحسين اختياري: «ويقارن المصرف تعافي 2027 بعام تأثر بتداعيات الحرب» صياغة غير دقيقة تماماً، والأقرب إلى المصدر 1 «ويأتي التعافي الذي يترقبه المصرف في 2027 بعد عا",
-    "[17:20:42]   · تحسين اختياري: حذف «نحو» من «نحو 1.3%» في المقدمة وصندوق الأرقام، لأن المصادر تورد النسبة 1.3% من دون تقريب.",
-    "[17:20:43] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=8096 read=0 out=37 attempt=1 ms=1508",
-    "[17:20:43] size check: 1 sentence(s) with a large total, none shown impossible",
-    "[17:21:27] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1139 in=8478 read=0 out=6801 attempt=1 ms=44644",
-    "[17:21:27] precheck \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\": clean",
-    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[17:23:27] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
-    "[17:24:35] published \"المركزي الإماراتي يخفض توقعات النمو في 2027 إلى 9.4% بعد تقليص تقديرات النفط\" -> uae-central-bank-cuts-2027-growth-forecast-95031e",
-    "[17:25:03] desk notes: 7 of 29 facts dropped (not in their source or copied from it)",
-    "[17:25:03] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=716 in=11939 read=0 out=3930 attempt=1 ms=27643",
-    "[17:25:03] desk notes: 22 facts (? 2, news 4, driver 6, numbers 2, background 4, reaction 1, remark 1, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
-    "[17:25:39] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2452 in=28324 read=0 out=5135 attempt=1 ms=36550",
-    "[17:26:13] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1841 in=19333 read=0 out=4646 attempt=1 ms=34031",
-    "[17:26:13] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,whyItMatters,body] rejected=[]",
-    "[17:26:13] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote subtitle, whyItMatters, body",
-    "[17:26:44] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1459 in=23313 read=0 out=3937 attempt=1 ms=30547",
-    "[17:26:44] critic \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": revise score=6 issues=8",
-    "[17:26:44]   · «أعلن في نهاية 2025 إبرام الصفقة مع شركة «شيفرون»»: تغيير في الحدث المعلن. بحسب SOURCE 3، أعلن نتنياهو في نهاية 2025 موافقة إسرائيل على الاتفاق، أما توقيعه فكان",
-    "[17:26:44]   · «وكانت التوصيات الحكومية قد دعت إلى مواصلة البحث عن أسواق تصدير إضافية»: نسبة مضللة، فالتوصيات للجنة ولم تقرّها الحكومة بعد (SOURCE 1 وSOURCE 2)، والفقرة السابق",
-    "[17:26:44]   · ينقص التقرير: الأرقام في سياقها. لا يذكر النص حجم صفقة مصر ولا قيمتها، ويكتفي بعبارة «تصدير الكمية المتفق عليها» من دون أن يحدد الكمية في أي موضع. المصادر تعطي ",
-    "[17:26:44]   · ينقص التقرير: الخلفية. لا يقول النص إن اللجنة أوصت في سبتمبر بإبقاء الكمية المخصصة للاستهلاك المحلي عند 440 مليار متر مكعب، وفضّلت تشجيع التنقيب وتطوير حقول بحر",
-    "[17:27:12] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1073 in=14511 read=18248 out=4081 attempt=1 ms=28279",
-    "[17:28:14] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1689 in=12159 read=27334 out=4416 attempt=1 ms=61548",
-    "[17:28:14] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,body] rejected=[]",
-    "[17:28:14] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote subtitle, body",
-    "[17:28:43] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1914 in=25698 read=0 out=3744 attempt=1 ms=29415",
-    "[17:28:43] critic (second pass) \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": revise score=8 issues=5",
-    "[17:29:05] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=387 in=13578 read=18248 out=3304 attempt=1 ms=22038",
-    "[17:29:40] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1835 in=5852 read=13667 out=4702 attempt=1 ms=34534",
-    "[17:29:40] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
-    "[17:29:40] desk \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": rewrote body",
-    "[17:29:40] mended \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": the second pass's 5 finding(s) sent back once more",
-    "[17:29:46] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=401 in=9652 read=0 out=550 attempt=1 ms=5661",
-    "[17:29:46] size check: 5 sentence(s) with a large total, none shown impossible",
-    "[17:30:27] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1459 in=9373 read=0 out=7024 attempt=1 ms=46843",
-    "[17:30:27] precheck \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\": clean",
-    "[17:31:32] image: dropped \"Majestic offshore oil platform in Norway's North Sea, under blue skies\" — taken in Norway, which the story does not name",
-    "[17:31:32] image: 10 likeness(es) set aside for the country's own photographs",
-    "[17:31:32] image: tier 3, the writer's own subjects: offshore gas platform Israel | data center servers | natural gas pipeline",
-    "[17:31:35] commons \"offshore gas platform Israel 2026\": 0 usable of 0",
-    "[17:31:43] commons \"offshore gas platform Israel\": not answered (cirrussearch-too-busy-error)",
-    "[17:31:43] commons \"platform Israel\": 5 usable of 12",
-    "[17:31:43] image: dropped \"Corte de EE.UU. rechaza apelación de NSO Group en litigio contra Whats\" — names too little of platform",
-    "[17:31:43] image: dropped \"México ya no podría importar tecnologías de vigilancia de empresas isr\" — names too little of platform",
-    "[17:31:43] image: dropped \"Policía de Israel utilizó Pegasus para vigilar ilegalmente a políticos\" — names too little of platform",
-    "[17:31:49] commons \"data center servers 2026\": 5 usable of 12",
-    "[17:31:50] commons \"data center servers\": 8 usable of 12",
-    "[17:31:50] image: dropped \"RCC-K Hosts Humphreys High School Students for Inaugural Cyber Operati\" — soldiers or a patrol, and the story is not about the military",
-    "[17:31:50] image: dropped \"RCC-K Hosts Humphreys High School Students for Inaugural Cyber Operati\" — soldiers or a patrol, and the story is not about the military",
-    "[17:31:50] image: dropped \"North Central Telephone Cooperative Rural Broadband keeps TN and KY Hi\" — names too little of data, center, servers",
-    "[17:31:50] image: set aside \"BalticServers data center.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 13.jpg\" — another frame of a series a published story runs",
-    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 15.jpg\" — another frame of a series a published story runs",
-    "[17:31:50] image: dropped \"Wikimedia Foundation Servers-8055 22.jpg\" — another frame of a series a published story runs",
-    "[17:31:51] commons \"natural gas pipeline 2026\": 8 usable of 12",
-    "[17:31:52] commons \"natural gas pipeline\": 2 usable of 12",
-    "[17:31:52] image: dropped \"Le torrette con i bocchettoni per il raffreddamento ad aria dei server\" — taken in Italy, which the story does not name",
-    "[17:31:52] image: dropped \"Part for gas distribution replacement in Newton Massachusetts June 202\" — taken in United States, which the story does not name",
-    "[17:31:52] image: dropped \"Supplies and equipment for gas distribution replacement in Newton Mass\" — taken in United States, which the story does not name",
-    "[17:31:52] image: dropped \"Columbia Gas Transmission electrical box on the Columbia Rail Trail, N\" — taken in United States, which the story does not name",
-    "[17:31:52] image: dropped \"North Central Telephone Cooperative Rural Broadband keeps TN and KY Hi\" — taken in United States, which the story does not name",
-    "[17:32:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=822 in=10579 read=0 out=1096 attempt=1 ms=10088",
-    "[17:32:02] image: \"Platform supply ship 'Energean Star' (IMO 9677935) on its wa\" names the story's topic without saying its point (Platform supply vessel under way off Haifa, in daylight and in the story's own country. Its name links it to Energean, a gas producer operating offshore Israel,); checked now and kept in reserve while the desk looks further",
-    "[17:32:06] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=204 in=8971 read=0 out=294 attempt=1 ms=4120",
-    "[17:32:06] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Platform supply ship 'Energean Star' (IMO 9677935) on its wa\": A small, distant red supply ship on empty sea shows no gas platform, pipeline or export facility, so only a specialist w",
-    "[17:32:06] image: tier 4, the story's point and its subject: offshore gas platform Israel | gas power plant Israel | data center server hall | gas platform Israel | power station Israel | gas platform (home: Israel, Israeli, Haifa, Ashkelon, Ashdod, Hadera)",
-    "[17:32:06] pexels \"data center server hall\": 8 usable",
-    "[17:32:06] pexels \"power station Israel\": 8 usable",
-    "[17:32:07] pexels \"gas platform Israel\": 8 usable",
-    "[17:32:07] pexels \"offshore gas platform Israel\": 8 usable",
-    "[17:32:07] pexels \"gas power plant Israel\": 8 usable",
-    "[17:32:07] pexels \"gas platform\": 8 usable",
-    "[17:32:12] commons \"offshore gas platform Israel\": 0 usable of 0",
-    "[17:32:20] commons \"platform Israel\": 10 usable of 24",
-    "[17:32:20] image: dropped \"Corte de EE.UU. rechaza apelación de NSO Group en litigio contra Whats\" — names too little of platform",
-    "[17:32:20] image: dropped \"México ya no podría importar tecnologías de vigilancia de empresas isr\" — names too little of platform",
-    "[17:32:20] image: dropped \"Policía de Israel utilizó Pegasus para vigilar ilegalmente a políticos\" — names too little of platform",
-    "[17:32:20] image: dropped \"USS Israel (DD-98)- Platform Decks; Hold; Cross Sections - NARA - 7811\" — dated 1919, an archival picture",
-    "[17:32:29] commons \"gas power plant Israel\": 5 usable of 23",
-    "[17:32:29] image: dropped \"Mini-Moke (6075905799).jpg\" — names too little of gas, power, plant",
-    "[17:32:29] image: dropped \"Aerial view of an illuminated factory with chimneys at sunset, showcas\" — names too little of gas, power, plant",
-    "[17:32:29] image: dropped \"Gloomy industrial scene with metal pipes and valves under dark clouds.\" — names too little of gas, power, plant",
-    "[17:32:29] image: dropped \"A detailed view of industrial pipelines in a Saudi Arabian factory set\" — names too little of gas, power, plant",
-    "[17:32:36] commons \"data center server hall\": 8 usable of 19",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 12.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 07.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 03.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 05.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 10.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 02.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 04.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: dropped \"UPComputerCenterjf3807 06.JPG\" — names too little of data, center, server, hall",
-    "[17:32:36] image: set aside \"Steel framework cabinets housing servers networking devices and cables\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[17:32:36] image: set aside \"Close-up of a modern server unit in a blue-lit data center environment\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[17:32:36] image: dropped \"Detailed image of illuminated server racks showcasing modern technolog\" — names too little of data, center, server, hall",
-    "[17:32:38] commons \"gas platform Israel\": 3 usable of 17",
-    "[17:32:40] commons \"power station Israel\": 21 usable of 24",
-    "[17:32:40] image: dropped \"Vast array of solar panels at Ashalim Solar Plant in Israel's Negev De\" — names too little of power, station",
-    "[17:32:40] image: dropped \"Breathtaking aerial shot of Caesarea's ancient ruins along the Mediter\" — names too little of power, station",
-    "[17:32:40] image: dropped \"Cooling towers with industrial structures in Singhara, Sindh, Pakistan\" — names too little of power, station",
-    "[17:32:43] commons \"gas platform\": 18 usable of 24",
-    "[17:32:43] image: set aside \"Holstein at Dusk.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
-    "[17:32:43] image: dropped \"S . KAVALA . K Platform (16637014675).jpg\" — dated 1982, an archival picture",
-    "[17:32:43] image: dropped \"A view of an offshore oil rig in the open sea with cranes and a flare \" — names too little of gas, platform",
-    "[17:32:43] image: dropped \"00 3783 Oil and gas platform in Norway.jpg\" — taken in Norway, which the story does not name",
-    "[17:32:43] image: dropped \"Germany-04488 - Sinti and Roma Memorial (30039903590).jpg\" — taken in Germany, which the story does not name",
-    "[17:32:43] image: dropped \"Oil platform P-51 (Brazil).jpg\" — taken in Brazil, which the story does not name",
-    "[17:32:43] image: dropped \"Majestic offshore oil platform in Norway's North Sea, under blue skies\" — taken in Norway, which the story does not name",
-    "[17:32:49] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=276 in=12056 read=0 out=517 attempt=1 ms=5689",
-    "[17:32:49] image: \"Aerial view of the Hadera power plant with smoke stacks by t\" names the story's topic without saying its point (A working Israeli power station, shown plainly in daylight in a professional frame, fits the story's point about keeping more gas at home for electricity. It do); checked now and kept in reserve while the desk looks further",
-    "[17:32:58] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=822 in=8925 read=0 out=917 attempt=1 ms=8843",
-    "[17:32:58] image: second check (claude-cli/claude-opus-5-6) GENERIC_OK \"Aerial view of the Hadera power plant with smoke stacks by t\": A clear, recognisable frame of a working Israeli power station shows the domestic electricity generation competing with ",
-    "[17:33:04] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=316 in=11768 read=0 out=561 attempt=1 ms=5868",
-    "[17:33:04] image: \"Dalya Power Station.jpg\" names the story's topic without saying its point; kept beside the one the desk holds, and it looks further",
-    "[17:33:11] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=436 in=10254 read=0 out=684 attempt=1 ms=6702",
-    "[17:33:11] image: nothing said the story's point; the earlier pass's photograph of its topic runs: \"Aerial view of the Hadera power plant with smoke stacks by t\"",
-    "[17:33:11] published \"إسرائيل تراجع سياسة تصدير الغاز مع تنامي طلب مراكز البيانات على الكهرباء\" -> israel-reviews-gas-export-policy-data-centres-59819c"
+    "[00:19:35] newsroom start mode=news limit=4 dry-run=false",
+    "[00:19:35] lessons: version 82, 10 active, read by the desk notes and the writer",
+    "[00:19:39] feed arabianbusiness: HTTP 405",
+    "[00:19:39] feed alriyadh: fetch failed",
+    "[00:19:43] feed financialexpress: HTTP 403",
+    "[00:19:51] feed epravda: HTTP 403",
+    "[00:19:52] feed capital-gr: HTTP 403",
+    "[00:19:53] feed kontan: HTTP 403",
+    "[00:19:55] feed financialafrik: fetch failed",
+    "[00:19:56] feed indianexpress-business: HTTP 403",
+    "[00:19:57] feed sabc-business: fetch failed",
+    "[00:20:00] feed report-az: HTTP 403",
+    "[00:20:05] candidates: 2 price-service items left out (gold, dollar and share price tables)",
+    "[00:20:05] candidates: 1326 fresh unseen items",
+    "[00:20:05] rotation: quiet روسيا وأوروبا الشرقية والبلقان (47d), آسيا الوسطى والقوقاز (43d), أفريقيا جنوب الصحراء (9d)",
+    "[00:20:23] llm ok role=editor provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1131 in=161700 read=0 out=2231 attempt=1 ms=18076",
+    "[00:20:23] editor raw: 4 stories; first ids=[\"c787\",\"c725\",\"c638\",\"c923\"] section=economy",
+    "[00:20:23] editor (claude-cli/claude-opus-5-6) selected 4 stories",
+    "[00:20:23]   [7] economy (arab) — الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027 (c787,c725,c638,c923)",
+    "[00:20:23]   [7] economy (arab) — «إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني (c341,c414,c379,c440)",
+    "[00:20:23]   [6] energy (none) — روسيا تقر بنقص محدود في البنزين وتعوّضه بزيادة الواردات (c928,c1013) (rotation for روسيا وأوروبا الشرقية والبلقان: not run)",
+    "[00:20:23]   [6] technology (none) — «إم تي إن نيجيريا» تستحوذ على طيف «مافاب» للجيل الخامس بـ754 مليار نايرا (c921,c1014,c919) (rotation for أفريقيا جنوب الصحراء: not run)",
+    "[00:20:25] already published, for the desk notes to judge: \"مصافٍ آسيوية تطلب ضمانات أفضل في عقود نفط الشرق الأوسط لعام 2027\"",
+    "[00:20:51] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=901 in=17019 read=0 out=3659 attempt=1 ms=25902",
+    "[00:20:51] desk notes: 26 facts (? 3, news 2, background 5, numbers 11, driver 2, reaction 3), 2 quotes (claude-cli/claude-opus-5-6)",
+    "[00:21:32] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2353 in=32093 read=0 out=5323 attempt=1 ms=40678",
+    "[00:22:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1234 in=19661 read=0 out=3943 attempt=1 ms=27277",
+    "[00:22:00] desk model=claude-cli/claude-opus-5-6 applied=[body] rejected=[]",
+    "[00:22:00] desk \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": rewrote body",
+    "[00:22:37] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2107 in=27919 read=0 out=4667 attempt=1 ms=36963",
+    "[00:22:37] critic \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": revise score=6 issues=10",
+    "[00:22:37]   · ترتيب خاطئ لأوجه الصرف: «تشكل المشاريع الرأسمالية 35% من الموازنة، تليها الرواتب والأجور بنسبة 29%، ثم الدعم والمساعدات بنحو 16%». البند الثالث هو المصروفات الت",
+    "[00:22:37]   · رابط سببي لا يورده أي مصدر: «لكن التوسع لا يشمل كل البنود بالقدر نفسه، فالموازنة تتوافق مع خطة مالية للأعوام 2023-2030». المصادر لا تعزو تفاوت الزيادات بين البن",
+    "[00:22:37]   · ينقص التقرير: الأرقام في سياقها؛ فنمو الإيرادات العامة المتوقع بنسبة 10% (SOURCE 2 وSOURCE 3) يرد في العنوان الفرعي وصندوق الأرقام ولا يظهر في المقدمة ولا في ال",
+    "[00:22:37]   · تفسير زيادة الإنفاق مشتت: يرد قول الصايغ إن الحكومة اختارت زيادة الإنفاق في الفقرة الثانية من المتن، ثم تأتي حجته في الفقرة الأخيرة: «ويرى الصايغ أن المشاريع ال",
+    "[00:23:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=846 in=16525 read=18248 out=3876 attempt=1 ms=26525",
+    "[00:23:39] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1832 in=5831 read=13667 out=4801 attempt=1 ms=35390",
+    "[00:23:39] desk model=claude-cli/claude-opus-5-6 applied=[subtitle,lede,whyItMatters,body] rejected=[]",
+    "[00:23:39] desk \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": rewrote subtitle, lede, whyItMatters, body",
+    "[00:24:10] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2155 in=30135 read=0 out=3710 attempt=1 ms=30811",
+    "[00:24:10] critic (second pass) \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": publish score=9 issues=3",
+    "[00:24:12] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=13601 read=0 out=121 attempt=1 ms=1782",
+    "[00:24:12] size check: 4 sentence(s) with a large total, none shown impossible",
+    "[00:24:52] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1203 in=13595 read=0 out=6197 attempt=1 ms=41901",
+    "[00:24:52] precheck \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": clean",
+    "[00:27:52] published \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\" -> sharjah-approves-record-2027-budget-infrastructure-bb15f3",
+    "[00:28:35] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1138 in=13633 read=0 out=6335 attempt=1 ms=42441",
+    "[00:29:00] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=693 in=13532 read=0 out=3725 attempt=1 ms=25543",
+    "[00:29:42] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=2331 in=29787 read=0 out=5408 attempt=1 ms=41259",
+    "[00:30:28] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1116 in=13647 read=0 out=7050 attempt=1 ms=46393",
+    "[00:30:28] evidence pair \"الشارقة تعتمد أكبر موازنة في تاريخها بـ53.8 مليار درهم لعام 2027\": 0 proved error(s) live (v82), 0 with the kept lessons (v0); the private drafts are not published",
+    "[00:30:29] already published, for the desk notes to judge: \"السعودية وسوريا تبحثان 26 فرصة زراعية بـ4 مليارات ريال\" | \"«العقارية» و«الرياض للتعمير» السعوديتان تدرسان اندماجاً بأصول 14.7 مليار ريال\" | \"«نسما وشركاهم» تفوز بعقد يُقدّر بمليار ريال لتطوير طريق العروبة بالرياض\"",
+    "[00:30:48] desk notes: 4 of 25 facts dropped (not in their source or copied from it)",
+    "[00:30:48] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=360 in=12608 read=0 out=2710 attempt=1 ms=19323",
+    "[00:30:48] desk notes: 21 facts (? 3, news 4, driver 1, numbers 5, background 6, next 2), 0 quotes (claude-cli/claude-opus-5-6)",
+    "[00:30:48] short story: \"«إكسبو 2030 الرياض» يرسي عقوداً بـ2.4 مليار ريال لجناح السعودية والمعلم الأيقوني\" has 1 facts explaining it (causes and reactions), fewer than 2 (1 of 7 short stories in 24 hours)",
+    "[00:31:04] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=860 in=7281 read=18248 out=2081 attempt=1 ms=15627",
+    "[00:31:28] llm ok role=desk provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1621 in=18204 read=0 out=3153 attempt=1 ms=24277",
+    "[00:31:28] desk model=claude-cli/claude-opus-5-6 applied=[title,subtitle,lede,body] rejected=[]",
+    "[00:31:28] desk \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": rewrote title, subtitle, lede, body",
+    "[00:31:48] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=1223 in=18309 read=0 out=2458 attempt=1 ms=19243",
+    "[00:31:48] critic \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": publish score=10 issues=2",
+    "[00:31:48]   · تحسين اختياري: يمكن أن تبدأ الفقرة الثالثة ببدء إنشاء 6 من المعالم الرئيسية قبل مواعيدها (المصادر 1 و2 و3)، مثل: «وبدأ إنشاء 6 من معالم المعرض الرئيسية قبل مواع",
+    "[00:31:48]   · تحسين اختياري: يمكن إيضاح عبارة «مستوحاة من معنى اسم الرياض» بالقول «مستوحاة من اسم الرياض الذي يعني الحدائق» (المصدر 3).",
+    "[00:31:50] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=0 in=7447 read=0 out=121 attempt=1 ms=1938",
+    "[00:31:50] size check: 4 sentence(s) with a large total, none shown impossible",
+    "[00:32:08] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=348 in=6903 read=0 out=3007 attempt=1 ms=20147",
+    "[00:32:08] precheck \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\": clean",
+    "[00:32:26] openverse: the day's anonymous limit is reached; Commons alone for the rest of this run",
+    "[00:33:51] commons \"tower cranes Riyadh\": 0 usable of 0",
+    "[00:33:52] commons \"cranes Riyadh\": 6 usable of 6",
+    "[00:33:52] image: dropped \"Defense.gov News Photo 960826-F-2829R-006.jpg\" — dated 1996, an archival picture",
+    "[00:33:52] image: dropped \"Vibrant city skyline captured at night, showcasing beautifully lit mod\" — names too little of tower, cranes",
+    "[00:33:55] commons \"building under construction Riyadh\": 5 usable of 8",
+    "[00:33:55] image: dropped \"Cityscape of Riyadh with busy streets and modern skyscrapers on a sunn\" — names too little of building, construction",
+    "[00:33:58] commons \"construction site Riyadh\": 5 usable of 10",
+    "[00:33:58] image: dropped \"601 Cameron relay site at Riyadh - USACE-p15141coll5-15748.jpeg\" — dated 1967, an archival picture",
+    "[00:33:58] image: dropped \"600 Cameron relay site at Jiddah - USACE-p15141coll5-15601.jpeg\" — dated 1967, an archival picture",
+    "[00:33:58] image: dropped \"602 Cameron relay site at Taif - USACE-p15141coll5-15749.jpeg\" — dated 1966, an archival picture",
+    "[00:33:58] image: dropped \"315 Cameron Corps personnel at air academy - USACE-p15141coll5-15613.j\" — dated 1961, an archival picture",
+    "[00:33:58] image: dropped \"Majdoul Tower spirals into a blue sky, showcasing modern architecture \" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Beautiful view of Riyadh Water Tower silhouetted against a stunning su\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Capture of a classic architectural building facade in Saudi Arabia wit\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Skyline view of Riyadh's modern architecture with distinctive skyscrap\" — names too little of construction, site",
+    "[00:33:58] image: dropped \"Dramatic aerial twilight view of Riyadh city skyline with lit streets.\" — names too little of construction, site",
+    "[00:34:06] commons \"construction cranes Saudi Arabia\": not answered (cirrussearch-too-busy-error)",
+    "[00:34:08] commons \"cranes Saudi Arabia\": 15 usable of 21",
+    "[00:34:08] image: dropped \"Abayudaya.JPG\" — a scan of a note's or a coin's face, not a photograph",
+    "[00:34:08] image: dropped \"Cement processing plant in the Saudi Arabian desert. Industrial archit\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"Aerial shot of Masjid al-Haram's minarets in Mecca, showcasing Islamic\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"A detailed aerial photograph of the Grand Mosque in Mecca, capturing i\" — names too little of construction, cranes",
+    "[00:34:08] image: dropped \"Power transmission towers under a cloudy sky spanning across a desert \" — names too little of construction, cranes",
+    "[00:34:08] commons \"construction workers\": 22 usable of 24",
+    "[00:34:08] image: dropped \"Construction workers in Mexico.jpg\" — taken in Mexico, which the story does not name",
+    "[00:34:08] image: dropped \"Crowned crane, Ngorongoro Crater (28623914906).jpg\" — taken in Tanzania, which the story does not name",
+    "[00:34:08] image: dropped \"Crowned crane, Ruaha National Park (28644496701).jpg\" — taken in Tanzania, which the story does not name",
+    "[00:34:08] image: dropped \"Workers on suspended scaffold in Korolyov.jpg\" — taken in Russia, which the story does not name",
+    "[00:34:24] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=490 in=11296 read=0 out=775 attempt=1 ms=7290",
+    "[00:34:24] image: \"Building Under Construction 01.JPG\" names the story's topic without saying its point (Only candidate that clearly shows building work placed in Riyadh by its file: a large structure under scaffolding, in daylight, sharp and readable at a glance, ); checked now and kept in reserve while the desk looks further",
+    "[00:34:28] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=266 in=8117 read=0 out=372 attempt=1 ms=3674",
+    "[00:34:28] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Building Under Construction 01.JPG\": The frame is a tilted, texture-like view of scaffolding on a 2012 King Saud University building, another institution's s",
+    "[00:34:38] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=825 in=11228 read=0 out=1101 attempt=1 ms=9788",
+    "[00:34:38] image: \"Building Under Construction 02.JPG\" names the story's topic without saying its point (The only sharp, daylight construction scene its file places in Riyadh: scaffolding on a building going up, which suits a story about construction contracts. Wea); checked now and kept in reserve while the desk looks further",
+    "[00:34:41] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=175 in=8118 read=0 out=279 attempt=1 ms=3187",
+    "[00:34:41] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Building Under Construction 02.JPG\": The tilted frame is a wall-to-wall scaffolding texture with no readable building or site, and the file and caption place",
+    "[00:34:43] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=89 in=2095 read=0 out=130 attempt=1 ms=2040",
+    "[00:34:43] image: last resort: construction site tower cranes Saudi Arabia | construction site tower cranes | construction site tower cranes industrial",
+    "[00:34:46] commons \"construction site tower cranes Saudi Arabia\": 0 usable of 0",
+    "[00:34:46] commons \"cranes Saudi Arabia\": 15 usable of 21",
+    "[00:34:46] image: dropped \"Abayudaya.JPG\" — a scan of a note's or a coin's face, not a photograph",
+    "[00:34:47] commons \"construction site tower cranes\": 10 usable of 24",
+    "[00:34:51] commons \"construction site tower cranes industrial\": 16 usable of 24",
+    "[00:34:51] image: dropped \"Tower cranes at construction site of Gartneritaket in Vestby, Akershus\" — taken in Norway, which the story does not name",
+    "[00:34:51] image: dropped \"Tower cranes at construction site of Gartneritaket in Vestby, Akershus\" — taken in Norway, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Building construction crane Moira Close Broadwater Farm Haringey 2025 \" — taken in United Kingdom, which the story does not name",
+    "[00:34:51] image: dropped \"Tour Silex 2 (construction site) and tower cranes from the train stati\" — taken in France, which the story does not name",
+    "[00:35:02] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=615 in=11190 read=0 out=932 attempt=1 ms=10284",
+    "[00:35:02] image: vision rejected all candidates (fallback pass) (No candidate shows building work that fits the story. 1 is placed in Nuremberg, Germany, so it is the wrong country, and an office block dominates the frame. 2 is a parked mobile crane beside a car park, with the Tadano brand as its most legible element and no construction in view. 3 is a dim, hazy sunset shot through a fence, with the crane tiny in the distance. 4 is the clearest Saudi frame, but it shows a truck crane driving on a public road in Jubail, not a site being built, and it is a dated 2012 phone-quality snapshot. 5 is a dim view of pipes, crates and a truck from an industrial project in Jubail, with a railing across the foreground. None says that Riyadh is moving to actual construction of the Expo 2030 landmarks. A daylight photograph of an active building site in Riyadh, with tower cranes or workers, is needed.)",
+    "[00:35:02] image: last pass, a neutral illustration: construction workers | tower cranes | building construction | construction site | construction cranes",
+    "[00:35:02] commons \"construction workers\": 22 usable of 24",
+    "[00:35:02] pexels \"construction workers\": 8 usable",
+    "[00:35:02] pexels \"construction site\": 8 usable",
+    "[00:35:02] pexels \"construction cranes\": 8 usable",
+    "[00:35:02] pexels \"tower cranes\": 8 usable",
+    "[00:35:02] pexels \"building construction\": 8 usable",
+    "[00:35:03] commons \"tower cranes\": 13 usable of 24",
+    "[00:35:03] image: dropped \"Columbia.sts-1.01.jpg\" — names too little of tower, cranes",
+    "[00:35:03] image: dropped \"Trier, 07-12-2023 (actm.) 01.jpg\" — names too little of tower, cranes",
+    "[00:35:11] commons \"building construction\": 10 usable of 24",
+    "[00:35:11] image: dropped \"Shasta dam under construction new edit.jpg\" — dated 1942, an archival picture",
+    "[00:35:11] image: dropped \"QV Building construction site, Melbourne - March 2002.jpg\" — dated 2002, an archival picture",
+    "[00:35:13] commons \"construction site\": 16 usable of 24",
+    "[00:35:13] image: set aside \"Caterpillar 328D LCR at construction site in Sunnyvale.jpg\" — another story ran it 30 days or more ago; it may run again only if nothing else is found",
+    "[00:35:14] commons \"construction cranes\": 9 usable of 24",
+    "[00:35:14] image: dropped \"Trier, 07-12-2023 (actm.) 01.jpg\" — names too little of construction, cranes",
+    "[00:35:14] image: dropped \"Columbia.sts-1.01.jpg\" — names too little of construction, cranes",
+    "[00:35:14] image: dropped \"Six workers on crane in Shibuya.jpg\" — dated 1970, an archival picture",
+    "[00:35:20] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=361 in=10643 read=0 out=616 attempt=1 ms=6102",
+    "[00:35:23] llm ok role=writer provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=65 in=1222 read=0 out=89 attempt=1 ms=3175",
+    "[00:35:27] llm ok role=critic provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=251 in=7700 read=0 out=328 attempt=1 ms=3563",
+    "[00:35:27] image: second check (claude-cli/claude-opus-5-6) WRONG_SUBJECT — refused \"Cluster of yellow tower cranes at a construction site with a\": The name «TREBBE», another construction company, is clearly readable on the right-hand crane, under a story about contra",
+    "[00:35:35] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=393 in=10649 read=0 out=604 attempt=1 ms=8321",
+    "[00:35:35] image: vision rejected all candidates (fallback pass) (No candidate is safe under this headline. 1 has real tower cranes, but a dark, old European-style masonry block fills the foreground, with no new structure rising, so it points away from Riyadh and from a new landmark. 2 shows old harbour cranes, which read as a port, not a building site. 3 is black and white, with a wet street in front. 4 is rock drilling in a green northern forest, which contradicts Riyadh's desert setting. 5 is a European street junction with road signs and an old office block. 6 has prominent Japanese lettering and a cluttered frame.)",
+    "[00:35:41] llm ok role=vision provider=claude model=claude-cli/claude-opus-5-6 effort=xhigh thinking=190 in=10564 read=0 out=443 attempt=1 ms=6039",
+    "[00:35:41] image: vision rejected all candidates (fallback pass) (No candidate passes. 1 and 5 are black-and-white, and 5 is a high-contrast silhouette. 2 is a cramped indoor renovation with strangers' faces and a legible 'INFINITY' company name on the vests. 3 is the nearest in subject (steel reinforcement on an open site), but a worker's clearly visible face is the frame's main subject, which is barred in a stand-in with no known location. 4 is a cluttered snapshot with a worker facing the camera, a crane with company lettering and local-language signs. 6 shows a crane over recognisably European apartment buildings and ornate street lamps, with a company's branding on it, which contradicts a Riyadh setting.)",
+    "[00:35:41] image: dropped \"Caterpillar 328D LCR at construction site in Sunnyvale.jpg\" — taken in United States, which the story does not name",
+    "[00:35:41] published \"«إكسبو 2030 الرياض» يرسي عقود جناح السعودية والمعلم الأيقوني بـ2.4 مليار ريال\" -> expo-2030-riyadh-saudi-pavilion-icon-contracts-385ede"
   ]
 }

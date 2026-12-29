@@ -4031,6 +4031,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2026-12-29T00:27:52.839Z",
+      "slug": "sharjah-approves-record-2027-budget-infrastructure-bb15f3",
+      "checker": "91146bc6a2.2",
+      "lessons": "v82",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 2,
+        "checked": 33,
+        "words": 442,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 1
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 2,
+        "checked": 32,
+        "words": 439,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 27,
+        "notFound": 2,
+        "checked": 32,
+        "words": 439,
+        "keyFacts": 6,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }
