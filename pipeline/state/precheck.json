@@ -1,34 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "saudi-unemployment-falls-3-percent-q2-a68c8a": {
-      "at": "2026-09-30T13:10:57.445Z",
-      "title": "البطالة في السعودية تتراجع إلى 3% في الربع الثاني",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v27",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 25,
-            "checked": 25,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "aldar-arada-abu-dhabi-partnership-15-billion-5b8202": {
       "at": "2026-09-30T13:15:05.644Z",
       "title": "الدار وأرادَ تتشاركان في مشاريع بـ15 مليار درهم في أبوظبي",
@@ -22634,6 +22606,38 @@
           "noted": [],
           "totals": {
             "read": 3,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "week-in-review-2027-01-01-de9561": {
+      "at": "2027-01-01T20:37:19.539Z",
+      "title": "صعود النفط لا يغني الميزانية السعودية عن الاقتراض في 2027",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 43,
+            "checked": 43,
+            "supported": 37,
+            "weak": 4,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 6,
             "impossible": 0
           }
         }
