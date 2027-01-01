@@ -10,6 +10,7 @@ import * as sizes from "../pipeline/lib/sizecheck.mjs";
 import * as commons from "../pipeline/lib/commons.mjs";
 import * as images from "../pipeline/lib/images.mjs";
 import * as style from "../pipeline/lib/style.mjs";
+import * as charts from "../pipeline/lib/datacharts.mjs";
 
 let failed = 0;
 async function check(name, fn) {
@@ -144,6 +145,36 @@ await check("a name the cut leaves unfinished is no person; a whole one still is
   const people = (description) => images.namedPeople({ title: "Bridge.jpg", description });
   assert.deepEqual([people(commons.clipDescription(BRIDGE)), people("The towers of Sheikh Zayed…"), people("A meeting with President Joko Widodo in Jakarta…")], [[], [], [["joko", "widodo"]]]);
 });
+
+// ------------------------------------------------------------------ a forecast is no figure of a chart
+// The explainer on Saudi borrowing, 1 January 2027: its debt chart ended on 2026, which the IMF had only forecast.
+{
+  const real = globalThis.fetch;
+  const years = (from, to, f) => Object.fromEntries(Array.from({ length: to - from + 1 }, (_, i) => [String(from + i), f(from + i)]));
+  const imf = { values: { GGXWDG_NGDP: Object.fromEntries(["SAU", "EGY", "ARE"].map((c) => [c, years(2010, 2031, (y) => y - 1990)])) } };
+  // The World Bank has no figure yet for 2026, and says so.
+  const wb = [{}, ["SAU", "EGY", "ARE"].flatMap((c) => Object.entries(years(2010, 2026, (y) => (y === 2026 ? null : y - 1990))).map(([date, value]) => ({ countryiso3code: c, date, value })))];
+  globalThis.fetch = async (url) => new Response(JSON.stringify(String(url).includes("imf.org") ? imf : wb), { status: 200, headers: { "content-type": "application/json" } });
+  const last = async (spec, day) => {
+    const chart = await charts.buildDataChart(spec, { now: new Date(`${day}T12:00:00Z`) });
+    return chart.type === "bar" ? chart.title.slice(-4) : chart.categories.at(-1);
+  };
+  const debt = { indicator: "debt", shape: "trend", countries: ["SAU"] };
+  await check("an IMF series stops before the year it only forecasts, until the April outlook has closed it", async () => {
+    const seen = [];
+    for (const day of ["2026-12-31", "2027-01-01", "2027-04-30", "2027-05-01", "2027-12-31", "2028-01-01"]) seen.push(await last(debt, day));
+    assert.deepEqual(seen, ["2025", "2025", "2025", "2026", "2026", "2026"]);
+  });
+  await check("asked for the forecast year by name, or for countries side by side, it still stops there", async () => {
+    assert.deepEqual([await last({ ...debt, to: 2026 }, "2027-01-01"), await last({ ...debt, to: 2030 }, "2027-01-01"), await last({ indicator: "debt", shape: "compare", countries: ["SAU", "EGY", "ARE"] }, "2027-01-01")], ["2025", "2025", "2025"]);
+  });
+  await check("a World Bank series still ends on its last reported year, and keeps its eight points", async () => {
+    const trade = { indicator: "trade", shape: "trend", countries: ["SAU"] };
+    assert.equal(await last(trade, "2027-01-01"), "2025");
+    assert.equal((await charts.buildDataChart(debt, { now: new Date("2027-01-01T12:00:00Z") })).categories.length, 8);
+  });
+  globalThis.fetch = real;
+}
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks of 29 December pass");
 process.exitCode = failed ? 1 : 0;

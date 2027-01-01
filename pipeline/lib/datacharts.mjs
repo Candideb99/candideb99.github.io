@@ -42,7 +42,16 @@ export const COUNTRIES = {
 const BIS_AREA = { USA: "US", EMU: "XM", GBR: "GB", JPN: "JP", CHN: "CN", IND: "IN", TUR: "TR", SAU: "SA", KWT: "KW", MAR: "MA", EGY: "EG", TUN: "TN", DZA: "DZ" };
 const IMF_AREA = { EMU: "EURO" };
 
-const lastFull = () => new Date().getUTCFullYear() - 1;
+/**
+ * The last year a source tells as done. The World Bank leaves a year empty until it is reported, so the year just ended can
+ * be asked for. The IMF fills every year with its forecast and marks none: its October outlook only forecasts the year it
+ * comes out in, which the April one is the first to close. So until May the year just ended is left out: on 1 January 2027
+ * every IMF chart had begun to end on a 2026 nobody has measured, drawn as a figure.
+ */
+export function lastFull(source, now = new Date()) {
+  const year = now.getUTCFullYear() - 1;
+  return source === "imf" && now.getUTCMonth() < 4 ? year - 1 : year;
+}
 
 /**
  * Two more tries after a slow or failed answer, each after a pause: the World Bank's API timed out once in thirteen
@@ -143,12 +152,13 @@ const joinAr = (names) => names.join(" و");
  * trend: one to three countries over the years (a line); compare: three to eight countries in one year (bars).
  * Returns null when the figures are not there (a year missing for a country, fewer than three points).
  */
-export async function buildDataChart(spec) {
+export async function buildDataChart(spec, { now = new Date() } = {}) {
   const ind = INDICATORS[spec?.indicator];
   if (!ind) return null;
   const countries = [...new Set((spec.countries ?? []).filter((c) => COUNTRIES[c]))];
   if (ind.monthly) return monthlyChart(ind, countries);
-  const to = Math.min(Number(spec.to) || lastFull(), lastFull());
+  const last = lastFull(ind.source, now);
+  const to = Math.min(Number(spec.to) || last, last);
   if (spec.shape === "compare") {
     const asked = countries.slice(0, 8);
     if (asked.length < 3) return null;
@@ -193,7 +203,7 @@ export async function buildDataChart(spec) {
  * { chart, spec } or { chart: null } when nothing on the menu serves the piece.
  */
 export async function pickDataChart({ draft, log = () => {} }) {
-  const menu = Object.entries(INDICATORS).map(([id, ind]) => `- ${id}: ${ind.about} (${ind.source === "imf" ? "IMF World Economic Outlook" : ind.source === "bis" ? "Bank for International Settlements" : "World Bank"})`).join("\n");
+  const menu = Object.entries(INDICATORS).map(([id, ind]) => `- ${id}: ${ind.about} (${ind.source === "imf" ? `IMF World Economic Outlook, up to ${lastFull("imf")}` : ind.source === "bis" ? "Bank for International Settlements" : `World Bank, up to ${lastFull("wb")} at the latest`})`).join("\n");
   const { data } = await chat({
     role: "editor",
     system: "You are the graphics editor of خازندار, an Arabic economics news website. You choose one chart of official data for a piece, or none. Reply with one JSON object only.",
@@ -203,7 +213,7 @@ Dek: ${draft.subtitle ?? ""}
 Lede: ${draft.lede ?? ""}
 Body (start): ${String(draft.body ?? "").slice(0, 2500)}
 
-INDICATORS YOU MAY CHART (official data, fetched by code: annual up to ${lastFull()}, or monthly up to last month where it says so)
+INDICATORS YOU MAY CHART (official data, fetched by code: annual up to the year its line gives, or monthly up to last month where it says so)
 ${menu}
 
 COUNTRIES (ISO3): ${Object.entries(COUNTRIES).map(([k, v]) => `${k} ${v}`).join(", ")}

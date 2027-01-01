@@ -18,6 +18,19 @@ import YAML from "yaml";
 import { photoKey, sharedPhotos } from "../pipeline/lib/photo-key.mjs";
 import { BAD_TITLE, badTitle, cleanArtist, creditName, attributionLine, searchCommons, searchCommonsCategory } from "../pipeline/lib/commons.mjs";
 
+// The cases carry the dates of the autumn they were written in, and the desk rightly holds a photograph older with each new
+// year: on 1 January 2027 two of them failed, and every gate with them. So the clock here runs from 15 December 2026.
+const RealDate = Date;
+const BACK = RealDate.now() - RealDate.UTC(2026, 11, 15, 12);
+globalThis.Date = class extends RealDate {
+  constructor(...given) {
+    super(...(given.length ? given : [RealDate.now() - BACK]));
+  }
+  static now() {
+    return RealDate.now() - BACK;
+  }
+};
+
 let failed = 0;
 function check(name, got, want) {
   const ok = JSON.stringify(got) === JSON.stringify(want);
