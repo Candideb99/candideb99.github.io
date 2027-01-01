@@ -1,141 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "oil-rises-trump-denies-iran-sanctions-relief-60403e": {
-      "at": "2026-09-30T06:00:50.984Z",
-      "title": "برنت يرتفع إلى 103.3 دولار بعد نفي ترامب تخفيف العقوبات على إيران",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v26",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 23,
-            "weak": 1,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 2,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 9,
-              "field": "keyFacts",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "التدفقات عبر مضيق هرمز: 13.2 مليون برميل يومياً",
-              "quote": "An earlier report by Reuters citing Kpler data as well, pegged Hormuz flows specifically at 7.4 million barrels daily, with total Middle East oil export rates at 12.8 million barrels daily.",
-              "source": "OilPrice.com",
-              "sourceN": 3,
-              "correction": ""
-            },
-            {
-              "id": 17,
-              "field": "body",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "وبحسب بيانات شركة «كبلر»، بلغت التدفقات عبر مضيق هرمز وحده 13.2 مليون برميل يومياً، أي 77% من مستواها قبل الحرب.",
-              "quote": "An earlier report by Reuters citing Kpler data as well, pegged Hormuz flows specifically at 7.4 million barrels daily, with total Middle East oil export rates at 12.8 million barrels daily.",
-              "source": "OilPrice.com",
-              "sourceN": 3,
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
-    "global-bonds-worst-month-september-yields-1401f4": {
-      "at": "2026-09-30T06:05:57.157Z",
-      "title": "عائد السندات الأمريكية لأجل 30 عاماً يقفز إلى أعلى مستوى منذ 2002",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v26",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 21,
-            "checked": 21,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 3,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "gulf-stock-markets-4-trillion-fitch-aa1995": {
-      "at": "2026-09-30T06:11:59.397Z",
-      "title": "فيتش: القيمة السوقية للأسهم الخليجية نحو 4 تريليونات دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v26",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "us-core-pce-inflation-august-below-forecast-444dd8": {
-      "at": "2026-09-30T12:56:56.183Z",
-      "title": "التضخم الأساسي الأمريكي يرتفع 3% في أغسطس دون التوقعات",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v27",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 24,
-            "checked": 24,
-            "supported": 24,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "uae-petrol-prices-rise-october-third-month-df203f": {
       "at": "2026-09-30T13:02:17.244Z",
       "title": "الإمارات ترفع أسعار البنزين بنحو 16% في أكتوبر للشهر الثالث على التوالي",
@@ -22647,6 +22512,138 @@
             "read": 4,
             "impossible": 0
           }
+        }
+      ]
+    },
+    "saudi-arabia-2027-borrowing-plan-253-billion-riyals-436955": {
+      "at": "2027-01-01T18:14:18.999Z",
+      "title": "السعودية تعتمد خطة اقتراض لعام 2027 باحتياجات تقارب 253 مليار ريال",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 16,
+            "checked": 16,
+            "supported": 12,
+            "weak": 3,
+            "noEvidence": 0,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 14,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "وقد بلغ الدين القائم على الحكومة المركزية بنهاية 2026 نحو 1.787 تريليون ريال، أي 35.6% من الناتج، مقابل 33% قبل عام.",
+              "quote": "تُعد السعودية من أقل اقتصادات مجموعة العشرين مديونية، إذ تأتي في المرتبة الثالثة بعد روسيا وتركيا، استناداً إلى نسبة دين عام متوقعة عند 34.5% من الناتج بنهاية العام الماضي، وفق بيانات صندوق النقد الدولي ووزارة المالية السعودية.",
+              "source": "Asharq Business",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ],
+          "totals": {
+            "read": 8,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "brent-biggest-annual-gain-since-2021-iran-449871": {
+      "at": "2027-01-01T18:22:36.411Z",
+      "title": "برنت يسجل أكبر مكسب سنوي منذ 2021 بعد قفزة 7% إلى ما فوق 90 دولاراً",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 38,
+            "checked": 38,
+            "supported": 36,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "egypt-cuts-january-lng-orders-three-cargoes-6e5002": {
+      "at": "2027-01-01T18:29:56.508Z",
+      "title": "مصر تطلب ثلاث شحنات غاز مسال ليناير تقل 70% عن احتياجاتها المقدرة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 31,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 1,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 5,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "zain-takes-over-mtn-syria-network-6b4a36": {
+      "at": "2027-01-01T18:36:56.894Z",
+      "title": "«زين» الكويتية للاتصالات تبدأ عملياتها في سوريا بعد سداد 747 مليون دولار",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 32,
+            "checked": 32,
+            "supported": 30,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }

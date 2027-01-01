@@ -1,6 +1,6 @@
 {
   "mode": "recheck",
-  "startedAt": "2026-12-23T11:50:17.055Z",
+  "startedAt": "2027-01-01T18:07:39.263Z",
   "durationSec": 1,
   "read": 0,
   "corrected": 0,
@@ -18,6 +18,6 @@
     "correctionsEditorCalls": 0
   },
   "log": [
-    "[11:50:18] second look: 0 to read now (0 published pieces not yet read; 339 read clean before publication and left out of the audit sample)"
+    "[18:07:40] second look: 0 to read now (0 published pieces not yet read; 385 read clean before publication and left out of the audit sample)"
   ]
 }
