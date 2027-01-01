@@ -1,46 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "uae-petrol-prices-rise-october-third-month-df203f": {
-      "at": "2026-09-30T13:02:17.244Z",
-      "title": "الإمارات ترفع أسعار البنزين بنحو 16% في أكتوبر للشهر الثالث على التوالي",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v27",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 20,
-            "weak": 2,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 1,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": [
-            {
-              "id": 16,
-              "field": "body",
-              "verdict": "conflict",
-              "status": "conflict",
-              "sentence": "وصعد برنت، الخام القياسي العالمي، بنحو 15% خلال الشهر الماضي، وارتفع خام غرب تكساس الوسيط الأمريكي بنحو 9%.",
-              "quote": "This month, Brent has jumped about 9.5 per cent, while WTI has inched up by nearly 0.2 per cent.",
-              "source": "The National",
-              "sourceN": 2,
-              "correction": ""
-            }
-          ]
-        }
-      ]
-    },
     "saudi-unemployment-falls-3-percent-q2-a68c8a": {
       "at": "2026-09-30T13:10:57.445Z",
       "title": "البطالة في السعودية تتراجع إلى 3% في الربع الثاني",
@@ -22644,6 +22604,38 @@
           },
           "found": [],
           "noted": []
+        }
+      ]
+    },
+    "egypt-january-lng-bill-three-cargoes-c5eec0": {
+      "at": "2027-01-01T19:10:10.018Z",
+      "title": "مصر تخفّض فاتورة غاز يناير بنحو 700 مليون دولار لكن تنقصها سبع شحنات",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": null,
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 33,
+            "checked": 33,
+            "supported": 21,
+            "weak": 5,
+            "noEvidence": 0,
+            "notFound": 7,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 3,
+            "impossible": 0
+          }
         }
       ]
     }
