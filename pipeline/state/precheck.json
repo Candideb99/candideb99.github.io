@@ -1,90 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "saudi-stocks-fifth-weekly-loss-streak-bc4aaf": {
-      "at": "2026-10-01T10:31:21.681Z",
-      "title": "الأسهم السعودية تتجه إلى أطول سلسلة خسائر أسبوعية منذ نوفمبر 2025",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 23,
-            "checked": 23,
-            "supported": 23,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "tencent-oracle-ai-chips-lease-deal-e9082f": {
-      "at": "2026-10-01T10:34:28.501Z",
-      "title": "فاينانشال تايمز: تينسنت تستأجر 100 ألف شريحة من أوراكل بـ7 مليارات دولار",
-      "writer": "claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 18,
-            "checked": 18,
-            "supported": 18,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "brent-touches-110-hormuz-supply-fears-44594d": {
-      "at": "2026-10-17T16:49:46.039Z",
-      "title": "يلامس برنت 110 دولارات مع مخاوف الإمدادات عبر هرمز",
-      "writer": "codex-cli/gpt-6.1-sol → codex-cli/gpt-6.1-sol",
-      "lessons": "control",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 21,
-            "checked": 21,
-            "supported": 19,
-            "weak": 0,
-            "noEvidence": 0,
-            "notFound": 2,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "trump-waives-russia-sanctions-before-implementation-98007e": {
       "at": "2026-10-17T17:24:28.196Z",
       "title": "ترامب يمنح إعفاءً من عقوبات ورسوم مرتبطة بروسيا",
@@ -22710,6 +22626,138 @@
               "correction": ""
             }
           ]
+        }
+      ]
+    },
+    "qatarenergy-suspends-ras-laffan-mesaieed-port-operations-d246a4": {
+      "at": "2027-01-02T10:59:22.077Z",
+      "title": "«قطر للطاقة» تعلّق عمليات موانئها وتطلب من ناقلات النفط والغاز المغادرة",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 10,
+            "checked": 10,
+            "supported": 9,
+            "weak": 0,
+            "noEvidence": 1,
+            "notFound": 0,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "unsourced": {
+            "asked": 1,
+            "kept": [
+              {
+                "sentence": "القرار يشمل رأس لفان، المركز الرئيسي لتصدير الغاز المسال في قطر، مع تجدد الحرب على إيران",
+                "reason": "sourced"
+              }
+            ],
+            "removed": []
+          }
+        }
+      ]
+    },
+    "us-military-suspends-hormuz-shipping-security-support-e82726": {
+      "at": "2027-01-02T11:09:03.735Z",
+      "title": "الجيش الأمريكي يعلّق الدعم الأمني للسفن العابرة لمضيق هرمز",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 23,
+            "checked": 23,
+            "supported": 21,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "syria-customs-exemption-production-lines-farm-machinery-25868d": {
+      "at": "2027-01-02T11:19:31.304Z",
+      "title": "سوريا تعفي الآلات الصناعية والزراعية المستوردة من الرسوم الجمركية والضرائب",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 2,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 35,
+            "checked": 35,
+            "supported": 29,
+            "weak": 2,
+            "noEvidence": 1,
+            "notFound": 2,
+            "confirmed": 1,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [
+            {
+              "id": 34,
+              "field": "body",
+              "class": "cause",
+              "verdict": "contradicted",
+              "status": "confirmed",
+              "sentence": "أما مساهمة الصناعة في النمو والتوظيف فتحتاج إلى وقت أطول، لأن سوق العمل تعتمد حالياً، وفق تقييمه، على انتعاش الزراعة والخدمات أكثر من اعتمادها على التصنيع.",
+              "quote": "وفيما يتعلق بفرص العمل، رأى الرفاعي أن نجاح الإعفاءات في جذب استثمارات جديدة وتشجيع التوسعات الصناعية من شأنه أن يؤدي إلى توفير وظائف مباشرة، إلا أن أداء سوق العمل السوري حالياً يعتمد بصورة أساسية على انتعاش الزراعة والخدمات، وليس على التصنيع.\nوأشار إلى أن نمو الناتج المحلي الإجمالي السوري في عام 2026 تجاوز 10 بالمئة، مدفوعاً بصورة رئيسة بتحسن الأمطار وتوسع إنتاج النفط والغاز وتحسن إمدادات الكهربا",
+              "source": "Al-Watan (Syria)",
+              "sourceN": 1,
+              "correction": "Al-Rifai says separately that the labour market currently depends mainly on agriculture and services and that industry's contribution needs longer to appear; he does not give the first as the cause of the second."
+            }
+          ],
+          "noted": [],
+          "refused": [
+            "عبارة مترجمة أو حشو: «بصورة أساسية»؛ الرقم نفسه، أو الحال («سريعاً»، «أساساً»، «رسمياً»)، لا «بشكل/بصورة» + صفة."
+          ],
+          "repaired": {
+            "attempt": 2,
+            "sentencesChanged": 1
+          }
+        },
+        {
+          "counts": {
+            "sentences": 36,
+            "checked": 36,
+            "supported": 32,
+            "weak": 2,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
         }
       ]
     }

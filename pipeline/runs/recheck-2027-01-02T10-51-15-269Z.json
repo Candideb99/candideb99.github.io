@@ -1,0 +1,58 @@
+{
+  "mode": "recheck",
+  "startedAt": "2027-01-02T10:51:15.269Z",
+  "durationSec": 38,
+  "read": 1,
+  "corrected": 0,
+  "report": [
+    {
+      "slug": "emirates-cancels-58-flights-uae-airspace-partial-closure-0e6cd8",
+      "title": "«طيران الإمارات» تلغي 58 رحلة بعد إغلاق جزئي للمجال الجوي الإماراتي",
+      "kind": "news",
+      "outcome": "clean",
+      "counts": {
+        "sentences": 34,
+        "checked": 34,
+        "supported": 31,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": []
+    }
+  ],
+  "llm": {
+    "calls": 1,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 8746,
+    "completionTokens": 5362,
+    "cacheReadTokens": 0,
+    "costUsd": 0.1422,
+    "byModel": {
+      "claude-cli/claude-opus-5-6": 1
+    },
+    "byRole": {
+      "checker": {
+        "calls": 1,
+        "in": 8746,
+        "read": 0,
+        "out": 5362,
+        "usd": 0.1422
+      }
+    },
+    "correctionsEditorCalls": 0
+  },
+  "log": [
+    "[10:51:16] second look: 1 to read now (1 published pieces not yet read; 395 read clean before publication and left out of the audit sample)",
+    "[10:51:16] emirates-cancels-58-flights-uae-airspace-partial-closure-0e6cd8:   source https://www.bloomberg.com/news/articles/2027-01-02/uae-partially-closes-airspace: subscribers-only; read from the copy saved at publication (fetched then)",
+    "[10:51:53] llm ok role=checker provider=claude model=claude-cli/claude-opus-5-6 effort=default thinking=824 in=8746 read=0 out=5362 attempt=1 ms=35111",
+    "[10:51:53] emirates-cancels-58-flights-uae-airspace-partial-closure-0e6cd8: 34 of 34 sentences checked · 31 supported · 2 without a source · 0 confirmed error(s)"
+  ]
+}
