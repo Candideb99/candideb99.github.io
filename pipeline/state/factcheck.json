@@ -14241,6 +14241,87 @@
       ],
       "weak": [],
       "outcome": "clean"
+    },
+    "saudi-arabia-2027-borrowing-plan-253-billion-riyals-436955": {
+      "at": "2027-01-02T01:43:36.219Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2027-01-01T18:14:18.988Z",
+      "sourcesRead": 4,
+      "sourcesAll": 4,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 16,
+        "checked": 16,
+        "supported": 14,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 0,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 1,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "body",
+          "sentence": "وقد بلغ الدين القائم على الحكومة المركزية بنهاية 2026 نحو 1.787 تريليون ريال، أي 35.6% من الناتج، مقابل 33% قبل عام.",
+          "quote": "كان وزير المالية السعودي محمد الجدعان قد أكد في مقابلة مع \"الشرق بلومبرغ\" أنه لا يتوقع تجاوز الدين العام السقف الطوعي الذي حددته المملكة عند 40% من الناتج المحلي الإجمالي حتى عام 2030، بعدما ارتفعت نسبته إلى 34.5% خلال 2026.",
+          "source": "Asharq Business"
+        }
+      ],
+      "notFound": [],
+      "weak": [
+        {
+          "sentence": "الاحتياجات تزيد 16.6% على تقديرات الخطة الأصلية لعام 2026، ونحو 21% منها مؤمَّن مسبقاً",
+          "quote": "وتُظهر المقارنة مع خطة الاقتراض لعام 2026 ارتفاع الاحتياجات التمويلية المقدرة بنحو 16.6 في المائة، من 217 مليار ريال (57.9 مليار دولار) إلى 253 مليار ريال (67.5 مليار دولار)."
+        }
+      ],
+      "outcome": "listed"
+    },
+    "brent-biggest-annual-gain-since-2021-iran-449871": {
+      "at": "2027-01-02T01:43:36.212Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "checker": "91146bc6a2",
+      "publishedAt": "2027-01-01T18:22:36.401Z",
+      "sourcesRead": 4,
+      "sourcesAll": 5,
+      "fromCopy": 1,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 38,
+        "checked": 38,
+        "supported": 36,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 1,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 0,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [],
+      "notFound": [
+        "وإذا رُفع الحصار عن إيران، فقد تتراجع علاوة المخاطر وتشتد المنافسة على المشترين، فتواجه إيرادات التصدير الخليجية ضغطاً مزدوجاً من سعر أدنى وخصومات أوسع."
+      ],
+      "weak": [
+        {
+          "sentence": "وصعد خام غرب تكساس الوسيط تسليم فبراير 5.9% إلى 80.87 دولار، لتصل مكاسب الخام الأمريكي في 2026 إلى 41%، وهي الأكبر له أيضاً منذ 2021.",
+          "quote": "WTI added nearly 41% this year for its largest annual gain since 2021."
+        }
+      ],
+      "outcome": "clean"
     }
   }
 }

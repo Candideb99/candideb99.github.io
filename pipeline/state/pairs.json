@@ -4075,6 +4075,50 @@
         "classes": [],
         "programmatic": 0
       }
+    },
+    {
+      "at": "2027-01-02T02:16:16.092Z",
+      "slug": "libya-oil-sector-revenue-jumps-51-percent-2026-0dffbc",
+      "checker": "91146bc6a2.2",
+      "lessons": "v82",
+      "lessonsHash": "5a28bcd77c",
+      "keptVersion": 0,
+      "live": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 19,
+        "notFound": 1,
+        "checked": 25,
+        "words": 345,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      },
+      "kept": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 20,
+        "notFound": 2,
+        "checked": 26,
+        "words": 343,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      },
+      "none": {
+        "errors": 0,
+        "drift": 0,
+        "severity": 0,
+        "supported": 20,
+        "notFound": 2,
+        "checked": 26,
+        "words": 343,
+        "keyFacts": 5,
+        "classes": [],
+        "programmatic": 0
+      }
     }
   ]
 }
