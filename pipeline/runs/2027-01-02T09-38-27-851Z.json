@@ -1,0 +1,32 @@
+{
+  "mode": "reports",
+  "run": 53279445905,
+  "startedAt": "2027-01-02T09:38:12.142Z",
+  "durationSec": 16,
+  "published": 0,
+  "refreshed": 0,
+  "report": [],
+  "llm": {
+    "calls": 0,
+    "failures": 0,
+    "refused": 0,
+    "promptTokens": 0,
+    "completionTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0,
+    "byModel": {},
+    "byRole": {}
+  },
+  "log": [
+    "[09:38:12] newsroom start mode=reports limit=4 dry-run=false",
+    "[09:38:19] report iea-omr: www.iea.org/reports/oil-market-report-january-2027 not read (http-403)",
+    "[09:38:19] report iea-omr: www.iea.org/reports/oil-market-report-december-2026 not read (http-403)",
+    "[09:38:19] report iea-weo: www.iea.org/reports/world-energy-outlook-2027 not read (http-403)",
+    "[09:38:19] report iea-weo: www.iea.org/reports/world-energy-outlook-2026 not read (http-403)",
+    "[09:38:25] report un-tourism-barometer: page not read (http-403)",
+    "[09:38:27] report sa-cpi: fetch failed",
+    "[09:38:27] report sa-trade: fetch failed",
+    "[09:38:27] report sa-gdp: fetch failed",
+    "[09:38:27] reports: 0 new edition(s)"
+  ]
+}
