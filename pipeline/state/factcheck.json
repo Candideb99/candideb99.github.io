@@ -14322,6 +14322,66 @@
         }
       ],
       "outcome": "clean"
+    },
+    "libya-oil-sector-revenue-jumps-51-percent-2026-0dffbc": {
+      "at": "2027-01-02T07:14:42.786Z",
+      "kind": "news",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "checker": "91146bc6a2",
+      "publishedAt": "2027-01-02T02:16:16.040Z",
+      "sourcesRead": 3,
+      "sourcesAll": 3,
+      "model": "claude-cli/claude-opus-5-6",
+      "counts": {
+        "sentences": 27,
+        "checked": 27,
+        "supported": 21,
+        "weak": 1,
+        "noEvidence": 0,
+        "notFound": 2,
+        "confirmed": 0,
+        "listed": 0,
+        "drift": 0,
+        "conflict": 3,
+        "unverified": 0,
+        "unchecked": 0
+      },
+      "confirmed": [],
+      "listed": [
+        {
+          "status": "conflict",
+          "field": "title",
+          "sentence": "إيرادات قطاع النفط الليبي تقفز 51% إلى أكثر من 33 مليار دولار",
+          "quote": "With a cumulative annual production of 499,966,412 barrels and an average of 1,369,771 barrels per day, the sector contributed 33 billion Libyan dinars to the national economy while advancing exploration and field development projects.",
+          "source": "Libya Herald"
+        },
+        {
+          "status": "conflict",
+          "field": "lede",
+          "sentence": "حققت ليبيا في 2026 إيرادات مباشرة تجاوزت 33 مليار دولار من مبيعات الخام والإتاوات والضرائب، بزيادة نسبتها نحو 51% على أساس سنوي.",
+          "quote": "With a cumulative annual production of 499,966,412 barrels and an average of 1,369,771 barrels per day, the sector contributed 33 billion Libyan dinars to the national economy while advancing exploration and field development projects.",
+          "source": "Libya Herald"
+        },
+        {
+          "status": "conflict",
+          "field": "keyFacts",
+          "sentence": "الإيرادات المباشرة في 2026: أكثر من 33 مليار دولار",
+          "quote": "With a cumulative annual production of 499,966,412 barrels and an average of 1,369,771 barrels per day, the sector contributed 33 billion Libyan dinars to the national economy while advancing exploration and field development projects.",
+          "source": "Libya Herald"
+        }
+      ],
+      "notFound": [
+        "المكسب الآتي من السعر قد يزول سريعاً: إذا تراجع الخام وبقي الإنتاج عند مستواه الحالي، فلن تجد الخزانة الليبية براميل إضافية تعوّض الفارق.",
+        "وقد يعوّض رفع الإنتاج جزءاً من أثر هبوط كهذا، لكنه يبقي الدولة معتمدة على النفط."
+      ],
+      "weak": [
+        {
+          "sentence": "صعود أسعار الخام عالمياً دعم حصيلة 2026، والإنتاج السنوي استقر قرب 500 مليون برميل",
+          "quote": "رغم استقرار الإنتاج، زادت إيرادات البلاد من مبيعات النفط والإتاوات والضرائب، بنحو 51% على أساس سنوي، لتصل إلى 33 مليار دولار مُستفيدةً من ارتفاع الأسعار عالمياً."
+        }
+      ],
+      "outcome": "listed"
     }
   }
 }

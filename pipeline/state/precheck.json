@@ -1,118 +1,6 @@
 {
   "version": 1,
   "stories": {
-    "analysts-raise-2026-brent-forecast-poll-b79e2f": {
-      "at": "2026-10-01T00:47:39.533Z",
-      "title": "محللون يرفعون متوسط توقعاتهم لسعر برنت في 2026 إلى 89.05 دولار",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 33,
-            "checked": 33,
-            "supported": 31,
-            "weak": 0,
-            "noEvidence": 2,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "qatar-non-hydrocarbon-gdp-grows-q2-2026-d8671e": {
-      "at": "2026-10-01T00:51:32.855Z",
-      "title": "الناتج غير الهيدروكربوني في قطر ينمو 2.6% في الربع الثاني",
-      "writer": "claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 28,
-            "checked": 28,
-            "supported": 26,
-            "weak": 1,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "boeing-wins-navy-f-a-xx-fighter-contract-054631": {
-      "at": "2026-10-01T00:56:48.076Z",
-      "title": "بوينغ تفوز بعقد يتجاوز 20 مليار دولار لمقاتلة البحرية من الجيل السادس",
-      "writer": "claude-cli → claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 24,
-            "weak": 1,
-            "noEvidence": 1,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
-    "saudi-economy-forecast-contract-3-6-percent-310a6c": {
-      "at": "2026-10-01T10:25:25.727Z",
-      "title": "وزارة المالية السعودية تتوقع انكماش الاقتصاد 3.6% في 2026",
-      "writer": "claude-cli",
-      "lessons": "v29",
-      "ok": true,
-      "repairs": 0,
-      "rounds": [
-        {
-          "counts": {
-            "sentences": 26,
-            "checked": 26,
-            "supported": 24,
-            "weak": 2,
-            "noEvidence": 0,
-            "notFound": 0,
-            "confirmed": 0,
-            "listed": 0,
-            "drift": 0,
-            "conflict": 0,
-            "unverified": 0,
-            "unchecked": 0
-          },
-          "found": [],
-          "noted": []
-        }
-      ]
-    },
     "saudi-stocks-fifth-weekly-loss-streak-bc4aaf": {
       "at": "2026-10-01T10:31:21.681Z",
       "title": "الأسهم السعودية تتجه إلى أطول سلسلة خسائر أسبوعية منذ نوفمبر 2025",
@@ -22694,6 +22582,134 @@
             "read": 7,
             "impossible": 0
           }
+        }
+      ]
+    },
+    "iran-bans-oil-tankers-gulf-oman-ports-21b9ad": {
+      "at": "2027-01-02T07:23:50.884Z",
+      "title": "الحرس الثوري الإيراني يحظر رسو ناقلات النفط في موانئ الخليج وبحر عمان",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 26,
+            "checked": 26,
+            "supported": 24,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "emirates-cancels-58-flights-uae-airspace-partial-closure-0e6cd8": {
+      "at": "2027-01-02T07:31:52.091Z",
+      "title": "«طيران الإمارات» تلغي 58 رحلة بعد إغلاق جزئي للمجال الجوي الإماراتي",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 34,
+            "checked": 34,
+            "supported": 31,
+            "weak": 1,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": []
+        }
+      ]
+    },
+    "dahabshiil-suspends-us-somalia-money-transfers-e56103": {
+      "at": "2027-01-02T07:37:39.808Z",
+      "title": "«دهب شيل» تعلّق تحويل الأموال من أمريكا إلى الصومال بعد أمر ترامب بحظره",
+      "writer": "claude-cli/claude-opus-5-6",
+      "lessons": "control",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 28,
+            "checked": 28,
+            "supported": 26,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 0,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [],
+          "totals": {
+            "read": 2,
+            "impossible": 0
+          }
+        }
+      ]
+    },
+    "us-china-chip-curbs-law-without-trump-signature-6e8126": {
+      "at": "2027-01-02T07:44:59.689Z",
+      "title": "قانون أمريكي يشدد قيود الرقائق المتقدمة على الصين من دون توقيع ترامب",
+      "writer": "claude-cli/claude-opus-5-6 → claude-cli/claude-opus-5-6",
+      "lessons": "v82",
+      "ok": true,
+      "repairs": 0,
+      "rounds": [
+        {
+          "counts": {
+            "sentences": 25,
+            "checked": 25,
+            "supported": 22,
+            "weak": 0,
+            "noEvidence": 0,
+            "notFound": 2,
+            "confirmed": 0,
+            "listed": 0,
+            "drift": 0,
+            "conflict": 1,
+            "unverified": 0,
+            "unchecked": 0
+          },
+          "found": [],
+          "noted": [
+            {
+              "id": 14,
+              "field": "body",
+              "verdict": "conflict",
+              "status": "conflict",
+              "sentence": "أقر الكونغرس المشروع بالإجماع في 21 ديسمبر، بعدما اكتسبت القيود تأييداً واسعاً بين المشرعين في أعقاب الفضيحة التي طالت «إنفيديا»، الشركة الرائدة في رقائق الذكاء الاصطناعي.",
+              "quote": "De ahí que Trump no vete la ley restrictiva anti-China votada en forma casi unánime por el Congreso pero también se niegue a firmarla por considerarla “intensamente negativa”.",
+              "source": "Clarín",
+              "sourceN": 2,
+              "correction": ""
+            }
+          ]
         }
       ]
     }
